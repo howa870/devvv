@@ -7,6 +7,10 @@
         <vcategory name="activities">
             <activity android:exported="false" android:name="instafel.app.activity.ifl_a_menu"/>
             <activity android:exported="false" android:name="instafel.app.activity.ifl_a_voice_picker" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
+            <activity android:exported="false" android:name="instafel.app.activity.ifl_a_diag" android:theme="@android:style/Theme.DeviceDefault.NoActionBar"/>
+            <activity android:exported="false" android:name="instafel.app.activity.ifl_a_dm_history" android:theme="@android:style/Theme.DeviceDefault.NoActionBar"/>
+            <activity android:exported="false" android:name="instafel.app.activity.ifl_a_dm_thread" android:theme="@android:style/Theme.DeviceDefault.NoActionBar"/>
+            <activity android:exported="false" android:name="instafel.app.activity.ifl_a_media_saver" android:theme="@android:style/Theme.DeviceDefault.NoActionBar"/>
             <activity android:exported="false" android:name="instafel.app.activity.ifl_a_ota"/>
             <activity android:exported="false" android:name="instafel.app.activity.ifl_a_language"/>
             <activity android:exported="false" android:name="instafel.app.activity.ifl_a_misc"/>
@@ -562,7 +566,14 @@
             <public name="ifl_a8_09" type="string"/>
             <public name="ifl_a8_10" type="string"/>
             <public name="ifl_a9_01" type="string"/>
+            <public name="ifl_autoplay_off" type="string"/>
+            <public name="ifl_autoplay_on" type="string"/>
             <public name="ifl_c1_01" type="string"/>
+            <public name="ifl_call_save_failed" type="string"/>
+            <public name="ifl_call_saved" type="string"/>
+            <public name="ifl_call_started" type="string"/>
+            <public name="ifl_call_tile_off" type="string"/>
+            <public name="ifl_call_tile_on" type="string"/>
             <public name="ifl_crash_toast" type="string"/>
             <public name="ifl_d1_01" type="string"/>
             <public name="ifl_d1_02" type="string"/>
@@ -583,8 +594,130 @@
             <public name="ifl_d5_04" type="string"/>
             <public name="ifl_d5_05" type="string"/>
             <public name="ifl_d5_06" type="string"/>
+            <public name="ifl_diag_copied" type="string"/>
+            <public name="ifl_diag_copy" type="string"/>
+            <public name="ifl_diag_refresh" type="string"/>
+            <public name="ifl_diag_tile" type="string"/>
+            <public name="ifl_diag_title" type="string"/>
+            <public name="ifl_dmh_after" type="string"/>
+            <public name="ifl_dmh_all" type="string"/>
+            <public name="ifl_dmh_before" type="string"/>
+            <public name="ifl_dmh_clear" type="string"/>
+            <public name="ifl_dmh_cleared" type="string"/>
+            <public name="ifl_dmh_deleted" type="string"/>
+            <public name="ifl_dmh_edited" type="string"/>
+            <public name="ifl_dmh_empty" type="string"/>
+            <public name="ifl_dmh_sent" type="string"/>
+            <public name="ifl_dmh_tag_deleted" type="string"/>
+            <public name="ifl_dmh_tag_edited" type="string"/>
+            <public name="ifl_dmh_tile" type="string"/>
+            <public name="ifl_dmh_title" type="string"/>
+            <public name="ifl_dmsave_off" type="string"/>
+            <public name="ifl_dmsave_on" type="string"/>
+            <public name="ifl_dmscan_done" type="string"/>
+            <public name="ifl_dmscan_running" type="string"/>
+            <public name="ifl_dmscan_tile" type="string"/>
+            <public name="ifl_dmt_edits_title" type="string"/>
+            <public name="ifl_dmt_no_edits" type="string"/>
+            <public name="ifl_dmt_tap_edits" type="string"/>
+            <public name="ifl_dmt_title" type="string"/>
+            <public name="ifl_emoji_tile" type="string"/>
+            <public name="ifl_emoji_tile_set" type="string"/>
+            <public name="ifl_employee_off" type="string"/>
+            <public name="ifl_employee_on" type="string"/>
+            <public name="ifl_font_applied" type="string"/>
+            <public name="ifl_font_error" type="string"/>
+            <public name="ifl_font_needs_text" type="string"/>
+            <public name="ifl_font_not_a_font" type="string"/>
+            <public name="ifl_font_reset" type="string"/>
+            <public name="ifl_font_tile" type="string"/>
+            <public name="ifl_font_tile_set" type="string"/>
+            <public name="ifl_font_too_big" type="string"/>
+            <public name="ifl_font_was_reset" type="string"/>
+            <public name="ifl_ghost_tile_off" type="string"/>
+            <public name="ifl_ghost_tile_on" type="string"/>
+            <public name="ifl_home_button" type="string"/>
+            <public name="ifl_media_all" type="string"/>
+            <public name="ifl_media_audio" type="string"/>
+            <public name="ifl_media_count" type="string"/>
+            <public name="ifl_media_downloading" type="string"/>
+            <public name="ifl_media_empty" type="string"/>
+            <public name="ifl_media_hint" type="string"/>
+            <public name="ifl_media_image" type="string"/>
+            <public name="ifl_media_refresh" type="string"/>
+            <public name="ifl_media_save_failed" type="string"/>
+            <public name="ifl_media_saved" type="string"/>
+            <public name="ifl_media_scanning" type="string"/>
+            <public name="ifl_media_tile" type="string"/>
+            <public name="ifl_media_title" type="string"/>
+            <public name="ifl_media_video" type="string"/>
+            <public name="ifl_notes_off" type="string"/>
+            <public name="ifl_notes_on" type="string"/>
+            <public name="ifl_postbtn_off" type="string"/>
+            <public name="ifl_postbtn_on" type="string"/>
+            <public name="ifl_section_look" type="string"/>
+            <public name="ifl_section_media" type="string"/>
+            <public name="ifl_section_privacy" type="string"/>
+            <public name="ifl_section_tools" type="string"/>
+            <public name="ifl_seen_off" type="string"/>
+            <public name="ifl_seen_on" type="string"/>
+            <public name="ifl_shield_off" type="string"/>
+            <public name="ifl_shield_on" type="string"/>
             <public name="ifl_t1_01" type="string"/>
             <public name="ifl_t1_03" type="string"/>
+            <public name="ifl_taps_off" type="string"/>
+            <public name="ifl_taps_on" type="string"/>
+            <public name="ifl_trace_failed" type="string"/>
+            <public name="ifl_trace_off" type="string"/>
+            <public name="ifl_trace_on" type="string"/>
+            <public name="ifl_trace_save" type="string"/>
+            <public name="ifl_trace_saved" type="string"/>
+            <public name="ifl_typing_off" type="string"/>
+            <public name="ifl_typing_on" type="string"/>
+            <public name="ifl_ui_admin" type="string"/>
+            <public name="ifl_ui_autoplay" type="string"/>
+            <public name="ifl_ui_call" type="string"/>
+            <public name="ifl_ui_call_d" type="string"/>
+            <public name="ifl_ui_chat" type="string"/>
+            <public name="ifl_ui_crashes" type="string"/>
+            <public name="ifl_ui_credit" type="string"/>
+            <public name="ifl_ui_dmsave" type="string"/>
+            <public name="ifl_ui_dmsave_d" type="string"/>
+            <public name="ifl_ui_dmscan" type="string"/>
+            <public name="ifl_ui_emoji" type="string"/>
+            <public name="ifl_ui_emoji_set" type="string"/>
+            <public name="ifl_ui_employee" type="string"/>
+            <public name="ifl_ui_font" type="string"/>
+            <public name="ifl_ui_font_d" type="string"/>
+            <public name="ifl_ui_font_set" type="string"/>
+            <public name="ifl_ui_general" type="string"/>
+            <public name="ifl_ui_ghost" type="string"/>
+            <public name="ifl_ui_ghost_d" type="string"/>
+            <public name="ifl_ui_guide" type="string"/>
+            <public name="ifl_ui_media_d" type="string"/>
+            <public name="ifl_ui_no_results" type="string"/>
+            <public name="ifl_ui_notes" type="string"/>
+            <public name="ifl_ui_postbtn" type="string"/>
+            <public name="ifl_ui_postbtn_d" type="string"/>
+            <public name="ifl_ui_restart_d" type="string"/>
+            <public name="ifl_ui_search" type="string"/>
+            <public name="ifl_ui_seen" type="string"/>
+            <public name="ifl_ui_seen_d" type="string"/>
+            <public name="ifl_ui_shield" type="string"/>
+            <public name="ifl_ui_shield_d" type="string"/>
+            <public name="ifl_ui_source" type="string"/>
+            <public name="ifl_ui_taps" type="string"/>
+            <public name="ifl_ui_trace" type="string"/>
+            <public name="ifl_ui_trace_d" type="string"/>
+            <public name="ifl_ui_typing" type="string"/>
+            <public name="ifl_ui_typing_d" type="string"/>
+            <public name="ifl_voice_convert_error" type="string"/>
+            <public name="ifl_voice_converting" type="string"/>
+            <public name="ifl_voice_not_ready" type="string"/>
+            <public name="ifl_voice_send_failed" type="string"/>
+            <public name="ifl_voice_sent" type="string"/>
+            <public name="ifl_voice_tile_title" type="string"/>
+            <public name="ifl_voice_too_short" type="string"/>
             <public name="ifl_theme_dark" type="style"/>
             <public name="ifl_theme_light" type="style"/>
         </vcategory>
@@ -823,7 +956,14 @@
             <string name="ifl_a8_09">Reason</string>
             <string name="ifl_a8_10">Stack Trace</string>
             <string name="ifl_a9_01">Details</string>
+            <string name="ifl_autoplay_off">Video autoplay: normal (tap to stop videos starting by themselves)</string>
+            <string name="ifl_autoplay_on">Video autoplay: OFF (tap a video to play it; restart Instagram)</string>
             <string name="ifl_c1_01">A web browser was not found on your device</string>
+            <string name="ifl_call_save_failed">Could not save the call recording: %1$s</string>
+            <string name="ifl_call_saved">Call recording saved to %1$s</string>
+            <string name="ifl_call_started">Instafel is recording this call. Let the other person know.</string>
+            <string name="ifl_call_tile_off">Call recording: OFF (tap to record calls)</string>
+            <string name="ifl_call_tile_on">Call recording: ON (both sides)</string>
             <string name="ifl_crash_toast">Instafel crashed, visit Crash Reports for more details.</string>
             <string name="ifl_d1_01">New Update</string>
             <string name="ifl_d1_02">Instafel will be upgraded to version v%1$d (Instagram v%2$s)</string>
@@ -844,8 +984,130 @@
             <string name="ifl_d5_04">Open IG Experiment Options</string>
             <string name="ifl_d5_05">Join Instafel Community</string>
             <string name="ifl_d5_06">Restart Instagram</string>
+            <string name="ifl_diag_copied">Copied</string>
+            <string name="ifl_diag_copy">Copy</string>
+            <string name="ifl_diag_refresh">Refresh</string>
+            <string name="ifl_diag_tile">Diagnostics: check that features really run</string>
+            <string name="ifl_diag_title">Diagnostics</string>
+            <string name="ifl_dmh_after">After</string>
+            <string name="ifl_dmh_all">All</string>
+            <string name="ifl_dmh_before">Before</string>
+            <string name="ifl_dmh_clear">Clear</string>
+            <string name="ifl_dmh_cleared">History cleared.</string>
+            <string name="ifl_dmh_deleted">Deleted</string>
+            <string name="ifl_dmh_edited">Edited</string>
+            <string name="ifl_dmh_empty">Nothing yet. Messages are noticed while Instagram is running; open your chats once so they are stored.</string>
+            <string name="ifl_dmh_sent">Sent</string>
+            <string name="ifl_dmh_tag_deleted">DELETED</string>
+            <string name="ifl_dmh_tag_edited">EDITED</string>
+            <string name="ifl_dmh_tile">Deleted and edited messages</string>
+            <string name="ifl_dmh_title">Deleted and edited messages</string>
+            <string name="ifl_dmsave_off">Keep deleted and edited messages: OFF (tap to turn on)</string>
+            <string name="ifl_dmsave_on">Keep deleted and edited messages: ON (saved on this phone only)</string>
+            <string name="ifl_dmscan_done">Done. Open Diagnostics and copy the report.</string>
+            <string name="ifl_dmscan_running">Scanning… no message text is read.</string>
+            <string name="ifl_dmscan_tile">Scan message storage (shape only, for deleted/edited messages)</string>
+            <string name="ifl_dmt_edits_title">Edit history</string>
+            <string name="ifl_dmt_no_edits">No earlier versions were recorded.</string>
+            <string name="ifl_dmt_tap_edits">Tap to see the earlier versions</string>
+            <string name="ifl_dmt_title">Saved chat</string>
+            <string name="ifl_emoji_tile">App emoji: tap to choose an emoji font file</string>
+            <string name="ifl_emoji_tile_set">App emoji: custom emoji font in use (tap to change)</string>
+            <string name="ifl_employee_off">Employee mode: OFF (restart Instagram to apply)</string>
+            <string name="ifl_employee_on">Employee mode: ON (restart Instagram to apply)</string>
+            <string name="ifl_font_applied">Applied. It shows on every screen as it is drawn.</string>
+            <string name="ifl_font_error">Could not read the file.</string>
+            <string name="ifl_font_needs_text">This emoji font also contains letters and digits. Choose an app font first, then add the emoji font.</string>
+            <string name="ifl_font_not_a_font">This file is not a usable font. Use a .ttf or .otf file.</string>
+            <string name="ifl_font_reset">Reset font and emoji to Instagram defaults</string>
+            <string name="ifl_font_tile">App font: tap to choose a font file</string>
+            <string name="ifl_font_tile_set">App font: custom font in use (tap to change)</string>
+            <string name="ifl_font_too_big">This font file is too large (limit 40 MB).</string>
+            <string name="ifl_font_was_reset">Font and emoji reset.</string>
+            <string name="ifl_ghost_tile_off">Ghost mode: OFF (tap to hide story views)</string>
+            <string name="ifl_ghost_tile_on">Ghost mode: ON (story views hidden)</string>
+            <string name="ifl_home_button">Instafel settings</string>
+            <string name="ifl_media_all">All</string>
+            <string name="ifl_media_audio">Audio</string>
+            <string name="ifl_media_count">%1$d items, newest first</string>
+            <string name="ifl_media_downloading">Downloading…</string>
+            <string name="ifl_media_empty">Nothing captured yet. Open some media in Instagram, then refresh.</string>
+            <string name="ifl_media_hint">Browse in Instagram first (reels, photos, chats, profiles), then come back and tap an item to download it.</string>
+            <string name="ifl_media_image">Photo</string>
+            <string name="ifl_media_refresh">Refresh</string>
+            <string name="ifl_media_save_failed">Could not save: %1$s</string>
+            <string name="ifl_media_saved">Saved to %1$s</string>
+            <string name="ifl_media_scanning">Looking for media…</string>
+            <string name="ifl_media_tile">Media saver (reels, stories, photos, voice)</string>
+            <string name="ifl_media_title">Media saver</string>
+            <string name="ifl_media_video">Video</string>
+            <string name="ifl_notes_off">Notes tray: shown (tap to stop loading notes)</string>
+            <string name="ifl_notes_on">Notes tray: HIDDEN (restart Instagram to apply)</string>
+            <string name="ifl_postbtn_off">Download buttons on posts: OFF (tap to turn on)</string>
+            <string name="ifl_postbtn_on">Download buttons on posts: ON (tap to turn off)</string>
+            <string name="ifl_section_look">APPEARANCE</string>
+            <string name="ifl_section_media">MEDIA AND CALLS</string>
+            <string name="ifl_section_privacy">PRIVACY</string>
+            <string name="ifl_section_tools">TOOLS</string>
+            <string name="ifl_seen_off">Hide Seen in chats: OFF (tap to turn on)</string>
+            <string name="ifl_seen_on">Hide Seen in chats: ON (tap to turn off)</string>
+            <string name="ifl_shield_off">Screenshot shield: OFF (tap to hide screenshot alerts)</string>
+            <string name="ifl_shield_on">Screenshot shield: ON (no alerts are sent)</string>
             <string name="ifl_t1_01">An error occurred while opening the apk-installer.</string>
             <string name="ifl_t1_03">Instafel update failed.</string>
+            <string name="ifl_taps_off">Trace taps: OFF (tap to name every view you touch; restart Instagram)</string>
+            <string name="ifl_taps_on">Trace taps: ON (records the id names of touched views; restart Instagram)</string>
+            <string name="ifl_trace_failed">Could not save the trace log.</string>
+            <string name="ifl_trace_off">Trace log: OFF (tap to record screens and network paths)</string>
+            <string name="ifl_trace_on">Trace log: ON (screens and network paths, no content)</string>
+            <string name="ifl_trace_save">Save trace log to Downloads</string>
+            <string name="ifl_trace_saved">Saved: %1$s</string>
+            <string name="ifl_typing_off">Hide typing indicator: OFF (tap to turn on)</string>
+            <string name="ifl_typing_on">Hide typing indicator: ON (tap to turn off)</string>
+            <string name="ifl_ui_admin">Admin dashboard</string>
+            <string name="ifl_ui_autoplay">Stop video autoplay</string>
+            <string name="ifl_ui_call">Call recording</string>
+            <string name="ifl_ui_call_d">Both sides. Tell the other person</string>
+            <string name="ifl_ui_chat">Community chat</string>
+            <string name="ifl_ui_crashes">Crash reports</string>
+            <string name="ifl_ui_credit">Instafel by mamiiblt</string>
+            <string name="ifl_ui_dmsave">Keep deleted messages</string>
+            <string name="ifl_ui_dmsave_d">Deleted and edited, stored on this phone only</string>
+            <string name="ifl_ui_dmscan">Scan message storage</string>
+            <string name="ifl_ui_emoji">App emoji</string>
+            <string name="ifl_ui_emoji_set">App emoji (custom)</string>
+            <string name="ifl_ui_employee">Employee mode</string>
+            <string name="ifl_ui_font">App font</string>
+            <string name="ifl_ui_font_d">Choose a .ttf or .otf file</string>
+            <string name="ifl_ui_font_set">App font (custom)</string>
+            <string name="ifl_ui_general">GENERAL</string>
+            <string name="ifl_ui_ghost">Ghost mode</string>
+            <string name="ifl_ui_ghost_d">View stories without being listed</string>
+            <string name="ifl_ui_guide">Guide</string>
+            <string name="ifl_ui_media_d">Reels, stories, photos and voice</string>
+            <string name="ifl_ui_no_results">Nothing matches</string>
+            <string name="ifl_ui_notes">Hide notes tray</string>
+            <string name="ifl_ui_postbtn">Download buttons</string>
+            <string name="ifl_ui_postbtn_d">On posts and reels</string>
+            <string name="ifl_ui_restart_d">Restart Instagram to apply</string>
+            <string name="ifl_ui_search">Search settings…</string>
+            <string name="ifl_ui_seen">Hide Seen</string>
+            <string name="ifl_ui_seen_d">Opening a chat does not mark it as seen</string>
+            <string name="ifl_ui_shield">Screenshot shield</string>
+            <string name="ifl_ui_shield_d">No screenshot alerts are sent</string>
+            <string name="ifl_ui_source">Source code</string>
+            <string name="ifl_ui_taps">Trace taps</string>
+            <string name="ifl_ui_trace">Trace log</string>
+            <string name="ifl_ui_trace_d">Screens and network paths, no content</string>
+            <string name="ifl_ui_typing">Hide typing</string>
+            <string name="ifl_ui_typing_d">Others do not see that you are typing</string>
+            <string name="ifl_voice_convert_error">Could not convert this file: %1$s</string>
+            <string name="ifl_voice_converting">Converting audio…</string>
+            <string name="ifl_voice_not_ready">Open a chat in Instagram first, then try again.</string>
+            <string name="ifl_voice_send_failed">Send failed: %1$s</string>
+            <string name="ifl_voice_sent">Sent as voice message.</string>
+            <string name="ifl_voice_tile_title">Send audio file as voice message</string>
+            <string name="ifl_voice_too_short">Audio is too short (minimum 1 second).</string>
         </vcategory>
         <vcategory name="strings-ar-rSA">
             <string name="ifl_a0_01">خيارات النسخة الاحتياطية</string>
@@ -1045,7 +1307,14 @@
             <string name="ifl_a8_09">السبب</string>
             <string name="ifl_a8_10">أثر التتبع</string>
             <string name="ifl_a9_01">التفاصيل</string>
+            <string name="ifl_autoplay_off">التشغيل التلقائي للفيديو: عادي (اضغط لمنع بدء الفيديو تلقائياً)</string>
+            <string name="ifl_autoplay_on">التشغيل التلقائي للفيديو: متوقف (اضغط على الفيديو لتشغيله، وأعد تشغيل إنستغرام)</string>
             <string name="ifl_c1_01">لم يتم العثور على متصفح ويب على جهازك</string>
+            <string name="ifl_call_save_failed">تعذّر حفظ تسجيل المكالمة: %1$s</string>
+            <string name="ifl_call_saved">تم حفظ تسجيل المكالمة في %1$s</string>
+            <string name="ifl_call_started">إنستافيل يسجّل هذه المكالمة. أخبر الطرف الآخر بذلك.</string>
+            <string name="ifl_call_tile_off">تسجيل المكالمات: متوقف (اضغط لتسجيل المكالمات)</string>
+            <string name="ifl_call_tile_on">تسجيل المكالمات: مفعّل (الطرفان)</string>
             <string name="ifl_d1_01">تحديث جديد</string>
             <string name="ifl_d1_02">سيتم تحديث إنستافل إلى الإصدار %1$d (Instagram v%2$s)</string>
             <string name="ifl_d1_03">إلغاء الأمر</string>
@@ -1065,8 +1334,130 @@
             <string name="ifl_d5_04">Open IG Experiment Options</string>
             <string name="ifl_d5_05">Join Instafel Community</string>
             <string name="ifl_d5_06">Restart Instagram</string>
+            <string name="ifl_diag_copied">تم النسخ</string>
+            <string name="ifl_diag_copy">نسخ</string>
+            <string name="ifl_diag_refresh">تحديث</string>
+            <string name="ifl_diag_tile">التشخيص: تأكد أن الميزات تعمل فعلاً</string>
+            <string name="ifl_diag_title">التشخيص</string>
+            <string name="ifl_dmh_after">بعد</string>
+            <string name="ifl_dmh_all">الكل</string>
+            <string name="ifl_dmh_before">قبل</string>
+            <string name="ifl_dmh_clear">مسح</string>
+            <string name="ifl_dmh_cleared">تم مسح السجل.</string>
+            <string name="ifl_dmh_deleted">المحذوفة</string>
+            <string name="ifl_dmh_edited">المعدّلة</string>
+            <string name="ifl_dmh_empty">لا شيء بعد. تُلاحظ الرسائل أثناء تشغيل إنستغرام، فافتح محادثاتك مرة لتُخزَّن.</string>
+            <string name="ifl_dmh_sent">أُرسلت</string>
+            <string name="ifl_dmh_tag_deleted">محذوفة</string>
+            <string name="ifl_dmh_tag_edited">معدّلة</string>
+            <string name="ifl_dmh_tile">الرسائل المحذوفة والمعدّلة</string>
+            <string name="ifl_dmh_title">الرسائل المحذوفة والمعدّلة</string>
+            <string name="ifl_dmsave_off">حفظ الرسائل المحذوفة والمعدّلة: متوقف (اضغط للتفعيل)</string>
+            <string name="ifl_dmsave_on">حفظ الرسائل المحذوفة والمعدّلة: مفعّل (تُحفظ على هذا الجوال فقط)</string>
+            <string name="ifl_dmscan_done">تم. افتح التشخيص وانسخ التقرير.</string>
+            <string name="ifl_dmscan_running">جارٍ الفحص… لا يُقرأ أي نص رسالة.</string>
+            <string name="ifl_dmscan_tile">فحص مخزن الرسائل (الهيكل فقط، لميزة المحذوف والمعدّل)</string>
+            <string name="ifl_dmt_edits_title">سجل التعديلات</string>
+            <string name="ifl_dmt_no_edits">لم تُسجَّل نسخ سابقة.</string>
+            <string name="ifl_dmt_tap_edits">اضغط لعرض النسخ السابقة</string>
+            <string name="ifl_dmt_title">المحادثة المحفوظة</string>
+            <string name="ifl_emoji_tile">إيموجي التطبيق: اضغط لاختيار ملف خط إيموجي</string>
+            <string name="ifl_emoji_tile_set">إيموجي التطبيق: خط إيموجي مخصص مفعّل (اضغط للتغيير)</string>
+            <string name="ifl_employee_off">وضع الموظف: متوقف (أعد تشغيل إنستغرام للتطبيق)</string>
+            <string name="ifl_employee_on">وضع الموظف: مفعّل (أعد تشغيل إنستغرام للتطبيق)</string>
+            <string name="ifl_font_applied">تم التطبيق. يظهر في كل شاشة أثناء رسمها.</string>
+            <string name="ifl_font_error">تعذّرت قراءة الملف.</string>
+            <string name="ifl_font_needs_text">خط الإيموجي هذا يحتوي أيضاً على أحرف وأرقام. اختر خط التطبيق أولاً ثم أضف خط الإيموجي.</string>
+            <string name="ifl_font_not_a_font">هذا الملف ليس خطاً صالحاً. استخدم ملف ‎.ttf‎ أو ‎.otf‎.</string>
+            <string name="ifl_font_reset">إعادة الخط والإيموجي إلى الافتراضي</string>
+            <string name="ifl_font_tile">خط التطبيق: اضغط لاختيار ملف خط</string>
+            <string name="ifl_font_tile_set">خط التطبيق: خط مخصص مفعّل (اضغط للتغيير)</string>
+            <string name="ifl_font_too_big">ملف الخط كبير جداً (الحد 40 ميغابايت).</string>
+            <string name="ifl_font_was_reset">تمت إعادة الخط والإيموجي.</string>
+            <string name="ifl_ghost_tile_off">وضع الشبح: متوقف (اضغط لإخفاء مشاهدة القصص)</string>
+            <string name="ifl_ghost_tile_on">وضع الشبح: مفعّل (مشاهدة القصص مخفية)</string>
+            <string name="ifl_home_button">إعدادات Instafel</string>
+            <string name="ifl_media_all">الكل</string>
+            <string name="ifl_media_audio">صوت</string>
+            <string name="ifl_media_count">%1$d عنصر، الأحدث أولًا</string>
+            <string name="ifl_media_downloading">جارٍ التحميل…</string>
+            <string name="ifl_media_empty">لم يُلتقط شيء بعد. افتح وسائط داخل إنستغرام ثم اضغط تحديث.</string>
+            <string name="ifl_media_hint">تصفّح داخل إنستغرام أولاً (ريلز، صور، محادثات، بروفايلات) ثم ارجع واضغط على أي عنصر لتحميله.</string>
+            <string name="ifl_media_image">صورة</string>
+            <string name="ifl_media_refresh">تحديث</string>
+            <string name="ifl_media_save_failed">تعذّر الحفظ: %1$s</string>
+            <string name="ifl_media_saved">تم الحفظ في %1$s</string>
+            <string name="ifl_media_scanning">جارٍ البحث عن الميديا…</string>
+            <string name="ifl_media_tile">حافظ الميديا (ريلز، قصص، صور، بصمات)</string>
+            <string name="ifl_media_title">حافظ الميديا</string>
+            <string name="ifl_media_video">فيديو</string>
+            <string name="ifl_notes_off">شريط الملاحظات: ظاهر (اضغط لإيقاف تحميل الملاحظات)</string>
+            <string name="ifl_notes_on">شريط الملاحظات: مخفي (أعد تشغيل إنستغرام للتطبيق)</string>
+            <string name="ifl_postbtn_off">أزرار التنزيل على المنشورات: متوقفة (اضغط للتشغيل)</string>
+            <string name="ifl_postbtn_on">أزرار التنزيل على المنشورات: مفعّلة (اضغط للإيقاف)</string>
+            <string name="ifl_section_look">المظهر</string>
+            <string name="ifl_section_media">الوسائط والمكالمات</string>
+            <string name="ifl_section_privacy">الخصوصية</string>
+            <string name="ifl_section_tools">الأدوات</string>
+            <string name="ifl_seen_off">إخفاء تمت المشاهدة في المحادثات: متوقف (اضغط للتشغيل)</string>
+            <string name="ifl_seen_on">إخفاء تمت المشاهدة في المحادثات: مفعّل (اضغط للإيقاف)</string>
+            <string name="ifl_shield_off">درع لقطة الشاشة: متوقف (اضغط لإخفاء تنبيهات اللقطة)</string>
+            <string name="ifl_shield_on">درع لقطة الشاشة: مفعّل (لا تُرسل تنبيهات)</string>
             <string name="ifl_t1_01">حدث خطأ أثناء فتح برنامج تثبيت Apk.</string>
             <string name="ifl_t1_03">فشل تحديث إنستافل.</string>
+            <string name="ifl_taps_off">تتبع اللمسات: متوقف (اضغط لتسمية كل عنصر تلمسه، أعد تشغيل إنستغرام)</string>
+            <string name="ifl_taps_on">تتبع اللمسات: مفعّل (يسجل أسماء العناصر التي تلمسها، أعد تشغيل إنستغرام)</string>
+            <string name="ifl_trace_failed">تعذر حفظ سجل التتبع.</string>
+            <string name="ifl_trace_off">سجل التتبع: متوقف (اضغط لتسجيل الشاشات ومسارات الشبكة)</string>
+            <string name="ifl_trace_on">سجل التتبع: مفعّل (الشاشات ومسارات الشبكة بدون محتوى)</string>
+            <string name="ifl_trace_save">حفظ سجل التتبع في التنزيلات</string>
+            <string name="ifl_trace_saved">تم الحفظ: %1$s</string>
+            <string name="ifl_typing_off">إخفاء مؤشر الكتابة: متوقف (اضغط للتشغيل)</string>
+            <string name="ifl_typing_on">إخفاء مؤشر الكتابة: مفعّل (اضغط للإيقاف)</string>
+            <string name="ifl_ui_admin">لوحة المشرف</string>
+            <string name="ifl_ui_autoplay">إيقاف التشغيل التلقائي</string>
+            <string name="ifl_ui_call">تسجيل المكالمات</string>
+            <string name="ifl_ui_call_d">الطرفان. أخبر الطرف الآخر</string>
+            <string name="ifl_ui_chat">مجموعة المجتمع</string>
+            <string name="ifl_ui_crashes">تقارير الأعطال</string>
+            <string name="ifl_ui_credit">Instafel من تطوير mamiiblt</string>
+            <string name="ifl_ui_dmsave">الاحتفاظ بالرسائل المحذوفة</string>
+            <string name="ifl_ui_dmsave_d">المحذوفة والمعدلة، تُحفظ على هذا الهاتف فقط</string>
+            <string name="ifl_ui_dmscan">فحص تخزين الرسائل</string>
+            <string name="ifl_ui_emoji">إيموجي التطبيق</string>
+            <string name="ifl_ui_emoji_set">إيموجي التطبيق (مخصص)</string>
+            <string name="ifl_ui_employee">وضع الموظف</string>
+            <string name="ifl_ui_font">خط التطبيق</string>
+            <string name="ifl_ui_font_d">اختر ملف ‎.ttf أو ‎.otf</string>
+            <string name="ifl_ui_font_set">خط التطبيق (مخصص)</string>
+            <string name="ifl_ui_general">عام</string>
+            <string name="ifl_ui_ghost">وضع الشبح</string>
+            <string name="ifl_ui_ghost_d">شاهد القصص دون أن يظهر اسمك</string>
+            <string name="ifl_ui_guide">الدليل</string>
+            <string name="ifl_ui_media_d">الريلز والقصص والصور والبصمات</string>
+            <string name="ifl_ui_no_results">لا توجد نتائج</string>
+            <string name="ifl_ui_notes">إخفاء الملاحظات</string>
+            <string name="ifl_ui_postbtn">أزرار التحميل</string>
+            <string name="ifl_ui_postbtn_d">على المنشورات والريلز</string>
+            <string name="ifl_ui_restart_d">أعد تشغيل إنستغرام للتطبيق</string>
+            <string name="ifl_ui_search">ابحث في الإعدادات…</string>
+            <string name="ifl_ui_seen">إخفاء تمت المشاهدة</string>
+            <string name="ifl_ui_seen_d">فتح المحادثة لا يظهر كمشاهدة</string>
+            <string name="ifl_ui_shield">درع لقطة الشاشة</string>
+            <string name="ifl_ui_shield_d">لا تُرسل تنبيهات عند أخذ لقطة</string>
+            <string name="ifl_ui_source">الكود المصدري</string>
+            <string name="ifl_ui_taps">تتبع اللمسات</string>
+            <string name="ifl_ui_trace">سجل التتبع</string>
+            <string name="ifl_ui_trace_d">الشاشات ومسارات الشبكة دون المحتوى</string>
+            <string name="ifl_ui_typing">إخفاء جارٍ الكتابة</string>
+            <string name="ifl_ui_typing_d">لا يرى الطرف الآخر أنك تكتب</string>
+            <string name="ifl_voice_convert_error">تعذّر تحويل هذا الملف: %1$s</string>
+            <string name="ifl_voice_converting">جارٍ تحويل الصوت…</string>
+            <string name="ifl_voice_not_ready">افتح محادثة في إنستغرام أولًا ثم أعد المحاولة.</string>
+            <string name="ifl_voice_send_failed">فشل الإرسال: %1$s</string>
+            <string name="ifl_voice_sent">تم الإرسال كبصمة صوتية.</string>
+            <string name="ifl_voice_tile_title">إرسال ملف صوتي كبصمة</string>
+            <string name="ifl_voice_too_short">المقطع قصير جدًا (الحد الأدنى ثانية واحدة).</string>
         </vcategory>
         <vcategory name="strings-az-rAZ">
             <string name="ifl_a0_01">Nüxsə Seçimləri</string>
