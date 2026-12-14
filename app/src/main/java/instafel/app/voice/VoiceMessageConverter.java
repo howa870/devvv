@@ -33,7 +33,8 @@ public final class VoiceMessageConverter {
     public static final long DEFAULT_MAX_DURATION_MS = 5L * 60L * 1000L;
 
     private static final String AAC = MediaFormat.MIMETYPE_AUDIO_AAC;
-    private static final long TIMEOUT_US = 10_000L;
+    /** Never block on one codec while another has work; the loop naps only when all are idle. */
+    private static final long TIMEOUT_US = 0L;
 
     private VoiceMessageConverter() {}
 
@@ -149,10 +150,12 @@ public final class VoiceMessageConverter {
             boolean encoderDone = false;
 
             while (!encoderDone) {
+                boolean progressed = false;
                 // 1) extractor -> decoder
                 if (!extractorDone) {
                     int inIdx = decoder.dequeueInputBuffer(TIMEOUT_US);
                     if (inIdx >= 0) {
+                        progressed = true;
                         ByteBuffer buf = decoder.getInputBuffer(inIdx);
                         int n = extractor.readSampleData(buf, 0);
                         if (n < 0 || samplesProduced >= maxSamples) {
@@ -168,6 +171,7 @@ public final class VoiceMessageConverter {
                 // 2) decoder -> pending mono 44.1k PCM (only while the backlog is small)
                 if (!decoderDone && pending.size() < 8) {
                     int outIdx = decoder.dequeueOutputBuffer(decInfo, TIMEOUT_US);
+                    if (outIdx >= 0 || outIdx == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED) progressed = true;
                     if (outIdx == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED) {
                         MediaFormat of = decoder.getOutputFormat();
                         int newRate = of.containsKey(MediaFormat.KEY_SAMPLE_RATE)
@@ -213,6 +217,7 @@ public final class VoiceMessageConverter {
                 if (!encoderInputDone && (!pending.isEmpty() || decoderDone)) {
                     int inIdx = encoder.dequeueInputBuffer(TIMEOUT_US);
                     if (inIdx >= 0) {
+                        progressed = true;
                         ByteBuffer eb = encoder.getInputBuffer(inIdx);
                         eb.clear();
                         eb.order(ByteOrder.nativeOrder());
@@ -245,6 +250,7 @@ public final class VoiceMessageConverter {
 
                 // 4) encoder -> muxer
                 int encIdx = encoder.dequeueOutputBuffer(encInfo, TIMEOUT_US);
+                if (encIdx >= 0 || encIdx == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED) progressed = true;
                 if (encIdx == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED) {
                     if (muxerStarted) throw new IOException("Encoder format changed twice");
                     muxTrack = muxer.addTrack(encoder.getOutputFormat());
@@ -263,6 +269,14 @@ public final class VoiceMessageConverter {
                     boolean eos = (encInfo.flags & MediaCodec.BUFFER_FLAG_END_OF_STREAM) != 0;
                     encoder.releaseOutputBuffer(encIdx, false);
                     if (eos) encoderDone = true;
+                }
+
+                if (!progressed) {
+                    try {
+                        Thread.sleep(2);
+                    } catch (InterruptedException e) {
+                        throw new IOException("Conversion interrupted");
+                    }
                 }
             }
 

@@ -25,6 +25,10 @@ import android.view.ViewConfiguration;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
+import android.graphics.drawable.GradientDrawable;
+import android.widget.LinearLayout;
+import android.widget.ProgressBar;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import java.io.File;
@@ -39,6 +43,7 @@ import instafel.app.activity.ifl_a_voice_picker;
 import instafel.app.diag.Diag;
 import instafel.app.media.DmMedia;
 import instafel.app.voice.VoiceBridge;
+import instafel.app.voice.VoiceJob;
 
 /**
  * Everything added to a chat. The chat is drawn with Jetpack Compose, so it is found by the views
@@ -51,11 +56,19 @@ public final class ChatLayer {
 
     private static final WeakHashMap<Activity, ChatLayer> ACTIVE = new WeakHashMap<>();
     private static boolean installed;
+    private static String currentChat = "";
+    private static final String ROW = "ifl_bg_row";
+
+    /** Name of the chat last seen on screen. */
+    public static String currentChat() {
+        return currentChat;
+    }
 
     private final Activity activity;
     private final FrameLayout layer;
     private final Handler handler = new Handler(Looper.getMainLooper());
-    private final ImageView file, download, background;
+    private final ImageView file, download;
+    private final LinearLayout converting;
     private final View mic;
     private final List<ImageView> bubbles = new ArrayList<>();
     private final WeakHashMap<View, Object[]> painted = new WeakHashMap<>();
@@ -92,6 +105,7 @@ public final class ChatLayer {
         ChatLayer c = ACTIVE.remove(a);
         if (c != null) {
             c.handler.removeCallbacks(c.tick);
+            VoiceJob.leaving(a);
             ((ViewGroup) a.getWindow().getDecorView()).removeView(c.layer);
         }
     }
@@ -104,7 +118,7 @@ public final class ChatLayer {
         ((ViewGroup) a.getWindow().getDecorView()).addView(layer, new FrameLayout.LayoutParams(-1, -1));
         file = button(Icons.voiceFile(), R.string.ifl_voice_tile_title, v -> openPicker());
         download = button(Icons.download(), R.string.ifl_grab_chat, v -> mediaList());
-        background = button(Icons.more(), R.string.ifl_chatbg_title, v -> backgroundMenu());
+        converting = pill();
         mic = new View(a);
         mic.setOnTouchListener(new Gesture());
         mic.setVisibility(View.GONE);
@@ -127,6 +141,28 @@ public final class ChatLayer {
         b.setVisibility(View.GONE);
         layer.addView(b, new FrameLayout.LayoutParams(dp(34), dp(34), Gravity.TOP | Gravity.LEFT));
         return b;
+    }
+
+    /** "Converting" notice. It takes no touches, so the chat works underneath. */
+    private LinearLayout pill() {
+        LinearLayout p = new LinearLayout(activity);
+        p.setGravity(Gravity.CENTER_VERTICAL);
+        p.setPadding(dp(12), dp(6), dp(12), dp(6));
+        GradientDrawable shape = new GradientDrawable();
+        shape.setColor(0xE6222222);
+        shape.setCornerRadius(dp(20));
+        p.setBackground(shape);
+        ProgressBar spinner = new ProgressBar(activity);
+        p.addView(spinner, new LinearLayout.LayoutParams(dp(16), dp(16)));
+        TextView text = new TextView(activity);
+        text.setText(R.string.ifl_voice_converting);
+        text.setTextColor(0xFFFFFFFF);
+        text.setPadding(dp(8), 0, dp(8), 0);
+        p.addView(text);
+        p.setElevation(dp(6));
+        p.setVisibility(View.GONE);
+        layer.addView(p, new FrameLayout.LayoutParams(-2, -2, Gravity.TOP | Gravity.LEFT));
+        return p;
     }
 
     private View byName(String name) {
@@ -158,12 +194,13 @@ public final class ChatLayer {
     private void hide() {
         file.setVisibility(View.GONE);
         download.setVisibility(View.GONE);
-        background.setVisibility(View.GONE);
+        converting.setVisibility(View.GONE);
         mic.setVisibility(View.GONE);
         for (View b : bubbles) b.setVisibility(View.GONE);
     }
 
     private void update() {
+        addBackgroundRow();
         View composer = byName("message_composer_bar");
         // a story, a sheet or the media viewer on top of the chat
         if (composer == null || byName("reel_viewer_root") != null || byName("bottom_sheet_container_view") != null) {
@@ -175,11 +212,14 @@ public final class ChatLayer {
         int screenWidth = activity.getWindow().getDecorView().getWidth();
 
         chat = chatName();
+        if (!chat.isEmpty()) currentChat = chat;
+        VoiceJob.tick(activity, chat);
+        if (VoiceJob.isConverting()) put(converting, dp(96), at[1] - dp(40));
+        else converting.setVisibility(View.GONE);
         View list = byName("message_list_refresh_container");
         if (list != null) paint(list);
 
         put(download, dp(8), at[1] - dp(42));
-        put(background, dp(48), at[1] - dp(42));
 
         ComposeNodes.Node micNode = null;
         for (ComposeNodes.Node n : ComposeNodes.read(composer)) {
@@ -200,15 +240,23 @@ public final class ChatLayer {
 
         int used = 0;
         if (list != null) {
-            for (ComposeNodes.Node n : ComposeNodes.read(list)) {
-                String label = n.desc + " " + n.text;
-                if (!MIC.matcher(label).find() || !LENGTH.matcher(label).find() || n.bounds.top < 0 || n.bounds.bottom > at[1]) continue;
+            List<ComposeNodes.Node> nodes = ComposeNodes.read(list);
+            for (ComposeNodes.Node time : nodes) {
+                if (!LENGTH.matcher(time.text).matches()) continue;
+                ComposeNodes.Node bubble = null;
+                for (ComposeNodes.Node n : nodes) {
+                    if (n != time && !n.desc.isEmpty() && n.bounds.contains(time.bounds)
+                            && n.bounds.width() > dp(150) && n.bounds.height() < dp(110)
+                            && (bubble == null || n.bounds.height() < bubble.bounds.height())) bubble = n;
+                }
+                if (bubble == null || bubble.bounds.top < 0 || bubble.bounds.bottom > at[1]) continue;
                 if (used == bubbles.size()) bubbles.add(button(Icons.download(), R.string.ifl_grab_chat, v -> { }));
-                ImageView b = bubbles.get(used++);
-                String length = label;
-                b.setOnClickListener(v -> DmMedia.saveVoiceLike(activity, length));
-                int right = n.bounds.right + dp(4);
-                put(b, right + dp(34) <= screenWidth ? right : n.bounds.left - dp(38), n.bounds.centerY() - dp(17));
+                ImageView button = bubbles.get(used++);
+                String length = time.text;
+                button.setOnClickListener(v -> DmMedia.saveVoiceLike(activity, length));
+                int right = bubble.bounds.right + dp(4);
+                put(button, right + dp(34) <= screenWidth ? right : bubble.bounds.left - dp(38),
+                        bubble.bounds.centerY() - dp(17));
             }
         }
         for (int i = used; i < bubbles.size(); i++) bubbles.get(i).setVisibility(View.GONE);
@@ -221,12 +269,15 @@ public final class ChatLayer {
         }
     }
 
-    /** What the header calls this chat: the avatar's description, else the header's first text. */
+    /** The title written in the header, else the avatar's description. */
     private String chatName() {
+        ComposeNodes.Node title = null;
+        for (ComposeNodes.Node n : ComposeNodes.read(byName("direct_thread_header"))) {
+            if (!n.text.isEmpty() && (title == null || n.bounds.top < title.bounds.top)) title = n;
+        }
+        if (title != null) return title.text;
         View avatar = byName("floating_header_avatar");
         if (avatar != null && avatar.getContentDescription() != null) return avatar.getContentDescription().toString();
-        View header = byName("direct_thread_header");
-        for (ComposeNodes.Node n : ComposeNodes.read(header)) if (!n.text.isEmpty()) return n.text;
         return chat;
     }
 
@@ -248,13 +299,47 @@ public final class ChatLayer {
         return new File(c.getFilesDir(), "ifl_bg_" + Integer.toHexString(chat.hashCode()) + ".jpg");
     }
 
+    /** Puts a "chat background" row under the theme row of the chat's info page. */
+    private void addBackgroundRow() {
+        View theme = byName("theme_section");
+        if (theme == null || !(theme.getParent() instanceof LinearLayout)) return;
+        LinearLayout parent = (LinearLayout) theme.getParent();
+        if (parent.findViewWithTag(ROW) != null) return;
+        TextView row = new TextView(activity);
+        row.setTag(ROW);
+        row.setText(R.string.ifl_chatbg_title);
+        row.setTextSize(16);
+        TextView sample = firstText(theme);
+        if (sample != null) row.setTextColor(sample.getCurrentTextColor());
+        row.setGravity(Gravity.CENTER_VERTICAL | Gravity.START);
+        row.setPadding(dp(16), dp(16), dp(16), dp(16));
+        row.setOnClickListener(v -> backgroundMenu());
+        parent.addView(row, parent.indexOfChild(theme) + 1,
+                new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        Overlay.say("ChatBackgroundRow", "added");
+    }
+
+    private static TextView firstText(View v) {
+        if (v instanceof TextView) return (TextView) v;
+        if (v instanceof ViewGroup) {
+            ViewGroup g = (ViewGroup) v;
+            for (int i = 0; i < g.getChildCount(); i++) {
+                TextView found = firstText(g.getChildAt(i));
+                if (found != null) return found;
+            }
+        }
+        return null;
+    }
+
     private void backgroundMenu() {
-        String name = chat;
+        // the info page covers the chat, so the chat we came from is the one meant
+        String name = currentChat;
         String[] items = {activity.getString(R.string.ifl_chatbg_pick), activity.getString(R.string.ifl_chatbg_remove)};
         new AlertDialog.Builder(activity, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-                .setTitle(R.string.ifl_chatbg_title)
+                .setTitle(name.isEmpty() ? activity.getString(R.string.ifl_chatbg_title) : name)
                 .setItems(items, (d, which) -> {
-                    if (which == 1) backgroundFile(activity, name).delete();
+                    if (name.isEmpty()) Toast.makeText(activity, R.string.ifl_voice_not_ready, Toast.LENGTH_LONG).show();
+                    else if (which == 1) backgroundFile(activity, name).delete();
                     else activity.startActivity(new Intent(activity, ifl_a_chat_bg.class).putExtra("chat", name));
                 })
                 .show();
@@ -273,7 +358,7 @@ public final class ChatLayer {
         now[0] = stamp;
         Bitmap b = stamp.isEmpty() ? null : BitmapFactory.decodeFile(f.getAbsolutePath());
         list.setBackground(b == null ? (Drawable) now[1] : new Cover(b));
-        Diag.note("chatbg", "applied=" + (b != null));
+        Diag.note("chatbg.paint", "applied=" + (b != null) + " file=" + (stamp.isEmpty() ? 0 : f.length()));
     }
 
     /** Fills the area, cropping instead of stretching, dimmed so messages stay readable. */

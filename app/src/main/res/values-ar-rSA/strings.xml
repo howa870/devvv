@@ -426,4 +426,5 @@
     <string name="ifl_rec_clear">مسح والبدء من جديد</string>
     <string name="ifl_rec_stop">إيقاف المسجل</string>
     <string name="ifl_grab_chat">تحميل وسائط المحادثة</string>
+    <string name="ifl_voice_left_chat">غادرت المحادثة، اختر الملف من جديد.</string>
 </resources>
