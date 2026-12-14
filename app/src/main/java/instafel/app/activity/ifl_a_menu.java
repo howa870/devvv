@@ -98,6 +98,8 @@ public class ifl_a_menu extends AppCompatActivity {
                 () -> pickFont(REQ_FONT));
         emojiRow = s.action(Icons.of(this, R.string.ifl_emoji_tile), R.string.ifl_ui_emoji, R.string.ifl_ui_font_d,
                 () -> pickFont(REQ_EMOJI));
+        s.action(Icons.of(this, R.string.ifl_font_tile), R.string.ifl_sf_title, R.string.ifl_sf_desc,
+                () -> startActivity(new Intent(ifl_a_menu.this, ifl_a_story_fonts.class)));
         s.action(Icons.of(this, R.string.ifl_font_reset), R.string.ifl_font_reset, 0, () -> {
             FontManager.reset(ifl_a_menu.this);
             refreshFontRows();

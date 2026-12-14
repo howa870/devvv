@@ -363,6 +363,40 @@ public final class Txt {
                 "فتح القناة");
         t(R.string.ifl_welcome_title, "Welcome",
                 "أهلاً وسهلاً");
+        t(R.string.ifl_sf_title, "Story fonts",
+                "خطوط الستوري");
+        t(R.string.ifl_sf_desc, "Your own .ttf and .otf fonts next to Instagram's story fonts",
+                "خطوطك ‎.ttf و ‎.otf بجانب خطوط الستوري الأصلية");
+        t(R.string.ifl_sf_hint, "Pick as many fonts as you like at once, or a whole folder. In the story text tool your fonts appear right above Instagram's fonts. Long-press a font here to delete it.",
+                "اختر أي عدد من الخطوط دفعة واحدة، أو مجلداً كاملاً. في أداة النص بالستوري تظهر خطوطك فوق خطوط انستغرام مباشرة. اضغط مطولاً على أي خط هنا لحذفه.");
+        t(R.string.ifl_sf_add_files, "Add fonts",
+                "إضافة خطوط");
+        t(R.string.ifl_sf_add_folder, "Add a folder",
+                "إضافة مجلد");
+        t(R.string.ifl_sf_delete_all, "Delete all",
+                "حذف الكل");
+        t(R.string.ifl_sf_count, "%1$d fonts",
+                "عدد الخطوط: %1$d");
+        t(R.string.ifl_sf_empty, "No fonts yet. Add .ttf or .otf files.",
+                "لا توجد خطوط بعد. أضف ملفات ‎.ttf أو ‎.otf");
+        t(R.string.ifl_sf_progress, "Adding %1$d of %2$d…",
+                "جارٍ الإضافة %1$d من %2$d…");
+        t(R.string.ifl_sf_scanning, "Looking for fonts in the folder… %1$d found",
+                "جارٍ البحث عن الخطوط في المجلد… وُجد %1$d");
+        t(R.string.ifl_sf_done, "Added %1$d · already there %2$d · rejected %3$d",
+                "أُضيف %1$d · موجود مسبقاً %2$d · مرفوض %3$d");
+        t(R.string.ifl_sf_only, "Only .ttf and .otf font files are accepted.",
+                "تُقبل فقط ملفات الخطوط ‎.ttf و ‎.otf");
+        t(R.string.ifl_sf_delete_one, "Delete this font?",
+                "حذف هذا الخط؟");
+        t(R.string.ifl_sf_delete_all_q, "Delete all %1$d fonts?",
+                "حذف كل الخطوط (%1$d)؟");
+        t(R.string.ifl_sf_yes_delete, "Delete",
+                "حذف");
+        t(R.string.ifl_sf_cancel, "Cancel",
+                "إلغاء");
+        t(R.string.ifl_sf_busy, "Please wait until the current import finishes",
+                "انتظر حتى تنتهي الإضافة الحالية");
     }
 
     private Txt() {}

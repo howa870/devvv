@@ -468,4 +468,21 @@
     <string name="ifl_welcome_message">Updates and support for this build are shared in the %1$s channel.</string>
     <string name="ifl_welcome_open">Open channel</string>
     <string name="ifl_welcome_close">Close</string>
+    <string name="ifl_sf_title">Story fonts</string>
+    <string name="ifl_sf_desc">Your own .ttf and .otf fonts next to Instagram\'s story fonts</string>
+    <string name="ifl_sf_hint">Pick as many fonts as you like at once, or a whole folder. In the story text tool your fonts appear right above Instagram\'s fonts. Long-press a font here to delete it.</string>
+    <string name="ifl_sf_add_files">Add fonts</string>
+    <string name="ifl_sf_add_folder">Add a folder</string>
+    <string name="ifl_sf_delete_all">Delete all</string>
+    <string name="ifl_sf_count">%1$d fonts</string>
+    <string name="ifl_sf_empty">No fonts yet. Add .ttf or .otf files.</string>
+    <string name="ifl_sf_progress">Adding %1$d of %2$d…</string>
+    <string name="ifl_sf_scanning">Looking for fonts in the folder… %1$d found</string>
+    <string name="ifl_sf_done">Added %1$d · already there %2$d · rejected %3$d</string>
+    <string name="ifl_sf_only">Only .ttf and .otf font files are accepted.</string>
+    <string name="ifl_sf_delete_one">Delete this font?</string>
+    <string name="ifl_sf_delete_all_q">Delete all %1$d fonts?</string>
+    <string name="ifl_sf_yes_delete">Delete</string>
+    <string name="ifl_sf_cancel">Cancel</string>
+    <string name="ifl_sf_busy">Please wait until the current import finishes</string>
 </resources>

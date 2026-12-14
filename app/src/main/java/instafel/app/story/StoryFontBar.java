@@ -1,0 +1,308 @@
+package instafel.app.story;
+
+import android.app.Activity;
+import android.app.Application;
+import android.graphics.Rect;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.text.Editable;
+import android.text.Spanned;
+import android.text.TextWatcher;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.widget.EditText;
+import android.widget.FrameLayout;
+import android.widget.Toast;
+
+import java.io.File;
+import java.lang.ref.WeakReference;
+import java.lang.reflect.InvocationHandler;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import java.lang.reflect.Proxy;
+import java.util.List;
+import java.util.WeakHashMap;
+
+import instafel.app.diag.Diag;
+import instafel.app.diag.Perf;
+import instafel.app.ui.MenuExtras;
+
+/**
+ * Shows the user's own fonts in the story text tool, in a row right above Instagram's font row,
+ * whenever that row is open. Tapping one puts the font on the text being typed; tapping it again,
+ * or tapping one of Instagram's fonts, takes it off.
+ */
+public final class StoryFontBar {
+    private static final long EVERY_MS = 200;
+    private static final String PICKER = "text_tool_format_picker_recycler_view";
+    private static final String EDIT = "text_overlay_edit_text";
+
+    private static final Handler MAIN = new Handler(Looper.getMainLooper());
+    private static boolean installed, running;
+    private static Activity activity;
+    private static FrameLayout layer;
+    private static FontStrip strip;
+    private static int shownVersion = -1;
+
+    private static WeakReference<EditText> editRef = new WeakReference<>(null);
+    private static boolean editShown;
+    private static StoryFonts.Span active;
+    private static final WeakHashMap<EditText, Boolean> WATCHED = new WeakHashMap<>();
+    private static final WeakHashMap<Window, Boolean> WRAPPED = new WeakHashMap<>();
+    private static final Rect pickerRect = new Rect();
+    private static final Rect visible = new Rect();
+
+    private StoryFontBar() {}
+
+    public static void start(Application application) {
+        if (installed) return;
+        installed = true;
+        StoryFonts.refresh(application, null);
+        application.registerActivityLifecycleCallbacks(new Application.ActivityLifecycleCallbacks() {
+            @Override public void onActivityResumed(Activity a) {
+                if (a.getClass().getName().startsWith("instafel.")) return;
+                activity = a;
+                if (!running) {
+                    running = true;
+                    MAIN.post(tick);
+                }
+            }
+            @Override public void onActivityPaused(Activity a) {
+                if (activity != a) return;
+                running = false;
+                MAIN.removeCallbacks(tick);
+                removeLayer();
+            }
+            @Override public void onActivityDestroyed(Activity a) {
+                if (activity == a) activity = null;
+            }
+            @Override public void onActivityCreated(Activity a, Bundle b) { }
+            @Override public void onActivityStarted(Activity a) { }
+            @Override public void onActivityStopped(Activity a) { }
+            @Override public void onActivitySaveInstanceState(Activity a, Bundle b) { }
+        });
+    }
+
+    private static final Runnable tick = new Runnable() {
+        @Override public void run() {
+            long t0 = Perf.begin();
+            try {
+                update();
+            } catch (Throwable t) {
+                Diag.note("storyfont.error", android.util.Log.getStackTraceString(t));
+                hideStrip();
+            }
+            Perf.end("storyfont.tick", t0);
+            if (running) MAIN.postDelayed(this, EVERY_MS);
+        }
+    };
+
+    private static View byName(String name) {
+        Activity a = activity;
+        if (a == null) return null;
+        int id = MenuExtras.id(a, name);
+        View v = id == 0 ? null : a.getWindow().getDecorView().findViewById(id);
+        return v != null && v.isShown() && v.getGlobalVisibleRect(visible) ? v : null;
+    }
+
+    private static void update() {
+        Activity a = activity;
+        if (a == null) return;
+        View e = byName(EDIT);
+        EditText edit = e instanceof EditText ? (EditText) e : null;
+        session(edit);
+
+        List<File> fonts = StoryFonts.cached();
+        View picker = edit == null || fonts.isEmpty() ? null : byName(PICKER);
+        if (picker == null) {
+            hideStrip();
+            return;
+        }
+        picker.getGlobalVisibleRect(pickerRect);
+        wrapWindow(a);
+        ensureStrip(a);
+        if (shownVersion != StoryFonts.version()) {
+            shownVersion = StoryFonts.version();
+            strip.setFonts(fonts);
+            strip.setSelected(indexOf(fonts, active));
+        }
+        int[] origin = new int[2];
+        layer.getLocationOnScreen(origin);
+        int h = strip.preferredHeight();
+        strip.setTranslationY(pickerRect.top - origin[1] - h - dp(a, 2));
+        strip.setVisibility(View.VISIBLE);
+    }
+
+    /** Notices when the text box opens and closes, and whether the text already carries our font. */
+    private static void session(EditText edit) {
+        boolean shown = edit != null;
+        if (shown && (!editShown || editRef.get() != edit)) {
+            editRef = new WeakReference<>(edit);
+            watch(edit);
+            StoryFonts.Span[] spans = edit.getText().getSpans(0, edit.getText().length(), StoryFonts.Span.class);
+            active = spans.length > 0 ? spans[0] : null;
+            if (active != null) Diag.note("storyfont.reopened", "text came back with our font: " + new File(active.path).getName());
+            if (strip != null) strip.setSelected(indexOf(StoryFonts.cached(), active));
+        } else if (!shown && editShown) {
+            if (active != null) Diag.note("storyfont.used", new File(active.path).getName());
+            active = null;
+            if (strip != null) strip.setSelected(-1);
+        }
+        editShown = shown;
+    }
+
+    private static int indexOf(List<File> fonts, StoryFonts.Span span) {
+        if (span == null) return -1;
+        for (int i = 0; i < fonts.size(); i++) {
+            if (fonts.get(i).getAbsolutePath().equals(span.path)) return i;
+        }
+        return -1;
+    }
+
+    private static int dp(Activity a, int v) {
+        return Math.round(v * a.getResources().getDisplayMetrics().density);
+    }
+
+    private static void ensureStrip(Activity a) {
+        ViewGroup decor = (ViewGroup) a.getWindow().getDecorView();
+        if (layer != null && layer.getParent() == decor) return;
+        removeLayer();
+        layer = new FrameLayout(a);
+        layer.setTag("ifl_story_font_layer");
+        layer.setClipChildren(false);
+        // the layer itself never takes touches: only the strip does
+        layer.setClickable(false);
+        strip = new FontStrip(a, true);
+        strip.setListener(StoryFontBar::picked);
+        strip.setVisibility(View.GONE);
+        layer.addView(strip, new FrameLayout.LayoutParams(-1, strip.preferredHeight()));
+        decor.addView(layer, new FrameLayout.LayoutParams(-1, -1));
+        shownVersion = -1;
+    }
+
+    private static void hideStrip() {
+        if (strip != null && strip.getVisibility() != View.GONE) strip.setVisibility(View.GONE);
+    }
+
+    private static void removeLayer() {
+        FrameLayout l = layer;
+        layer = null;
+        strip = null;
+        shownVersion = -1;
+        if (l != null && l.getParent() instanceof ViewGroup) ((ViewGroup) l.getParent()).removeView(l);
+        StoryFonts.trim();
+    }
+
+    // ---- putting the font on the text -------------------------------------------------------------
+
+    private static void picked(final int index, final File font) {
+        final EditText edit = editRef.get();
+        if (edit == null || activity == null) return;
+        if (strip != null && strip.getSelected() == index && active != null) {
+            clear(edit);
+            return;
+        }
+        StoryFonts.Loaded l = StoryFonts.peek(font);
+        if (l == null) {
+            if (StoryFonts.isBad(font)) {
+                Toast.makeText(activity, font.getName(), Toast.LENGTH_SHORT).show();
+                return;
+            }
+            StoryFonts.request(font, () -> {
+                if (StoryFonts.peek(font) != null) picked(index, font);
+            });
+            return;
+        }
+        active = new StoryFonts.Span(l.typeface, font.getAbsolutePath());
+        cover(edit.getText());
+        edit.requestLayout();
+        edit.invalidate();
+        if (strip != null) strip.setSelected(index);
+        Diag.note("storyfont.picked", font.getName());
+    }
+
+    private static void clear(EditText edit) {
+        active = null;
+        Editable t = edit.getText();
+        for (StoryFonts.Span s : t.getSpans(0, t.length(), StoryFonts.Span.class)) t.removeSpan(s);
+        edit.requestLayout();
+        edit.invalidate();
+        if (strip != null) strip.setSelected(-1);
+    }
+
+    /** Puts the chosen font over the whole text, and only once. */
+    private static void cover(Editable t) {
+        StoryFonts.Span want = active;
+        if (want == null) return;
+        StoryFonts.Span[] spans = t.getSpans(0, t.length(), StoryFonts.Span.class);
+        if (spans.length == 1 && spans[0] == want && t.getSpanStart(want) == 0 && t.getSpanEnd(want) == t.length()) return;
+        for (StoryFonts.Span s : spans) t.removeSpan(s);
+        t.setSpan(want, 0, t.length(), Spanned.SPAN_INCLUSIVE_INCLUSIVE);
+    }
+
+    /** Keeps the font on all of the text as the user types, pastes or deletes. */
+    private static void watch(EditText edit) {
+        if (WATCHED.containsKey(edit)) return;
+        WATCHED.put(edit, Boolean.TRUE);
+        edit.addTextChangedListener(new TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) { }
+            @Override public void onTextChanged(CharSequence s, int start, int before, int count) { }
+            @Override public void afterTextChanged(Editable s) {
+                try {
+                    if (active != null && editRef.get() == edit) cover(s);
+                } catch (Throwable t) {
+                    Diag.note("storyfont.watch", String.valueOf(t));
+                }
+            }
+        });
+    }
+
+    // ---- noticing a tap on one of Instagram's own fonts ------------------------------------------
+
+    private static void wrapWindow(final Activity a) {
+        try {
+            final Window w = a.getWindow();
+            if (w == null || WRAPPED.containsKey(w)) return;
+            final Window.Callback orig = w.getCallback();
+            if (orig == null) return;
+            WRAPPED.put(w, Boolean.TRUE);
+            final float[] down = new float[2];
+            Window.Callback proxy = (Window.Callback) Proxy.newProxyInstance(
+                    Window.Callback.class.getClassLoader(), new Class<?>[]{Window.Callback.class},
+                    new InvocationHandler() {
+                        @Override public Object invoke(Object p, Method m, Object[] args) throws Throwable {
+                            if (args != null && args.length == 1 && args[0] instanceof MotionEvent
+                                    && "dispatchTouchEvent".equals(m.getName())) {
+                                try {
+                                    MotionEvent e = (MotionEvent) args[0];
+                                    if (e.getActionMasked() == MotionEvent.ACTION_DOWN) {
+                                        down[0] = e.getRawX();
+                                        down[1] = e.getRawY();
+                                    } else if (e.getActionMasked() == MotionEvent.ACTION_UP && active != null
+                                            && strip != null && strip.getVisibility() == View.VISIBLE
+                                            && Math.hypot(e.getRawX() - down[0], e.getRawY() - down[1]) < dp(a, 12)
+                                            && pickerRect.contains((int) e.getRawX(), (int) e.getRawY())) {
+                                        // one of Instagram's own fonts was chosen: ours steps aside
+                                        MAIN.postDelayed(() -> {
+                                            EditText edit = editRef.get();
+                                            if (edit != null) clear(edit);
+                                        }, 60);
+                                    }
+                                } catch (Throwable ignored) { }
+                            }
+                            try {
+                                return m.invoke(orig, args);
+                            } catch (InvocationTargetException ex) {
+                                throw ex.getCause() != null ? ex.getCause() : ex;
+                            }
+                        }
+                    });
+            w.setCallback(proxy);
+        } catch (Throwable t) {
+            Diag.note("storyfont.wrap", String.valueOf(t));
+        }
+    }
+}

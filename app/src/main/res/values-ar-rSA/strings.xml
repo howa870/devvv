@@ -442,4 +442,21 @@
     <string name="ifl_welcome_message">تحديثات ودعم هذا الإصدار تنكتب بقناة %1$s</string>
     <string name="ifl_welcome_open">فتح القناة</string>
     <string name="ifl_welcome_close">إغلاق</string>
+    <string name="ifl_sf_title">خطوط الستوري</string>
+    <string name="ifl_sf_desc">خطوطك ‎.ttf و ‎.otf بجانب خطوط الستوري الأصلية</string>
+    <string name="ifl_sf_hint">اختر أي عدد من الخطوط دفعة واحدة، أو مجلداً كاملاً. في أداة النص بالستوري تظهر خطوطك فوق خطوط انستغرام مباشرة. اضغط مطولاً على أي خط هنا لحذفه.</string>
+    <string name="ifl_sf_add_files">إضافة خطوط</string>
+    <string name="ifl_sf_add_folder">إضافة مجلد</string>
+    <string name="ifl_sf_delete_all">حذف الكل</string>
+    <string name="ifl_sf_count">عدد الخطوط: %1$d</string>
+    <string name="ifl_sf_empty">لا توجد خطوط بعد. أضف ملفات ‎.ttf أو ‎.otf</string>
+    <string name="ifl_sf_progress">جارٍ الإضافة %1$d من %2$d…</string>
+    <string name="ifl_sf_scanning">جارٍ البحث عن الخطوط في المجلد… وُجد %1$d</string>
+    <string name="ifl_sf_done">أُضيف %1$d · موجود مسبقاً %2$d · مرفوض %3$d</string>
+    <string name="ifl_sf_only">تُقبل فقط ملفات الخطوط ‎.ttf و ‎.otf</string>
+    <string name="ifl_sf_delete_one">حذف هذا الخط؟</string>
+    <string name="ifl_sf_delete_all_q">حذف كل الخطوط (%1$d)؟</string>
+    <string name="ifl_sf_yes_delete">حذف</string>
+    <string name="ifl_sf_cancel">إلغاء</string>
+    <string name="ifl_sf_busy">انتظر حتى تنتهي الإضافة الحالية</string>
 </resources>

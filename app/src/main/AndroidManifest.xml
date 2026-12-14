@@ -41,6 +41,7 @@
         <activity android:name="instafel.app.activity.ifl_a_dm_history" android:exported="false" android:theme="@android:style/Theme.DeviceDefault.NoActionBar" />
         <activity android:name="instafel.app.activity.ifl_a_dm_thread" android:exported="false" android:theme="@android:style/Theme.DeviceDefault.NoActionBar" />
         <activity android:name="instafel.app.activity.ifl_a_media_saver" android:exported="false" android:theme="@android:style/Theme.DeviceDefault.NoActionBar" />
+        <activity android:name="instafel.app.activity.ifl_a_story_fonts" android:exported="false" android:theme="@android:style/Theme.DeviceDefault.NoActionBar" />
         <activity android:name="instafel.app.activity.ifl_a_ota" android:exported="false" />
         <activity android:name="instafel.app.activity.ifl_a_language" android:exported="false" />
         <activity android:name="instafel.app.activity.ifl_a_misc" android:exported="false" />
