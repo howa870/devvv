@@ -438,4 +438,12 @@
     <string name="ifl_viewonce_on">View-once media stays: ON (tap to turn off)</string>
     <string name="ifl_ui_viewonce">Keep view-once media</string>
     <string name="ifl_ui_viewonce_d">Photos and voice messages received after this stay replayable and savable. Restart Instagram</string>
+    <string name="ifl_mic_record">Record a voice message</string>
+    <string name="ifl_story_save">Save story</string>
+    <string name="ifl_grab_open_first">Open it first, then tap download</string>
+    <string name="ifl_grab_play_first">Play the voice message first, then tap again</string>
+    <string name="ifl_grab_pick_voice">Which voice message?</string>
+    <string name="ifl_chatbg_title">Chat background</string>
+    <string name="ifl_chatbg_pick">Choose a picture</string>
+    <string name="ifl_chatbg_remove">Remove background</string>
 </resources>

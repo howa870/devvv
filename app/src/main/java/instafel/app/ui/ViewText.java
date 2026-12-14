@@ -17,6 +17,21 @@ public final class ViewText {
         return out.toString();
     }
 
+    /** The first written text (not an accessibility label) under this view, or "". */
+    static String firstWritten(View v) {
+        if (v.getVisibility() != View.VISIBLE) return "";
+        CharSequence value = v instanceof TextView ? ((TextView) v).getText() : layoutText(v);
+        if (value != null && value.toString().trim().length() > 0) return value.toString().trim();
+        if (v instanceof ViewGroup) {
+            ViewGroup g = (ViewGroup) v;
+            for (int i = 0; i < g.getChildCount(); i++) {
+                String found = firstWritten(g.getChildAt(i));
+                if (!found.isEmpty()) return found;
+            }
+        }
+        return "";
+    }
+
     private static void read(View v, StringBuilder out) {
         if (v.getVisibility() != View.VISIBLE || v instanceof ImageViewMarker) return;
         CharSequence value = null;

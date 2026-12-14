@@ -3,11 +3,8 @@ package instafel.app.media;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.app.Application;
-import android.graphics.Bitmap;
-import android.graphics.Rect;
 import android.os.Handler;
 import android.os.Looper;
-import android.view.PixelCopy;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.Toast;
@@ -56,12 +53,15 @@ public final class StoryTools extends Overlay {
 
     private void menu(Screen screen, View media) {
         Activity a = screen.activity;
-        String[] items = {a.getString(R.string.ifl_story_video), a.getString(R.string.ifl_story_photo), a.getString(R.string.ifl_story_link)};
+        String[] items = {a.getString(R.string.ifl_story_save), a.getString(R.string.ifl_story_link)};
         new AlertDialog.Builder(a, android.R.style.Theme_DeviceDefault_Dialog_Alert)
                 .setItems(items, (d, which) -> {
-                    if (which == 0) saveVideo(a);
-                    else if (which == 1) savePhoto(screen, media);
-                    else copyLink(a);
+                    if (which == 1) copyLink(a);
+                    else if (MediaGrab.playsVideo(media)) MediaGrab.saveEntry(a, newest(UrlCatalog.Kind.VIDEO));
+                    else {
+                        View picture = screen.first("reel_viewer_image_view");
+                        MediaGrab.savePicture(a, MediaGrab.largestImage(picture != null ? picture : media));
+                    }
                 })
                 .show();
     }
@@ -71,7 +71,6 @@ public final class StoryTools extends Overlay {
         for (UrlCatalog.Entry e : UrlCatalog.snapshot(kind)) if (tag(e.url).contains("STORY")) return e;
         return null;
     }
-
     private static String tag(String url) {
         try {
             int i = url.indexOf("efg=");
@@ -83,57 +82,6 @@ public final class StoryTools extends Overlay {
         } catch (Throwable t) {
             return "";
         }
-    }
-
-    private void saveVideo(Activity a) {
-        UrlCatalog.Entry e = newest(UrlCatalog.Kind.VIDEO);
-        if (e == null) {
-            toast(a, R.string.ifl_story_none);
-            return;
-        }
-        toast(a, R.string.ifl_story_downloading);
-        new Thread(() -> {
-            try {
-                UrlDownloader.save(a.getApplicationContext(), e);
-                toast(a, R.string.ifl_comment_saved);
-            } catch (Throwable t) {
-                Diag.note("story.error", String.valueOf(t));
-                toast(a, R.string.ifl_story_failed);
-            }
-        }, "IflStorySave").start();
-    }
-
-    /** The photo exactly as it is on screen. */
-    private void savePhoto(Screen screen, View media) {
-        Activity a = screen.activity;
-        screen.layer.setVisibility(View.INVISIBLE);
-        Handler handler = new Handler(Looper.getMainLooper());
-        handler.postDelayed(() -> {
-            try {
-                Rect r = new Rect();
-                media.getGlobalVisibleRect(r);
-                Bitmap shot = Bitmap.createBitmap(r.width(), r.height(), Bitmap.Config.ARGB_8888);
-                PixelCopy.request(a.getWindow(), r, shot, result -> {
-                    screen.layer.setVisibility(View.VISIBLE);
-                    if (result != PixelCopy.SUCCESS) {
-                        toast(a, R.string.ifl_story_failed);
-                        return;
-                    }
-                    new Thread(() -> {
-                        try {
-                            UrlDownloader.savePng(a.getApplicationContext(), shot);
-                            toast(a, R.string.ifl_comment_saved);
-                        } catch (Throwable t) {
-                            Diag.note("story.error", String.valueOf(t));
-                            toast(a, R.string.ifl_story_failed);
-                        }
-                    }, "IflStorySave").start();
-                }, handler);
-            } catch (Throwable t) {
-                screen.layer.setVisibility(View.VISIBLE);
-                Diag.note("story.error", String.valueOf(t));
-            }
-        }, 350);
     }
 
     private void copyLink(Activity a) {

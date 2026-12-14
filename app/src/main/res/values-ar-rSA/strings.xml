@@ -412,4 +412,12 @@
     <string name="ifl_viewonce_on">إبقاء الوسائط ذاتية الاختفاء: مفعّل (اضغط للإيقاف)</string>
     <string name="ifl_ui_viewonce">إبقاء الصور والبصمات الذاتية</string>
     <string name="ifl_ui_viewonce_d">ما يصلك بعد التفعيل يبقى قابلاً لإعادة الفتح والحفظ. أعد تشغيل انستجرام</string>
+    <string name="ifl_mic_record">تسجيل بصمة عادية</string>
+    <string name="ifl_story_save">حفظ الستوري</string>
+    <string name="ifl_grab_open_first">افتحها أولاً ثم اضغط تحميل</string>
+    <string name="ifl_grab_play_first">شغّل البصمة أولاً ثم اضغط مرة ثانية</string>
+    <string name="ifl_grab_pick_voice">أي بصمة؟</string>
+    <string name="ifl_chatbg_title">خلفية المحادثة</string>
+    <string name="ifl_chatbg_pick">اختيار صورة</string>
+    <string name="ifl_chatbg_remove">إزالة الخلفية</string>
 </resources>

@@ -167,7 +167,7 @@ public abstract class Overlay {
         private ViewGroup attach(ImageView button, View anchor) {
             int size = dp(sizeDp());
             ViewGroup host = host(anchor);
-            if (host != null) {
+            if (host != null && !host.getClass().getName().contains("Litho")) {
                 try {
                     if (host instanceof android.widget.LinearLayout) {
                         android.widget.LinearLayout.LayoutParams lp = new android.widget.LinearLayout.LayoutParams(size, size);

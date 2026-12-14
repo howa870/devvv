@@ -13,7 +13,6 @@ import instafel.app.R;
 import instafel.app.diag.Diag;
 import instafel.app.activity.ifl_a_voice_picker;
 
-import java.lang.ref.WeakReference;
 
 /**
  * Glue between Instafel's UI and Instagram's own "send voice message" code.
@@ -35,7 +34,9 @@ public final class VoiceBridge {
     }
 
     private static volatile Sender sender;
-    private static volatile WeakReference<Object> controller = new WeakReference<>(null);
+    // Held strongly: a weak reference was collected while the file picker covered the chat, and
+    // send() then found no chat. A new chat replaces it, so at most one old composer is retained.
+    private static volatile Object controller;
 
     private VoiceBridge() {}
 
@@ -46,18 +47,18 @@ public final class VoiceBridge {
     }
 
     public static void setController(Object c) {
-        controller = new WeakReference<>(c);
+        controller = c;
     }
 
     public static Object getController() {
-        return controller.get();
+        return controller;
     }
 
     // ---- called from Instafel UI ------------------------------------------------------------
 
     /** True once Instagram has created a chat composer (i.e. a chat has been opened). */
     public static boolean isReady() {
-        return sender != null && controller.get() != null;
+        return sender != null && controller != null;
     }
 
     public static void pickAudio(Activity activity) {
@@ -107,7 +108,7 @@ public final class VoiceBridge {
         if (requestCode != REQUEST_PICK_AUDIO) return false;
         if (resultCode != Activity.RESULT_OK || data == null || data.getData() == null) return true;
 
-        Diag.note("voice.step", "picked file; sender=" + (sender != null) + " controller=" + (controller.get() != null));
+        Diag.note("voice.step", "picked file; sender=" + (sender != null) + " controller=" + (controller != null));
         if (!isReady()) {
             toast(activity.getApplicationContext(), R.string.ifl_voice_not_ready);
             return true;
