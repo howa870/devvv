@@ -669,6 +669,12 @@
             <public name="ifl_mic_record" type="string"/>
             <public name="ifl_notes_off" type="string"/>
             <public name="ifl_notes_on" type="string"/>
+            <public name="ifl_png_black" type="string"/>
+            <public name="ifl_png_bubble" type="string"/>
+            <public name="ifl_png_original" type="string"/>
+            <public name="ifl_png_rounded" type="string"/>
+            <public name="ifl_png_title" type="string"/>
+            <public name="ifl_png_white" type="string"/>
             <public name="ifl_postbtn_off" type="string"/>
             <public name="ifl_postbtn_on" type="string"/>
             <public name="ifl_rec_clear" type="string"/>
@@ -752,6 +758,7 @@
             <public name="ifl_voice_another" type="string"/>
             <public name="ifl_voice_convert_error" type="string"/>
             <public name="ifl_voice_converting" type="string"/>
+            <public name="ifl_voice_left_chat" type="string"/>
             <public name="ifl_voice_not_ready" type="string"/>
             <public name="ifl_voice_play" type="string"/>
             <public name="ifl_voice_send" type="string"/>
@@ -1100,6 +1107,12 @@
             <string name="ifl_mic_record">Record a voice message</string>
             <string name="ifl_notes_off">Notes tray: shown (tap to stop loading notes)</string>
             <string name="ifl_notes_on">Notes tray: HIDDEN (restart Instagram to apply)</string>
+            <string name="ifl_png_black">Black text</string>
+            <string name="ifl_png_bubble">Inside a bubble</string>
+            <string name="ifl_png_original">Original photo</string>
+            <string name="ifl_png_rounded">PNG with see-through corners</string>
+            <string name="ifl_png_title">Save as PNG</string>
+            <string name="ifl_png_white">White text</string>
             <string name="ifl_postbtn_off">Download buttons on posts: OFF (tap to turn on)</string>
             <string name="ifl_postbtn_on">Download buttons on posts: ON (tap to turn off)</string>
             <string name="ifl_rec_clear">Clear and start over</string>
@@ -1183,6 +1196,7 @@
             <string name="ifl_voice_another">Another file</string>
             <string name="ifl_voice_convert_error">Could not convert this file: %1$s</string>
             <string name="ifl_voice_converting">Converting audio…</string>
+            <string name="ifl_voice_left_chat">You left the chat, pick the file again.</string>
             <string name="ifl_voice_not_ready">Open a chat in Instagram first, then try again.</string>
             <string name="ifl_voice_play">▶ Play</string>
             <string name="ifl_voice_send">Send</string>
@@ -1491,6 +1505,12 @@
             <string name="ifl_mic_record">تسجيل بصمة عادية</string>
             <string name="ifl_notes_off">شريط الملاحظات: ظاهر (اضغط لإيقاف تحميل الملاحظات)</string>
             <string name="ifl_notes_on">شريط الملاحظات: مخفي (أعد تشغيل إنستغرام للتطبيق)</string>
+            <string name="ifl_png_black">نص أسود</string>
+            <string name="ifl_png_bubble">داخل فقاعة</string>
+            <string name="ifl_png_original">الصورة الأصلية</string>
+            <string name="ifl_png_rounded">PNG بزوايا شفافة</string>
+            <string name="ifl_png_title">حفظ كصورة PNG</string>
+            <string name="ifl_png_white">نص أبيض</string>
             <string name="ifl_postbtn_off">أزرار التنزيل على المنشورات: متوقفة (اضغط للتشغيل)</string>
             <string name="ifl_postbtn_on">أزرار التنزيل على المنشورات: مفعّلة (اضغط للإيقاف)</string>
             <string name="ifl_rec_clear">مسح والبدء من جديد</string>
@@ -1574,6 +1594,7 @@
             <string name="ifl_voice_another">ملف آخر</string>
             <string name="ifl_voice_convert_error">تعذّر تحويل هذا الملف: %1$s</string>
             <string name="ifl_voice_converting">جارٍ تحويل الصوت…</string>
+            <string name="ifl_voice_left_chat">غادرت المحادثة، اختر الملف من جديد.</string>
             <string name="ifl_voice_not_ready">افتح محادثة في إنستغرام أولًا ثم أعد المحاولة.</string>
             <string name="ifl_voice_play">▶ استماع</string>
             <string name="ifl_voice_send">إرسال</string>
