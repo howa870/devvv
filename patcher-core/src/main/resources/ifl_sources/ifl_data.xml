@@ -7,6 +7,7 @@
         <vcategory name="activities">
             <activity android:exported="false" android:name="instafel.app.activity.ifl_a_menu"/>
             <activity android:exported="false" android:name="instafel.app.activity.ifl_a_voice_picker" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
+            <activity android:exported="false" android:name="instafel.app.activity.ifl_a_chat_bg" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
             <activity android:exported="false" android:name="instafel.app.activity.ifl_a_diag" android:theme="@android:style/Theme.DeviceDefault.NoActionBar"/>
             <activity android:exported="false" android:name="instafel.app.activity.ifl_a_dm_history" android:theme="@android:style/Theme.DeviceDefault.NoActionBar"/>
             <activity android:exported="false" android:name="instafel.app.activity.ifl_a_dm_thread" android:theme="@android:style/Theme.DeviceDefault.NoActionBar"/>
@@ -574,6 +575,9 @@
             <public name="ifl_call_started" type="string"/>
             <public name="ifl_call_tile_off" type="string"/>
             <public name="ifl_call_tile_on" type="string"/>
+            <public name="ifl_chatbg_pick" type="string"/>
+            <public name="ifl_chatbg_remove" type="string"/>
+            <public name="ifl_chatbg_title" type="string"/>
             <public name="ifl_comment_copied" type="string"/>
             <public name="ifl_comment_copy" type="string"/>
             <public name="ifl_comment_failed" type="string"/>
@@ -643,6 +647,9 @@
             <public name="ifl_font_was_reset" type="string"/>
             <public name="ifl_ghost_tile_off" type="string"/>
             <public name="ifl_ghost_tile_on" type="string"/>
+            <public name="ifl_grab_open_first" type="string"/>
+            <public name="ifl_grab_pick_voice" type="string"/>
+            <public name="ifl_grab_play_first" type="string"/>
             <public name="ifl_home_button" type="string"/>
             <public name="ifl_media_all" type="string"/>
             <public name="ifl_media_audio" type="string"/>
@@ -658,6 +665,7 @@
             <public name="ifl_media_tile" type="string"/>
             <public name="ifl_media_title" type="string"/>
             <public name="ifl_media_video" type="string"/>
+            <public name="ifl_mic_record" type="string"/>
             <public name="ifl_notes_off" type="string"/>
             <public name="ifl_notes_on" type="string"/>
             <public name="ifl_postbtn_off" type="string"/>
@@ -675,6 +683,7 @@
             <public name="ifl_story_link" type="string"/>
             <public name="ifl_story_none" type="string"/>
             <public name="ifl_story_photo" type="string"/>
+            <public name="ifl_story_save" type="string"/>
             <public name="ifl_story_video" type="string"/>
             <public name="ifl_t1_01" type="string"/>
             <public name="ifl_t1_03" type="string"/>
@@ -991,6 +1000,9 @@
             <string name="ifl_call_started">Instafel is recording this call. Let the other person know.</string>
             <string name="ifl_call_tile_off">Call recording: OFF (tap to record calls)</string>
             <string name="ifl_call_tile_on">Call recording: ON (both sides)</string>
+            <string name="ifl_chatbg_pick">Choose a picture</string>
+            <string name="ifl_chatbg_remove">Remove background</string>
+            <string name="ifl_chatbg_title">Chat background</string>
             <string name="ifl_comment_copied">Comment copied</string>
             <string name="ifl_comment_copy">Copy comment</string>
             <string name="ifl_comment_failed">Could not save the image</string>
@@ -1060,6 +1072,9 @@
             <string name="ifl_font_was_reset">Font and emoji reset.</string>
             <string name="ifl_ghost_tile_off">Ghost mode: OFF (tap to hide story views)</string>
             <string name="ifl_ghost_tile_on">Ghost mode: ON (story views hidden)</string>
+            <string name="ifl_grab_open_first">Open it first, then tap download</string>
+            <string name="ifl_grab_pick_voice">Which voice message?</string>
+            <string name="ifl_grab_play_first">Play the voice message first, then tap again</string>
             <string name="ifl_home_button">Instafel settings</string>
             <string name="ifl_media_all">All</string>
             <string name="ifl_media_audio">Audio</string>
@@ -1075,6 +1090,7 @@
             <string name="ifl_media_tile">Media saver (reels, stories, photos, voice)</string>
             <string name="ifl_media_title">Media saver</string>
             <string name="ifl_media_video">Video</string>
+            <string name="ifl_mic_record">Record a voice message</string>
             <string name="ifl_notes_off">Notes tray: shown (tap to stop loading notes)</string>
             <string name="ifl_notes_on">Notes tray: HIDDEN (restart Instagram to apply)</string>
             <string name="ifl_postbtn_off">Download buttons on posts: OFF (tap to turn on)</string>
@@ -1092,6 +1108,7 @@
             <string name="ifl_story_link">Download link</string>
             <string name="ifl_story_none">No story link captured yet, let it play first</string>
             <string name="ifl_story_photo">Save photo</string>
+            <string name="ifl_story_save">Save story</string>
             <string name="ifl_story_video">Download video</string>
             <string name="ifl_t1_01">An error occurred while opening the apk-installer.</string>
             <string name="ifl_t1_03">Instafel update failed.</string>
@@ -1369,6 +1386,9 @@
             <string name="ifl_call_started">إنستافيل يسجّل هذه المكالمة. أخبر الطرف الآخر بذلك.</string>
             <string name="ifl_call_tile_off">تسجيل المكالمات: متوقف (اضغط لتسجيل المكالمات)</string>
             <string name="ifl_call_tile_on">تسجيل المكالمات: مفعّل (الطرفان)</string>
+            <string name="ifl_chatbg_pick">اختيار صورة</string>
+            <string name="ifl_chatbg_remove">إزالة الخلفية</string>
+            <string name="ifl_chatbg_title">خلفية المحادثة</string>
             <string name="ifl_comment_copied">تم نسخ التعليق</string>
             <string name="ifl_comment_copy">نسخ التعليق</string>
             <string name="ifl_comment_failed">تعذّر حفظ الصورة</string>
@@ -1437,6 +1457,9 @@
             <string name="ifl_font_was_reset">تمت إعادة الخط والإيموجي.</string>
             <string name="ifl_ghost_tile_off">وضع الشبح: متوقف (اضغط لإخفاء مشاهدة القصص)</string>
             <string name="ifl_ghost_tile_on">وضع الشبح: مفعّل (مشاهدة القصص مخفية)</string>
+            <string name="ifl_grab_open_first">افتحها أولاً ثم اضغط تحميل</string>
+            <string name="ifl_grab_pick_voice">أي بصمة؟</string>
+            <string name="ifl_grab_play_first">شغّل البصمة أولاً ثم اضغط مرة ثانية</string>
             <string name="ifl_home_button">إعدادات Instafel</string>
             <string name="ifl_media_all">الكل</string>
             <string name="ifl_media_audio">صوت</string>
@@ -1452,6 +1475,7 @@
             <string name="ifl_media_tile">حافظ الميديا (ريلز، قصص، صور، بصمات)</string>
             <string name="ifl_media_title">حافظ الميديا</string>
             <string name="ifl_media_video">فيديو</string>
+            <string name="ifl_mic_record">تسجيل بصمة عادية</string>
             <string name="ifl_notes_off">شريط الملاحظات: ظاهر (اضغط لإيقاف تحميل الملاحظات)</string>
             <string name="ifl_notes_on">شريط الملاحظات: مخفي (أعد تشغيل إنستغرام للتطبيق)</string>
             <string name="ifl_postbtn_off">أزرار التنزيل على المنشورات: متوقفة (اضغط للتشغيل)</string>
@@ -1469,6 +1493,7 @@
             <string name="ifl_story_link">رابط التحميل</string>
             <string name="ifl_story_none">لم يُلتقط رابط بعد، انتظر حتى يشتغل الستوري</string>
             <string name="ifl_story_photo">حفظ كصورة</string>
+            <string name="ifl_story_save">حفظ الستوري</string>
             <string name="ifl_story_video">تحميل الفيديو</string>
             <string name="ifl_t1_01">حدث خطأ أثناء فتح برنامج تثبيت Apk.</string>
             <string name="ifl_t1_03">فشل تحديث إنستافل.</string>
