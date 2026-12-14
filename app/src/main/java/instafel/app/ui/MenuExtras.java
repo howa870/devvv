@@ -113,7 +113,7 @@ public final class MenuExtras {
             if (menu.findViewWithTag(ROW) == null) {
                 if (comment != null) {
                     addRow(menu, options, R.string.ifl_comment_image, v -> saveComment(comment));
-                } else if (find(roots, "message_composer_bar") != null) {
+                } else if (find(roots, "message_actions_container") != null) {
                     int x = (int) Trace.lastDownX(), y = (int) Trace.lastDownY();
                     addRow(menu, options, R.string.ifl_menu_save, v -> saveMessage(x, y));
                 }
@@ -192,12 +192,13 @@ public final class MenuExtras {
         ComposeNodes.fresh(list, nodes -> {
             ComposeNodes.Node voice = null, text = null, media = null;
             for (ComposeNodes.Node n : nodes) {
-                if (n.bounds.top > y || n.bounds.bottom < y || n.bounds.width() >= width * 0.85f) continue;
+                if (n.bounds.top > y || n.bounds.bottom < y) continue;
                 if (!n.desc.isEmpty() && n.bounds.width() > dp(150) && n.bounds.height() < dp(110)) {
                     for (ComposeNodes.Node time : nodes) {
                         if (LENGTH.matcher(time.text).matches() && n.bounds.contains(time.bounds)) voice = time;
                     }
                 }
+                if (n.bounds.width() >= width * 0.85f) continue; // whole rows
                 if (!n.text.isEmpty() && !LENGTH.matcher(n.text).matches()
                         && (text == null || n.text.length() > text.text.length())) text = n;
                 if (n.text.isEmpty() && n.bounds.width() > dp(120) && n.bounds.height() > dp(150)) media = n;
