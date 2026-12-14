@@ -647,6 +647,7 @@
             <public name="ifl_font_was_reset" type="string"/>
             <public name="ifl_ghost_tile_off" type="string"/>
             <public name="ifl_ghost_tile_on" type="string"/>
+            <public name="ifl_grab_chat" type="string"/>
             <public name="ifl_grab_open_first" type="string"/>
             <public name="ifl_grab_pick_voice" type="string"/>
             <public name="ifl_grab_play_first" type="string"/>
@@ -1077,6 +1078,7 @@
             <string name="ifl_font_was_reset">Font and emoji reset.</string>
             <string name="ifl_ghost_tile_off">Ghost mode: OFF (tap to hide story views)</string>
             <string name="ifl_ghost_tile_on">Ghost mode: ON (story views hidden)</string>
+            <string name="ifl_grab_chat">Save chat media</string>
             <string name="ifl_grab_open_first">Open it first, then tap download</string>
             <string name="ifl_grab_pick_voice">Which voice message?</string>
             <string name="ifl_grab_play_first">Play the voice message first, then tap again</string>
@@ -1467,6 +1469,7 @@
             <string name="ifl_font_was_reset">تمت إعادة الخط والإيموجي.</string>
             <string name="ifl_ghost_tile_off">وضع الشبح: متوقف (اضغط لإخفاء مشاهدة القصص)</string>
             <string name="ifl_ghost_tile_on">وضع الشبح: مفعّل (مشاهدة القصص مخفية)</string>
+            <string name="ifl_grab_chat">تحميل وسائط المحادثة</string>
             <string name="ifl_grab_open_first">افتحها أولاً ثم اضغط تحميل</string>
             <string name="ifl_grab_pick_voice">أي بصمة؟</string>
             <string name="ifl_grab_play_first">شغّل البصمة أولاً ثم اضغط مرة ثانية</string>
