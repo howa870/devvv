@@ -694,6 +694,23 @@
             <public name="ifl_section_tools" type="string"/>
             <public name="ifl_seen_off" type="string"/>
             <public name="ifl_seen_on" type="string"/>
+            <public name="ifl_sf_add_files" type="string"/>
+            <public name="ifl_sf_add_folder" type="string"/>
+            <public name="ifl_sf_busy" type="string"/>
+            <public name="ifl_sf_cancel" type="string"/>
+            <public name="ifl_sf_count" type="string"/>
+            <public name="ifl_sf_delete_all" type="string"/>
+            <public name="ifl_sf_delete_all_q" type="string"/>
+            <public name="ifl_sf_delete_one" type="string"/>
+            <public name="ifl_sf_desc" type="string"/>
+            <public name="ifl_sf_done" type="string"/>
+            <public name="ifl_sf_empty" type="string"/>
+            <public name="ifl_sf_hint" type="string"/>
+            <public name="ifl_sf_only" type="string"/>
+            <public name="ifl_sf_progress" type="string"/>
+            <public name="ifl_sf_scanning" type="string"/>
+            <public name="ifl_sf_title" type="string"/>
+            <public name="ifl_sf_yes_delete" type="string"/>
             <public name="ifl_shield_off" type="string"/>
             <public name="ifl_shield_on" type="string"/>
             <public name="ifl_story_downloading" type="string"/>
@@ -1141,6 +1158,23 @@
             <string name="ifl_section_tools">TOOLS</string>
             <string name="ifl_seen_off">Hide Seen in chats: OFF (tap to turn on)</string>
             <string name="ifl_seen_on">Hide Seen in chats: ON (tap to turn off)</string>
+            <string name="ifl_sf_add_files">Add fonts</string>
+            <string name="ifl_sf_add_folder">Add a folder</string>
+            <string name="ifl_sf_busy">Please wait until the current import finishes</string>
+            <string name="ifl_sf_cancel">Cancel</string>
+            <string name="ifl_sf_count">%1$d fonts</string>
+            <string name="ifl_sf_delete_all">Delete all</string>
+            <string name="ifl_sf_delete_all_q">Delete all %1$d fonts?</string>
+            <string name="ifl_sf_delete_one">Delete this font?</string>
+            <string name="ifl_sf_desc">"Your own .ttf and .otf fonts next to Instagram's story fonts"</string>
+            <string name="ifl_sf_done">Added %1$d · already there %2$d · rejected %3$d</string>
+            <string name="ifl_sf_empty">No fonts yet. Add .ttf or .otf files.</string>
+            <string name="ifl_sf_hint">"Pick as many fonts as you like at once, or a whole folder. In the story text tool your fonts appear right above Instagram's fonts. Long-press a font here to delete it."</string>
+            <string name="ifl_sf_only">Only .ttf and .otf font files are accepted.</string>
+            <string name="ifl_sf_progress">Adding %1$d of %2$d…</string>
+            <string name="ifl_sf_scanning">Looking for fonts in the folder… %1$d found</string>
+            <string name="ifl_sf_title">Story fonts</string>
+            <string name="ifl_sf_yes_delete">Delete</string>
             <string name="ifl_shield_off">Screenshot shield: OFF (tap to hide screenshot alerts)</string>
             <string name="ifl_shield_on">Screenshot shield: ON (no alerts are sent)</string>
             <string name="ifl_story_downloading">Downloading…</string>
@@ -1548,6 +1582,23 @@
             <string name="ifl_section_tools">الأدوات</string>
             <string name="ifl_seen_off">إخفاء تمت المشاهدة في المحادثات: متوقف (اضغط للتشغيل)</string>
             <string name="ifl_seen_on">إخفاء تمت المشاهدة في المحادثات: مفعّل (اضغط للإيقاف)</string>
+            <string name="ifl_sf_add_files">إضافة خطوط</string>
+            <string name="ifl_sf_add_folder">إضافة مجلد</string>
+            <string name="ifl_sf_busy">انتظر حتى تنتهي الإضافة الحالية</string>
+            <string name="ifl_sf_cancel">إلغاء</string>
+            <string name="ifl_sf_count">عدد الخطوط: %1$d</string>
+            <string name="ifl_sf_delete_all">حذف الكل</string>
+            <string name="ifl_sf_delete_all_q">حذف كل الخطوط (%1$d)؟</string>
+            <string name="ifl_sf_delete_one">حذف هذا الخط؟</string>
+            <string name="ifl_sf_desc">خطوطك ‎.ttf و ‎.otf بجانب خطوط الستوري الأصلية</string>
+            <string name="ifl_sf_done">أُضيف %1$d · موجود مسبقاً %2$d · مرفوض %3$d</string>
+            <string name="ifl_sf_empty">لا توجد خطوط بعد. أضف ملفات ‎.ttf أو ‎.otf</string>
+            <string name="ifl_sf_hint">اختر أي عدد من الخطوط دفعة واحدة، أو مجلداً كاملاً. في أداة النص بالستوري تظهر خطوطك فوق خطوط انستغرام مباشرة. اضغط مطولاً على أي خط هنا لحذفه.</string>
+            <string name="ifl_sf_only">تُقبل فقط ملفات الخطوط ‎.ttf و ‎.otf</string>
+            <string name="ifl_sf_progress">جارٍ الإضافة %1$d من %2$d…</string>
+            <string name="ifl_sf_scanning">جارٍ البحث عن الخطوط في المجلد… وُجد %1$d</string>
+            <string name="ifl_sf_title">خطوط الستوري</string>
+            <string name="ifl_sf_yes_delete">حذف</string>
             <string name="ifl_shield_off">درع لقطة الشاشة: متوقف (اضغط لإخفاء تنبيهات اللقطة)</string>
             <string name="ifl_shield_on">درع لقطة الشاشة: مفعّل (لا تُرسل تنبيهات)</string>
             <string name="ifl_story_downloading">جارٍ التنزيل…</string>
