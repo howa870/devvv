@@ -27,6 +27,7 @@ import instafel.app.activity.devmode.ifl_a_devmode;
 import instafel.app.activity.library.ifl_a_library_menu;
 import instafel.app.call.CallRecorder;
 import instafel.app.features.Features;
+import instafel.app.features.Translator;
 import instafel.app.font.FontManager;
 import instafel.app.ghost.GhostMode;
 import instafel.app.managers.PreferenceManager;
@@ -100,6 +101,16 @@ public class ifl_a_menu extends AppCompatActivity {
             refreshFontRows();
             Toast.makeText(ifl_a_menu.this, R.string.ifl_font_was_reset, Toast.LENGTH_SHORT).show();
         });
+        MenuView.Row[] lang = new MenuView.Row[1];
+        lang[0] = s.action(Icons.text(), R.string.ifl_translate_to, 0, () ->
+                new android.app.AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+                        .setSingleChoiceItems(Translator.NAMES, Translator.selected(this), (d, which) -> {
+                            Translator.select(this, which);
+                            lang[0].setDescription(Translator.NAMES[which]);
+                            d.dismiss();
+                        })
+                        .show());
+        lang[0].setDescription(Translator.NAMES[Translator.selected(this)]);
         feature(s, Features.NO_AUTOPLAY, R.string.ifl_autoplay_on, R.string.ifl_ui_autoplay, R.string.ifl_ui_restart_d);
         feature(s, Features.HIDE_NOTES, R.string.ifl_notes_on, R.string.ifl_ui_notes, R.string.ifl_ui_restart_d);
         refreshFontRows();

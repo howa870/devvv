@@ -421,4 +421,18 @@
     <string name="ifl_voice_stop">■ Stop</string>
     <string name="ifl_voice_send">Send</string>
     <string name="ifl_voice_another">Another file</string>
+    <!-- CAPTION, BIO, STORY -->
+    <string name="ifl_translate_to">Translate to</string>
+    <string name="ifl_text_copy">Copy</string>
+    <string name="ifl_text_translate">Translate to %1$s</string>
+    <string name="ifl_text_copied">Copied</string>
+    <string name="ifl_text_none">No text found here</string>
+    <string name="ifl_text_translating">Translating…</string>
+    <string name="ifl_text_translate_failed">Translation failed, check the connection</string>
+    <string name="ifl_story_video">Download video</string>
+    <string name="ifl_story_photo">Save photo</string>
+    <string name="ifl_story_link">Download link</string>
+    <string name="ifl_story_none">No story link captured yet, let it play first</string>
+    <string name="ifl_story_downloading">Downloading…</string>
+    <string name="ifl_story_failed">Could not save</string>
 </resources>

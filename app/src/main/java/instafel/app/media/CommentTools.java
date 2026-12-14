@@ -90,28 +90,14 @@ public final class CommentTools extends Overlay {
     private void copy(Screen screen, View row) {
         List<View> body = new ArrayList<>();
         screen.collect(row, body, "row_comment_textview_comment", "comment_textview");
-        StringBuilder text = new StringBuilder();
-        readText(body.isEmpty() ? row : body.get(0), text);
+        String text = instafel.app.ui.ViewText.of(body.isEmpty() ? row : body.get(0));
         if (text.length() == 0) {
             toast(screen, R.string.ifl_comment_no_text);
             return;
         }
         ClipboardManager clipboard = (ClipboardManager) screen.activity.getSystemService(Context.CLIPBOARD_SERVICE);
-        clipboard.setPrimaryClip(ClipData.newPlainText("comment", text.toString()));
+        clipboard.setPrimaryClip(ClipData.newPlainText("comment", text));
         toast(screen, R.string.ifl_comment_copied);
-    }
-
-    private void readText(View v, StringBuilder out) {
-        if (v.getVisibility() != View.VISIBLE) return;
-        CharSequence value = v instanceof TextView ? ((TextView) v).getText() : v.getContentDescription();
-        if (value != null && value.toString().trim().length() > 0) {
-            if (out.length() > 0) out.append('\n');
-            out.append(value.toString().trim());
-        }
-        if (v instanceof ViewGroup) {
-            ViewGroup g = (ViewGroup) v;
-            for (int i = 0; i < g.getChildCount(); i++) readText(g.getChildAt(i), out);
-        }
     }
 
     /** Copies the comment's pixels from the screen, so fonts, avatar and layout are exact. */

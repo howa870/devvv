@@ -53,6 +53,20 @@ public final class PostButtons extends Overlay {
         return b;
     }
 
+    @Override protected ViewGroup host(View anchor) {
+        // reels keep a floating button; posts get it inside the like/comment/save row
+        String name = anchor.getId() == View.NO_ID ? "" : anchor.getResources().getResourceEntryName(anchor.getId());
+        return "row_feed_button_save".equals(name) && anchor.getParent() instanceof ViewGroup
+                ? (ViewGroup) anchor.getParent() : null;
+    }
+
+    @Override protected boolean placeInHost(Screen screen, View anchor, int size, int[] out) {
+        boolean rtl = anchor.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL;
+        out[0] = rtl ? anchor.getRight() + screen.dp(8) : anchor.getLeft() - size - screen.dp(8);
+        out[1] = anchor.getTop() + (anchor.getHeight() - size) / 2;
+        return true;
+    }
+
     @Override protected boolean place(Screen screen, View anchor, int size, int[] out) {
         boolean rtl = anchor.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL;
         if (anchor.getId() == screen.id("clips_video_container")) {

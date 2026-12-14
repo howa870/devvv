@@ -209,6 +209,11 @@ public final class MenuView extends ScrollView {
             view.addView(texts, new LinearLayout.LayoutParams(0, -2, 1f));
         }
 
+        public void setDescription(String value) {
+            desc.setText(value);
+            desc.setVisibility(View.VISIBLE);
+        }
+
         public void setTitle(int res) {
             title.setText(res);
         }

@@ -55,6 +55,8 @@ public final class Icons {
 
     private static final String MORE = "M6,10c-1.1,0 -2,0.9 -2,2s0.9,2 2,2 2,-0.9 2,-2 -0.9,-2 -2,-2zM18,10c-1.1,0 -2,0.9 -2,2s0.9,2 2,2 2,-0.9 2,-2 -0.9,-2 -2,-2zM12,10c-1.1,0 -2,0.9 -2,2s0.9,2 2,2 2,-0.9 2,-2 -0.9,-2 -2,-2z";
 
+    private static final String TRANSLATE = "M12.87,15.07l-2.54,-2.51 0.03,-0.03c1.74,-1.94 2.98,-4.17 3.71,-6.53H17V4h-7V2H8v2H1v1.99h11.17C11.5,7.92 10.44,9.75 9,11.35 8.07,10.32 7.3,9.19 6.69,8h-2c0.73,1.63 1.73,3.17 2.98,4.56l-5.09,5.02L4,19l5,-5 3.11,3.11 0.76,-2.04zM18.5,10h-2L12,22h2l1.12,-3h4.75L21,22h2l-4.5,-12zM15.88,17l1.62,-4.33L19.12,17h-3.24z";
+
     private static final class Spec {
         final String glyph; final int c1, c2;
         Spec(String glyph, String a, String b) { this.glyph = glyph; c1 = Color.parseColor(a); c2 = Color.parseColor(b); }
@@ -134,6 +136,11 @@ public final class Icons {
     /** The "send a sound file" button above the chat box. */
     public static Drawable voiceFile() {
         return new Glyph(spec(MIC, "#7C4DFF", "#FF4081"));
+    }
+
+    /** Copy / translate a caption or bio. */
+    public static Drawable text() {
+        return new Glyph(spec(TRANSLATE, "#0D9488", "#22C55E"));
     }
 
     /** The round download glyph used by the buttons drawn over posts. */

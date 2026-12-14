@@ -30,10 +30,12 @@ public abstract class Overlay {
     public static final class Pin {
         public final ImageView button;
         public final View anchor;
+        final ViewGroup host;
 
-        Pin(ImageView button, View anchor) {
+        Pin(ImageView button, View anchor, ViewGroup host) {
             this.button = button;
             this.anchor = anchor;
+            this.host = host;
         }
     }
 
@@ -48,6 +50,16 @@ public abstract class Overlay {
 
     /** Writes the button's position, relative to the layer, into out. False hides it. */
     protected abstract boolean place(Screen screen, View anchor, int size, int[] out);
+
+    /** Instagram's own row the button should live in, or null to draw it over the window. */
+    protected ViewGroup host(View anchor) {
+        return null;
+    }
+
+    /** For hosted buttons: writes the wanted position inside the host into out. */
+    protected boolean placeInHost(Screen screen, View anchor, int size, int[] out) {
+        return false;
+    }
 
     protected boolean enabled(Activity a) {
         return true;
@@ -113,6 +125,7 @@ public abstract class Overlay {
             ViewTreeObserver observer = decor.getViewTreeObserver();
             if (observer.isAlive()) observer.removeOnPreDrawListener(this);
             ((ViewGroup) decor).removeView(layer);
+            for (Pin pin : pins.values()) detach(pin);
             pins.clear();
         }
 
@@ -138,7 +151,7 @@ public abstract class Overlay {
             while (it.hasNext()) {
                 Map.Entry<View, Pin> e = it.next();
                 if (!found.contains(e.getKey())) {
-                    layer.removeView(e.getValue().button);
+                    detach(e.getValue());
                     it.remove();
                 }
             }
@@ -147,18 +160,54 @@ public abstract class Overlay {
                 ImageView button = create(this, anchor);
                 button.setElevation(dp(4));
                 button.setVisibility(View.INVISIBLE);
-                layer.addView(button, new FrameLayout.LayoutParams(dp(sizeDp()), dp(sizeDp())));
-                pins.put(anchor, new Pin(button, anchor));
+                pins.put(anchor, new Pin(button, anchor, attach(button, anchor)));
             }
+        }
+
+        private ViewGroup attach(ImageView button, View anchor) {
+            int size = dp(sizeDp());
+            ViewGroup host = host(anchor);
+            if (host != null) {
+                try {
+                    if (host instanceof android.widget.LinearLayout) {
+                        android.widget.LinearLayout.LayoutParams lp = new android.widget.LinearLayout.LayoutParams(size, size);
+                        lp.setMarginStart(-size); // takes no room, so Instagram's buttons stay put
+                        host.addView(button, lp);
+                    } else {
+                        host.addView(button, new ViewGroup.LayoutParams(size, size));
+                    }
+                    return host;
+                } catch (Throwable t) {
+                    Diag.note("overlay.host", String.valueOf(t));
+                }
+            }
+            layer.addView(button, new FrameLayout.LayoutParams(size, size));
+            return null;
+        }
+
+        private void detach(Pin pin) {
+            ViewGroup parent = pin.host != null ? pin.host : layer;
+            parent.removeView(pin.button);
         }
 
         private void follow() {
             layer.getLocationOnScreen(origin);
             int size = dp(sizeDp());
             for (Pin pin : pins.values()) {
-                boolean show = pin.anchor.isAttachedToWindow() && pin.anchor.isShown()
-                        && place(this, pin.anchor, size, position);
-                if (show) {
+                boolean show = pin.anchor.isAttachedToWindow() && pin.anchor.isShown();
+                if (show && pin.host != null) {
+                    show = placeInHost(this, pin.anchor, size, position);
+                    if (show) {
+                        ImageView b = pin.button;
+                        if (b.getWidth() != size) {
+                            int exact = View.MeasureSpec.makeMeasureSpec(size, View.MeasureSpec.EXACTLY);
+                            b.measure(exact, exact);
+                            b.layout(0, 0, size, size);
+                        }
+                        b.setTranslationX(position[0] - b.getLeft());
+                        b.setTranslationY(position[1] - b.getTop());
+                    }
+                } else if (show && (show = place(this, pin.anchor, size, position))) {
                     pin.button.setTranslationX(position[0]);
                     pin.button.setTranslationY(position[1]);
                 }

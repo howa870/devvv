@@ -395,4 +395,18 @@
     <string name="ifl_voice_stop">■ إيقاف</string>
     <string name="ifl_voice_send">إرسال</string>
     <string name="ifl_voice_another">ملف آخر</string>
+    <!-- CAPTION, BIO, STORY -->
+    <string name="ifl_translate_to">لغة الترجمة</string>
+    <string name="ifl_text_copy">نسخ</string>
+    <string name="ifl_text_translate">ترجمة إلى %1$s</string>
+    <string name="ifl_text_copied">تم النسخ</string>
+    <string name="ifl_text_none">لم أجد نصاً هنا</string>
+    <string name="ifl_text_translating">جارٍ الترجمة…</string>
+    <string name="ifl_text_translate_failed">فشلت الترجمة، تأكد من الإنترنت</string>
+    <string name="ifl_story_video">تحميل الفيديو</string>
+    <string name="ifl_story_photo">حفظ كصورة</string>
+    <string name="ifl_story_link">رابط التحميل</string>
+    <string name="ifl_story_none">لم يُلتقط رابط بعد، انتظر حتى يشتغل الستوري</string>
+    <string name="ifl_story_downloading">جارٍ التنزيل…</string>
+    <string name="ifl_story_failed">تعذّر الحفظ</string>
 </resources>
