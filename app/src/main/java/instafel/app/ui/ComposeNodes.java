@@ -20,11 +20,15 @@ public final class ComposeNodes {
         public String text = "";
         public String desc = "";
         public boolean clickable;
+        int id;
     }
 
-    /** Node ids only grow, so remember how far they reached in each host. */
-    private static final WeakHashMap<View, Integer> REACH = new WeakHashMap<>();
-    private static int highest = 2000;
+    /**
+     * Compose numbers its nodes from one counter that only grows, so after long use they can be very
+     * high. Search the whole range once, then only around where nodes were found: {first, last, time}.
+     */
+    private static final WeakHashMap<View, long[]> RANGE = new WeakHashMap<>();
+    private static final int END = 300_000;
 
     private ComposeNodes() {}
 
@@ -49,27 +53,44 @@ public final class ComposeNodes {
             if (host == null) return out;
             AccessibilityNodeProvider provider = host.getAccessibilityNodeProvider();
             if (provider == null) return out;
-            Integer reach = REACH.get(host);
-            int limit = Math.min(Math.max(highest, reach == null ? 0 : reach) + 1500, 120_000);
-            int last = 0;
-            for (int id = 0; id < limit && out.size() < 250; id++) {
-                AccessibilityNodeInfo info = provider.createAccessibilityNodeInfo(id);
-                if (info == null) continue;
-                last = id;
-                if (!info.isVisibleToUser()) continue;
-                Node n = new Node();
-                info.getBoundsInScreen(n.bounds);
-                if (info.getText() != null) n.text = info.getText().toString();
-                if (info.getContentDescription() != null) n.desc = info.getContentDescription().toString();
-                n.clickable = info.isClickable();
-                out.add(n);
-                if (id + 1500 > limit) limit = Math.min(id + 1500, 120_000);
+            long[] known = RANGE.get(host);
+            long now = android.os.SystemClock.uptimeMillis();
+            if (known != null && known[0] >= 0) {
+                scan(provider, (int) Math.max(0, known[0] - 500), (int) known[1] + 1500, out);
             }
-            REACH.put(host, last);
-            if (last > highest) highest = last;
+            // nothing there any more (or first look): search everything, at most every few seconds
+            if (out.isEmpty() && (known == null || now - known[2] > 4000)) {
+                RANGE.put(host, new long[]{-1, -1, now});
+                scan(provider, 0, END, out);
+            }
+            if (!out.isEmpty()) {
+                int first = Integer.MAX_VALUE, last = 0;
+                for (Node n : out) {
+                    first = Math.min(first, n.id);
+                    last = Math.max(last, n.id);
+                }
+                RANGE.put(host, new long[]{first, last, now});
+            }
         } catch (Throwable t) {
             instafel.app.diag.Diag.note("compose.error", String.valueOf(t));
         }
         return out;
+    }
+
+    private static void scan(AccessibilityNodeProvider provider, int from, int to, List<Node> out) {
+        int limit = Math.min(to, END);
+        for (int id = from; id < limit && out.size() < 250; id++) {
+            AccessibilityNodeInfo info = provider.createAccessibilityNodeInfo(id);
+            if (info == null) continue;
+            if (id + 1500 > limit) limit = Math.min(id + 1500, END);
+            if (!info.isVisibleToUser()) continue;
+            Node n = new Node();
+            n.id = id;
+            info.getBoundsInScreen(n.bounds);
+            if (info.getText() != null) n.text = info.getText().toString();
+            if (info.getContentDescription() != null) n.desc = info.getContentDescription().toString();
+            n.clickable = info.isClickable();
+            out.add(n);
+        }
     }
 }
