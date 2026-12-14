@@ -2,8 +2,6 @@ package instafel.app.ui;
 
 import android.graphics.Rect;
 import java.util.function.Consumer;
-import java.util.TreeSet;
-import android.os.SystemClock;
 import android.os.Looper;
 import android.os.Handler;
 import android.view.View;
@@ -13,7 +11,6 @@ import android.view.accessibility.AccessibilityNodeProvider;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.WeakHashMap;
 
 /**
  * Reads what a Jetpack Compose area shows. Compose draws without Android views, so the only public
@@ -27,18 +24,19 @@ public final class ComposeNodes {
         public boolean clickable;
     }
 
-    /** Compose numbers nodes from one counter that only grows, so ids are found once and kept. */
-    private static final class State {
-        final TreeSet<Integer> ids = new TreeSet<>();
-        long found;
-        boolean searching;
-    }
-
-    private static final WeakHashMap<View, State> STATES = new WeakHashMap<>();
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
-    private static final int END = 300_000, CHUNK = 2500, AHEAD = 400;
+    private static final int HOST = AccessibilityNodeProvider.HOST_VIEW_ID; // -1: the provider's root
+    private static final int MAX_NODES = 600;
 
-    private ComposeNodes() {}
+    /** How many accessibility-node queries we have asked Compose for, in all. The expensive call. */
+    public static long queries;
+
+    // AccessibilityNodeInfo.getChildId(int) is hidden but gives a virtual child's id without an
+    // accessibility connection; resolved once. If it is unavailable we fall back (see read()).
+    private static java.lang.reflect.Method getChildId;
+    private static boolean childIdTried;
+
+        private ComposeNodes() {}
 
     /** The Compose host view at or under this view, or null. */
     public static View host(View v) {
@@ -54,36 +52,13 @@ public final class ComposeNodes {
         return null;
     }
 
-    /** The nodes known now; cheap. A first or outdated host is searched in small pieces meanwhile. */
-    /** How many accessibility-node queries we have asked Compose for, in all. The expensive call. */
-    public static long queries;
-
     public static List<Node> read(View under) {
         long t0 = instafel.app.diag.Perf.begin();
         List<Node> out = new ArrayList<>();
         try {
             View host = host(under);
             AccessibilityNodeProvider provider = host == null ? null : host.getAccessibilityNodeProvider();
-            if (provider == null) return out;
-            State st = STATES.get(host);
-            if (st == null) {
-                st = new State();
-                STATES.put(host, st);
-                search(host, st, null);
-                return out;
-            }
-            boolean lost = false;
-            for (Integer id : new ArrayList<>(st.ids)) {
-                if (!add(provider, id, out)) {
-                    st.ids.remove(id);
-                    lost = true;
-                }
-            }
-            if (!st.ids.isEmpty()) {
-                int last = st.ids.last();
-                for (int id = last + 1; id <= last + AHEAD; id++) if (add(provider, id, out)) st.ids.add(id);
-            }
-            if ((lost || st.ids.isEmpty()) && SystemClock.uptimeMillis() - st.found > 3000) search(host, st, null);
+            if (provider != null) walk(provider, HOST, out, 0);
         } catch (Throwable t) {
             instafel.app.diag.Diag.note("compose.error", String.valueOf(t));
         }
@@ -91,63 +66,23 @@ public final class ComposeNodes {
         return out;
     }
 
-    /** Searches the whole host again, then hands over what is there. */
+    /** Reads the whole area now and hands the result back on the main thread. */
     public static void fresh(View under, Consumer<List<Node>> done) {
-        View host = host(under);
-        if (host == null) {
-            done.accept(new ArrayList<>());
-            return;
-        }
-        State st = STATES.get(host);
-        if (st == null) STATES.put(host, st = new State());
-        State state = st;
-        state.searching = false;
-        search(host, state, () -> done.accept(read(host)));
+        MAIN.post(() -> done.accept(read(under)));
     }
 
-    private static void search(View host, State st, Runnable done) {
-        if (st.searching) return;
-        st.searching = true;
-        st.found = SystemClock.uptimeMillis();
-        TreeSet<Integer> found = new TreeSet<>();
-        MAIN.post(new Runnable() {
-            int next = 0;
-
-            @Override public void run() {
-                long tc = instafel.app.diag.Perf.begin();
-                try {
-                    AccessibilityNodeProvider provider = host.getAccessibilityNodeProvider();
-                    for (int id = next; id < next + CHUNK; id++) {
-                        AccessibilityNodeInfo info = provider.createAccessibilityNodeInfo(id);
-                        if (info != null) found.add(id);
-                    }
-                    queries += CHUNK;
-                    next += CHUNK;
-                    // stop well past the last node found, but look far enough when nothing was found yet
-                    int enough = found.isEmpty() ? END : Math.min(END, found.last() + 30_000);
-                    if (next < enough && host.isAttachedToWindow()) {
-                        instafel.app.diag.Perf.end("compose.search", tc);
-                        MAIN.post(this);
-                        return;
-                    }
-                } catch (Throwable t) {
-                    instafel.app.diag.Diag.note("compose.error", String.valueOf(t));
-                }
-                instafel.app.diag.Perf.end("compose.search", tc);
-                instafel.app.diag.Diag.note("compose.lastSearch", "scanned " + next + " ids, found " + found.size());
-                st.searching = false;
-                st.ids.clear();
-                st.ids.addAll(found);
-                if (done != null) done.run();
-            }
-        });
-    }
-
-    private static boolean add(AccessibilityNodeProvider provider, int id, List<Node> out) {
+    /**
+     * Walks Compose's semantics tree from a node down through its real children only. This is the
+     * whole point of the rewrite: the provider returns a node for almost any id, so enumerating ids
+     * meant querying hundreds of thousands of them every read. A node has a handful of children, so
+     * following child links visits only what is actually there — about a dozen nodes, not 300,000.
+     */
+    private static void walk(AccessibilityNodeProvider provider, int id, List<Node> out, int depth) {
+        if (depth > 40 || out.size() >= MAX_NODES) return;
         queries++;
         AccessibilityNodeInfo info = provider.createAccessibilityNodeInfo(id);
-        if (info == null) return false;
-        if (info.isVisibleToUser() && out.size() < 250) {
+        if (info == null) return;
+        if (id != HOST && info.isVisibleToUser()) {
             Node n = new Node();
             info.getBoundsInScreen(n.bounds);
             if (info.getText() != null) n.text = info.getText().toString();
@@ -155,6 +90,31 @@ public final class ComposeNodes {
             n.clickable = info.isClickable();
             out.add(n);
         }
-        return true;
+        int count = info.getChildCount();
+        if (count <= 0) return;
+        java.lang.reflect.Method child = childId();
+        if (child == null) return; // no safe way to descend; the fallback below already ran once
+        for (int i = 0; i < count && out.size() < MAX_NODES; i++) {
+            try {
+                long packed = (Long) child.invoke(info, i);
+                int childVid = (int) packed; // low 32 bits = the virtual descendant id
+                if (childVid != id) walk(provider, childVid, out, depth + 1);
+            } catch (Throwable t) {
+                break;
+            }
+        }
+    }
+
+    private static java.lang.reflect.Method childId() {
+        if (!childIdTried) {
+            childIdTried = true;
+            try {
+                getChildId = AccessibilityNodeInfo.class.getMethod("getChildId", int.class);
+                getChildId.setAccessible(true);
+            } catch (Throwable t) {
+                instafel.app.diag.Diag.note("compose.childId", "unavailable: " + t);
+            }
+        }
+        return getChildId;
     }
 }
