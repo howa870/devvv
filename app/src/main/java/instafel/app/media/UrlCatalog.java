@@ -25,15 +25,20 @@ public final class UrlCatalog {
         public final Kind kind;
         /** Address with the byte-range parameters removed, so it downloads the whole file. */
         public final String url;
-        public final long time;
+        public long time;
         /** True when the address was one chunk of an adaptive (DASH) stream. */
-        public final boolean chunked;
+        public boolean chunked;
         public final String ext;
+        public final long firstSeen;
+        /** How many separate requests this exact address has had. The reel actually playing is
+         *  fetched piece by piece as it plays, while one Instagram preloads ahead is asked for once. */
+        public int hits = 1;
 
         Entry(Kind kind, String url, long time, boolean chunked, String ext) {
             this.kind = kind;
             this.url = url;
             this.time = time;
+            this.firstSeen = time;
             this.chunked = chunked;
             this.ext = ext;
         }
@@ -86,8 +91,12 @@ public final class UrlCatalog {
             String key = path;
             synchronized (ENTRIES) {
                 Entry old = ENTRIES.remove(key);
-                if (old != null && old.chunked) chunked = true;
-                ENTRIES.put(key, new Entry(kind, cleaned.toString(), System.currentTimeMillis(), chunked, ext));
+                Entry made = new Entry(kind, cleaned.toString(), System.currentTimeMillis(), chunked, ext);
+                if (old != null) {
+                    made.chunked = chunked || old.chunked;
+                    made.hits = old.hits + 1;
+                }
+                ENTRIES.put(key, made);
                 while (ENTRIES.size() > MAX) {
                     String eldest = ENTRIES.keySet().iterator().next();
                     ENTRIES.remove(eldest);
@@ -106,6 +115,35 @@ public final class UrlCatalog {
         }
         java.util.Collections.reverse(out);
         return out;
+    }
+
+    /**
+     * Among the videos tagged with {@code kind} and touched in the last little while, the one
+     * asked for the most times: the clip actually playing, not one Instagram is only prefetching.
+     * Returns null when nothing stands out clearly enough to skip asking.
+     */
+    public static Entry busiest(String kind, long windowMs) {
+        long now = System.currentTimeMillis();
+        Entry best = null, second = null;
+        synchronized (ENTRIES) {
+            for (Entry e : ENTRIES.values()) {
+                if (e.kind != Kind.VIDEO || now - e.time > windowMs) continue;
+                if (kind != null && !kind.isEmpty() && !tagOf(e).contains(kind)) continue;
+                if (best == null || e.hits > best.hits || (e.hits == best.hits && e.time > best.time)) {
+                    second = best;
+                    best = e;
+                } else if (second == null || e.hits > second.hits) {
+                    second = e;
+                }
+            }
+        }
+        if (best == null || best.hits < 2) return null;
+        if (second != null && second.hits >= best.hits) return null; // a tie: let the person choose
+        return best;
+    }
+
+    private static String tagOf(Entry e) {
+        return instafel.app.media.PostButtons.tag(e.url);
     }
 
     /** The audio stream recorded closest in time to a chunked video, or null. */

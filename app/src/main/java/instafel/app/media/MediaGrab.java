@@ -198,6 +198,12 @@ public final class MediaGrab {
      * Show a frame of each recent one and let the right one be chosen.
      */
     public static void chooseVideo(Activity a, String kind) {
+        UrlCatalog.Entry sure = UrlCatalog.busiest(kind, 20_000);
+        if (sure != null) {
+            Diag.note("grab.video", "picked by request count, hits=" + sure.hits);
+            saveEntry(a, sure);
+            return;
+        }
         List<UrlCatalog.Entry> found = new ArrayList<>();
         List<UrlCatalog.Entry> all = UrlCatalog.snapshot(UrlCatalog.Kind.VIDEO);
         for (UrlCatalog.Entry e : all) if (found.size() < 8 && PostButtons.tag(e.url).contains(kind)) found.add(e);
@@ -206,6 +212,7 @@ public final class MediaGrab {
             toast(a, R.string.ifl_story_none);
             return;
         }
+        Diag.note("grab.video", "ambiguous, asking: " + found.size() + " candidates");
         LinearLayout box = new LinearLayout(a);
         box.setOrientation(LinearLayout.VERTICAL);
         ScrollView scroll = new ScrollView(a);
