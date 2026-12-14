@@ -31,6 +31,7 @@ str_pat = re.compile(r'const-string(?:/jumbo)? [vp]\d+, "([^"]*(?:voice|audio|do
 hex_pat = re.compile(r"0x7f[0-9a-f]{6}")
 seen_pat = re.compile(r'const-string(?:/jumbo)? [vp]\d+, "([^"]*(?:/seen/?|mark_seen|mark_as_seen|mark_as_read|seen_state|story_seen|reel_seen|viewed_reels|read_receipt|typing_indicator|stories/reel|reel_media_seen|media/seen)[^"]*)"', re.I)
 by_seen = collections.defaultdict(list)
+view_once = []
 call_pats = ["Landroid/media/AudioRecord;->read", "Landroid/media/AudioTrack;->write", "Landroid/media/AudioRecord;-><init>",
              "Landroid/media/AudioTrack;-><init>", "Landroid/media/AudioTrack$Builder", "Landroid/media/AudioRecord$Builder",
              "JavaAudioDeviceModule", "WebRtcAudioRecord", "WebRtcAudioTrack", "org/webrtc/audio", "Lcom/facebook/webrtc",
@@ -54,6 +55,8 @@ for sd in smali_dirs:
                 if h in ids: by_id[h].append(rel)
             for cp in call_pats:
                 if cp in t: by_call[cp].append(rel)
+            if '"view_mode"' in t:
+                view_once.append(rel + " " + ",".join(k for k in ("seen_count", "archived_media_timestamp", "voice", "audio", "replayable", "once") if k in t))
             for s in set(seen_pat.findall(t)):
                 by_seen[s[:120]].append(rel)
             for s in set(str_pat.findall(t)):
@@ -75,4 +78,6 @@ with open(os.path.join(out, "calls.txt"), "w") as f:
     for cp in call_pats:
         fl = by_call.get(cp, [])
         f.write(f"{cp} ({len(fl)}): " + ", ".join(fl[:25]) + "\n")
+with open(os.path.join(out, "view_once.txt"), "w") as f:
+    f.write("\n".join(sorted(view_once)) + "\n")
 print("done")

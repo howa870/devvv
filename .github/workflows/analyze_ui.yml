@@ -87,6 +87,6 @@ jobs:
           git checkout --orphan analysis-out
           git rm -rf -q . || true
           cp -r work/out/. .
-          git add ids.txt id_users.txt strings.txt strings_seen.txt calls.txt smali
+          git add ids.txt id_users.txt strings.txt strings_seen.txt calls.txt view_once.txt smali
           git commit -q -m "UI analysis output"
           git push -f origin analysis-out
