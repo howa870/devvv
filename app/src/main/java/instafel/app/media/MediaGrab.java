@@ -1,5 +1,13 @@
 package instafel.app.media;
 
+import java.util.List;
+import java.util.HashMap;
+import java.util.ArrayList;
+import android.widget.ScrollView;
+import android.widget.LinearLayout;
+import android.media.MediaMetadataRetriever;
+import android.graphics.Path;
+import android.app.AlertDialog;
 import instafel.app.ui.Txt;
 import android.app.Activity;
 import android.graphics.Bitmap;
@@ -21,7 +29,7 @@ import instafel.app.R;
 import instafel.app.diag.Diag;
 
 /** Saves the picture itself (not the screen around it) or the newest video Instagram loaded. */
-final class MediaGrab {
+public final class MediaGrab {
     private MediaGrab() {}
 
     /** True when something under this view is playing video. */
@@ -111,6 +119,143 @@ final class MediaGrab {
         }
     }
 
+    /** The address the image views under {@code view} were given, largest view first. */
+    private static String addressOf(View view) {
+        String best = null;
+        int bestArea = 0;
+        List<View> all = new ArrayList<>();
+        walk(view, all);
+        for (View v : all) {
+            int area = v.getWidth() * v.getHeight();
+            if (area <= bestArea || !v.getClass().getName().contains("Image")) continue;
+            for (Class<?> c = v.getClass(); c != null && c != View.class; c = c.getSuperclass()) {
+                for (java.lang.reflect.Field f : c.getDeclaredFields()) {
+                    if (f.getType().isPrimitive() || java.lang.reflect.Modifier.isStatic(f.getModifiers())) continue;
+                    try {
+                        f.setAccessible(true);
+                        Object value = f.get(v);
+                        if (value == null) continue;
+                        Object url = value.getClass().getMethod("getUrl").invoke(value);
+                        if (url instanceof String && ((String) url).startsWith("http")) {
+                            best = (String) url;
+                            bestArea = area;
+                        }
+                    } catch (Throwable ignored) { }
+                }
+            }
+        }
+        return best;
+    }
+
+    private static void walk(View v, List<View> out) {
+        out.add(v);
+        if (v instanceof ViewGroup) {
+            ViewGroup g = (ViewGroup) v;
+            for (int i = 0; i < g.getChildCount(); i++) walk(g.getChildAt(i), out);
+        }
+    }
+
+    /** Saves the picture this view shows: its own original file when the view knows it. */
+    public static void savePhoto(Activity a, View view) {
+        String url = addressOf(view);
+        Diag.note("grab.photo", url == null ? "drawn from the view" : "from its address");
+        if (url != null) saveEntry(a, new UrlCatalog.Entry(UrlCatalog.Kind.IMAGE, url, System.currentTimeMillis(), false, "jpg"));
+        else savePicture(a, largestImage(view));
+    }
+
+    /** A view drawn as it looks, as a PNG with see-through rounded corners. */
+    public static void saveCard(Activity a, View view, float radius) {
+        try {
+            if (view.getWidth() < 100 || Build.VERSION.SDK_INT < 28) {
+                toast(a, R.string.ifl_grab_open_first);
+                return;
+            }
+            Picture picture = new Picture();
+            Canvas canvas = picture.beginRecording(view.getWidth(), view.getHeight());
+            Path round = new Path();
+            round.addRoundRect(0, 0, view.getWidth(), view.getHeight(), radius, radius, Path.Direction.CW);
+            canvas.clipPath(round);
+            view.draw(canvas);
+            picture.endRecording();
+            Bitmap bitmap = Bitmap.createBitmap(picture, view.getWidth(), view.getHeight(), Bitmap.Config.ARGB_8888);
+            new Thread(() -> {
+                try {
+                    UrlDownloader.savePng(a.getApplicationContext(), bitmap);
+                    toast(a, R.string.ifl_comment_saved);
+                } catch (Throwable t) {
+                    Diag.note("grab.error", String.valueOf(t));
+                    toast(a, R.string.ifl_comment_failed);
+                }
+            }, "IflCard").start();
+        } catch (Throwable t) {
+            Diag.note("grab.error", String.valueOf(t));
+            toast(a, R.string.ifl_comment_failed);
+        }
+    }
+
+    /**
+     * Instagram asks for the next videos ahead of time, so the newest link is often another post.
+     * Show a frame of each recent one and let the right one be chosen.
+     */
+    public static void chooseVideo(Activity a, String kind) {
+        List<UrlCatalog.Entry> found = new ArrayList<>();
+        List<UrlCatalog.Entry> all = UrlCatalog.snapshot(UrlCatalog.Kind.VIDEO);
+        for (UrlCatalog.Entry e : all) if (found.size() < 8 && PostButtons.tag(e.url).contains(kind)) found.add(e);
+        if (found.isEmpty()) for (UrlCatalog.Entry e : all) if (found.size() < 8) found.add(e);
+        if (found.isEmpty()) {
+            toast(a, R.string.ifl_story_none);
+            return;
+        }
+        LinearLayout box = new LinearLayout(a);
+        box.setOrientation(LinearLayout.VERTICAL);
+        ScrollView scroll = new ScrollView(a);
+        scroll.addView(box);
+        AlertDialog dialog = new AlertDialog.Builder(a, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+                .setTitle(Txt.s(R.string.ifl_pick_video))
+                .setView(scroll)
+                .setNegativeButton(Txt.s(android.R.string.cancel), null)
+                .show();
+        float density = a.getResources().getDisplayMetrics().density;
+        LinearLayout row = null;
+        List<ImageView> pictures = new ArrayList<>();
+        for (int i = 0; i < found.size(); i++) {
+            if (i % 2 == 0) {
+                row = new LinearLayout(a);
+                box.addView(row);
+            }
+            ImageView picture = new ImageView(a);
+            picture.setScaleType(ImageView.ScaleType.FIT_CENTER);
+            picture.setBackgroundColor(0x33888888);
+            UrlCatalog.Entry e = found.get(i);
+            picture.setOnClickListener(v -> {
+                dialog.dismiss();
+                saveEntry(a, e);
+            });
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, Math.round(190 * density), 1f);
+            int gap = Math.round(4 * density);
+            lp.setMargins(gap, gap, gap, gap);
+            row.addView(picture, lp);
+            pictures.add(picture);
+        }
+        new Thread(() -> {
+            for (int i = 0; i < found.size() && dialog.isShowing(); i++) {
+                MediaMetadataRetriever reader = new MediaMetadataRetriever();
+                try {
+                    reader.setDataSource(found.get(i).url, new HashMap<>());
+                    Bitmap frame = reader.getFrameAtTime(500_000);
+                    ImageView target = pictures.get(i);
+                    a.runOnUiThread(() -> target.setImageBitmap(frame));
+                } catch (Throwable t) {
+                    Diag.note("grab.frame", String.valueOf(t));
+                } finally {
+                    try {
+                        reader.release();
+                    } catch (Throwable ignored) { }
+                }
+            }
+        }, "IflFrames").start();
+    }
+
     static void saveEntry(Activity a, UrlCatalog.Entry e) {
         if (e == null) {
             toast(a, R.string.ifl_story_none);
@@ -128,7 +273,7 @@ final class MediaGrab {
         }, "IflGrab").start();
     }
 
-    static void toast(Activity a, int res) {
+    public static void toast(Activity a, int res) {
         new Handler(Looper.getMainLooper()).post(() -> Toast.makeText(a.getApplicationContext(), Txt.s(res), Toast.LENGTH_SHORT).show());
     }
 }

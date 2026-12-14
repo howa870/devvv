@@ -1,16 +1,17 @@
 package instafel.app.media;
 
+import instafel.app.ui.TextActions;
+import instafel.app.R;
+import android.graphics.drawable.GradientDrawable;
+import android.app.AlertDialog;
 import instafel.app.ui.Txt;
 import android.app.Activity;
 import android.app.Application;
-import android.graphics.Bitmap;
 import android.graphics.Rect;
 import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
-import android.view.PixelCopy;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.Toast;
 
@@ -50,37 +51,62 @@ public final class PostButtons extends Overlay {
     @Override protected ImageView create(Screen screen, View anchor) {
         ImageView b = new ImageView(screen.activity);
         b.setImageDrawable(Icons.download());
-        b.setOnClickListener(v -> new Saver(screen).onTap((ImageView) v, anchor));
+        GradientDrawable circle = new GradientDrawable();
+        circle.setShape(GradientDrawable.OVAL);
+        circle.setColor(0x99000000);
+        b.setBackground(circle);
+        int pad = screen.dp(6);
+        b.setPadding(pad, pad, pad, pad);
+        b.setOnClickListener(v -> {
+            if (anchor.getId() == screen.id("clips_video_container")) {
+                new Saver(screen).onTap((ImageView) v, anchor);
+                return;
+            }
+            String[] items = {Txt.s(R.string.ifl_post_save), Txt.s(R.string.ifl_post_caption)};
+            new AlertDialog.Builder(screen.activity, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+                    .setItems(items, (d, which) -> {
+                        if (which == 0) new Saver(screen).onTap((ImageView) v, anchor);
+                        else TextActions.show(screen.activity, CaptionTools.caption(screen, anchor));
+                    })
+                    .show();
+        });
         return b;
-    }
-
-    @Override protected ViewGroup host(View anchor) {
-        // reels keep a floating button; posts get it inside the like/comment/save row
-        String name = anchor.getId() == View.NO_ID ? "" : anchor.getResources().getResourceEntryName(anchor.getId());
-        return "row_feed_button_save".equals(name) && anchor.getParent() instanceof ViewGroup
-                ? (ViewGroup) anchor.getParent() : null;
-    }
-
-    @Override protected boolean placeInHost(Screen screen, View anchor, int size, int[] out) {
-        boolean rtl = anchor.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL;
-        out[0] = rtl ? anchor.getRight() + screen.dp(8) : anchor.getLeft() - size - screen.dp(8);
-        out[1] = anchor.getTop() + (anchor.getHeight() - size) / 2;
-        return true;
     }
 
     @Override protected boolean place(Screen screen, View anchor, int size, int[] out) {
         boolean rtl = anchor.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL;
         if (anchor.getId() == screen.id("clips_video_container")) {
-            out[0] = rtl ? screen.dp(14) : screen.layer.getWidth() - size - screen.dp(14);
-            out[1] = (int) (screen.layer.getHeight() * 0.30f);
+            // the start side, high up: the reel's own buttons run down the other side
+            out[0] = rtl ? screen.layer.getWidth() - size - screen.dp(14) : screen.dp(14);
+            out[1] = (int) (screen.layer.getHeight() * 0.14f);
             return true;
         }
+        // on a top corner of the picture, where no Instagram button sits
+        View media = new Saver(screen).mediaAbove(anchor);
+        if (media == null) return false;
         Rect visible = new Rect();
-        if (!anchor.getGlobalVisibleRect(visible) || visible.height() < anchor.getHeight()) return false;
-        screen.locate(anchor, out);
-        out[0] = rtl ? out[0] + anchor.getWidth() + screen.dp(10) : out[0] - size - screen.dp(10);
-        out[1] += (anchor.getHeight() - size) / 2;
+        if (!media.getGlobalVisibleRect(visible) || visible.height() < size + screen.dp(24)) return false;
+        int[] at = new int[2];
+        screen.locate(media, at);
+        int[] onScreen = new int[2];
+        media.getLocationOnScreen(onScreen);
+        if (visible.top > onScreen[1] + screen.dp(4)) return false; // its top is scrolled away
+        out[0] = rtl ? at[0] + media.getWidth() - size - screen.dp(10) : at[0] + screen.dp(10);
+        out[1] = at[1] + screen.dp(10);
         return true;
+    }
+
+    static String tag(String url) {
+        try {
+            int i = url.indexOf("efg=");
+            if (i < 0) return "";
+            int end = url.indexOf('&', i);
+            String raw = java.net.URLDecoder.decode(end < 0 ? url.substring(i + 4) : url.substring(i + 4, end), "UTF-8");
+            byte[] bytes = android.util.Base64.decode(raw, android.util.Base64.URL_SAFE | android.util.Base64.NO_PADDING | android.util.Base64.NO_WRAP);
+            return new String(bytes, "UTF-8").toUpperCase(Locale.US);
+        } catch (Throwable t) {
+            return "";
+        }
     }
 
     /** Saves the photo or video of the post whose button was tapped. */
@@ -98,8 +124,8 @@ public final class PostButtons extends Overlay {
             Icons.pop(b);
             boolean reel = anchor.getId() == screen.id("clips_video_container");
             View media = reel ? null : mediaAbove(anchor);
-            if (reel || (media != null && isVideoView(media))) saveVideo(reel ? "CLIPS" : "FEED");
-            else if (media != null) savePicture(media);
+            if (reel || (media != null && isVideoView(media))) MediaGrab.chooseVideo(activity, reel ? "CLIPS" : "FEED");
+            else if (media != null) MediaGrab.savePhoto(activity, media);
             else toast("لم أجد المنشور");
         }
 
@@ -125,70 +151,10 @@ public final class PostButtons extends Overlay {
                 if (!m.getGlobalVisibleRect(r)) continue;
                 int gap = ar.top - r.bottom;
                 if (gap < -dp(40)) continue;           // below the action bar: another post
-                if (gap < bestGap) { bestGap = gap; best = m; }
+                int score = gap - r.width() * 4; // same height: the widest visible page wins
+                if (score < bestGap) { bestGap = score; best = m; }
             }
             return best;
-        }
-
-        void savePicture(View media) {
-            final Rect r = new Rect();
-            if (!media.getGlobalVisibleRect(r) || r.width() < 20 || r.height() < 20 || Build.VERSION.SDK_INT < 26) {
-                toast("تعذّر التقاط الصورة");
-                return;
-            }
-            final Bitmap bmp = Bitmap.createBitmap(r.width(), r.height(), Bitmap.Config.ARGB_8888);
-            toast("جارٍ الحفظ…");
-            PixelCopy.request(activity.getWindow(), r, bmp, copyResult -> {
-                if (copyResult != PixelCopy.SUCCESS) { toast("تعذّر التقاط الصورة"); return; }
-                new Thread(() -> {
-                    try {
-                        UrlDownloader.saveBitmap(activity, bmp);
-                        toast("تم حفظ الصورة في المعرض ✓");
-                    } catch (Throwable t) {
-                        Diag.note("post.error", "save: " + t);
-                        toast("فشل الحفظ");
-                    }
-                }, "IflPostSave").start();
-            }, handler);
-        }
-
-        void saveVideo(final String wanted) {
-            final UrlCatalog.Entry e = pickVideo(wanted);
-            if (e == null) { toast("شغّل الفيديو أولاً ثم اضغط"); return; }
-            toast("جارٍ تنزيل الفيديو…");
-            new Thread(() -> {
-                try {
-                    UrlDownloader.save(activity, e);
-                    toast("تم حفظ الفيديو ✓");
-                } catch (Throwable t) {
-                    Diag.note("post.error", "video: " + t);
-                    toast("فشل التنزيل");
-                }
-            }, "IflPostSave").start();
-        }
-
-        /** The newest video track of the right kind (reel or feed) that Instagram requested. */
-        UrlCatalog.Entry pickVideo(String wanted) {
-            UrlCatalog.Entry any = null;
-            for (UrlCatalog.Entry e : UrlCatalog.snapshot(UrlCatalog.Kind.VIDEO)) {
-                if (any == null) any = e;
-                if (tagOf(e.url).contains(wanted)) return e;
-            }
-            return any;
-        }
-
-        String tagOf(String url) {
-            try {
-                int i = url.indexOf("efg=");
-                if (i < 0) return "";
-                int end = url.indexOf('&', i);
-                String raw = end < 0 ? url.substring(i + 4) : url.substring(i + 4, end);
-                raw = java.net.URLDecoder.decode(raw, "UTF-8");
-                byte[] b = android.util.Base64.decode(raw, android.util.Base64.URL_SAFE | android.util.Base64.NO_PADDING | android.util.Base64.NO_WRAP);
-                return new String(b, "UTF-8").toUpperCase(Locale.US);
-            } catch (Throwable t) {
-                return "";
-            }
         }
 
         void toast(final String text) {

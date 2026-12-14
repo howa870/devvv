@@ -433,4 +433,9 @@
     <string name="ifl_png_bubble">داخل فقاعة</string>
     <string name="ifl_png_original">الصورة الأصلية</string>
     <string name="ifl_png_rounded">PNG بزوايا شفافة</string>
+    <string name="ifl_menu_save">حفظ / تحميل</string>
+    <string name="ifl_pick_video">اختر الفيديو المطلوب</string>
+    <string name="ifl_post_caption">نسخ أو ترجمة الوصف</string>
+    <string name="ifl_post_save">تحميل المنشور</string>
+    <string name="ifl_profile_save">تحميل الصورة</string>
 </resources>

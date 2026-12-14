@@ -1,0 +1,248 @@
+package instafel.app.ui;
+
+import android.app.Activity;
+import android.app.Application;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.Typeface;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.GradientDrawable;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.view.Gravity;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.inspector.WindowInspector;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.PopupWindow;
+import android.widget.TextView;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
+import instafel.app.R;
+import instafel.app.diag.Diag;
+import instafel.app.font.FontManager;
+import instafel.app.media.DmMedia;
+import instafel.app.media.MediaGrab;
+import instafel.app.trace.Trace;
+
+/**
+ * Puts the save actions inside what a long press opens: the message menu, the comment preview and
+ * the enlarged profile picture. Also draws the chosen emoji on the quick reactions. It only looks
+ * for named views, so it costs next to nothing while you scroll.
+ */
+public final class MenuExtras {
+    private static final String ROW = "ifl_menu_row";
+    private static final Pattern EMOJI = Pattern.compile(
+            "[\\x{1F000}-\\x{1FAFF}\\x{2600}-\\x{27BF}\\x{2B00}-\\x{2BFF}][\\x{FE0F}\\x{200D}\\x{1F3FB}-\\x{1F3FF}\\x{2600}-\\x{27BF}\\x{1F000}-\\x{1FAFF}]*");
+    private static final Pattern LENGTH = Pattern.compile("\\d{1,2}:\\d{2}");
+    private static final Handler MAIN = new Handler(Looper.getMainLooper());
+
+    private static Activity activity;
+    private static PopupWindow popup;
+    private static View popupFor;
+    private static boolean running;
+
+    private MenuExtras() {}
+
+    public static void start(Application application) {
+        if (Build.VERSION.SDK_INT < 29) return;
+        application.registerActivityLifecycleCallbacks(new Application.ActivityLifecycleCallbacks() {
+            @Override public void onActivityResumed(Activity a) {
+                if (a.getClass().getName().startsWith("instafel.")) return;
+                activity = a;
+                if (!running) {
+                    running = true;
+                    MAIN.post(tick);
+                }
+            }
+            @Override public void onActivityPaused(Activity a) {
+                if (activity != a) return;
+                running = false;
+                MAIN.removeCallbacks(tick);
+                dismiss();
+            }
+            @Override public void onActivityDestroyed(Activity a) { if (activity == a) activity = null; }
+            @Override public void onActivityCreated(Activity a, Bundle b) { }
+            @Override public void onActivityStarted(Activity a) { }
+            @Override public void onActivityStopped(Activity a) { }
+            @Override public void onActivitySaveInstanceState(Activity a, Bundle b) { }
+        });
+    }
+
+    private static final Runnable tick = new Runnable() {
+        @Override public void run() {
+            try {
+                look();
+            } catch (Throwable t) {
+                Diag.note("menu.error", android.util.Log.getStackTraceString(t));
+            }
+            if (running) MAIN.postDelayed(this, 300);
+        }
+    };
+
+    private static View find(List<View> roots, String name) {
+        int id = activity.getResources().getIdentifier(name, "id", activity.getPackageName());
+        if (id == 0) return null;
+        for (View root : roots) {
+            View v = root.findViewById(id);
+            if (v != null && v.isShown() && v.getWidth() > 0 && v.getGlobalVisibleRect(new Rect())) return v;
+        }
+        return null;
+    }
+
+    private static void look() {
+        if (activity == null) return;
+        List<View> roots = new ArrayList<>(WindowInspector.getGlobalWindowViews());
+        View comment = find(roots, "comment_row_view_container");
+        View options = find(roots, "context_menu_options_list");
+        View picture = find(roots, "expanded_profile_pic");
+        View reactions = find(roots, "emoji_reaction_row");
+        if (reactions instanceof ViewGroup) emoji((ViewGroup) reactions);
+
+        if (options != null && options.getParent() instanceof LinearLayout) {
+            LinearLayout menu = (LinearLayout) options.getParent();
+            if (menu.findViewWithTag(ROW) == null) {
+                if (comment != null) {
+                    addRow(menu, options, R.string.ifl_comment_image, v -> saveComment(comment));
+                } else if (find(roots, "message_composer_bar") != null) {
+                    int x = (int) Trace.lastDownX(), y = (int) Trace.lastDownY();
+                    addRow(menu, options, R.string.ifl_menu_save, v -> saveMessage(x, y));
+                }
+            }
+        }
+
+        // where there is no menu to join, a button right under the thing itself
+        if (picture != null) popup(picture, R.string.ifl_profile_save, v -> MediaGrab.savePhoto(activity, picture));
+        else if (comment != null && options == null) popup(comment, R.string.ifl_comment_image, v -> saveComment(comment));
+        else dismiss();
+    }
+
+    private static int dp(int v) {
+        return Math.round(v * activity.getResources().getDisplayMetrics().density);
+    }
+
+    /** First in the menu, so that a menu of fixed height scrolls Instagram's rows rather than cutting ours. */
+    private static void addRow(LinearLayout menu, View options, int label, View.OnClickListener click) {
+        TextView row = new TextView(menu.getContext());
+        row.setTag(ROW);
+        row.setText(Txt.s(label));
+        row.setTextSize(16);
+        boolean dark = (activity.getResources().getConfiguration().uiMode & 0x30) == 0x20;
+        row.setTextColor(dark ? 0xFFF5F5F5 : 0xFF111111);
+        row.setGravity(Gravity.CENTER_VERTICAL | Gravity.START);
+        row.setPadding(dp(16), 0, dp(16), 0);
+        row.setOnClickListener(click);
+        menu.addView(row, 0, new LinearLayout.LayoutParams(Math.max(options.getWidth(), dp(160)), dp(44)));
+    }
+
+    private static void popup(View anchor, int label, View.OnClickListener click) {
+        if (popup != null && popupFor == anchor) return;
+        dismiss();
+        TextView b = new TextView(activity);
+        b.setText(Txt.s(label));
+        b.setTextColor(0xFFFFFFFF);
+        b.setTextSize(15);
+        b.setPadding(dp(20), dp(10), dp(20), dp(10));
+        GradientDrawable shape = new GradientDrawable();
+        shape.setColor(0xF0262626);
+        shape.setCornerRadius(dp(22));
+        b.setBackground(shape);
+        b.setOnClickListener(click);
+        popup = new PopupWindow(b, ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, false);
+        popupFor = anchor;
+        int[] at = new int[2];
+        anchor.getLocationOnScreen(at);
+        int screen = activity.getWindow().getDecorView().getHeight();
+        int y = Math.min(at[1] + anchor.getHeight() + dp(12), screen - dp(96));
+        popup.showAtLocation(activity.getWindow().getDecorView(), Gravity.TOP | Gravity.CENTER_HORIZONTAL, 0, y);
+    }
+
+    private static void dismiss() {
+        PopupWindow p = popup;
+        popup = null;
+        popupFor = null;
+        if (p != null) {
+            try {
+                p.dismiss();
+            } catch (Throwable ignored) { }
+        }
+    }
+
+    /** The comment exactly as Instagram shows it: picture, name, time and text. */
+    private static void saveComment(View row) {
+        MediaGrab.saveCard(activity, row, dp(12));
+    }
+
+    /** Finds the message that was pressed and offers what can be saved from it. */
+    private static void saveMessage(int x, int y) {
+        Activity a = activity;
+        int id = a.getResources().getIdentifier("direct_thread_lazy_column_host", "id", a.getPackageName());
+        View list = id == 0 ? null : a.getWindow().getDecorView().findViewById(id);
+        if (list == null) return;
+        int width = a.getWindow().getDecorView().getWidth();
+        ComposeNodes.fresh(list, nodes -> {
+            ComposeNodes.Node voice = null, text = null, media = null;
+            for (ComposeNodes.Node n : nodes) {
+                if (n.bounds.top > y || n.bounds.bottom < y || n.bounds.width() >= width * 0.85f) continue;
+                if (!n.desc.isEmpty() && n.bounds.width() > dp(150) && n.bounds.height() < dp(110)) {
+                    for (ComposeNodes.Node time : nodes) {
+                        if (LENGTH.matcher(time.text).matches() && n.bounds.contains(time.bounds)) voice = time;
+                    }
+                }
+                if (!n.text.isEmpty() && !LENGTH.matcher(n.text).matches()
+                        && (text == null || n.text.length() > text.text.length())) text = n;
+                if (n.text.isEmpty() && n.bounds.width() > dp(120) && n.bounds.height() > dp(150)) media = n;
+            }
+            Diag.note("menu.message", "voice=" + (voice != null) + " media=" + (media != null) + " text=" + (text != null));
+            if (voice != null) DmMedia.saveVoiceLike(a, voice.text);
+            else if (media != null) DmMedia.chooseVisual(a);
+            else if (text != null) PngExport.show(a, text.text);
+            else MediaGrab.toast(a, R.string.ifl_story_none);
+        });
+    }
+
+    /** Redraws the quick reaction pictures with the chosen emoji font, where the emoji is known. */
+    private static void emoji(ViewGroup row) {
+        if (!FontManager.hasEmoji()) return;
+        StringBuilder seen = new StringBuilder();
+        redraw(row, seen);
+        if (seen.length() > 0) Diag.note("reaction.labels", seen.toString());
+    }
+
+    private static void redraw(ViewGroup group, StringBuilder seen) {
+        for (int i = 0; i < group.getChildCount(); i++) {
+            View v = group.getChildAt(i);
+            if (v instanceof ViewGroup) redraw((ViewGroup) v, seen);
+            if (!(v instanceof ImageView) || v.getContentDescription() == null || v.getWidth() == 0) continue;
+            String label = v.getContentDescription().toString();
+            seen.append('[').append(label).append(']');
+            Matcher m = EMOJI.matcher(label);
+            if (!m.find()) continue;
+            ImageView image = (ImageView) v;
+            Object mine = image.getTag();
+            if (mine != null && mine == image.getDrawable()) continue;
+            BitmapDrawable drawn = new BitmapDrawable(activity.getResources(), draw(m.group(), v.getWidth()));
+            image.setTag(drawn);
+            image.setImageDrawable(drawn);
+        }
+    }
+
+    private static Bitmap draw(String emoji, int size) {
+        Bitmap out = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888);
+        Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        paint.setTypeface(FontManager.map(Typeface.DEFAULT));
+        paint.setTextSize(size * 0.8f);
+        paint.setTextAlign(Paint.Align.CENTER);
+        new Canvas(out).drawText(emoji, size / 2f, size / 2f - (paint.ascent() + paint.descent()) / 2f, paint);
+        return out;
+    }
+}

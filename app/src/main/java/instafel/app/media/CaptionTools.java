@@ -67,7 +67,7 @@ public final class CaptionTools extends Overlay {
     }
 
     /** The caption belonging to the post of this action row: the first one below it. */
-    private String caption(Screen screen, View save) {
+    static String caption(Screen screen, View save) {
         List<View> found = new ArrayList<>();
         screen.collect(screen.decor, found, "row_feed_comment_textview_layout");
         Rect from = new Rect();

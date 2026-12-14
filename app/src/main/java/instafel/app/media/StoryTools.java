@@ -58,8 +58,8 @@ public final class StoryTools extends Overlay {
         new AlertDialog.Builder(a, android.R.style.Theme_DeviceDefault_Dialog_Alert)
                 .setItems(items, (d, which) -> {
                     if (which == 1) copyLink(a);
-                    else if (MediaGrab.playsVideo(media)) MediaGrab.saveEntry(a, newest(UrlCatalog.Kind.VIDEO));
-                    else MediaGrab.saveView(a, media);
+                    else if (MediaGrab.playsVideo(media)) MediaGrab.chooseVideo(a, "STORY");
+                    else MediaGrab.savePhoto(a, media);
                 })
                 .show();
     }

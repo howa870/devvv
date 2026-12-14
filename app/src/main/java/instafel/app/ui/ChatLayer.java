@@ -39,6 +39,7 @@ import java.util.regex.Pattern;
 
 import instafel.app.R;
 import instafel.app.activity.ifl_a_chat_bg;
+import instafel.app.activity.ifl_a_dm_history;
 import instafel.app.activity.ifl_a_voice_picker;
 import instafel.app.diag.Diag;
 import instafel.app.media.DmMedia;
@@ -52,7 +53,7 @@ import instafel.app.voice.VoiceJob;
 public final class ChatLayer {
     private static final Pattern MIC = Pattern.compile("(?i)voice|\\bmic|audio|صوت|بصمة|ميكروفون|مايك");
     private static final Pattern LENGTH = Pattern.compile("\\d{1,2}:\\d{2}");
-    private static final long EVERY_MS = 350;
+    private static final long EVERY_MS = 500;
 
     private static final WeakHashMap<Activity, ChatLayer> ACTIVE = new WeakHashMap<>();
     private static boolean installed;
@@ -70,7 +71,6 @@ public final class ChatLayer {
     private final ImageView file;
     private final LinearLayout converting;
     private final View mic;
-    private final List<ImageView> bubbles = new ArrayList<>();
     private final WeakHashMap<View, Object[]> painted = new WeakHashMap<>();
     private View micTarget;
     private final Rect micRect = new Rect();
@@ -194,20 +194,14 @@ public final class ChatLayer {
         file.setVisibility(View.GONE);
         converting.setVisibility(View.GONE);
         mic.setVisibility(View.GONE);
-        for (View b : bubbles) b.setVisibility(View.GONE);
     }
 
     private void update() {
         addBackgroundRow();
         View composer = byName("message_composer_bar");
-        View sheet = byName("bottom_sheet_container_view");
-        if (sheet != null) {
-            hide();
-            comments(sheet);
-            return;
-        }
-        // a story, a message menu or nothing of a chat
-        if (composer == null || byName("reel_viewer_root") != null || byName("message_actions_container") != null) {
+        // a sheet, a story, a message menu or nothing of a chat
+        if (composer == null || byName("bottom_sheet_container_view") != null || byName("reel_viewer_root") != null
+                || byName("message_actions_container") != null) {
             hide();
             return;
         }
@@ -241,91 +235,12 @@ public final class ChatLayer {
             put(file, screenWidth - dp(42), at[1] - dp(42));
         }
 
-        int used = 0;
-        int texts = 0, media = 0;
-        if (list != null) {
-            List<ComposeNodes.Node> nodes = ComposeNodes.read(list);
-            List<Rect> taken = new ArrayList<>();
-            // voice messages: the duration is its own node inside the described bubble
-            for (ComposeNodes.Node time : nodes) {
-                if (!LENGTH.matcher(time.text).matches()) continue;
-                ComposeNodes.Node bubble = null;
-                for (ComposeNodes.Node n : nodes) {
-                    if (n != time && !n.desc.isEmpty() && n.bounds.contains(time.bounds)
-                            && n.bounds.width() > dp(150) && n.bounds.height() < dp(110)
-                            && (bubble == null || n.bounds.height() < bubble.bounds.height())) bubble = n;
-                }
-                if (bubble == null || covered(taken, bubble.bounds)) continue;
-                taken.add(bubble.bounds);
-                String length = time.text;
-                used = under(used, bubble.bounds, dp(2), at[1], v -> DmMedia.saveVoiceLike(activity, length));
-            }
-            // photos, videos and shared posts: tall boxes narrower than the row, largest first
-            List<ComposeNodes.Node> tall = new ArrayList<>();
-            for (ComposeNodes.Node n : nodes) {
-                if (n.text.isEmpty() && n.bounds.width() > dp(120) && n.bounds.height() > dp(150)
-                        && n.bounds.width() < screenWidth * 0.85f) tall.add(n);
-            }
-            tall.sort((x, y) -> Integer.compare(y.bounds.width() * y.bounds.height(), x.bounds.width() * x.bounds.height()));
-            for (ComposeNodes.Node n : tall) {
-                if (covered(taken, n.bounds)) continue;
-                taken.add(n.bounds);
-                media++;
-                used = under(used, n.bounds, dp(2), at[1], v -> DmMedia.chooseVisual(activity));
-            }
-            for (ComposeNodes.Node n : nodes) {
-                if (n.text.isEmpty() || n.bounds.height() < dp(16) || n.bounds.width() >= screenWidth * 0.85f
-                        || (n.text.length() <= 14 && LENGTH.matcher(n.text).find()) || covered(taken, n.bounds)) continue;
-                taken.add(n.bounds);
-                texts++;
-                String text = n.text;
-                used = under(used, n.bounds, dp(10), at[1], v -> PngExport.show(activity, text));
-            }
-        }
-        for (int i = used; i < bubbles.size(); i++) bubbles.get(i).setVisibility(View.GONE);
-
-        String status = "composer=yes mic=" + (micNode != null) + " list=" + (list != null) + " buttons=" + used + " media=" + media + " texts=" + texts
+        String status = "composer=yes mic=" + (micNode != null) + " list=" + (list != null)
                 + " chatNamed=" + !chat.isEmpty() + " on " + activity.getClass().getSimpleName();
         if (!status.equals(lastStatus)) {
             lastStatus = status;
             Overlay.say("ChatLayer", status);
         }
-    }
-
-    private static boolean covered(List<Rect> taken, Rect area) {
-        for (Rect r : taken) if (Rect.intersects(r, area)) return true;
-        return false;
-    }
-
-    /** Places the next pooled button just below an element, if there is room above {@code floor}. */
-    private int under(int used, Rect element, int gap, int floor, View.OnClickListener click) {
-        int y = element.bottom + gap;
-        if (element.top < 0 || y + dp(26) > floor) return used;
-        if (used == bubbles.size()) {
-            ImageView b = button(Icons.download(), R.string.ifl_grab_chat, v -> { });
-            b.getLayoutParams().width = dp(26);
-            b.getLayoutParams().height = dp(26);
-            b.setAlpha(0.85f);
-            bubbles.add(b);
-        }
-        ImageView b = bubbles.get(used);
-        b.setOnClickListener(click);
-        put(b, Math.max(0, element.left), y);
-        return used + 1;
-    }
-
-    /** A save button under every comment in the comments sheet, which is drawn with Compose. */
-    private void comments(View sheet) {
-        int screenWidth = activity.getWindow().getDecorView().getWidth();
-        int screenHeight = activity.getWindow().getDecorView().getHeight();
-        int used = 0;
-        for (ComposeNodes.Node n : ComposeNodes.read(sheet)) {
-            if (!n.clickable || n.text.isEmpty() || n.desc.isEmpty() || n.bounds.height() < dp(30)
-                    || n.bounds.width() < screenWidth * 0.5f || n.bounds.width() > screenWidth * 0.85f) continue;
-            String text = n.text;
-            used = under(used, n.bounds, dp(1), screenHeight - dp(90), v -> PngExport.show(activity, text));
-        }
-        for (int i = used; i < bubbles.size(); i++) bubbles.get(i).setVisibility(View.GONE);
     }
 
     /** The title written in the header, else the avatar's description. */
@@ -369,6 +284,15 @@ public final class ChatLayer {
         row.setGravity(Gravity.CENTER_VERTICAL | Gravity.START);
         row.setPadding(dp(16), dp(16), dp(16), dp(16));
         row.setOnClickListener(v -> backgroundMenu());
+        TextView deleted = new TextView(activity);
+        deleted.setText(Txt.s(R.string.ifl_dmh_tile));
+        deleted.setTextSize(16);
+        deleted.setTextColor(row.getTextColors());
+        deleted.setGravity(Gravity.CENTER_VERTICAL | Gravity.START);
+        deleted.setPadding(dp(16), dp(16), dp(16), dp(16));
+        deleted.setOnClickListener(v -> activity.startActivity(new Intent(activity, ifl_a_dm_history.class)));
+        parent.addView(deleted, parent.indexOfChild(theme) + 1,
+                new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         parent.addView(row, parent.indexOfChild(theme) + 1,
                 new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         Overlay.say("ChatBackgroundRow", "added");

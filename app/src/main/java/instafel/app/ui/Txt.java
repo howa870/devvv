@@ -165,10 +165,14 @@ public final class Txt {
                 "حافظ الميديا");
         t(R.string.ifl_media_video, "Video",
                 "فيديو");
+        t(R.string.ifl_menu_save, "Save / download",
+                "حفظ / تحميل");
         t(R.string.ifl_mic_record, "Record a voice message",
                 "تسجيل بصمة عادية");
         t(R.string.ifl_notes_on, "Notes tray: HIDDEN (restart Instagram to apply)",
                 "شريط الملاحظات: مخفي (أعد تشغيل إنستغرام للتطبيق)");
+        t(R.string.ifl_pick_video, "Choose this video",
+                "اختر الفيديو المطلوب");
         t(R.string.ifl_png_black, "Black text",
                 "نص أسود");
         t(R.string.ifl_png_bubble, "Inside a bubble",
@@ -181,8 +185,14 @@ public final class Txt {
                 "حفظ كصورة PNG");
         t(R.string.ifl_png_white, "White text",
                 "نص أبيض");
+        t(R.string.ifl_post_caption, "Copy or translate caption",
+                "نسخ أو ترجمة الوصف");
+        t(R.string.ifl_post_save, "Download post",
+                "تحميل المنشور");
         t(R.string.ifl_postbtn_on, "Download buttons on posts: ON (tap to turn off)",
                 "أزرار التنزيل على المنشورات: مفعّلة (اضغط للإيقاف)");
+        t(R.string.ifl_profile_save, "Save picture",
+                "تحميل الصورة");
         t(R.string.ifl_rec_clear, "Clear and start over",
                 "مسح والبدء من جديد");
         t(R.string.ifl_rec_problem, "Describe a problem here",

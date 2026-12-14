@@ -459,4 +459,9 @@
     <string name="ifl_png_bubble">Inside a bubble</string>
     <string name="ifl_png_original">Original photo</string>
     <string name="ifl_png_rounded">PNG with see-through corners</string>
+    <string name="ifl_menu_save">Save / download</string>
+    <string name="ifl_pick_video">Choose this video</string>
+    <string name="ifl_post_caption">Copy or translate caption</string>
+    <string name="ifl_post_save">Download post</string>
+    <string name="ifl_profile_save">Save picture</string>
 </resources>

@@ -1,6 +1,11 @@
 package instafel.app.ui;
 
 import android.graphics.Rect;
+import java.util.function.Consumer;
+import java.util.TreeSet;
+import android.os.SystemClock;
+import android.os.Looper;
+import android.os.Handler;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.accessibility.AccessibilityNodeInfo;
@@ -20,15 +25,18 @@ public final class ComposeNodes {
         public String text = "";
         public String desc = "";
         public boolean clickable;
-        int id;
     }
 
-    /**
-     * Compose numbers its nodes from one counter that only grows, so after long use they can be very
-     * high. Search the whole range once, then only around where nodes were found: {first, last, time}.
-     */
-    private static final WeakHashMap<View, long[]> RANGE = new WeakHashMap<>();
-    private static final int END = 300_000;
+    /** Compose numbers nodes from one counter that only grows, so ids are found once and kept. */
+    private static final class State {
+        final TreeSet<Integer> ids = new TreeSet<>();
+        long found;
+        boolean searching;
+    }
+
+    private static final WeakHashMap<View, State> STATES = new WeakHashMap<>();
+    private static final Handler MAIN = new Handler(Looper.getMainLooper());
+    private static final int END = 300_000, CHUNK = 2500, AHEAD = 400;
 
     private ComposeNodes() {}
 
@@ -46,51 +54,96 @@ public final class ComposeNodes {
         return null;
     }
 
+    /** The nodes known now; cheap. A first or outdated host is searched in small pieces meanwhile. */
     public static List<Node> read(View under) {
         List<Node> out = new ArrayList<>();
         try {
             View host = host(under);
-            if (host == null) return out;
-            AccessibilityNodeProvider provider = host.getAccessibilityNodeProvider();
+            AccessibilityNodeProvider provider = host == null ? null : host.getAccessibilityNodeProvider();
             if (provider == null) return out;
-            long[] known = RANGE.get(host);
-            long now = android.os.SystemClock.uptimeMillis();
-            if (known != null && known[0] >= 0) {
-                scan(provider, (int) Math.max(0, known[0] - 500), (int) known[1] + 1500, out);
+            State st = STATES.get(host);
+            if (st == null) {
+                st = new State();
+                STATES.put(host, st);
+                search(host, st, null);
+                return out;
             }
-            // nothing there any more (or first look): search everything, at most every few seconds
-            if (out.isEmpty() && (known == null || now - known[2] > 4000)) {
-                RANGE.put(host, new long[]{-1, -1, now});
-                scan(provider, 0, END, out);
-            }
-            if (!out.isEmpty()) {
-                int first = Integer.MAX_VALUE, last = 0;
-                for (Node n : out) {
-                    first = Math.min(first, n.id);
-                    last = Math.max(last, n.id);
+            boolean lost = false;
+            for (Integer id : new ArrayList<>(st.ids)) {
+                if (!add(provider, id, out)) {
+                    st.ids.remove(id);
+                    lost = true;
                 }
-                RANGE.put(host, new long[]{first, last, now});
             }
+            if (!st.ids.isEmpty()) {
+                int last = st.ids.last();
+                for (int id = last + 1; id <= last + AHEAD; id++) if (add(provider, id, out)) st.ids.add(id);
+            }
+            if ((lost || st.ids.isEmpty()) && SystemClock.uptimeMillis() - st.found > 3000) search(host, st, null);
         } catch (Throwable t) {
             instafel.app.diag.Diag.note("compose.error", String.valueOf(t));
         }
         return out;
     }
 
-    private static void scan(AccessibilityNodeProvider provider, int from, int to, List<Node> out) {
-        int limit = Math.min(to, END);
-        for (int id = from; id < limit && out.size() < 250; id++) {
-            AccessibilityNodeInfo info = provider.createAccessibilityNodeInfo(id);
-            if (info == null) continue;
-            if (id + 1500 > limit) limit = Math.min(id + 1500, END);
-            if (!info.isVisibleToUser()) continue;
+    /** Searches the whole host again, then hands over what is there. */
+    public static void fresh(View under, Consumer<List<Node>> done) {
+        View host = host(under);
+        if (host == null) {
+            done.accept(new ArrayList<>());
+            return;
+        }
+        State st = STATES.get(host);
+        if (st == null) STATES.put(host, st = new State());
+        State state = st;
+        state.searching = false;
+        search(host, state, () -> done.accept(read(host)));
+    }
+
+    private static void search(View host, State st, Runnable done) {
+        if (st.searching) return;
+        st.searching = true;
+        st.found = SystemClock.uptimeMillis();
+        TreeSet<Integer> found = new TreeSet<>();
+        MAIN.post(new Runnable() {
+            int next = 0;
+
+            @Override public void run() {
+                try {
+                    AccessibilityNodeProvider provider = host.getAccessibilityNodeProvider();
+                    for (int id = next; id < next + CHUNK; id++) {
+                        AccessibilityNodeInfo info = provider.createAccessibilityNodeInfo(id);
+                        if (info != null) found.add(id);
+                    }
+                    next += CHUNK;
+                    // stop well past the last node found, but look far enough when nothing was found yet
+                    int enough = found.isEmpty() ? END : Math.min(END, found.last() + 30_000);
+                    if (next < enough && host.isAttachedToWindow()) {
+                        MAIN.post(this);
+                        return;
+                    }
+                } catch (Throwable t) {
+                    instafel.app.diag.Diag.note("compose.error", String.valueOf(t));
+                }
+                st.searching = false;
+                st.ids.clear();
+                st.ids.addAll(found);
+                if (done != null) done.run();
+            }
+        });
+    }
+
+    private static boolean add(AccessibilityNodeProvider provider, int id, List<Node> out) {
+        AccessibilityNodeInfo info = provider.createAccessibilityNodeInfo(id);
+        if (info == null) return false;
+        if (info.isVisibleToUser() && out.size() < 250) {
             Node n = new Node();
-            n.id = id;
             info.getBoundsInScreen(n.bounds);
             if (info.getText() != null) n.text = info.getText().toString();
             if (info.getContentDescription() != null) n.desc = info.getContentDescription().toString();
             n.clickable = info.isClickable();
             out.add(n);
         }
+        return true;
     }
 }

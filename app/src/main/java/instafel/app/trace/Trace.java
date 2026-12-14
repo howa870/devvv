@@ -43,7 +43,7 @@ public final class Trace {
     public static final String KEY_TRACE = "trace";
     public static final String KEY_TAPS = "trace_taps";
     private static final int MAX = 6000;
-    private static final String BUILD = "recorder-2";
+    private static final String BUILD = "recorder-3";
 
     private static final ArrayDeque<String> BUFFER = new ArrayDeque<>();
     private static final Map<Window, Boolean> WRAPPED = new WeakHashMap<>();
@@ -144,7 +144,6 @@ public final class Trace {
     /** Wraps the window callback so taps can be named. Only when "trace taps" is switched on. */
     private static void wrap(final Activity activity) {
         try {
-            if (!enabled()) return;
             final Window w = activity.getWindow();
             if (w == null) return;
             synchronized (WRAPPED) {
@@ -165,7 +164,7 @@ public final class Trace {
                                         downX = e.getRawX();
                                         downY = e.getRawY();
                                         downAt = e.getEventTime();
-                                    } else if (e.getActionMasked() == MotionEvent.ACTION_UP && tapsOn()) {
+                                    } else if (e.getActionMasked() == MotionEvent.ACTION_UP && enabled() && tapsOn()) {
                                         float dx = e.getRawX() - downX, dy = e.getRawY() - downY;
                                         String kind = Math.hypot(dx, dy) > 40 ? "SWIPE " + (int) dx + "," + (int) dy
                                                 : e.getEventTime() - downAt > 450 ? "LONGPRESS" : "TAP";
@@ -187,6 +186,9 @@ public final class Trace {
     }
 
     private static float downX, downY;
+
+    public static float lastDownX() { return downX; }
+    public static float lastDownY() { return downY; }
     private static long downAt;
 
     private static void tap(Activity activity, String kind, float x, float y) {
