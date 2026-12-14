@@ -42,8 +42,8 @@ public final class PostButtons extends Overlay {
     @Override protected void anchors(Screen screen, List<View> out) {
         // an open comment sheet covers the feed, so no post buttons on top of it
         if (screen.first("comment_composer_edit_text", "layout_comment_thread_edittext", "comment_list_view") != null) return;
-        screen.collect(screen.decor, out, "row_feed_button_save");
-        if (out.isEmpty()) screen.collect(screen.decor, out, "clips_video_container");
+        screen.collect(screen.decor, out, "clips_video_container");
+        if (out.isEmpty()) screen.collect(screen.decor, out, "row_feed_button_save");
     }
 
     @Override protected ImageView create(Screen screen, View anchor) {

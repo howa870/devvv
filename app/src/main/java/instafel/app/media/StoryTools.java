@@ -58,10 +58,7 @@ public final class StoryTools extends Overlay {
                 .setItems(items, (d, which) -> {
                     if (which == 1) copyLink(a);
                     else if (MediaGrab.playsVideo(media)) MediaGrab.saveEntry(a, newest(UrlCatalog.Kind.VIDEO));
-                    else {
-                        View picture = screen.first("reel_viewer_image_view");
-                        MediaGrab.savePicture(a, MediaGrab.largestImage(picture != null ? picture : media));
-                    }
+                    else MediaGrab.saveView(a, media);
                 })
                 .show();
     }

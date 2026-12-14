@@ -1,0 +1,175 @@
+package instafel.app.media;
+
+import android.app.Activity;
+import android.app.AlertDialog;
+import android.content.Context;
+import android.database.Cursor;
+import android.database.sqlite.SQLiteDatabase;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import java.io.File;
+import java.nio.charset.StandardCharsets;
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.Iterator;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Locale;
+import java.util.Set;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
+import instafel.app.R;
+import instafel.app.diag.Diag;
+
+/** Voice messages, photos and videos of recent chats, read from Instagram's database on this phone. */
+public final class DmMedia {
+    static final class Item {
+        UrlCatalog.Kind kind;
+        String url;
+        long durationMs;
+        long time;
+    }
+
+    private DmMedia() {}
+
+    /** A list of the newest media in your chats; tap one to save it. */
+    public static void choose(Activity a) {
+        new Thread(() -> {
+            List<Item> items = recent(a.getApplicationContext());
+            a.runOnUiThread(() -> show(a, items));
+        }, "IflDmMedia").start();
+    }
+
+    /** Saves the stored voice message whose length matches the m:ss written in this label. */
+    public static void saveVoiceLike(Activity a, String label) {
+        Matcher m = Pattern.compile("(\\d{1,2}):(\\d{2})").matcher(label);
+        long seconds = m.find() ? Long.parseLong(m.group(1)) * 60 + Long.parseLong(m.group(2)) : -1;
+        new Thread(() -> {
+            List<Item> voices = new ArrayList<>();
+            List<Item> fit = new ArrayList<>();
+            for (Item i : recent(a.getApplicationContext())) {
+                if (i.kind != UrlCatalog.Kind.AUDIO) continue;
+                voices.add(i);
+                if (Math.abs(i.durationMs / 1000 - seconds) <= 1) fit.add(i);
+            }
+            a.runOnUiThread(() -> {
+                if (fit.size() == 1) save(a, fit.get(0));
+                else show(a, fit.isEmpty() ? voices : fit);
+            });
+        }, "IflDmMedia").start();
+    }
+
+    private static void show(Activity a, List<Item> items) {
+        if (a.isFinishing()) return;
+        if (items.isEmpty()) {
+            MediaGrab.toast(a, R.string.ifl_story_none);
+            return;
+        }
+        SimpleDateFormat format = new SimpleDateFormat("dd/MM HH:mm", Locale.US);
+        String[] names = new String[items.size()];
+        for (int i = 0; i < names.length; i++) {
+            Item item = items.get(i);
+            long ms = item.time > 100_000_000_000_000L ? item.time / 1000 : item.time; // microseconds
+            String kind = item.kind == UrlCatalog.Kind.AUDIO
+                    ? a.getString(R.string.ifl_media_audio) + String.format(Locale.US, " %d:%02d", item.durationMs / 60000, item.durationMs / 1000 % 60)
+                    : a.getString(item.kind == UrlCatalog.Kind.VIDEO ? R.string.ifl_media_video : R.string.ifl_media_image);
+            names[i] = kind + "  •  " + format.format(new Date(ms));
+        }
+        new AlertDialog.Builder(a, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+                .setTitle(R.string.ifl_grab_chat)
+                .setItems(names, (d, which) -> save(a, items.get(which)))
+                .show();
+    }
+
+    private static void save(Activity a, Item i) {
+        String ext = i.kind == UrlCatalog.Kind.AUDIO ? "m4a" : i.kind == UrlCatalog.Kind.VIDEO ? "mp4" : "jpg";
+        MediaGrab.saveEntry(a, new UrlCatalog.Entry(i.kind, i.url, i.time, false, ext));
+    }
+
+    static List<Item> recent(Context context) {
+        List<Item> out = new ArrayList<>();
+        Set<String> types = new LinkedHashSet<>();
+        SQLiteDatabase db = null;
+        int rows = 0;
+        String error = "";
+        try {
+            File src = context.getDatabasePath("direct.db");
+            db = SQLiteDatabase.openDatabase(src.getAbsolutePath(), null,
+                    SQLiteDatabase.OPEN_READONLY | SQLiteDatabase.NO_LOCALIZED_COLLATORS);
+            try (Cursor c = db.rawQuery("SELECT timestamp, message, message_type FROM messages ORDER BY timestamp DESC LIMIT 600", null)) {
+                while (c.moveToNext() && out.size() < 80) {
+                    rows++;
+                    String type = c.getString(2);
+                    String json = c.getType(1) == Cursor.FIELD_TYPE_BLOB ? new String(c.getBlob(1), StandardCharsets.UTF_8) : c.getString(1);
+                    boolean parsed = json != null && json.startsWith("{");
+                    types.add(type + (parsed ? "" : "(not json)"));
+                    if (!parsed) continue;
+                    try {
+                        find(new JSONObject(json), "", 0, c.getLong(0), out);
+                    } catch (Throwable ignored) { }
+                }
+            }
+        } catch (Throwable t) {
+            error = " failed: " + t;
+        } finally {
+            if (db != null) try { db.close(); } catch (Throwable ignored) { }
+        }
+        // counts and type names only, for the recorder's report
+        Diag.note("dm.media", "rows=" + rows + " found=" + out.size() + " types=" + types + error);
+        return out;
+    }
+
+    private static void add(List<Item> out, UrlCatalog.Kind kind, String url, long duration, long time) {
+        if (url == null || !url.startsWith("http")) return;
+        Item i = new Item();
+        i.kind = kind;
+        i.url = url;
+        i.durationMs = duration;
+        i.time = time;
+        out.add(i);
+    }
+
+    private static String plain(String key) {
+        return key.replace("_", "").toLowerCase(Locale.US);
+    }
+
+    /** The first URL in a list of versions; Instagram lists the best one first. */
+    private static String firstUrl(Object list) {
+        if (list instanceof JSONObject) list = ((JSONObject) list).opt("candidates");
+        if (!(list instanceof JSONArray)) return null;
+        JSONObject o = ((JSONArray) list).optJSONObject(0);
+        return o == null ? null : o.optString("url", null);
+    }
+
+    private static void find(Object node, String name, long inherited, long time, List<Item> out) throws Exception {
+        if (node instanceof JSONArray) {
+            JSONArray a = (JSONArray) node;
+            for (int i = 0; i < a.length(); i++) find(a.get(i), name, inherited, time, out);
+            return;
+        }
+        if (!(node instanceof JSONObject)) return;
+        JSONObject o = (JSONObject) node;
+        String audio = null, video = null, image = null;
+        long duration = inherited;
+        for (Iterator<String> it = o.keys(); it.hasNext(); ) {
+            String key = it.next();
+            String k = plain(key);
+            if (k.equals("audiosrc")) audio = o.optString(key);
+            else if (k.equals("videoversions")) video = firstUrl(o.opt(key));
+            else if (k.equals("imageversions2") || k.equals("imageversions")) image = firstUrl(o.opt(key));
+            else if (k.equals("duration") || k.equals("durationms")) duration = o.optLong(key, duration);
+        }
+        if (audio != null) add(out, UrlCatalog.Kind.AUDIO, audio, duration, time);
+        else if (video != null) add(out, UrlCatalog.Kind.VIDEO, video, duration, time);
+        else if (image != null) add(out, UrlCatalog.Kind.IMAGE, image, duration, time);
+        for (Iterator<String> it = o.keys(); it.hasNext(); ) {
+            String key = it.next();
+            // avatars of the people in the message are not chat media
+            if (!plain(key).contains("user")) find(o.get(key), key, duration, time, out);
+        }
+    }
+}

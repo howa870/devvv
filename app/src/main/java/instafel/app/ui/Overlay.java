@@ -80,6 +80,11 @@ public abstract class Overlay {
         return new java.util.TreeMap<>(STATUS);
     }
 
+    static void say(String name, String text) {
+        STATUS.put(name, text);
+        Trace.event("FEATURE", name + " " + text);
+    }
+
     private void report(Activity a, int anchors, int shown) {
         if (anchors == lastCount && shown == lastShown) return;
         lastCount = anchors;
@@ -144,6 +149,7 @@ public abstract class Overlay {
             activity = a;
             decor = a.getWindow().getDecorView();
             layer = new FrameLayout(a);
+            layer.setTag("ifl_layer");
             layer.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
         }
 

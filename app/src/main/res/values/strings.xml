@@ -451,4 +451,5 @@
     <string name="ifl_rec_share">Share the report</string>
     <string name="ifl_rec_clear">Clear and start over</string>
     <string name="ifl_rec_stop">Stop the recorder</string>
+    <string name="ifl_grab_chat">Save chat media</string>
 </resources>

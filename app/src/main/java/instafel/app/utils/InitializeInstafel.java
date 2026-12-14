@@ -36,13 +36,12 @@ public class InitializeInstafel {
         start("DmHistory", () -> instafel.app.dm.DmHistory.start(application));
         start("PostButtons", () -> instafel.app.media.PostButtons.start(application));
         start("CommentTools", () -> instafel.app.media.CommentTools.start(application));
-        start("ComposerVoiceButton", () -> instafel.app.voice.ComposerVoiceButton.start(application));
+        start("ChatLayer", () -> instafel.app.ui.ChatLayer.start(application));
         start("HomeButton", () -> instafel.app.ui.HomeButton.start(application));
         start("CaptionTools", () -> instafel.app.media.CaptionTools.start(application));
         start("BioTools", () -> instafel.app.media.BioTools.start(application));
         start("StoryTools", () -> instafel.app.media.StoryTools.start(application));
         start("ChatTools", () -> instafel.app.media.ChatTools.start(application));
-        start("ChatBackground", () -> instafel.app.ui.ChatBackground.start(application));
         Log.v("IFL", "InstafelEnv.IFL_LANG is set to " + LocalizationUtils.convertToLangCode(iflLocale));
     }
 

@@ -13,7 +13,7 @@ import java.io.OutputStream;
 
 import instafel.app.R;
 import instafel.app.diag.Diag;
-import instafel.app.ui.ChatBackground;
+import instafel.app.ui.ChatLayer;
 
 /** Picks a picture and keeps a screen-sized copy as one chat's background. */
 public class ifl_a_chat_bg extends Activity {
@@ -33,7 +33,7 @@ public class ifl_a_chat_bg extends Activity {
         String chat = getIntent().getStringExtra("chat");
         Uri uri = data == null ? null : data.getData();
         if (result == RESULT_OK && uri != null && chat != null && android.os.Build.VERSION.SDK_INT >= 28) {
-            try (OutputStream out = new FileOutputStream(ChatBackground.file(this, chat))) {
+            try (OutputStream out = new FileOutputStream(ChatLayer.backgroundFile(this, chat))) {
                 Bitmap b = ImageDecoder.decodeBitmap(ImageDecoder.createSource(getContentResolver(), uri), (decoder, info, source) -> {
                     int longest = Math.max(info.getSize().getWidth(), info.getSize().getHeight());
                     if (longest > 2400) decoder.setTargetSampleSize((longest + 2399) / 2400);

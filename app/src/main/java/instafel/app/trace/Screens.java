@@ -50,7 +50,7 @@ final class Screens {
     }
 
     private static void walk(View v, int level, StringBuilder tree, StringBuilder shape, int[] count) {
-        if (v.getVisibility() != View.VISIBLE || v instanceof RecorderButton.Bubble || count[0] >= 450 || level > 45) return;
+        if (v.getVisibility() != View.VISIBLE || v instanceof RecorderButton.Bubble || "ifl_layer".equals(v.getTag()) || count[0] >= 450 || level > 45) return;
         count[0]++;
         // plain unnamed containers add depth but no information
         boolean plain = v instanceof ViewGroup && v.getId() == View.NO_ID && !v.isClickable()
@@ -60,9 +60,31 @@ final class Screens {
             tree.append(describe(v)).append('\n');
             shape.append(v.getClass().getName()).append(v.getId());
         }
+        if (v.getClass().getName().endsWith("AndroidComposeView")) compose(v, level + 1, tree);
         if (v instanceof ViewGroup) {
             ViewGroup g = (ViewGroup) v;
             for (int i = 0; i < g.getChildCount(); i++) walk(g.getChildAt(i), plain ? level : level + 1, tree, shape, count);
+        }
+    }
+
+    /** What Compose draws here. Labels are written only for small buttons; the rest as lengths. */
+    private static void compose(View host, int level, StringBuilder tree) {
+        int max = (int) (90 * host.getResources().getDisplayMetrics().density);
+        int listed = 0;
+        for (instafel.app.ui.ComposeNodes.Node n : instafel.app.ui.ComposeNodes.read(host)) {
+            if (listed++ >= 60) break;
+            for (int i = 0; i < Math.min(level, 24); i++) tree.append(' ');
+            tree.append("node [").append(n.bounds.left).append(',').append(n.bounds.top).append(' ')
+                    .append(n.bounds.width()).append('x').append(n.bounds.height()).append(']');
+            if (n.clickable) tree.append(" click");
+            if (n.text.length() > 0) tree.append(" text(").append(n.text.length()).append(')');
+            if (n.desc.length() > 0) {
+                boolean button = n.clickable && n.bounds.width() <= max && n.bounds.height() <= max && n.desc.length() <= 30;
+                if (button) tree.append(" label=").append(n.desc.replace('\n', ' '));
+                else tree.append(" desc(").append(n.desc.length()).append(')');
+            }
+            if ((n.text + n.desc).matches("(?s).*\\d{1,2}:\\d{2}.*")) tree.append(" has-time");
+            tree.append('\n');
         }
     }
 

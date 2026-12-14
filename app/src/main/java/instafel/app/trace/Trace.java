@@ -43,7 +43,7 @@ public final class Trace {
     public static final String KEY_TRACE = "trace";
     public static final String KEY_TAPS = "trace_taps";
     private static final int MAX = 6000;
-    private static final String BUILD = "recorder-1";
+    private static final String BUILD = "recorder-2";
 
     private static final ArrayDeque<String> BUFFER = new ArrayDeque<>();
     private static final Map<Window, Boolean> WRAPPED = new WeakHashMap<>();
@@ -207,7 +207,7 @@ public final class Trace {
     }
 
     private static View deepest(View v, int x, int y, int level) {
-        if (v == null || v.getVisibility() != View.VISIBLE || level > 60) return null;
+        if (v == null || v.getVisibility() != View.VISIBLE || level > 60 || "ifl_layer".equals(v.getTag()) || "ifl_rec".equals(v.getTag())) return null;
         int[] loc = new int[2];
         v.getLocationOnScreen(loc);
         Rect r = new Rect(loc[0], loc[1], loc[0] + v.getWidth(), loc[1] + v.getHeight());

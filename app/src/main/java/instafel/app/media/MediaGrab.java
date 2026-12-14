@@ -84,6 +84,32 @@ final class MediaGrab {
         }
     }
 
+    /** Draws just this view (the story's picture) into a file. */
+    static void saveView(Activity a, View view) {
+        try {
+            if (view == null || view.getWidth() < 100 || Build.VERSION.SDK_INT < 28) {
+                toast(a, R.string.ifl_grab_open_first);
+                return;
+            }
+            Picture picture = new Picture();
+            view.draw(picture.beginRecording(view.getWidth(), view.getHeight()));
+            picture.endRecording();
+            Bitmap bitmap = Bitmap.createBitmap(picture, view.getWidth(), view.getHeight(), Bitmap.Config.ARGB_8888);
+            new Thread(() -> {
+                try {
+                    UrlDownloader.saveBitmap(a.getApplicationContext(), bitmap);
+                    toast(a, R.string.ifl_comment_saved);
+                } catch (Throwable t) {
+                    Diag.note("grab.error", String.valueOf(t));
+                    toast(a, R.string.ifl_story_failed);
+                }
+            }, "IflGrab").start();
+        } catch (Throwable t) {
+            Diag.note("grab.error", String.valueOf(t));
+            toast(a, R.string.ifl_story_failed);
+        }
+    }
+
     static void saveEntry(Activity a, UrlCatalog.Entry e) {
         if (e == null) {
             toast(a, R.string.ifl_story_none);

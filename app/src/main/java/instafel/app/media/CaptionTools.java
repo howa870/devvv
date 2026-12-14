@@ -56,7 +56,14 @@ public final class CaptionTools extends Overlay {
     }
 
     @Override protected boolean place(Screen screen, View save, int size, int[] out) {
-        return false;
+        Rect visible = new Rect();
+        if (!save.getGlobalVisibleRect(visible) || visible.height() < save.getHeight()) return false;
+        boolean rtl = save.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL;
+        screen.locate(save, out);
+        int skip = screen.dp(10 + 34 + 8); // past the download button
+        out[0] = rtl ? out[0] + save.getWidth() + skip : out[0] - skip - size;
+        out[1] += (save.getHeight() - size) / 2;
+        return true;
     }
 
     /** The caption belonging to the post of this action row: the first one below it. */
