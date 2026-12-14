@@ -1,0 +1,83 @@
+package instafel.app.trace;
+
+import android.app.Activity;
+import android.os.Build;
+import android.os.Handler;
+import android.os.Looper;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.inspector.WindowInspector;
+import android.widget.TextView;
+
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
+/**
+ * Writes down what is on screen: classes, id names and positions. Text is never copied, only its
+ * length, so messages and names stay out of the report.
+ */
+final class Screens {
+    private static final Handler MAIN = new Handler(Looper.getMainLooper());
+    private static final Set<Integer> SEEN = new HashSet<>();
+    private static Runnable pending;
+
+    private Screens() {}
+
+    /** A snapshot once the screen has settled, only when its structure is new. */
+    static void later(Activity a, long delay) {
+        if (!Trace.enabled()) return;
+        if (pending != null) MAIN.removeCallbacks(pending);
+        pending = () -> snapshot(a, false);
+        MAIN.postDelayed(pending, delay);
+    }
+
+    static void snapshot(Activity a, boolean always) {
+        try {
+            List<View> roots = new ArrayList<>();
+            if (Build.VERSION.SDK_INT >= 29) roots.addAll(WindowInspector.getGlobalWindowViews());
+            if (roots.isEmpty()) roots.add(a.getWindow().getDecorView());
+            StringBuilder tree = new StringBuilder();
+            StringBuilder shape = new StringBuilder();
+            int[] count = {0};
+            for (View root : roots) walk(root, 0, tree, shape, count);
+            if (!SEEN.add(shape.toString().hashCode()) && !always) return;
+            Trace.event("SCREEN", a.getClass().getSimpleName() + " windows=" + roots.size() + " views=" + count[0] + "\n" + tree);
+        } catch (Throwable t) {
+            Trace.event("SCREEN", "snapshot failed " + t);
+        }
+    }
+
+    private static void walk(View v, int level, StringBuilder tree, StringBuilder shape, int[] count) {
+        if (v.getVisibility() != View.VISIBLE || v instanceof RecorderButton.Bubble || count[0] >= 450 || level > 45) return;
+        count[0]++;
+        // plain unnamed containers add depth but no information
+        boolean plain = v instanceof ViewGroup && v.getId() == View.NO_ID && !v.isClickable()
+                && (v.getClass().getName().startsWith("android.widget.") || v.getClass().getName().equals("android.view.ViewGroup"));
+        if (!plain) {
+            for (int i = 0; i < Math.min(level, 24); i++) tree.append(' ');
+            tree.append(describe(v)).append('\n');
+            shape.append(v.getClass().getName()).append(v.getId());
+        }
+        if (v instanceof ViewGroup) {
+            ViewGroup g = (ViewGroup) v;
+            for (int i = 0; i < g.getChildCount(); i++) walk(g.getChildAt(i), plain ? level : level + 1, tree, shape, count);
+        }
+    }
+
+    static String describe(View v) {
+        int[] at = new int[2];
+        v.getLocationOnScreen(at);
+        String name = v.getClass().getName();
+        name = name.substring(name.lastIndexOf('.') + 1);
+        StringBuilder out = new StringBuilder(name).append('#').append(Trace.idName(v))
+                .append(" [").append(at[0]).append(',').append(at[1]).append(' ').append(v.getWidth()).append('x').append(v.getHeight()).append(']');
+        if (v.isClickable()) out.append(" click");
+        if (v.isLongClickable()) out.append(" long");
+        if (v instanceof TextView && ((TextView) v).length() > 0) out.append(" text(").append(((TextView) v).length()).append(')');
+        if (v.getContentDescription() != null) out.append(" desc(").append(v.getContentDescription().length()).append(')');
+        if (v.getAlpha() < 1f) out.append(" alpha=").append(Math.round(v.getAlpha() * 100)).append('%');
+        return out.toString();
+    }
+}

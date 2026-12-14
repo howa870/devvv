@@ -30,19 +30,31 @@ public class InitializeInstafel {
         ctx = application;
         Locale iflLocale = LocalizationUtils.getIflLocale(ctx);
         InstafelEnv.IFL_LANG = iflLocale;
-        instafel.app.font.FontManager.install(application);
         instafel.app.trace.Trace.install(application);
-        instafel.app.dm.DmHistory.start(application);
-        instafel.app.media.PostButtons.start(application);
-        instafel.app.media.CommentTools.start(application);
-        instafel.app.voice.ComposerVoiceButton.start(application);
-        instafel.app.ui.HomeButton.start(application);
-        instafel.app.media.CaptionTools.start(application);
-        instafel.app.media.BioTools.start(application);
-        instafel.app.media.StoryTools.start(application);
-        instafel.app.media.ChatTools.start(application);
-        instafel.app.ui.ChatBackground.start(application);
+        // each feature starts on its own, so one that fails cannot take the others with it
+        start("FontManager", () -> instafel.app.font.FontManager.install(application));
+        start("DmHistory", () -> instafel.app.dm.DmHistory.start(application));
+        start("PostButtons", () -> instafel.app.media.PostButtons.start(application));
+        start("CommentTools", () -> instafel.app.media.CommentTools.start(application));
+        start("ComposerVoiceButton", () -> instafel.app.voice.ComposerVoiceButton.start(application));
+        start("HomeButton", () -> instafel.app.ui.HomeButton.start(application));
+        start("CaptionTools", () -> instafel.app.media.CaptionTools.start(application));
+        start("BioTools", () -> instafel.app.media.BioTools.start(application));
+        start("StoryTools", () -> instafel.app.media.StoryTools.start(application));
+        start("ChatTools", () -> instafel.app.media.ChatTools.start(application));
+        start("ChatBackground", () -> instafel.app.ui.ChatBackground.start(application));
         Log.v("IFL", "InstafelEnv.IFL_LANG is set to " + LocalizationUtils.convertToLangCode(iflLocale));
+    }
+
+    private static void start(String name, Runnable feature) {
+        try {
+            feature.run();
+            instafel.app.trace.Trace.event("START", name + " ok");
+            instafel.app.diag.Diag.note("start." + name, "ok");
+        } catch (Throwable t) {
+            instafel.app.diag.Diag.note("start." + name, android.util.Log.getStackTraceString(t));
+            instafel.app.trace.Trace.event("START", name + " FAILED " + t);
+        }
     }
 
     public static void triggerCheckUpdates(Activity activity) {

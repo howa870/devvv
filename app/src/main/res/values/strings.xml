@@ -446,4 +446,9 @@
     <string name="ifl_chatbg_title">Chat background</string>
     <string name="ifl_chatbg_pick">Choose a picture</string>
     <string name="ifl_chatbg_remove">Remove background</string>
+    <string name="ifl_rec_title">Activity recorder</string>
+    <string name="ifl_rec_problem">Describe a problem here</string>
+    <string name="ifl_rec_share">Share the report</string>
+    <string name="ifl_rec_clear">Clear and start over</string>
+    <string name="ifl_rec_stop">Stop the recorder</string>
 </resources>

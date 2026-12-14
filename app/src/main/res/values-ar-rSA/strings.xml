@@ -420,4 +420,9 @@
     <string name="ifl_chatbg_title">خلفية المحادثة</string>
     <string name="ifl_chatbg_pick">اختيار صورة</string>
     <string name="ifl_chatbg_remove">إزالة الخلفية</string>
+    <string name="ifl_rec_title">مسجل النشاط</string>
+    <string name="ifl_rec_problem">اكتب المشكلة التي هنا</string>
+    <string name="ifl_rec_share">مشاركة التقرير</string>
+    <string name="ifl_rec_clear">مسح والبدء من جديد</string>
+    <string name="ifl_rec_stop">إيقاف المسجل</string>
 </resources>

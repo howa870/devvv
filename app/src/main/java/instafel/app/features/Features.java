@@ -93,7 +93,7 @@ public final class Features {
     }
 
     public static boolean get(Context context, String key) {
-        boolean def = EMPLOYEE.equals(key) || TRACE.equals(key) || DM_SAVE.equals(key) || POST_BUTTONS.equals(key);
+        boolean def = EMPLOYEE.equals(key) || TRACE.equals(key) || TRACE_TAPS.equals(key) || DM_SAVE.equals(key) || POST_BUTTONS.equals(key);
         return context.getApplicationContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(key, def);
     }
 

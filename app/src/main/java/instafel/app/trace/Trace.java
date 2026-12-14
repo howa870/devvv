@@ -42,7 +42,8 @@ public final class Trace {
     public static final String PREFS = "ifl_features";
     public static final String KEY_TRACE = "trace";
     public static final String KEY_TAPS = "trace_taps";
-    private static final int MAX = 5000;
+    private static final int MAX = 6000;
+    private static final String BUILD = "recorder-1";
 
     private static final ArrayDeque<String> BUFFER = new ArrayDeque<>();
     private static final Map<Window, Boolean> WRAPPED = new WeakHashMap<>();
@@ -60,7 +61,7 @@ public final class Trace {
     }
 
     private static boolean tapsOn() {
-        return flag(KEY_TAPS, false);
+        return flag(KEY_TAPS, true);
     }
 
     private static boolean flag(String key, boolean def) {
@@ -94,6 +95,7 @@ public final class Trace {
                 if (BUFFER.size() >= MAX) BUFFER.removeFirst();
                 BUFFER.addLast(line);
             }
+            Journal.write(app, line);
         } catch (Throwable ignored) { }
     }
 
@@ -116,7 +118,7 @@ public final class Trace {
                 clean = clean.substring(0, q);
             }
             if (clean.length() > 200) clean = clean.substring(0, 200) + "...";
-            event("HTTP", (method == null ? "?" : method) + " " + clean + names);
+            event("HTTP", (method == null ? "?" : method) + " " + Redact.path(clean) + names);
         } catch (Throwable ignored) { }
     }
 
@@ -125,10 +127,11 @@ public final class Trace {
     public static void install(Application application) {
         try {
             app = application;
+            Journal.open(application);
             application.registerActivityLifecycleCallbacks(new Application.ActivityLifecycleCallbacks() {
                 @Override public void onActivityCreated(Activity a, Bundle b) { event("ACT", "created " + a.getClass().getName()); wrap(a); }
                 @Override public void onActivityStarted(Activity a) { }
-                @Override public void onActivityResumed(Activity a) { event("ACT", "resumed " + a.getClass().getName()); wrap(a); }
+                @Override public void onActivityResumed(Activity a) { event("ACT", "resumed " + a.getClass().getName()); wrap(a); RecorderButton.attach(a); Screens.later(a, 1500); }
                 @Override public void onActivityPaused(Activity a) { event("ACT", "paused " + a.getClass().getSimpleName()); }
                 @Override public void onActivityStopped(Activity a) { }
                 @Override public void onActivitySaveInstanceState(Activity a, Bundle b) { }
@@ -141,7 +144,7 @@ public final class Trace {
     /** Wraps the window callback so taps can be named. Only when "trace taps" is switched on. */
     private static void wrap(final Activity activity) {
         try {
-            if (!enabled() || !tapsOn()) return;
+            if (!enabled()) return;
             final Window w = activity.getWindow();
             if (w == null) return;
             synchronized (WRAPPED) {
@@ -158,7 +161,17 @@ public final class Trace {
                                     && args[0] instanceof MotionEvent) {
                                 try {
                                     MotionEvent e = (MotionEvent) args[0];
-                                    if (e.getActionMasked() == MotionEvent.ACTION_UP) tap(activity, e.getRawX(), e.getRawY());
+                                    if (e.getActionMasked() == MotionEvent.ACTION_DOWN) {
+                                        downX = e.getRawX();
+                                        downY = e.getRawY();
+                                        downAt = e.getEventTime();
+                                    } else if (e.getActionMasked() == MotionEvent.ACTION_UP && tapsOn()) {
+                                        float dx = e.getRawX() - downX, dy = e.getRawY() - downY;
+                                        String kind = Math.hypot(dx, dy) > 40 ? "SWIPE " + (int) dx + "," + (int) dy
+                                                : e.getEventTime() - downAt > 450 ? "LONGPRESS" : "TAP";
+                                        tap(activity, kind, downX, downY);
+                                        Screens.later(activity, 900);
+                                    }
                                 } catch (Throwable ignored) { }
                             }
                             try {
@@ -173,21 +186,24 @@ public final class Trace {
         } catch (Throwable ignored) { }
     }
 
-    private static void tap(Activity activity, float x, float y) {
+    private static float downX, downY;
+    private static long downAt;
+
+    private static void tap(Activity activity, String kind, float x, float y) {
         View root = activity.getWindow().getDecorView();
         View hit = deepest(root, (int) x, (int) y, 0);
-        if (hit == null) { event("TAP", "no view at " + (int) x + "," + (int) y); return; }
+        if (hit == null) { event(kind, "no view at " + (int) x + "," + (int) y); return; }
         StringBuilder chain = new StringBuilder();
         View v = hit;
         int depth = 0;
-        while (v != null && depth < 6) {
+        while (v != null && depth < 9) {
             if (chain.length() > 0) chain.append(" < ");
-            chain.append(v.getClass().getSimpleName()).append('#').append(idName(v));
+            chain.append(Screens.describe(v));
             if (!(v.getParent() instanceof View)) break;
             v = (View) v.getParent();
             depth++;
         }
-        event("TAP", activity.getClass().getSimpleName() + ": " + chain);
+        event(kind, activity.getClass().getSimpleName() + " at " + (int) x + "," + (int) y + ": " + chain);
     }
 
     private static View deepest(View v, int x, int y, int level) {
@@ -206,7 +222,7 @@ public final class Trace {
         return v;
     }
 
-    private static String idName(View v) {
+    static String idName(View v) {
         int id = v.getId();
         if (id == View.NO_ID) return "-";
         try {
@@ -226,44 +242,66 @@ public final class Trace {
         synchronized (BUFFER) { BUFFER.clear(); }
     }
 
+    static void note(String text) {
+        event("NOTE", text);
+    }
+
+    /** The whole report as text. */
+    static String report(Context context) {
+        StringBuilder sb = new StringBuilder();
+        sb.append("Instafel activity report\n");
+        sb.append("Recorder build: ").append(BUILD).append('\n');
+        sb.append("Time: ").append(new SimpleDateFormat("yyyy-MM-dd HH:mm:ss Z", Locale.US).format(new Date())).append('\n');
+        try { sb.append("Instafel version: ").append(IflEnvironment.getIflVersion(context)).append('\n'); } catch (Throwable ignored) { }
+        try { sb.append("Instagram version: ").append(IflEnvironment.getIgVersion(context)).append('\n'); } catch (Throwable ignored) { }
+        sb.append("Android: ").append(Build.VERSION.RELEASE).append(" (SDK ").append(Build.VERSION.SDK_INT).append(")\n");
+        sb.append("Device: ").append(Build.BRAND).append(' ').append(Build.MODEL).append('\n');
+        sb.append("Layout direction: ").append(context.getResources().getConfiguration().getLayoutDirection()).append('\n');
+
+        sb.append("\n== FEATURES ==\n");
+        for (Map.Entry<String, String> e : instafel.app.ui.Overlay.status().entrySet()) sb.append(e.getKey()).append(": ").append(e.getValue()).append('\n');
+        sb.append("voice sender ready: ").append(instafel.app.voice.VoiceBridge.isReady()).append('\n');
+        sb.append("media links captured: ").append(instafel.app.media.UrlCatalog.snapshot(null).size()).append('\n');
+        try {
+            Map<String, ?> switches = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getAll();
+            sb.append("switches: ").append(switches).append('\n');
+        } catch (Throwable ignored) { }
+
+        sb.append("\n== DIAGNOSTICS ==\n");
+        for (Map.Entry<String, Long> e : Diag.counters().entrySet()) sb.append(e.getKey()).append(" = ").append(e.getValue()).append('\n');
+        for (Map.Entry<String, String> e : Diag.notes().entrySet()) sb.append(e.getKey()).append(": ").append(e.getValue()).append('\n');
+
+        sb.append("\n== PREVIOUS RUN (tail) ==\n").append(Journal.previous(context));
+        sb.append("\n== EVENTS (oldest first) ==\n");
+        synchronized (BUFFER) {
+            for (String line : BUFFER) sb.append(line).append('\n');
+        }
+        sb.append("\n== APP LOG (warnings and errors) ==\n").append(logTail());
+        return sb.toString();
+    }
+
     /** @return where the report was written, or null. */
     public static String export(Context context) {
         try {
-            StringBuilder sb = new StringBuilder();
-            sb.append("Instafel trace report\n");
-            sb.append("Time: ").append(new SimpleDateFormat("yyyy-MM-dd HH:mm:ss Z", Locale.US).format(new Date())).append('\n');
-            try { sb.append("Instafel version: ").append(IflEnvironment.getIflVersion(context)).append('\n'); } catch (Throwable ignored) { }
-            try { sb.append("Instagram version: ").append(IflEnvironment.getIgVersion(context)).append('\n'); } catch (Throwable ignored) { }
-            sb.append("Android: ").append(Build.VERSION.RELEASE).append(" (SDK ").append(Build.VERSION.SDK_INT).append(")\n");
-            sb.append("Device: ").append(Build.BRAND).append(' ').append(Build.MODEL).append('\n');
-            sb.append("Switches: trace=").append(enabled()).append(" taps=").append(tapsOn()).append("\n\n");
-
-            sb.append("== EVENTS (oldest first) ==\n");
-            synchronized (BUFFER) {
-                for (String line : BUFFER) sb.append(line).append('\n');
-            }
-
-            sb.append("\n== DIAGNOSTICS ==\n");
-            for (Map.Entry<String, Long> e : Diag.counters().entrySet()) sb.append(e.getKey()).append(" = ").append(e.getValue()).append('\n');
-            for (Map.Entry<String, String> e : Diag.notes().entrySet()) sb.append(e.getKey()).append(": ").append(e.getValue()).append('\n');
-
-            sb.append("\n== APP LOG TAIL ==\n");
-            sb.append(logTail());
-            return CrashExporter.exportText(context, "instafel_trace_", sb.toString());
+            return CrashExporter.exportText(context, "instafel_trace_", report(context));
         } catch (Throwable t) {
             return null;
         }
     }
 
-    /** The last lines of this app's own log. Apps may read their own log without any permission. */
+    /** This app's own warnings, errors and Instafel lines, with secrets cut out. */
     private static String logTail() {
         StringBuilder sb = new StringBuilder();
         Process p = null;
         try {
-            p = Runtime.getRuntime().exec(new String[]{"logcat", "-d", "-t", "600", "-v", "time"});
+            p = Runtime.getRuntime().exec(new String[]{"logcat", "-d", "-t", "2500", "-v", "time"});
             BufferedReader r = new BufferedReader(new InputStreamReader(p.getInputStream()));
             String line;
-            while ((line = r.readLine()) != null) sb.append(line).append('\n');
+            while ((line = r.readLine()) != null) {
+                if (line.contains(" W/") || line.contains(" E/") || line.contains(" F/") || line.toLowerCase(Locale.US).contains("instafel")) {
+                    sb.append(Redact.line(line)).append('\n');
+                }
+            }
         } catch (Throwable t) {
             sb.append("(log unavailable: ").append(t.getClass().getSimpleName()).append(")\n");
         } finally {

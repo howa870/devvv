@@ -17,6 +17,7 @@ import java.util.Map;
 import java.util.WeakHashMap;
 
 import instafel.app.diag.Diag;
+import instafel.app.trace.Trace;
 
 /**
  * Buttons drawn over Instagram's window that stay glued to Instagram's own views: they are moved
@@ -69,6 +70,35 @@ public abstract class Overlay {
         return 34;
     }
 
+    /** What each overlay is doing, for the recorder's report. */
+    private static final Map<String, String> STATUS = new java.util.concurrent.ConcurrentHashMap<>();
+    private int lastCount = -1;
+    private int lastShown = -1;
+    private String lastError = "";
+
+    public static Map<String, String> status() {
+        return new java.util.TreeMap<>(STATUS);
+    }
+
+    private void report(Activity a, int anchors, int shown) {
+        if (anchors == lastCount && shown == lastShown) return;
+        lastCount = anchors;
+        lastShown = shown;
+        String text = "anchors=" + anchors + " shown=" + shown + " on " + a.getClass().getSimpleName();
+        STATUS.put(getClass().getSimpleName(), text + (lastError.isEmpty() ? "" : " lastError=" + lastError));
+        Trace.event("FEATURE", getClass().getSimpleName() + " " + text);
+    }
+
+    private void failed(String step, Throwable t) {
+        String text = step + ": " + android.util.Log.getStackTraceString(t);
+        if (text.length() > 900) text = text.substring(0, 900);
+        if (text.equals(lastError)) return;
+        lastError = text;
+        STATUS.put(getClass().getSimpleName(), "ERROR " + text);
+        Diag.note("overlay." + getClass().getSimpleName(), text);
+        Trace.event("ERROR", getClass().getSimpleName() + " " + text);
+    }
+
     public void install(Application application) {
         if (installed) return;
         installed = true;
@@ -89,8 +119,9 @@ public abstract class Overlay {
             Screen s = new Screen(a);
             active.put(a, s);
             s.begin();
+            STATUS.put(getClass().getSimpleName(), "watching " + a.getClass().getSimpleName() + ", nothing found yet");
         } catch (Throwable t) {
-            Diag.note("overlay.error", String.valueOf(t));
+            failed("start", t);
         }
     }
 
@@ -137,9 +168,10 @@ public abstract class Overlay {
                     scan();
                 }
                 follow();
+                layer.setVisibility(View.VISIBLE);
             } catch (Throwable t) {
-                layer.setVisibility(View.GONE);
-                Diag.note("overlay.error", String.valueOf(t));
+                layer.setVisibility(View.GONE); // until the next good frame
+                failed("frame", t);
             }
             return true;
         }
@@ -157,10 +189,14 @@ public abstract class Overlay {
             }
             for (View anchor : found) {
                 if (pins.containsKey(anchor)) continue;
-                ImageView button = create(this, anchor);
-                button.setElevation(dp(4));
-                button.setVisibility(View.INVISIBLE);
-                pins.put(anchor, new Pin(button, anchor, attach(button, anchor)));
+                try {
+                    ImageView button = create(this, anchor);
+                    button.setElevation(dp(4));
+                    button.setVisibility(View.INVISIBLE);
+                    pins.put(anchor, new Pin(button, anchor, attach(button, anchor)));
+                } catch (Throwable t) {
+                    failed("create", t);
+                }
             }
         }
 
@@ -193,6 +229,7 @@ public abstract class Overlay {
         private void follow() {
             layer.getLocationOnScreen(origin);
             int size = dp(sizeDp());
+            int shown = 0;
             for (Pin pin : pins.values()) {
                 boolean show = pin.anchor.isAttachedToWindow() && pin.anchor.isShown();
                 if (show && pin.host != null) {
@@ -212,7 +249,9 @@ public abstract class Overlay {
                     pin.button.setTranslationY(position[1]);
                 }
                 pin.button.setVisibility(show ? View.VISIBLE : View.INVISIBLE);
+                if (show) shown++;
             }
+            report(activity, pins.size(), shown);
         }
 
         /** The anchor's position relative to the layer. */
