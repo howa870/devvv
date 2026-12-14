@@ -438,4 +438,8 @@
     <string name="ifl_post_caption">نسخ أو ترجمة الوصف</string>
     <string name="ifl_post_save">تحميل المنشور</string>
     <string name="ifl_profile_save">تحميل الصورة</string>
+    <string name="ifl_welcome_title">أهلاً وسهلاً</string>
+    <string name="ifl_welcome_message">تحديثات ودعم هذا الإصدار تنكتب بقناة %1$s</string>
+    <string name="ifl_welcome_open">فتح القناة</string>
+    <string name="ifl_welcome_close">إغلاق</string>
 </resources>

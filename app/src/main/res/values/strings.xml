@@ -464,4 +464,8 @@
     <string name="ifl_post_caption">Copy or translate caption</string>
     <string name="ifl_post_save">Download post</string>
     <string name="ifl_profile_save">Save picture</string>
+    <string name="ifl_welcome_title">Welcome</string>
+    <string name="ifl_welcome_message">Updates and support for this build are shared in the %1$s channel.</string>
+    <string name="ifl_welcome_open">Open channel</string>
+    <string name="ifl_welcome_close">Close</string>
 </resources>

@@ -41,6 +41,7 @@ import instafel.app.trace.Trace;
  */
 public final class MenuExtras {
     private static final String ROW = "ifl_menu_row";
+    private static final int TINT = 0xFF7B5CFA;
     private static final Pattern EMOJI = Pattern.compile(
             "[\\x{1F000}-\\x{1FAFF}\\x{2600}-\\x{27BF}\\x{2B00}-\\x{2BFF}][\\x{FE0F}\\x{200D}\\x{1F3FB}-\\x{1F3FF}\\x{2600}-\\x{27BF}\\x{1F000}-\\x{1FAFF}]*");
     private static final Pattern LENGTH = Pattern.compile("\\d{1,2}:\\d{2}");
@@ -130,18 +131,23 @@ public final class MenuExtras {
         return Math.round(v * activity.getResources().getDisplayMetrics().density);
     }
 
-    /** First in the menu, so that a menu of fixed height scrolls Instagram's rows rather than cutting ours. */
+    /** First in the menu, with its own tint so it reads as ours rather than one of Instagram's own rows. */
     private static void addRow(LinearLayout menu, View options, int label, View.OnClickListener click) {
         TextView row = new TextView(menu.getContext());
         row.setTag(ROW);
         row.setText(Txt.s(label));
         row.setTextSize(16);
-        boolean dark = (activity.getResources().getConfiguration().uiMode & 0x30) == 0x20;
-        row.setTextColor(dark ? 0xFFF5F5F5 : 0xFF111111);
+        row.setTypeface(row.getTypeface(), Typeface.BOLD);
+        row.setTextColor(0xFFFFFFFF);
         row.setGravity(Gravity.CENTER_VERTICAL | Gravity.START);
         row.setPadding(dp(16), 0, dp(16), 0);
+        GradientDrawable tint = new GradientDrawable();
+        tint.setColor(TINT);
+        row.setBackground(tint);
         row.setOnClickListener(click);
-        menu.addView(row, 0, new LinearLayout.LayoutParams(Math.max(options.getWidth(), dp(160)), dp(44)));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(Math.max(options.getWidth(), dp(160)), dp(44));
+        lp.setMargins(dp(6), dp(6), dp(6), dp(2));
+        menu.addView(row, 0, lp);
     }
 
     private static void popup(View anchor, int label, View.OnClickListener click) {
@@ -153,7 +159,7 @@ public final class MenuExtras {
         b.setTextSize(15);
         b.setPadding(dp(20), dp(10), dp(20), dp(10));
         GradientDrawable shape = new GradientDrawable();
-        shape.setColor(0xF0262626);
+        shape.setColor(TINT);
         shape.setCornerRadius(dp(22));
         b.setBackground(shape);
         b.setOnClickListener(click);

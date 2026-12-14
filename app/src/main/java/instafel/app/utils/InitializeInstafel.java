@@ -37,6 +37,7 @@ public class InitializeInstafel {
         start("PostButtons", () -> instafel.app.media.PostButtons.start(application));
         instafel.app.ui.Txt.attach(application);
         start("MenuExtras", () -> instafel.app.ui.MenuExtras.start(application));
+        start("WelcomeDialog", () -> instafel.app.ui.WelcomeDialog.start(application));
         start("ChatLayer", () -> instafel.app.ui.ChatLayer.start(application));
         start("HomeButton", () -> instafel.app.ui.HomeButton.start(application));
         start("BioTools", () -> instafel.app.media.BioTools.start(application));

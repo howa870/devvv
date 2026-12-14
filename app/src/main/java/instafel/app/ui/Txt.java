@@ -355,6 +355,14 @@ public final class Txt {
                 "إرسال ملف صوتي كبصمة");
         t(R.string.ifl_voice_too_short, "Audio is too short (minimum 1 second).",
                 "المقطع قصير جدًا (الحد الأدنى ثانية واحدة).");
+        t(R.string.ifl_welcome_close, "Close",
+                "إغلاق");
+        t(R.string.ifl_welcome_message, "Updates and support for this build are shared in the %1$s channel.",
+                "تحديثات ودعم هذا الإصدار تنكتب بقناة %1$s");
+        t(R.string.ifl_welcome_open, "Open channel",
+                "فتح القناة");
+        t(R.string.ifl_welcome_title, "Welcome",
+                "أهلاً وسهلاً");
     }
 
     private Txt() {}
