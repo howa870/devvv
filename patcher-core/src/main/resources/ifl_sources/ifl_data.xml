@@ -731,6 +731,9 @@
             <public name="ifl_ui_trace_d" type="string"/>
             <public name="ifl_ui_typing" type="string"/>
             <public name="ifl_ui_typing_d" type="string"/>
+            <public name="ifl_ui_viewonce" type="string"/>
+            <public name="ifl_ui_viewonce_d" type="string"/>
+            <public name="ifl_viewonce_on" type="string"/>
             <public name="ifl_voice_another" type="string"/>
             <public name="ifl_voice_convert_error" type="string"/>
             <public name="ifl_voice_converting" type="string"/>
@@ -1145,6 +1148,9 @@
             <string name="ifl_ui_trace_d">Screens and network paths, no content</string>
             <string name="ifl_ui_typing">Hide typing</string>
             <string name="ifl_ui_typing_d">Others do not see that you are typing</string>
+            <string name="ifl_ui_viewonce">Keep view-once media</string>
+            <string name="ifl_ui_viewonce_d">Photos and voice messages received after this stay replayable and savable. Restart Instagram</string>
+            <string name="ifl_viewonce_on">View-once media stays: ON (tap to turn off)</string>
             <string name="ifl_voice_another">Another file</string>
             <string name="ifl_voice_convert_error">Could not convert this file: %1$s</string>
             <string name="ifl_voice_converting">Converting audio…</string>
@@ -1519,6 +1525,9 @@
             <string name="ifl_ui_trace_d">الشاشات ومسارات الشبكة دون المحتوى</string>
             <string name="ifl_ui_typing">إخفاء جارٍ الكتابة</string>
             <string name="ifl_ui_typing_d">لا يرى الطرف الآخر أنك تكتب</string>
+            <string name="ifl_ui_viewonce">إبقاء الصور والبصمات الذاتية</string>
+            <string name="ifl_ui_viewonce_d">ما يصلك بعد التفعيل يبقى قابلاً لإعادة الفتح والحفظ. أعد تشغيل انستجرام</string>
+            <string name="ifl_viewonce_on">إبقاء الوسائط ذاتية الاختفاء: مفعّل (اضغط للإيقاف)</string>
             <string name="ifl_voice_another">ملف آخر</string>
             <string name="ifl_voice_convert_error">تعذّر تحويل هذا الملف: %1$s</string>
             <string name="ifl_voice_converting">جارٍ تحويل الصوت…</string>
