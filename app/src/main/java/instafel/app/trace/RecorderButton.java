@@ -1,5 +1,6 @@
 package instafel.app.trace;
 
+import instafel.app.ui.Txt;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.ContentValues;
@@ -90,10 +91,10 @@ final class RecorderButton {
 
     private static void menu(Activity a) {
         Screens.snapshot(a, true); // the screen as it was when the dot was tapped
-        String[] items = {a.getString(R.string.ifl_rec_problem), a.getString(R.string.ifl_rec_share),
-                a.getString(R.string.ifl_rec_clear), a.getString(R.string.ifl_rec_stop)};
+        String[] items = {Txt.s(R.string.ifl_rec_problem), Txt.s(R.string.ifl_rec_share),
+                Txt.s(R.string.ifl_rec_clear), Txt.s(R.string.ifl_rec_stop)};
         new AlertDialog.Builder(a, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-                .setTitle(R.string.ifl_rec_title)
+                .setTitle(Txt.s(R.string.ifl_rec_title))
                 .setItems(items, (dialog, which) -> {
                     if (which == 0) problem(a);
                     else if (which == 1) share(a);
@@ -109,10 +110,10 @@ final class RecorderButton {
     private static void problem(Activity a) {
         EditText input = new EditText(a);
         new AlertDialog.Builder(a, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-                .setTitle(R.string.ifl_rec_problem)
+                .setTitle(Txt.s(R.string.ifl_rec_problem))
                 .setView(input)
-                .setPositiveButton(android.R.string.ok, (d, w) -> Trace.note(input.getText().toString()))
-                .setNegativeButton(android.R.string.cancel, null)
+                .setPositiveButton(Txt.s(android.R.string.ok), (d, w) -> Trace.note(input.getText().toString()))
+                .setNegativeButton(Txt.s(android.R.string.cancel), null)
                 .show();
     }
 
@@ -138,7 +139,7 @@ final class RecorderButton {
                 });
             } catch (Throwable t) {
                 Trace.event("ERROR", "share " + t);
-                a.runOnUiThread(() -> Toast.makeText(app, R.string.ifl_trace_failed, Toast.LENGTH_LONG).show());
+                a.runOnUiThread(() -> Toast.makeText(app, Txt.s(R.string.ifl_trace_failed), Toast.LENGTH_LONG).show());
             }
         }, "IflReport").start();
     }

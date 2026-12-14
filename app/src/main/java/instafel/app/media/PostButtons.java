@@ -1,5 +1,6 @@
 package instafel.app.media;
 
+import instafel.app.ui.Txt;
 import android.app.Activity;
 import android.app.Application;
 import android.graphics.Bitmap;
@@ -191,7 +192,7 @@ public final class PostButtons extends Overlay {
         }
 
         void toast(final String text) {
-            handler.post(() -> Toast.makeText(activity, text, Toast.LENGTH_SHORT).show());
+            handler.post(() -> Toast.makeText(activity, Txt.s(text), Toast.LENGTH_SHORT).show());
         }
     }
 }

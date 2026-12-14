@@ -427,4 +427,10 @@
     <string name="ifl_rec_stop">إيقاف المسجل</string>
     <string name="ifl_grab_chat">تحميل وسائط المحادثة</string>
     <string name="ifl_voice_left_chat">غادرت المحادثة، اختر الملف من جديد.</string>
+    <string name="ifl_png_title">حفظ كصورة PNG</string>
+    <string name="ifl_png_white">نص أبيض</string>
+    <string name="ifl_png_black">نص أسود</string>
+    <string name="ifl_png_bubble">داخل فقاعة</string>
+    <string name="ifl_png_original">الصورة الأصلية</string>
+    <string name="ifl_png_rounded">PNG بزوايا شفافة</string>
 </resources>

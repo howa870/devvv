@@ -36,6 +36,7 @@ public class InitializeInstafel {
         start("DmHistory", () -> instafel.app.dm.DmHistory.start(application));
         start("PostButtons", () -> instafel.app.media.PostButtons.start(application));
         start("CommentTools", () -> instafel.app.media.CommentTools.start(application));
+        instafel.app.ui.Txt.attach(application);
         start("ChatLayer", () -> instafel.app.ui.ChatLayer.start(application));
         start("HomeButton", () -> instafel.app.ui.HomeButton.start(application));
         start("CaptionTools", () -> instafel.app.media.CaptionTools.start(application));

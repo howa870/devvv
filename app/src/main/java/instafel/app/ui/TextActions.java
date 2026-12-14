@@ -16,11 +16,11 @@ public final class TextActions {
 
     public static void show(Activity activity, String text) {
         if (text == null || text.trim().isEmpty()) {
-            Toast.makeText(activity, R.string.ifl_text_none, Toast.LENGTH_SHORT).show();
+            Toast.makeText(activity, Txt.s(R.string.ifl_text_none), Toast.LENGTH_SHORT).show();
             return;
         }
-        String[] items = {activity.getString(R.string.ifl_text_copy),
-                activity.getString(R.string.ifl_text_translate, Translator.NAMES[Translator.selected(activity)])};
+        String[] items = {Txt.s(R.string.ifl_text_copy),
+                Txt.s(R.string.ifl_text_translate, Translator.NAMES[Translator.selected(activity)])};
         dialog(activity).setItems(items, (d, which) -> {
             if (which == 0) copy(activity, text);
             else translate(activity, text);
@@ -30,21 +30,21 @@ public final class TextActions {
     public static void copy(Context c, String text) {
         ClipboardManager clipboard = (ClipboardManager) c.getSystemService(Context.CLIPBOARD_SERVICE);
         clipboard.setPrimaryClip(ClipData.newPlainText("instagram", text));
-        Toast.makeText(c, R.string.ifl_text_copied, Toast.LENGTH_SHORT).show();
+        Toast.makeText(c, Txt.s(R.string.ifl_text_copied), Toast.LENGTH_SHORT).show();
     }
 
     private static void translate(Activity activity, String text) {
-        Toast.makeText(activity, R.string.ifl_text_translating, Toast.LENGTH_SHORT).show();
+        Toast.makeText(activity, Txt.s(R.string.ifl_text_translating), Toast.LENGTH_SHORT).show();
         Translator.translate(activity, text, out -> {
             if (activity.isFinishing() || activity.isDestroyed()) return;
             if (out == null) {
-                Toast.makeText(activity, R.string.ifl_text_translate_failed, Toast.LENGTH_LONG).show();
+                Toast.makeText(activity, Txt.s(R.string.ifl_text_translate_failed), Toast.LENGTH_LONG).show();
                 return;
             }
             dialog(activity)
-                    .setMessage(out)
-                    .setPositiveButton(R.string.ifl_text_copy, (d, w) -> copy(activity, out))
-                    .setNegativeButton(android.R.string.cancel, null)
+                    .setMessage(Txt.s(out))
+                    .setPositiveButton(Txt.s(R.string.ifl_text_copy), (d, w) -> copy(activity, out))
+                    .setNegativeButton(Txt.s(android.R.string.cancel), null)
                     .show();
         });
     }

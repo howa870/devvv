@@ -1,5 +1,6 @@
 package instafel.app.media;
 
+import instafel.app.ui.Txt;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.app.Application;
@@ -53,7 +54,7 @@ public final class StoryTools extends Overlay {
 
     private void menu(Screen screen, View media) {
         Activity a = screen.activity;
-        String[] items = {a.getString(R.string.ifl_story_save), a.getString(R.string.ifl_story_link)};
+        String[] items = {Txt.s(R.string.ifl_story_save), Txt.s(R.string.ifl_story_link)};
         new AlertDialog.Builder(a, android.R.style.Theme_DeviceDefault_Dialog_Alert)
                 .setItems(items, (d, which) -> {
                     if (which == 1) copyLink(a);
@@ -91,14 +92,14 @@ public final class StoryTools extends Overlay {
         }
         String url = e.url;
         new AlertDialog.Builder(a, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-                .setTitle(R.string.ifl_story_link)
-                .setMessage(url)
-                .setPositiveButton(R.string.ifl_text_copy, (d, w) -> TextActions.copy(a, url))
-                .setNegativeButton(android.R.string.cancel, null)
+                .setTitle(Txt.s(R.string.ifl_story_link))
+                .setMessage(Txt.s(url))
+                .setPositiveButton(Txt.s(R.string.ifl_text_copy), (d, w) -> TextActions.copy(a, url))
+                .setNegativeButton(Txt.s(android.R.string.cancel), null)
                 .show();
     }
 
     private void toast(Activity a, int res) {
-        new Handler(Looper.getMainLooper()).post(() -> Toast.makeText(a.getApplicationContext(), res, Toast.LENGTH_SHORT).show());
+        new Handler(Looper.getMainLooper()).post(() -> Toast.makeText(a.getApplicationContext(), Txt.s(res), Toast.LENGTH_SHORT).show());
     }
 }

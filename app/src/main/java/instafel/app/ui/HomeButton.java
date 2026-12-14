@@ -43,7 +43,7 @@ public final class HomeButton extends Overlay {
     @Override protected ImageView create(Screen screen, View anchor) {
         ImageView b = new ImageView(screen.activity);
         b.setImageDrawable(Icons.settings());
-        b.setContentDescription(screen.activity.getString(R.string.ifl_home_button));
+        b.setContentDescription(Txt.s(R.string.ifl_home_button));
         b.setOnClickListener(v -> {
             Icons.pop(v);
             InitializeInstafel.startInstafel();

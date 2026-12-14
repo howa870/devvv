@@ -1,5 +1,6 @@
 package instafel.app.media;
 
+import instafel.app.ui.Txt;
 import android.app.Activity;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
@@ -128,6 +129,6 @@ final class MediaGrab {
     }
 
     static void toast(Activity a, int res) {
-        new Handler(Looper.getMainLooper()).post(() -> Toast.makeText(a.getApplicationContext(), res, Toast.LENGTH_SHORT).show());
+        new Handler(Looper.getMainLooper()).post(() -> Toast.makeText(a.getApplicationContext(), Txt.s(res), Toast.LENGTH_SHORT).show());
     }
 }

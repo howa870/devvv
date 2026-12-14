@@ -1,5 +1,6 @@
 package instafel.app.activity;
 
+import instafel.app.ui.Txt;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.graphics.Color;
@@ -44,7 +45,7 @@ public class ifl_a_dm_thread extends Activity {
         root.setPadding(pad, dp(36), pad, pad);
 
         TextView title = new TextView(this);
-        title.setText(getString(R.string.ifl_dmt_title) + "  " + (thread == null ? "" : thread.substring(0, Math.min(8, thread.length()))));
+        title.setText(Txt.s(Txt.s(R.string.ifl_dmt_title) + "  " + (thread == null ? "" : thread.substring(0, Math.min(8, thread.length())))));
         title.setTextColor(Color.WHITE);
         title.setTextSize(20);
         title.setTypeface(Typeface.DEFAULT_BOLD);
@@ -66,7 +67,7 @@ public class ifl_a_dm_thread extends Activity {
                 int bg = e.status == DmHistory.DELETED ? Color.parseColor("#5A1E22")
                         : e.status == DmHistory.EDITED ? Color.parseColor("#3D3418") : Color.parseColor("#1B232C");
                 t.setBackgroundColor(bg);
-                t.setText(describe(e));
+                t.setText(Txt.s(describe(e)));
                 return t;
             }
         };
@@ -91,13 +92,13 @@ public class ifl_a_dm_thread extends Activity {
 
     private String describe(DmHistory.Entry e) {
         StringBuilder sb = new StringBuilder();
-        if (e.status == DmHistory.DELETED) sb.append(getString(R.string.ifl_dmh_tag_deleted)).append("  ");
-        else if (e.status == DmHistory.EDITED) sb.append(getString(R.string.ifl_dmh_tag_edited)).append("  ");
+        if (e.status == DmHistory.DELETED) sb.append(Txt.s(R.string.ifl_dmh_tag_deleted)).append("  ");
+        else if (e.status == DmHistory.EDITED) sb.append(Txt.s(R.string.ifl_dmh_tag_edited)).append("  ");
         sb.append(DateFormat.format("MM-dd HH:mm", new Date(e.ts)));
         if (e.sender != null) sb.append("  ·  ").append(e.sender);
         sb.append('\n');
         sb.append(e.text == null || e.text.isEmpty() ? "[" + (e.type == null ? "?" : e.type) + "]" : e.text);
-        if (e.status == DmHistory.EDITED) sb.append("\n").append(getString(R.string.ifl_dmt_tap_edits));
+        if (e.status == DmHistory.EDITED) sb.append("\n").append(Txt.s(R.string.ifl_dmt_tap_edits));
         return sb.toString();
     }
 
@@ -105,17 +106,17 @@ public class ifl_a_dm_thread extends Activity {
         List<String[]> versions = DmHistory.edits(getApplicationContext(), e.id);
         StringBuilder sb = new StringBuilder();
         if (versions.isEmpty()) {
-            sb.append(getString(R.string.ifl_dmt_no_edits));
+            sb.append(Txt.s(R.string.ifl_dmt_no_edits));
         } else {
             int n = 1;
             for (String[] v : versions) {
                 sb.append(n++).append(".  ").append(DateFormat.format("MM-dd HH:mm", new Date(Long.parseLong(v[2])))).append('\n');
-                sb.append(getString(R.string.ifl_dmh_before)).append(": ").append(v[0]).append('\n');
-                sb.append(getString(R.string.ifl_dmh_after)).append(": ").append(v[1]).append("\n\n");
+                sb.append(Txt.s(R.string.ifl_dmh_before)).append(": ").append(v[0]).append('\n');
+                sb.append(Txt.s(R.string.ifl_dmh_after)).append(": ").append(v[1]).append("\n\n");
             }
         }
-        new AlertDialog.Builder(this).setTitle(R.string.ifl_dmt_edits_title).setMessage(sb.toString().trim())
-                .setPositiveButton(android.R.string.ok, null).show();
+        new AlertDialog.Builder(this).setTitle(Txt.s(R.string.ifl_dmt_edits_title)).setMessage(Txt.s(sb.toString().trim()))
+                .setPositiveButton(Txt.s(android.R.string.ok), null).show();
     }
 
     private int dp(int v) {

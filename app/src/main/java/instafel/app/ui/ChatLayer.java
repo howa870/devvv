@@ -52,7 +52,7 @@ import instafel.app.voice.VoiceJob;
 public final class ChatLayer {
     private static final Pattern MIC = Pattern.compile("(?i)voice|\\bmic|audio|صوت|بصمة|ميكروفون|مايك");
     private static final Pattern LENGTH = Pattern.compile("\\d{1,2}:\\d{2}");
-    private static final long EVERY_MS = 700;
+    private static final long EVERY_MS = 350;
 
     private static final WeakHashMap<Activity, ChatLayer> ACTIVE = new WeakHashMap<>();
     private static boolean installed;
@@ -67,7 +67,7 @@ public final class ChatLayer {
     private final Activity activity;
     private final FrameLayout layer;
     private final Handler handler = new Handler(Looper.getMainLooper());
-    private final ImageView file, download;
+    private final ImageView file;
     private final LinearLayout converting;
     private final View mic;
     private final List<ImageView> bubbles = new ArrayList<>();
@@ -117,7 +117,6 @@ public final class ChatLayer {
         layer.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
         ((ViewGroup) a.getWindow().getDecorView()).addView(layer, new FrameLayout.LayoutParams(-1, -1));
         file = button(Icons.voiceFile(), R.string.ifl_voice_tile_title, v -> openPicker());
-        download = button(Icons.download(), R.string.ifl_grab_chat, v -> mediaList());
         converting = pill();
         mic = new View(a);
         mic.setOnTouchListener(new Gesture());
@@ -132,7 +131,7 @@ public final class ChatLayer {
     private ImageView button(Drawable icon, int label, View.OnClickListener click) {
         ImageView b = new ImageView(activity);
         b.setImageDrawable(icon);
-        b.setContentDescription(activity.getString(label));
+        b.setContentDescription(Txt.s(label));
         b.setOnClickListener(v -> {
             Icons.pop(v);
             click.onClick(v);
@@ -155,7 +154,7 @@ public final class ChatLayer {
         ProgressBar spinner = new ProgressBar(activity);
         p.addView(spinner, new LinearLayout.LayoutParams(dp(16), dp(16)));
         TextView text = new TextView(activity);
-        text.setText(R.string.ifl_voice_converting);
+        text.setText(Txt.s(R.string.ifl_voice_converting));
         text.setTextColor(0xFFFFFFFF);
         text.setPadding(dp(8), 0, dp(8), 0);
         p.addView(text);
@@ -193,7 +192,6 @@ public final class ChatLayer {
 
     private void hide() {
         file.setVisibility(View.GONE);
-        download.setVisibility(View.GONE);
         converting.setVisibility(View.GONE);
         mic.setVisibility(View.GONE);
         for (View b : bubbles) b.setVisibility(View.GONE);
@@ -202,8 +200,14 @@ public final class ChatLayer {
     private void update() {
         addBackgroundRow();
         View composer = byName("message_composer_bar");
-        // a story, a sheet or the media viewer on top of the chat
-        if (composer == null || byName("reel_viewer_root") != null || byName("bottom_sheet_container_view") != null) {
+        View sheet = byName("bottom_sheet_container_view");
+        if (sheet != null) {
+            hide();
+            comments(sheet);
+            return;
+        }
+        // a story, a message menu or nothing of a chat
+        if (composer == null || byName("reel_viewer_root") != null || byName("message_actions_container") != null) {
             hide();
             return;
         }
@@ -219,7 +223,6 @@ public final class ChatLayer {
         View list = byName("message_list_refresh_container");
         if (list != null) paint(list);
 
-        put(download, dp(8), at[1] - dp(42));
 
         ComposeNodes.Node micNode = null;
         for (ComposeNodes.Node n : ComposeNodes.read(composer)) {
@@ -239,8 +242,11 @@ public final class ChatLayer {
         }
 
         int used = 0;
+        int texts = 0, media = 0;
         if (list != null) {
             List<ComposeNodes.Node> nodes = ComposeNodes.read(list);
+            List<Rect> taken = new ArrayList<>();
+            // voice messages: the duration is its own node inside the described bubble
             for (ComposeNodes.Node time : nodes) {
                 if (!LENGTH.matcher(time.text).matches()) continue;
                 ComposeNodes.Node bubble = null;
@@ -249,24 +255,77 @@ public final class ChatLayer {
                             && n.bounds.width() > dp(150) && n.bounds.height() < dp(110)
                             && (bubble == null || n.bounds.height() < bubble.bounds.height())) bubble = n;
                 }
-                if (bubble == null || bubble.bounds.top < 0 || bubble.bounds.bottom > at[1]) continue;
-                if (used == bubbles.size()) bubbles.add(button(Icons.download(), R.string.ifl_grab_chat, v -> { }));
-                ImageView button = bubbles.get(used++);
+                if (bubble == null || covered(taken, bubble.bounds)) continue;
+                taken.add(bubble.bounds);
                 String length = time.text;
-                button.setOnClickListener(v -> DmMedia.saveVoiceLike(activity, length));
-                int right = bubble.bounds.right + dp(4);
-                put(button, right + dp(34) <= screenWidth ? right : bubble.bounds.left - dp(38),
-                        bubble.bounds.centerY() - dp(17));
+                used = under(used, bubble.bounds, dp(2), at[1], v -> DmMedia.saveVoiceLike(activity, length));
+            }
+            // photos, videos and shared posts: tall boxes narrower than the row, largest first
+            List<ComposeNodes.Node> tall = new ArrayList<>();
+            for (ComposeNodes.Node n : nodes) {
+                if (n.text.isEmpty() && n.bounds.width() > dp(120) && n.bounds.height() > dp(150)
+                        && n.bounds.width() < screenWidth * 0.85f) tall.add(n);
+            }
+            tall.sort((x, y) -> Integer.compare(y.bounds.width() * y.bounds.height(), x.bounds.width() * x.bounds.height()));
+            for (ComposeNodes.Node n : tall) {
+                if (covered(taken, n.bounds)) continue;
+                taken.add(n.bounds);
+                media++;
+                used = under(used, n.bounds, dp(2), at[1], v -> DmMedia.chooseVisual(activity));
+            }
+            for (ComposeNodes.Node n : nodes) {
+                if (n.text.isEmpty() || n.bounds.height() < dp(16) || n.bounds.width() >= screenWidth * 0.85f
+                        || (n.text.length() <= 14 && LENGTH.matcher(n.text).find()) || covered(taken, n.bounds)) continue;
+                taken.add(n.bounds);
+                texts++;
+                String text = n.text;
+                used = under(used, n.bounds, dp(10), at[1], v -> PngExport.show(activity, text));
             }
         }
         for (int i = used; i < bubbles.size(); i++) bubbles.get(i).setVisibility(View.GONE);
 
-        String status = "composer=yes mic=" + (micNode != null) + " list=" + (list != null) + " voiceBubbles=" + used
+        String status = "composer=yes mic=" + (micNode != null) + " list=" + (list != null) + " buttons=" + used + " media=" + media + " texts=" + texts
                 + " chatNamed=" + !chat.isEmpty() + " on " + activity.getClass().getSimpleName();
         if (!status.equals(lastStatus)) {
             lastStatus = status;
             Overlay.say("ChatLayer", status);
         }
+    }
+
+    private static boolean covered(List<Rect> taken, Rect area) {
+        for (Rect r : taken) if (Rect.intersects(r, area)) return true;
+        return false;
+    }
+
+    /** Places the next pooled button just below an element, if there is room above {@code floor}. */
+    private int under(int used, Rect element, int gap, int floor, View.OnClickListener click) {
+        int y = element.bottom + gap;
+        if (element.top < 0 || y + dp(26) > floor) return used;
+        if (used == bubbles.size()) {
+            ImageView b = button(Icons.download(), R.string.ifl_grab_chat, v -> { });
+            b.getLayoutParams().width = dp(26);
+            b.getLayoutParams().height = dp(26);
+            b.setAlpha(0.85f);
+            bubbles.add(b);
+        }
+        ImageView b = bubbles.get(used);
+        b.setOnClickListener(click);
+        put(b, Math.max(0, element.left), y);
+        return used + 1;
+    }
+
+    /** A save button under every comment in the comments sheet, which is drawn with Compose. */
+    private void comments(View sheet) {
+        int screenWidth = activity.getWindow().getDecorView().getWidth();
+        int screenHeight = activity.getWindow().getDecorView().getHeight();
+        int used = 0;
+        for (ComposeNodes.Node n : ComposeNodes.read(sheet)) {
+            if (!n.clickable || n.text.isEmpty() || n.desc.isEmpty() || n.bounds.height() < dp(30)
+                    || n.bounds.width() < screenWidth * 0.5f || n.bounds.width() > screenWidth * 0.85f) continue;
+            String text = n.text;
+            used = under(used, n.bounds, dp(1), screenHeight - dp(90), v -> PngExport.show(activity, text));
+        }
+        for (int i = used; i < bubbles.size(); i++) bubbles.get(i).setVisibility(View.GONE);
     }
 
     /** The title written in the header, else the avatar's description. */
@@ -283,14 +342,10 @@ public final class ChatLayer {
 
     private void openPicker() {
         if (!VoiceBridge.isReady()) {
-            Toast.makeText(activity, R.string.ifl_voice_not_ready, Toast.LENGTH_LONG).show();
+            Toast.makeText(activity, Txt.s(R.string.ifl_voice_not_ready), Toast.LENGTH_LONG).show();
             return;
         }
         activity.startActivity(new Intent(activity, ifl_a_voice_picker.class));
-    }
-
-    private void mediaList() {
-        DmMedia.choose(activity);
     }
 
     // ---- background -------------------------------------------------------------------------------
@@ -307,7 +362,7 @@ public final class ChatLayer {
         if (parent.findViewWithTag(ROW) != null) return;
         TextView row = new TextView(activity);
         row.setTag(ROW);
-        row.setText(R.string.ifl_chatbg_title);
+        row.setText(Txt.s(R.string.ifl_chatbg_title));
         row.setTextSize(16);
         TextView sample = firstText(theme);
         if (sample != null) row.setTextColor(sample.getCurrentTextColor());
@@ -334,11 +389,11 @@ public final class ChatLayer {
     private void backgroundMenu() {
         // the info page covers the chat, so the chat we came from is the one meant
         String name = currentChat;
-        String[] items = {activity.getString(R.string.ifl_chatbg_pick), activity.getString(R.string.ifl_chatbg_remove)};
+        String[] items = {Txt.s(R.string.ifl_chatbg_pick), Txt.s(R.string.ifl_chatbg_remove)};
         new AlertDialog.Builder(activity, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-                .setTitle(name.isEmpty() ? activity.getString(R.string.ifl_chatbg_title) : name)
+                .setTitle(Txt.s(name.isEmpty() ? Txt.s(R.string.ifl_chatbg_title) : name))
                 .setItems(items, (d, which) -> {
-                    if (name.isEmpty()) Toast.makeText(activity, R.string.ifl_voice_not_ready, Toast.LENGTH_LONG).show();
+                    if (name.isEmpty()) Toast.makeText(activity, Txt.s(R.string.ifl_voice_not_ready), Toast.LENGTH_LONG).show();
                     else if (which == 1) backgroundFile(activity, name).delete();
                     else activity.startActivity(new Intent(activity, ifl_a_chat_bg.class).putExtra("chat", name));
                 })
@@ -445,7 +500,7 @@ public final class ChatLayer {
     }
 
     private void menu() {
-        String[] items = {activity.getString(R.string.ifl_mic_record), activity.getString(R.string.ifl_voice_tile_title)};
+        String[] items = {Txt.s(R.string.ifl_mic_record), Txt.s(R.string.ifl_voice_tile_title)};
         new AlertDialog.Builder(activity, android.R.style.Theme_DeviceDefault_Dialog_Alert)
                 .setItems(items, (d, which) -> {
                     if (which == 1) openPicker();

@@ -1,5 +1,6 @@
 package instafel.app.voice;
 
+import instafel.app.ui.Txt;
 import android.app.Activity;
 import android.content.Context;
 import android.content.ContextWrapper;
@@ -134,7 +135,7 @@ public final class VoiceBridge {
                     @Override
                     public void onError(Exception error) {
                         Diag.note("voice.error", android.util.Log.getStackTraceString(error));
-                        toast(app, app.getString(R.string.ifl_voice_convert_error, String.valueOf(error.getMessage())));
+                        toast(app, Txt.s(R.string.ifl_voice_convert_error, String.valueOf(error.getMessage())));
                     }
                 });
         return true;
@@ -154,7 +155,7 @@ public final class VoiceBridge {
             ok = s != null && s.send(result.file.getAbsolutePath(), (int) result.durationMs, result.levels);
         } catch (Throwable t) {
             Diag.note("voice.error", android.util.Log.getStackTraceString(t));
-            toast(app, app.getString(R.string.ifl_voice_send_failed, t.getClass().getSimpleName()));
+            toast(app, Txt.s(R.string.ifl_voice_send_failed, t.getClass().getSimpleName()));
             return;
         }
         Diag.note("voice.step", "send() returned " + ok);
@@ -162,10 +163,10 @@ public final class VoiceBridge {
     }
 
     private static void toast(Context c, int resId) {
-        toast(c, c.getString(resId));
+        toast(c, Txt.s(resId));
     }
 
     private static void toast(Context c, String msg) {
-        Toast.makeText(c, msg, Toast.LENGTH_LONG).show();
+        Toast.makeText(c, Txt.s(msg), Toast.LENGTH_LONG).show();
     }
 }

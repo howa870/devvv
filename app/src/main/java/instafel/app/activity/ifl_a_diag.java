@@ -1,5 +1,6 @@
 package instafel.app.activity;
 
+import instafel.app.ui.Txt;
 import android.app.Activity;
 import android.content.ClipData;
 import android.content.ClipboardManager;
@@ -41,7 +42,7 @@ public class ifl_a_diag extends Activity {
         root.setPadding(pad, dp(36), pad, pad);
 
         TextView title = new TextView(this);
-        title.setText(R.string.ifl_diag_title);
+        title.setText(Txt.s(R.string.ifl_diag_title));
         title.setTextColor(Color.WHITE);
         title.setTextSize(22);
         title.setTypeface(Typeface.DEFAULT_BOLD);
@@ -51,14 +52,14 @@ public class ifl_a_diag extends Activity {
         buttons.setOrientation(LinearLayout.HORIZONTAL);
         buttons.setGravity(Gravity.START);
         Button refresh = new Button(this);
-        refresh.setText(R.string.ifl_diag_refresh);
+        refresh.setText(Txt.s(R.string.ifl_diag_refresh));
         refresh.setOnClickListener(v -> render());
         Button copy = new Button(this);
-        copy.setText(R.string.ifl_diag_copy);
+        copy.setText(Txt.s(R.string.ifl_diag_copy));
         copy.setOnClickListener(v -> {
             ClipboardManager cm = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
             if (cm != null) cm.setPrimaryClip(ClipData.newPlainText("Instafel diagnostics", body.getText()));
-            Toast.makeText(this, R.string.ifl_diag_copied, Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, Txt.s(R.string.ifl_diag_copied), Toast.LENGTH_SHORT).show();
         });
         buttons.addView(refresh);
         buttons.addView(copy);
@@ -113,7 +114,7 @@ public class ifl_a_diag extends Activity {
             for (Map.Entry<String, String> e : notes.entrySet()) sb.append("  ").append(e.getKey()).append(": ").append(e.getValue()).append('\n');
         }
         sb.append("\nCounters reset when Instagram restarts.\n");
-        body.setText(sb);
+        body.setText(Txt.s(sb));
     }
 
     private int dp(int v) {

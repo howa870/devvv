@@ -1,5 +1,6 @@
 package instafel.app.voice;
 
+import instafel.app.ui.Txt;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Context;
@@ -59,7 +60,7 @@ public final class VoiceJob {
                         if (mine != generation) return;
                         clear();
                         Diag.note("voice.error", android.util.Log.getStackTraceString(error));
-                        Toast.makeText(app, app.getString(R.string.ifl_voice_convert_error,
+                        Toast.makeText(app, Txt.s(R.string.ifl_voice_convert_error,
                                 String.valueOf(error.getMessage())), Toast.LENGTH_LONG).show();
                     }
                 });
@@ -72,7 +73,7 @@ public final class VoiceJob {
         if (composer != VoiceBridge.getController() || otherName) {
             close();
             clear();
-            Toast.makeText(a, R.string.ifl_voice_left_chat, Toast.LENGTH_LONG).show();
+            Toast.makeText(a, Txt.s(R.string.ifl_voice_left_chat), Toast.LENGTH_LONG).show();
             return;
         }
         if (ready != null && dialog == null && (chat.isEmpty() || !chatName.isEmpty())) preview(a);
@@ -120,29 +121,29 @@ public final class VoiceJob {
         long seconds = result.durationMs / 1000;
         TextView time = new TextView(a);
         time.setGravity(Gravity.CENTER);
-        time.setText(String.format(Locale.US, "%d:%02d", seconds / 60, seconds % 60));
+        time.setText(Txt.s(String.format(Locale.US, "%d:%02d", seconds / 60, seconds % 60)));
         box.addView(time);
 
         Button play = new Button(a);
-        play.setText(R.string.ifl_voice_play);
+        play.setText(Txt.s(R.string.ifl_voice_play));
         play.setOnClickListener(v -> togglePlay(play, result));
         box.addView(play);
 
         dialogOwner = a;
         dialog = new AlertDialog.Builder(a, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-                .setTitle(chat.isEmpty() ? a.getString(R.string.ifl_voice_tile_title) : chat)
+                .setTitle(Txt.s(chat.isEmpty() ? Txt.s(R.string.ifl_voice_tile_title) : chat))
                 .setView(box)
-                .setPositiveButton(R.string.ifl_voice_send, (d, w) -> {
+                .setPositiveButton(Txt.s(R.string.ifl_voice_send), (d, w) -> {
                     boolean same = composer == VoiceBridge.getController();
                     stopPlayer();
                     dialog = null;
                     dialogOwner = null;
                     clear();
                     if (same) VoiceBridge.send(a.getApplicationContext(), result);
-                    else Toast.makeText(a, R.string.ifl_voice_left_chat, Toast.LENGTH_LONG).show();
+                    else Toast.makeText(a, Txt.s(R.string.ifl_voice_left_chat), Toast.LENGTH_LONG).show();
                 })
-                .setNegativeButton(android.R.string.cancel, (d, w) -> discard())
-                .setNeutralButton(R.string.ifl_voice_another, (d, w) -> {
+                .setNegativeButton(Txt.s(android.R.string.cancel), (d, w) -> discard())
+                .setNeutralButton(Txt.s(R.string.ifl_voice_another), (d, w) -> {
                     discard();
                     a.startActivity(new Intent(a, ifl_a_voice_picker.class));
                 })
@@ -160,7 +161,7 @@ public final class VoiceJob {
     private static void togglePlay(Button play, VoiceMessageConverter.Result result) {
         if (player != null) {
             stopPlayer();
-            play.setText(R.string.ifl_voice_play);
+            play.setText(Txt.s(R.string.ifl_voice_play));
             return;
         }
         try {
@@ -168,11 +169,11 @@ public final class VoiceJob {
             player.setDataSource(result.file.getAbsolutePath());
             player.setOnCompletionListener(mp -> {
                 stopPlayer();
-                play.setText(R.string.ifl_voice_play);
+                play.setText(Txt.s(R.string.ifl_voice_play));
             });
             player.prepare();
             player.start();
-            play.setText(R.string.ifl_voice_stop);
+            play.setText(Txt.s(R.string.ifl_voice_stop));
         } catch (Exception e) {
             stopPlayer();
         }

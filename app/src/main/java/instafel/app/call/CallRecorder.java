@@ -1,5 +1,6 @@
 package instafel.app.call;
 
+import instafel.app.ui.Txt;
 import android.content.ContentResolver;
 import android.content.ContentValues;
 import android.content.Context;
@@ -225,9 +226,9 @@ public final class CallRecorder {
         try {
             final Context c = app();
             if (c == null) return;
-            final String text = c.getString(resId, args);
+            final String text = Txt.s(resId, args);
             new Handler(Looper.getMainLooper()).post(new Runnable() {
-                @Override public void run() { Toast.makeText(c, text, Toast.LENGTH_LONG).show(); }
+                @Override public void run() { Toast.makeText(c, Txt.s(text), Toast.LENGTH_LONG).show(); }
             });
         } catch (Throwable ignored) { }
     }

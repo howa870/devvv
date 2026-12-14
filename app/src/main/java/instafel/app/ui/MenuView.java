@@ -56,7 +56,7 @@ public final class MenuView extends ScrollView {
         column.addView(header(version));
         column.addView(searchBox());
 
-        empty = text(c.getString(R.string.ifl_ui_no_results), 14, subColor);
+        empty = text(Txt.s(R.string.ifl_ui_no_results), 14, subColor);
         empty.setGravity(Gravity.CENTER);
         empty.setPadding(0, dp(32), 0, 0);
         empty.setVisibility(GONE);
@@ -81,7 +81,7 @@ public final class MenuView extends ScrollView {
     private View searchBox() {
         EditText search = new EditText(getContext());
         search.setSingleLine(true);
-        search.setHint(R.string.ifl_ui_search);
+        search.setHint(Txt.s(R.string.ifl_ui_search));
         search.setHintTextColor(subColor);
         search.setTextColor(textColor);
         search.setTextSize(15);
@@ -99,7 +99,7 @@ public final class MenuView extends ScrollView {
     }
 
     public Section section(int titleRes) {
-        Section s = new Section(getContext().getString(titleRes));
+        Section s = new Section(Txt.s(titleRes));
         sections.add(s);
         return s;
     }
@@ -201,21 +201,21 @@ public final class MenuView extends ScrollView {
             LinearLayout texts = new LinearLayout(getContext());
             texts.setOrientation(LinearLayout.VERTICAL);
             texts.setPadding(dp(14), 0, dp(10), 0);
-            title = text(getContext().getString(titleRes), 15, textColor);
+            title = text(Txt.s(titleRes), 15, textColor);
             texts.addView(title);
-            desc = text(descRes == 0 ? "" : getContext().getString(descRes), 12, subColor);
+            desc = text(descRes == 0 ? "" : Txt.s(descRes), 12, subColor);
             if (descRes == 0) desc.setVisibility(GONE);
             texts.addView(desc);
             view.addView(texts, new LinearLayout.LayoutParams(0, -2, 1f));
         }
 
         public void setDescription(String value) {
-            desc.setText(value);
+            desc.setText(Txt.s(value));
             desc.setVisibility(View.VISIBLE);
         }
 
         public void setTitle(int res) {
-            title.setText(res);
+            title.setText(Txt.s(res));
         }
 
         private String haystack() {
@@ -232,7 +232,7 @@ public final class MenuView extends ScrollView {
 
     private TextView text(String value, int sp, int color) {
         TextView t = new TextView(getContext());
-        t.setText(value);
+        t.setText(Txt.s(value));
         t.setTextSize(sp);
         t.setTextColor(color);
         t.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START);

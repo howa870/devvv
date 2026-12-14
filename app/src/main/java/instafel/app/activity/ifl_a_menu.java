@@ -8,6 +8,7 @@
 
 package instafel.app.activity;
 
+import instafel.app.ui.Txt;
 import static instafel.app.utils.GeneralFn.updateIflUi;
 import static instafel.app.utils.localization.LocalizationUtils.updateIflLocale;
 
@@ -100,7 +101,7 @@ public class ifl_a_menu extends AppCompatActivity {
         s.action(Icons.of(this, R.string.ifl_font_reset), R.string.ifl_font_reset, 0, () -> {
             FontManager.reset(ifl_a_menu.this);
             refreshFontRows();
-            Toast.makeText(ifl_a_menu.this, R.string.ifl_font_was_reset, Toast.LENGTH_SHORT).show();
+            Toast.makeText(ifl_a_menu.this, Txt.s(R.string.ifl_font_was_reset), Toast.LENGTH_SHORT).show();
         });
         MenuView.Row[] lang = new MenuView.Row[1];
         lang[0] = s.action(Icons.text(), R.string.ifl_translate_to, 0, () ->
@@ -198,17 +199,16 @@ public class ifl_a_menu extends AppCompatActivity {
     private void saveTrace() {
         new Thread(() -> {
             final String where = instafel.app.trace.Trace.export(getApplicationContext());
-            runOnUiThread(() -> Toast.makeText(ifl_a_menu.this,
-                    where == null ? getString(R.string.ifl_trace_failed) : getString(R.string.ifl_trace_saved, where),
+            runOnUiThread(() -> Toast.makeText(ifl_a_menu.this,Txt.s(where == null ? Txt.s(R.string.ifl_trace_failed) : Txt.s(R.string.ifl_trace_saved, where)),
                     Toast.LENGTH_LONG).show());
         }, "IflTraceExport").start();
     }
 
     private void scanMessages() {
-        Toast.makeText(this, R.string.ifl_dmscan_running, Toast.LENGTH_SHORT).show();
+        Toast.makeText(this, Txt.s(R.string.ifl_dmscan_running), Toast.LENGTH_SHORT).show();
         new Thread(() -> {
             instafel.app.dm.DmProbe.run(getApplicationContext());
-            runOnUiThread(() -> Toast.makeText(ifl_a_menu.this, R.string.ifl_dmscan_done, Toast.LENGTH_LONG).show());
+            runOnUiThread(() -> Toast.makeText(ifl_a_menu.this, Txt.s(R.string.ifl_dmscan_done), Toast.LENGTH_LONG).show());
         }, "IflDmProbe").start();
     }
 
@@ -237,7 +237,7 @@ public class ifl_a_menu extends AppCompatActivity {
                     case NEEDS_TEXT_BASE: msg = R.string.ifl_font_needs_text; break;
                     default: msg = R.string.ifl_font_error; break;
                 }
-                Toast.makeText(ifl_a_menu.this, msg, Toast.LENGTH_LONG).show();
+                Toast.makeText(ifl_a_menu.this, Txt.s(msg), Toast.LENGTH_LONG).show();
                 refreshFontRows();
             });
         }, "IflFontImport").start();

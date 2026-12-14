@@ -1,5 +1,6 @@
 package instafel.app.activity;
 
+import instafel.app.ui.Txt;
 import android.app.Activity;
 import android.content.Intent;
 import android.graphics.Bitmap;
@@ -50,7 +51,7 @@ public class ifl_a_chat_bg extends Activity {
             } catch (Throwable t) {
                 temp.delete();
                 Diag.note("chatbg.save", "failed: " + t);
-                Toast.makeText(this, R.string.ifl_story_failed, Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, Txt.s(R.string.ifl_story_failed), Toast.LENGTH_SHORT).show();
             }
         }
         finish();

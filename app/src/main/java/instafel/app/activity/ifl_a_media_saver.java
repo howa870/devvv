@@ -1,5 +1,6 @@
 package instafel.app.activity;
 
+import instafel.app.ui.Txt;
 import android.app.Activity;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
@@ -66,9 +67,9 @@ public class ifl_a_media_saver extends Activity {
         root.setBackgroundColor(Color.parseColor("#101418"));
         root.setPadding(dp(12), dp(36), dp(12), dp(8));
 
-        TextView title = text(getString(R.string.ifl_media_title), 22, Color.WHITE, true);
+        TextView title = text(Txt.s(R.string.ifl_media_title), 22, Color.WHITE, true);
         root.addView(title);
-        root.addView(text(getString(R.string.ifl_media_hint), 12, Color.parseColor("#8A94A0"), false));
+        root.addView(text(Txt.s(R.string.ifl_media_hint), 12, Color.parseColor("#8A94A0"), false));
 
         LinearLayout chips = new LinearLayout(this);
         chips.setOrientation(LinearLayout.HORIZONTAL);
@@ -77,7 +78,7 @@ public class ifl_a_media_saver extends Activity {
         chips.addView(chip(R.string.ifl_media_image, UrlCatalog.Kind.IMAGE));
         chips.addView(chip(R.string.ifl_media_audio, UrlCatalog.Kind.AUDIO));
         Button refresh = new Button(this);
-        refresh.setText(R.string.ifl_media_refresh);
+        refresh.setText(Txt.s(R.string.ifl_media_refresh));
         refresh.setOnClickListener(v -> reload());
         chips.addView(refresh);
         root.addView(chips);
@@ -111,7 +112,7 @@ public class ifl_a_media_saver extends Activity {
 
     private Button chip(int label, final UrlCatalog.Kind kind) {
         Button b = new Button(this);
-        b.setText(label);
+        b.setText(Txt.s(label));
         b.setAllCaps(false);
         b.setOnClickListener(v -> { filter = kind; reload(); });
         return b;
@@ -119,7 +120,7 @@ public class ifl_a_media_saver extends Activity {
 
     private void reload() {
         items = UrlCatalog.snapshot(filter);
-        count.setText(items.isEmpty() ? getString(R.string.ifl_media_empty) : getString(R.string.ifl_media_count, items.size()));
+        count.setText(Txt.s(items.isEmpty() ? Txt.s(R.string.ifl_media_empty) : Txt.s(R.string.ifl_media_count, items.size())));
         adapter.notifyDataSetChanged();
     }
 
@@ -127,17 +128,17 @@ public class ifl_a_media_saver extends Activity {
         synchronized (busy) {
             if (!busy.add(entry.url)) return;
         }
-        Toast.makeText(this, R.string.ifl_media_downloading, Toast.LENGTH_SHORT).show();
+        Toast.makeText(this, Txt.s(R.string.ifl_media_downloading), Toast.LENGTH_SHORT).show();
         final android.content.Context app = getApplicationContext();
         saver.execute(() -> {
             String msg;
             try {
-                msg = app.getString(R.string.ifl_media_saved, UrlDownloader.save(app, entry));
+                msg = Txt.s(R.string.ifl_media_saved, UrlDownloader.save(app, entry));
             } catch (Throwable t) {
-                msg = app.getString(R.string.ifl_media_save_failed, String.valueOf(t.getMessage()));
+                msg = Txt.s(R.string.ifl_media_save_failed, String.valueOf(t.getMessage()));
             }
             final String shown = msg;
-            main.post(() -> Toast.makeText(app, shown, Toast.LENGTH_LONG).show());
+            main.post(() -> Toast.makeText(app, Txt.s(shown), Toast.LENGTH_LONG).show());
             synchronized (busy) { busy.remove(entry.url); }
         });
     }
@@ -227,10 +228,10 @@ public class ifl_a_media_saver extends Activity {
             thumb = (ImageView) row.getTag(R.id.ifl_tile_menu_misc);
             TextView[] lines = (TextView[]) row.getTag();
             UrlCatalog.Entry e = items.get(position);
-            String kind = e.kind == UrlCatalog.Kind.IMAGE ? getString(R.string.ifl_media_image)
-                    : e.kind == UrlCatalog.Kind.VIDEO ? getString(R.string.ifl_media_video) : getString(R.string.ifl_media_audio);
-            lines[0].setText(kind + " · " + e.ext.toUpperCase());
-            lines[1].setText(age(e.time) + (e.chunked ? " · stream" : ""));
+            String kind = e.kind == UrlCatalog.Kind.IMAGE ? Txt.s(R.string.ifl_media_image)
+                    : e.kind == UrlCatalog.Kind.VIDEO ? Txt.s(R.string.ifl_media_video) : Txt.s(R.string.ifl_media_audio);
+            lines[0].setText(Txt.s(kind + " · " + e.ext.toUpperCase()));
+            lines[1].setText(Txt.s(age(e.time) + (e.chunked ? " · stream" : "")));
             thumb.setTag(e.url);
             if (e.kind == UrlCatalog.Kind.IMAGE) loadThumb(e, thumb);
             else thumb.setImageBitmap(null);
@@ -247,7 +248,7 @@ public class ifl_a_media_saver extends Activity {
 
     private TextView text(String s, int sp, int color, boolean bold) {
         TextView t = new TextView(this);
-        t.setText(s);
+        t.setText(Txt.s(s));
         t.setTextSize(sp);
         t.setTextColor(color);
         if (bold) t.setTypeface(Typeface.DEFAULT_BOLD);

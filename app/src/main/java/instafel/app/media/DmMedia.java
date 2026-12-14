@@ -1,15 +1,24 @@
 package instafel.app.media;
 
+import instafel.app.ui.Txt;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Context;
 import android.database.Cursor;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.BitmapShader;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Shader;
 import android.database.sqlite.SQLiteDatabase;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.io.File;
+import java.io.InputStream;
+import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -37,9 +46,10 @@ public final class DmMedia {
     private DmMedia() {}
 
     /** A list of the newest media in your chats; tap one to save it. */
-    public static void choose(Activity a) {
+    public static void chooseVisual(Activity a) {
         new Thread(() -> {
-            List<Item> items = recent(a.getApplicationContext());
+            List<Item> items = new ArrayList<>();
+            for (Item i : recent(a.getApplicationContext())) if (i.kind != UrlCatalog.Kind.AUDIO) items.add(i);
             a.runOnUiThread(() -> show(a, items));
         }, "IflDmMedia").start();
     }
@@ -75,17 +85,50 @@ public final class DmMedia {
             Item item = items.get(i);
             long ms = item.time > 100_000_000_000_000L ? item.time / 1000 : item.time; // microseconds
             String kind = item.kind == UrlCatalog.Kind.AUDIO
-                    ? a.getString(R.string.ifl_media_audio) + String.format(Locale.US, " %d:%02d", item.durationMs / 60000, item.durationMs / 1000 % 60)
-                    : a.getString(item.kind == UrlCatalog.Kind.VIDEO ? R.string.ifl_media_video : R.string.ifl_media_image);
+                    ? Txt.s(R.string.ifl_media_audio) + String.format(Locale.US, " %d:%02d", item.durationMs / 60000, item.durationMs / 1000 % 60)
+                    : Txt.s(item.kind == UrlCatalog.Kind.VIDEO ? R.string.ifl_media_video : R.string.ifl_media_image);
             names[i] = kind + "  •  " + format.format(new Date(ms));
         }
         new AlertDialog.Builder(a, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-                .setTitle(R.string.ifl_grab_chat)
+                .setTitle(Txt.s(R.string.ifl_grab_chat))
                 .setItems(names, (d, which) -> save(a, items.get(which)))
                 .show();
     }
 
     private static void save(Activity a, Item i) {
+        if (i.kind != UrlCatalog.Kind.IMAGE) {
+            store(a, i);
+            return;
+        }
+        String[] options = {Txt.s(R.string.ifl_png_original), Txt.s(R.string.ifl_png_rounded)};
+        new AlertDialog.Builder(a, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+                .setItems(options, (d, which) -> {
+                    if (which == 0) store(a, i);
+                    else savePng(a, i.url);
+                })
+                .show();
+    }
+
+    /** The photo as a PNG with see-through rounded corners. */
+    private static void savePng(Activity a, String url) {
+        new Thread(() -> {
+            try (InputStream in = new URL(url).openStream()) {
+                Bitmap photo = BitmapFactory.decodeStream(in);
+                Bitmap out = Bitmap.createBitmap(photo.getWidth(), photo.getHeight(), Bitmap.Config.ARGB_8888);
+                Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+                paint.setShader(new BitmapShader(photo, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP));
+                float radius = photo.getWidth() * 0.05f;
+                new Canvas(out).drawRoundRect(0, 0, out.getWidth(), out.getHeight(), radius, radius, paint);
+                UrlDownloader.savePng(a.getApplicationContext(), out);
+                MediaGrab.toast(a, R.string.ifl_comment_saved);
+            } catch (Throwable t) {
+                Diag.note("png.error", String.valueOf(t));
+                MediaGrab.toast(a, R.string.ifl_story_failed);
+            }
+        }, "IflPngPhoto").start();
+    }
+
+    private static void store(Activity a, Item i) {
         String ext = i.kind == UrlCatalog.Kind.AUDIO ? "m4a" : i.kind == UrlCatalog.Kind.VIDEO ? "mp4" : "jpg";
         MediaGrab.saveEntry(a, new UrlCatalog.Entry(i.kind, i.url, i.time, false, ext));
     }

@@ -453,4 +453,10 @@
     <string name="ifl_rec_stop">Stop the recorder</string>
     <string name="ifl_grab_chat">Save chat media</string>
     <string name="ifl_voice_left_chat">You left the chat, pick the file again.</string>
+    <string name="ifl_png_title">Save as PNG</string>
+    <string name="ifl_png_white">White text</string>
+    <string name="ifl_png_black">Black text</string>
+    <string name="ifl_png_bubble">Inside a bubble</string>
+    <string name="ifl_png_original">Original photo</string>
+    <string name="ifl_png_rounded">PNG with see-through corners</string>
 </resources>

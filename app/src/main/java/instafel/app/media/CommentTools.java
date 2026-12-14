@@ -1,5 +1,6 @@
 package instafel.app.media;
 
+import instafel.app.ui.Txt;
 import android.app.AlertDialog;
 import android.app.Application;
 import android.content.ClipData;
@@ -78,7 +79,7 @@ public final class CommentTools extends Overlay {
 
     private void menu(Screen screen, View row) {
         Context c = screen.activity;
-        String[] items = {c.getString(R.string.ifl_comment_copy), c.getString(R.string.ifl_comment_image)};
+        String[] items = {Txt.s(R.string.ifl_comment_copy), Txt.s(R.string.ifl_comment_image)};
         new AlertDialog.Builder(c, android.R.style.Theme_DeviceDefault_Dialog_Alert)
                 .setItems(items, (dialog, which) -> {
                     if (which == 0) copy(screen, row);
@@ -151,11 +152,11 @@ public final class CommentTools extends Overlay {
                 message = R.string.ifl_comment_failed;
             }
             final int shown = message;
-            new Handler(Looper.getMainLooper()).post(() -> Toast.makeText(app, shown, Toast.LENGTH_SHORT).show());
+            new Handler(Looper.getMainLooper()).post(() -> Toast.makeText(app, Txt.s(shown), Toast.LENGTH_SHORT).show());
         }, "IflCommentSave").start();
     }
 
     private void toast(Screen screen, int res) {
-        Toast.makeText(screen.activity, res, Toast.LENGTH_SHORT).show();
+        Toast.makeText(screen.activity, Txt.s(res), Toast.LENGTH_SHORT).show();
     }
 }

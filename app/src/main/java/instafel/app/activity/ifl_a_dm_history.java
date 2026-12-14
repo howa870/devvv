@@ -1,5 +1,6 @@
 package instafel.app.activity;
 
+import instafel.app.ui.Txt;
 import android.app.Activity;
 import android.graphics.Color;
 import android.graphics.Typeface;
@@ -41,7 +42,7 @@ public class ifl_a_dm_history extends Activity {
         root.setPadding(pad, dp(36), pad, pad);
 
         TextView title = new TextView(this);
-        title.setText(R.string.ifl_dmh_title);
+        title.setText(Txt.s(R.string.ifl_dmh_title));
         title.setTextColor(Color.WHITE);
         title.setTextSize(22);
         title.setTypeface(Typeface.DEFAULT_BOLD);
@@ -53,17 +54,17 @@ public class ifl_a_dm_history extends Activity {
         bar.addView(chip(R.string.ifl_dmh_deleted, 1));
         bar.addView(chip(R.string.ifl_dmh_edited, 2));
         Button clear = new Button(this);
-        clear.setText(R.string.ifl_dmh_clear);
+        clear.setText(Txt.s(R.string.ifl_dmh_clear));
         clear.setOnClickListener(v -> {
             DmHistory.clear(getApplicationContext());
-            Toast.makeText(this, R.string.ifl_dmh_cleared, Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, Txt.s(R.string.ifl_dmh_cleared), Toast.LENGTH_SHORT).show();
             reload();
         });
         bar.addView(clear);
         root.addView(bar);
 
         empty = new TextView(this);
-        empty.setText(R.string.ifl_dmh_empty);
+        empty.setText(Txt.s(R.string.ifl_dmh_empty));
         empty.setTextColor(Color.parseColor("#8A97A3"));
         empty.setPadding(0, dp(20), 0, 0);
         root.addView(empty);
@@ -81,7 +82,7 @@ public class ifl_a_dm_history extends Activity {
                 t.setPadding(dp(12), dp(10), dp(12), dp(10));
                 t.setBackgroundColor(i % 2 == 0 ? Color.parseColor("#161B22") : Color.parseColor("#101418"));
                 t.setTextIsSelectable(false);
-                t.setText(describe(items.get(i)));
+                t.setText(Txt.s(describe(items.get(i))));
                 return t;
             }
         };
@@ -106,7 +107,7 @@ public class ifl_a_dm_history extends Activity {
 
     private Button chip(int res, final int f) {
         Button b = new Button(this);
-        b.setText(res);
+        b.setText(Txt.s(res));
         b.setOnClickListener(v -> { filter = f; reload(); });
         return b;
     }
@@ -126,16 +127,16 @@ public class ifl_a_dm_history extends Activity {
     private String describe(DmHistory.Entry e) {
         StringBuilder sb = new StringBuilder();
         String when = DateFormat.format("yyyy-MM-dd HH:mm", new Date(e.status == DmHistory.EDITED ? e.at : e.at)).toString();
-        sb.append(e.status == DmHistory.DELETED ? getString(R.string.ifl_dmh_tag_deleted) : getString(R.string.ifl_dmh_tag_edited))
+        sb.append(e.status == DmHistory.DELETED ? Txt.s(R.string.ifl_dmh_tag_deleted) : Txt.s(R.string.ifl_dmh_tag_edited))
                 .append("  ").append(when);
         String sent = DateFormat.format("yyyy-MM-dd HH:mm", new Date(e.ts)).toString();
-        sb.append("\n").append(getString(R.string.ifl_dmh_sent)).append(' ').append(sent);
+        sb.append("\n").append(Txt.s(R.string.ifl_dmh_sent)).append(' ').append(sent);
         if (e.sender != null) sb.append("  ·  ").append(e.sender);
         sb.append("  ·  ").append(shorten(e.thread, 8));
         sb.append("\n");
         if (e.status == DmHistory.EDITED) {
-            sb.append(getString(R.string.ifl_dmh_before)).append(": ").append(e.oldText == null ? "-" : e.oldText).append('\n');
-            sb.append(getString(R.string.ifl_dmh_after)).append(": ").append(e.text == null ? "-" : e.text);
+            sb.append(Txt.s(R.string.ifl_dmh_before)).append(": ").append(e.oldText == null ? "-" : e.oldText).append('\n');
+            sb.append(Txt.s(R.string.ifl_dmh_after)).append(": ").append(e.text == null ? "-" : e.text);
         } else {
             sb.append(e.text == null || e.text.isEmpty() ? "[" + (e.type == null ? "?" : e.type) + "]" : e.text);
         }
