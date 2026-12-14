@@ -17,7 +17,7 @@ if not public:
 print("public.xml:", public, "smali dirs:", len(smali_dirs))
 
 pat = re.compile(r"(mic|voice|audio|record|composer|send_button|direct_.*(media|photo|video|visual)|"
-                 r"save|download|share_media|media_viewer|message_content|reply_bar|thread_view)", re.I)
+                 r"save|download|share_media|media_viewer|message_content|reply_bar|thread_view|comment|row_feed|clips_|title_logo|feed_tab)", re.I)
 ids = {}
 for m in re.finditer(r'<public type="id" name="([^"]+)" id="(0x[0-9a-fA-F]+)"', open(public, encoding="utf-8").read()):
     if pat.search(m.group(1)):
