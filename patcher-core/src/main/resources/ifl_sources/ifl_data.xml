@@ -670,15 +670,28 @@
             <public name="ifl_seen_on" type="string"/>
             <public name="ifl_shield_off" type="string"/>
             <public name="ifl_shield_on" type="string"/>
+            <public name="ifl_story_downloading" type="string"/>
+            <public name="ifl_story_failed" type="string"/>
+            <public name="ifl_story_link" type="string"/>
+            <public name="ifl_story_none" type="string"/>
+            <public name="ifl_story_photo" type="string"/>
+            <public name="ifl_story_video" type="string"/>
             <public name="ifl_t1_01" type="string"/>
             <public name="ifl_t1_03" type="string"/>
             <public name="ifl_taps_off" type="string"/>
             <public name="ifl_taps_on" type="string"/>
+            <public name="ifl_text_copied" type="string"/>
+            <public name="ifl_text_copy" type="string"/>
+            <public name="ifl_text_none" type="string"/>
+            <public name="ifl_text_translate" type="string"/>
+            <public name="ifl_text_translate_failed" type="string"/>
+            <public name="ifl_text_translating" type="string"/>
             <public name="ifl_trace_failed" type="string"/>
             <public name="ifl_trace_off" type="string"/>
             <public name="ifl_trace_on" type="string"/>
             <public name="ifl_trace_save" type="string"/>
             <public name="ifl_trace_saved" type="string"/>
+            <public name="ifl_translate_to" type="string"/>
             <public name="ifl_typing_off" type="string"/>
             <public name="ifl_typing_on" type="string"/>
             <public name="ifl_ui_admin" type="string"/>
@@ -1071,15 +1084,28 @@
             <string name="ifl_seen_on">Hide Seen in chats: ON (tap to turn off)</string>
             <string name="ifl_shield_off">Screenshot shield: OFF (tap to hide screenshot alerts)</string>
             <string name="ifl_shield_on">Screenshot shield: ON (no alerts are sent)</string>
+            <string name="ifl_story_downloading">Downloading…</string>
+            <string name="ifl_story_failed">Could not save</string>
+            <string name="ifl_story_link">Download link</string>
+            <string name="ifl_story_none">No story link captured yet, let it play first</string>
+            <string name="ifl_story_photo">Save photo</string>
+            <string name="ifl_story_video">Download video</string>
             <string name="ifl_t1_01">An error occurred while opening the apk-installer.</string>
             <string name="ifl_t1_03">Instafel update failed.</string>
             <string name="ifl_taps_off">Trace taps: OFF (tap to name every view you touch; restart Instagram)</string>
             <string name="ifl_taps_on">Trace taps: ON (records the id names of touched views; restart Instagram)</string>
+            <string name="ifl_text_copied">Copied</string>
+            <string name="ifl_text_copy">Copy</string>
+            <string name="ifl_text_none">No text found here</string>
+            <string name="ifl_text_translate">Translate to %1$s</string>
+            <string name="ifl_text_translate_failed">Translation failed, check the connection</string>
+            <string name="ifl_text_translating">Translating…</string>
             <string name="ifl_trace_failed">Could not save the trace log.</string>
             <string name="ifl_trace_off">Trace log: OFF (tap to record screens and network paths)</string>
             <string name="ifl_trace_on">Trace log: ON (screens and network paths, no content)</string>
             <string name="ifl_trace_save">Save trace log to Downloads</string>
             <string name="ifl_trace_saved">Saved: %1$s</string>
+            <string name="ifl_translate_to">Translate to</string>
             <string name="ifl_typing_off">Hide typing indicator: OFF (tap to turn on)</string>
             <string name="ifl_typing_on">Hide typing indicator: ON (tap to turn off)</string>
             <string name="ifl_ui_admin">Admin dashboard</string>
@@ -1432,15 +1458,28 @@
             <string name="ifl_seen_on">إخفاء تمت المشاهدة في المحادثات: مفعّل (اضغط للإيقاف)</string>
             <string name="ifl_shield_off">درع لقطة الشاشة: متوقف (اضغط لإخفاء تنبيهات اللقطة)</string>
             <string name="ifl_shield_on">درع لقطة الشاشة: مفعّل (لا تُرسل تنبيهات)</string>
+            <string name="ifl_story_downloading">جارٍ التنزيل…</string>
+            <string name="ifl_story_failed">تعذّر الحفظ</string>
+            <string name="ifl_story_link">رابط التحميل</string>
+            <string name="ifl_story_none">لم يُلتقط رابط بعد، انتظر حتى يشتغل الستوري</string>
+            <string name="ifl_story_photo">حفظ كصورة</string>
+            <string name="ifl_story_video">تحميل الفيديو</string>
             <string name="ifl_t1_01">حدث خطأ أثناء فتح برنامج تثبيت Apk.</string>
             <string name="ifl_t1_03">فشل تحديث إنستافل.</string>
             <string name="ifl_taps_off">تتبع اللمسات: متوقف (اضغط لتسمية كل عنصر تلمسه، أعد تشغيل إنستغرام)</string>
             <string name="ifl_taps_on">تتبع اللمسات: مفعّل (يسجل أسماء العناصر التي تلمسها، أعد تشغيل إنستغرام)</string>
+            <string name="ifl_text_copied">تم النسخ</string>
+            <string name="ifl_text_copy">نسخ</string>
+            <string name="ifl_text_none">لم أجد نصاً هنا</string>
+            <string name="ifl_text_translate">ترجمة إلى %1$s</string>
+            <string name="ifl_text_translate_failed">فشلت الترجمة، تأكد من الإنترنت</string>
+            <string name="ifl_text_translating">جارٍ الترجمة…</string>
             <string name="ifl_trace_failed">تعذر حفظ سجل التتبع.</string>
             <string name="ifl_trace_off">سجل التتبع: متوقف (اضغط لتسجيل الشاشات ومسارات الشبكة)</string>
             <string name="ifl_trace_on">سجل التتبع: مفعّل (الشاشات ومسارات الشبكة بدون محتوى)</string>
             <string name="ifl_trace_save">حفظ سجل التتبع في التنزيلات</string>
             <string name="ifl_trace_saved">تم الحفظ: %1$s</string>
+            <string name="ifl_translate_to">لغة الترجمة</string>
             <string name="ifl_typing_off">إخفاء مؤشر الكتابة: متوقف (اضغط للتشغيل)</string>
             <string name="ifl_typing_on">إخفاء مؤشر الكتابة: مفعّل (اضغط للإيقاف)</string>
             <string name="ifl_ui_admin">لوحة المشرف</string>
