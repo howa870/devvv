@@ -27,7 +27,7 @@ with open(os.path.join(out, "ids.txt"), "w") as f:
     for h, n in sorted(ids.items(), key=lambda x: x[1]):
         f.write(f"{h} {n}\n")
 
-str_pat = re.compile(r'const-string(?:/jumbo)? [vp]\d+, "([^"]*(?:voice|audio|download|save|saved|vanish|ephemeral|replay|disappear)[^"]*)"', re.I)
+str_pat = re.compile(r'const-string(?:/jumbo)? [vp]\d+, "([^"]*(?:voice|audio|download|save|saved|vanish|ephemeral|replay|disappear|view_mode|archived_media_timestamp)[^"]*)"', re.I)
 hex_pat = re.compile(r"0x7f[0-9a-f]{6}")
 seen_pat = re.compile(r'const-string(?:/jumbo)? [vp]\d+, "([^"]*(?:/seen/?|mark_seen|mark_as_seen|mark_as_read|seen_state|story_seen|reel_seen|viewed_reels|read_receipt|typing_indicator|stories/reel|reel_media_seen|media/seen)[^"]*)"', re.I)
 by_seen = collections.defaultdict(list)
