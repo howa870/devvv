@@ -574,6 +574,13 @@
             <public name="ifl_call_started" type="string"/>
             <public name="ifl_call_tile_off" type="string"/>
             <public name="ifl_call_tile_on" type="string"/>
+            <public name="ifl_comment_copied" type="string"/>
+            <public name="ifl_comment_copy" type="string"/>
+            <public name="ifl_comment_failed" type="string"/>
+            <public name="ifl_comment_image" type="string"/>
+            <public name="ifl_comment_no_text" type="string"/>
+            <public name="ifl_comment_saved" type="string"/>
+            <public name="ifl_comment_scroll" type="string"/>
             <public name="ifl_crash_toast" type="string"/>
             <public name="ifl_d1_01" type="string"/>
             <public name="ifl_d1_02" type="string"/>
@@ -711,11 +718,15 @@
             <public name="ifl_ui_trace_d" type="string"/>
             <public name="ifl_ui_typing" type="string"/>
             <public name="ifl_ui_typing_d" type="string"/>
+            <public name="ifl_voice_another" type="string"/>
             <public name="ifl_voice_convert_error" type="string"/>
             <public name="ifl_voice_converting" type="string"/>
             <public name="ifl_voice_not_ready" type="string"/>
+            <public name="ifl_voice_play" type="string"/>
+            <public name="ifl_voice_send" type="string"/>
             <public name="ifl_voice_send_failed" type="string"/>
             <public name="ifl_voice_sent" type="string"/>
+            <public name="ifl_voice_stop" type="string"/>
             <public name="ifl_voice_tile_title" type="string"/>
             <public name="ifl_voice_too_short" type="string"/>
             <public name="ifl_theme_dark" type="style"/>
@@ -964,6 +975,13 @@
             <string name="ifl_call_started">Instafel is recording this call. Let the other person know.</string>
             <string name="ifl_call_tile_off">Call recording: OFF (tap to record calls)</string>
             <string name="ifl_call_tile_on">Call recording: ON (both sides)</string>
+            <string name="ifl_comment_copied">Comment copied</string>
+            <string name="ifl_comment_copy">Copy comment</string>
+            <string name="ifl_comment_failed">Could not save the image</string>
+            <string name="ifl_comment_image">Save as image</string>
+            <string name="ifl_comment_no_text">No text found in this comment</string>
+            <string name="ifl_comment_saved">Saved to the gallery</string>
+            <string name="ifl_comment_scroll">Scroll until the whole comment is visible</string>
             <string name="ifl_crash_toast">Instafel crashed, visit Crash Reports for more details.</string>
             <string name="ifl_d1_01">New Update</string>
             <string name="ifl_d1_02">Instafel will be upgraded to version v%1$d (Instagram v%2$s)</string>
@@ -1101,11 +1119,15 @@
             <string name="ifl_ui_trace_d">Screens and network paths, no content</string>
             <string name="ifl_ui_typing">Hide typing</string>
             <string name="ifl_ui_typing_d">Others do not see that you are typing</string>
+            <string name="ifl_voice_another">Another file</string>
             <string name="ifl_voice_convert_error">Could not convert this file: %1$s</string>
             <string name="ifl_voice_converting">Converting audio…</string>
             <string name="ifl_voice_not_ready">Open a chat in Instagram first, then try again.</string>
+            <string name="ifl_voice_play">▶ Play</string>
+            <string name="ifl_voice_send">Send</string>
             <string name="ifl_voice_send_failed">Send failed: %1$s</string>
             <string name="ifl_voice_sent">Sent as voice message.</string>
+            <string name="ifl_voice_stop">■ Stop</string>
             <string name="ifl_voice_tile_title">Send audio file as voice message</string>
             <string name="ifl_voice_too_short">Audio is too short (minimum 1 second).</string>
         </vcategory>
@@ -1315,6 +1337,13 @@
             <string name="ifl_call_started">إنستافيل يسجّل هذه المكالمة. أخبر الطرف الآخر بذلك.</string>
             <string name="ifl_call_tile_off">تسجيل المكالمات: متوقف (اضغط لتسجيل المكالمات)</string>
             <string name="ifl_call_tile_on">تسجيل المكالمات: مفعّل (الطرفان)</string>
+            <string name="ifl_comment_copied">تم نسخ التعليق</string>
+            <string name="ifl_comment_copy">نسخ التعليق</string>
+            <string name="ifl_comment_failed">تعذّر حفظ الصورة</string>
+            <string name="ifl_comment_image">تصدير كصورة</string>
+            <string name="ifl_comment_no_text">لم أجد نصاً في هذا التعليق</string>
+            <string name="ifl_comment_saved">تم الحفظ في المعرض</string>
+            <string name="ifl_comment_scroll">مرّر حتى يظهر التعليق كاملاً</string>
             <string name="ifl_d1_01">تحديث جديد</string>
             <string name="ifl_d1_02">سيتم تحديث إنستافل إلى الإصدار %1$d (Instagram v%2$s)</string>
             <string name="ifl_d1_03">إلغاء الأمر</string>
@@ -1451,11 +1480,15 @@
             <string name="ifl_ui_trace_d">الشاشات ومسارات الشبكة دون المحتوى</string>
             <string name="ifl_ui_typing">إخفاء جارٍ الكتابة</string>
             <string name="ifl_ui_typing_d">لا يرى الطرف الآخر أنك تكتب</string>
+            <string name="ifl_voice_another">ملف آخر</string>
             <string name="ifl_voice_convert_error">تعذّر تحويل هذا الملف: %1$s</string>
             <string name="ifl_voice_converting">جارٍ تحويل الصوت…</string>
             <string name="ifl_voice_not_ready">افتح محادثة في إنستغرام أولًا ثم أعد المحاولة.</string>
+            <string name="ifl_voice_play">▶ استماع</string>
+            <string name="ifl_voice_send">إرسال</string>
             <string name="ifl_voice_send_failed">فشل الإرسال: %1$s</string>
             <string name="ifl_voice_sent">تم الإرسال كبصمة صوتية.</string>
+            <string name="ifl_voice_stop">■ إيقاف</string>
             <string name="ifl_voice_tile_title">إرسال ملف صوتي كبصمة</string>
             <string name="ifl_voice_too_short">المقطع قصير جدًا (الحد الأدنى ثانية واحدة).</string>
         </vcategory>
