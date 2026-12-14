@@ -435,4 +435,7 @@
     <string name="ifl_story_none">No story link captured yet, let it play first</string>
     <string name="ifl_story_downloading">Downloading…</string>
     <string name="ifl_story_failed">Could not save</string>
+    <string name="ifl_viewonce_on">View-once media stays: ON (tap to turn off)</string>
+    <string name="ifl_ui_viewonce">Keep view-once media</string>
+    <string name="ifl_ui_viewonce_d">Photos and voice messages received after this stay replayable and savable. Restart Instagram</string>
 </resources>

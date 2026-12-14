@@ -19,6 +19,7 @@ public final class Features {
     public static final String POST_BUTTONS = "post_buttons";
     public static final String HIDE_TYPING = "hide_typing";
     public static final String HIDE_SEEN = "hide_seen";
+    public static final String KEEP_VIEW_ONCE = "keep_view_once";
 
     private static volatile Boolean shield;
     private static volatile Boolean employee;
@@ -26,6 +27,7 @@ public final class Features {
     private static volatile Boolean hideNotes;
     private static volatile Boolean hideTyping;
     private static volatile Boolean hideSeen;
+    private static volatile Boolean keepViewOnce;
 
     private Features() {}
 
@@ -71,6 +73,13 @@ public final class Features {
         return v;
     }
 
+    /** True while view-once photos, videos and voice messages must stay replayable. */
+    public static boolean keepViewOnce() {
+        Boolean v = keepViewOnce;
+        if (v == null) { v = read(KEEP_VIEW_ONCE, false); keepViewOnce = v; }
+        return v;
+    }
+
     public static void set(Context context, String key, boolean on) {
         context.getApplicationContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE)
                 .edit().putBoolean(key, on).apply();
@@ -80,6 +89,7 @@ public final class Features {
         if (HIDE_NOTES.equals(key)) hideNotes = on;
         if (HIDE_TYPING.equals(key)) hideTyping = on;
         if (HIDE_SEEN.equals(key)) hideSeen = on;
+        if (KEEP_VIEW_ONCE.equals(key)) keepViewOnce = on;
     }
 
     public static boolean get(Context context, String key) {

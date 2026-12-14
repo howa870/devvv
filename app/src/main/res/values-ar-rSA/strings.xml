@@ -409,4 +409,7 @@
     <string name="ifl_story_none">لم يُلتقط رابط بعد، انتظر حتى يشتغل الستوري</string>
     <string name="ifl_story_downloading">جارٍ التنزيل…</string>
     <string name="ifl_story_failed">تعذّر الحفظ</string>
+    <string name="ifl_viewonce_on">إبقاء الوسائط ذاتية الاختفاء: مفعّل (اضغط للإيقاف)</string>
+    <string name="ifl_ui_viewonce">إبقاء الصور والبصمات الذاتية</string>
+    <string name="ifl_ui_viewonce_d">ما يصلك بعد التفعيل يبقى قابلاً لإعادة الفتح والحفظ. أعد تشغيل انستجرام</string>
 </resources>
