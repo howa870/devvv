@@ -77,6 +77,11 @@ public final class ChatLayer {
     private boolean touching;
     private String chat = "";
     private String lastStatus = "";
+    /** Compose is only read again when the composer moved or resized, or every few ticks. */
+    private int ticks;
+    private final Rect composerWas = new Rect();
+    private final Rect composerNow = new Rect();
+    private ComposeNodes.Node micNode;
 
     public static void start(Application application) {
         if (installed) return;
@@ -164,10 +169,12 @@ public final class ChatLayer {
         return p;
     }
 
+    private final Rect visible = new Rect();
+
     private View byName(String name) {
-        int id = activity.getResources().getIdentifier(name, "id", activity.getPackageName());
+        int id = MenuExtras.id(activity, name);
         View v = id == 0 ? null : activity.getWindow().getDecorView().findViewById(id);
-        return v != null && v.isShown() && v.getGlobalVisibleRect(new Rect()) ? v : null;
+        return v != null && v.isShown() && v.getGlobalVisibleRect(visible) ? v : null;
     }
 
     /** Position of a screen point inside our layer. */
@@ -211,8 +218,14 @@ public final class ChatLayer {
         composer.getLocationOnScreen(at);
         int screenWidth = activity.getWindow().getDecorView().getWidth();
 
-        chat = chatName();
-        if (!chat.isEmpty()) currentChat = chat;
+        composer.getGlobalVisibleRect(composerNow);
+        boolean moved = !composerNow.equals(composerWas);
+        composerWas.set(composerNow);
+        boolean reread = moved || ticks++ % 4 == 0;
+        if (reread || chat.isEmpty()) {
+            chat = chatName();
+            if (!chat.isEmpty()) currentChat = chat;
+        }
         VoiceJob.tick(activity, chat);
         if (VoiceJob.isConverting()) put(converting, dp(96), at[1] - dp(40));
         else converting.setVisibility(View.GONE);
@@ -220,16 +233,20 @@ public final class ChatLayer {
         if (list != null) paint(list);
 
 
-        ComposeNodes.Node micNode = null;
-        for (ComposeNodes.Node n : ComposeNodes.read(composer)) {
-            if (MIC.matcher(n.desc + " " + n.text).find() && n.bounds.width() < dp(90) && n.bounds.width() > 0) micNode = n;
+        if (reread || micTarget == null) {
+            micNode = null;
+            for (ComposeNodes.Node n : ComposeNodes.read(composer)) {
+                if (MIC.matcher(n.desc + " " + n.text).find() && n.bounds.width() < dp(90) && n.bounds.width() > 0) micNode = n;
+            }
         }
         if (micNode != null) {
-            micTarget = ComposeNodes.host(composer);
-            micRect.set(micNode.bounds);
-            mic.getLayoutParams().width = micRect.width();
-            mic.getLayoutParams().height = micRect.height();
-            mic.requestLayout();
+            if (micTarget == null || reread) micTarget = ComposeNodes.host(composer);
+            if (!micRect.equals(micNode.bounds)) {
+                micRect.set(micNode.bounds);
+                mic.getLayoutParams().width = micRect.width();
+                mic.getLayoutParams().height = micRect.height();
+                mic.requestLayout();
+            }
             put(mic, micRect.left, micRect.top);
             file.setVisibility(View.GONE);
         } else {

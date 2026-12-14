@@ -92,12 +92,26 @@ public final class MenuExtras {
         }
     };
 
+    // Resources.getIdentifier walks Instagram's huge resource table: about a millisecond a call.
+    // It used to run five times every 300 ms, which alone cost ~7 ms of main thread per tick.
+    private static final java.util.Map<String, Integer> IDS = new java.util.HashMap<>();
+    private static final Rect RECT = new Rect();
+
+    static int id(Activity a, String name) {
+        Integer cached = IDS.get(name);
+        if (cached == null) {
+            cached = a.getResources().getIdentifier(name, "id", a.getPackageName());
+            IDS.put(name, cached);
+        }
+        return cached;
+    }
+
     private static View find(List<View> roots, String name) {
-        int id = activity.getResources().getIdentifier(name, "id", activity.getPackageName());
+        int id = id(activity, name);
         if (id == 0) return null;
         for (View root : roots) {
             View v = root.findViewById(id);
-            if (v != null && v.isShown() && v.getWidth() > 0 && v.getGlobalVisibleRect(new Rect())) return v;
+            if (v != null && v.isShown() && v.getWidth() > 0 && v.getGlobalVisibleRect(RECT)) return v;
         }
         return null;
     }
@@ -193,7 +207,7 @@ public final class MenuExtras {
     /** Finds the message that was pressed and offers what can be saved from it. */
     private static void saveMessage(int x, int y) {
         Activity a = activity;
-        int id = a.getResources().getIdentifier("direct_thread_lazy_column_host", "id", a.getPackageName());
+        int id = id(a, "direct_thread_lazy_column_host");
         View list = id == 0 ? null : a.getWindow().getDecorView().findViewById(id);
         if (list == null) return;
         int width = a.getWindow().getDecorView().getWidth();
