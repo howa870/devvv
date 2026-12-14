@@ -97,7 +97,7 @@ public final class MenuExtras {
     private static final java.util.Map<String, Integer> IDS = new java.util.HashMap<>();
     private static final Rect RECT = new Rect();
 
-    static int id(Activity a, String name) {
+    public static int id(Activity a, String name) {
         Integer cached = IDS.get(name);
         if (cached == null) {
             cached = a.getResources().getIdentifier(name, "id", a.getPackageName());
