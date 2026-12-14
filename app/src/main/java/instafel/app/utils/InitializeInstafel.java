@@ -33,7 +33,9 @@ public class InitializeInstafel {
         instafel.app.font.FontManager.install(application);
         instafel.app.trace.Trace.install(application);
         instafel.app.dm.DmHistory.start(application);
-        instafel.app.media.PostButtons.install(application);
+        instafel.app.media.PostButtons.start(application);
+        instafel.app.media.CommentTools.start(application);
+        instafel.app.voice.ComposerVoiceButton.start(application);
         instafel.app.ui.HomeButton.install(application);
         Log.v("IFL", "InstafelEnv.IFL_LANG is set to " + LocalizationUtils.convertToLangCode(iflLocale));
     }

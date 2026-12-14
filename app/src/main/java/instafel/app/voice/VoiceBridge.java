@@ -127,23 +127,7 @@ public final class VoiceBridge {
                 new VoiceMessageConverter.Callback() {
                     @Override
                     public void onSuccess(VoiceMessageConverter.Result result) {
-                        Diag.note("voice.step", "converted: " + result.file.getName() + " " + result.file.length()
-                                + " bytes, " + result.durationMs + " ms, levels=" + (result.levels == null ? -1 : result.levels.length));
-                        if (result.durationMs < MIN_DURATION_MS) {
-                            toast(app, R.string.ifl_voice_too_short);
-                            return;
-                        }
-                        Sender s = sender;
-                        boolean ok = false;
-                        try {
-                            ok = s != null && s.send(result.file.getAbsolutePath(), (int) result.durationMs, result.levels);
-                        } catch (Throwable t) {
-                            Diag.note("voice.error", android.util.Log.getStackTraceString(t));
-                            toast(app, app.getString(R.string.ifl_voice_send_failed, t.getClass().getSimpleName()));
-                            return;
-                        }
-                        Diag.note("voice.step", "send() returned " + ok);
-                        toast(app, ok ? R.string.ifl_voice_sent : R.string.ifl_voice_not_ready);
+                        send(app, result);
                     }
 
                     @Override
@@ -153,6 +137,27 @@ public final class VoiceBridge {
                     }
                 });
         return true;
+    }
+
+    /** Sends an already converted file to the open chat. Main thread only. */
+    public static void send(Context app, VoiceMessageConverter.Result result) {
+        Diag.note("voice.step", "converted: " + result.file.getName() + " " + result.file.length()
+                + " bytes, " + result.durationMs + " ms, levels=" + (result.levels == null ? -1 : result.levels.length));
+        if (result.durationMs < MIN_DURATION_MS) {
+            toast(app, R.string.ifl_voice_too_short);
+            return;
+        }
+        Sender s = sender;
+        boolean ok = false;
+        try {
+            ok = s != null && s.send(result.file.getAbsolutePath(), (int) result.durationMs, result.levels);
+        } catch (Throwable t) {
+            Diag.note("voice.error", android.util.Log.getStackTraceString(t));
+            toast(app, app.getString(R.string.ifl_voice_send_failed, t.getClass().getSimpleName()));
+            return;
+        }
+        Diag.note("voice.step", "send() returned " + ok);
+        toast(app, ok ? R.string.ifl_voice_sent : R.string.ifl_voice_not_ready);
     }
 
     private static void toast(Context c, int resId) {

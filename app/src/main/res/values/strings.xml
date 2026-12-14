@@ -409,4 +409,16 @@
     <string name="ifl_ui_chat">Community chat</string>
     <string name="ifl_ui_guide">Guide</string>
     <string name="ifl_ui_source">Source code</string>
+    <!-- COMMENTS AND VOICE PREVIEW -->
+    <string name="ifl_comment_copy">Copy comment</string>
+    <string name="ifl_comment_image">Save as image</string>
+    <string name="ifl_comment_copied">Comment copied</string>
+    <string name="ifl_comment_no_text">No text found in this comment</string>
+    <string name="ifl_comment_scroll">Scroll until the whole comment is visible</string>
+    <string name="ifl_comment_saved">Saved to the gallery</string>
+    <string name="ifl_comment_failed">Could not save the image</string>
+    <string name="ifl_voice_play">▶ Play</string>
+    <string name="ifl_voice_stop">■ Stop</string>
+    <string name="ifl_voice_send">Send</string>
+    <string name="ifl_voice_another">Another file</string>
 </resources>

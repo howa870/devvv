@@ -82,7 +82,7 @@ public class ifl_a_menu extends AppCompatActivity {
         screen(s, R.string.ifl_media_tile, R.string.ifl_media_title, R.string.ifl_ui_media_d, ifl_a_media_saver.class);
         feature(s, Features.POST_BUTTONS, R.string.ifl_postbtn_on, R.string.ifl_ui_postbtn, R.string.ifl_ui_postbtn_d);
         s.action(Icons.of(this, R.string.ifl_voice_tile_title), R.string.ifl_voice_tile_title, 0,
-                () -> VoiceBridge.pickAudio(ifl_a_menu.this));
+                () -> startActivity(new Intent(ifl_a_menu.this, ifl_a_voice_picker.class)));
         s.toggle(Icons.of(this, R.string.ifl_call_tile_on), R.string.ifl_ui_call, R.string.ifl_ui_call_d, new MenuView.Toggle() {
             @Override public boolean get() { return CallRecorder.isEnabled(); }
             @Override public void set(boolean on) { CallRecorder.setEnabled(ifl_a_menu.this, on); }

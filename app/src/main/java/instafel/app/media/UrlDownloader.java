@@ -94,6 +94,22 @@ public final class UrlDownloader {
         }
     }
 
+    public static String savePng(Context context, android.graphics.Bitmap bitmap) throws IOException {
+        Context app = context.getApplicationContext();
+        File cache = new File(app.getCacheDir(), "ifl_dl");
+        if (!cache.isDirectory() && !cache.mkdirs()) throw new IOException("No cache folder");
+        String stamp = new SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US).format(new Date());
+        File f = new File(cache, "s_" + stamp + ".png");
+        try {
+            try (FileOutputStream out = new FileOutputStream(f)) {
+                bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, out);
+            }
+            return publish(app, f, "Instafel_" + stamp + ".png", "image/png", "Pictures", MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
+        } finally {
+            f.delete();
+        }
+    }
+
     private static String publishAudio(Context app, File file, String stamp, String ext) throws IOException {
         String e = ext.equals("mp4") ? "m4a" : ext;
         return publish(app, file, "Instafel_" + stamp + "." + e, e.equals("ogg") || e.equals("opus") ? "audio/ogg" : "audio/mp4", "Music",

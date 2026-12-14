@@ -53,6 +53,8 @@ public final class Icons {
 
     private static final String GEAR = "M12,8a4,4 0 1,0 0.01,0zM10.5,2h3l0.5,2.6 1.7,0.7 2.2,-1.5 2.1,2.1 -1.5,2.2 0.7,1.7 2.8,0.7v3l-2.8,0.5 -0.7,1.7 1.5,2.2 -2.1,2.1 -2.2,-1.5 -1.7,0.7 -0.5,2.8h-3l-0.5,-2.8 -1.7,-0.7 -2.2,1.5 -2.1,-2.1 1.5,-2.2 -0.7,-1.7 -2.8,-0.5v-3l2.8,-0.5 0.7,-1.7 -1.5,-2.2 2.1,-2.1 2.2,1.5 1.7,-0.7z";
 
+    private static final String MORE = "M6,10c-1.1,0 -2,0.9 -2,2s0.9,2 2,2 2,-0.9 2,-2 -0.9,-2 -2,-2zM18,10c-1.1,0 -2,0.9 -2,2s0.9,2 2,2 2,-0.9 2,-2 -0.9,-2 -2,-2zM12,10c-1.1,0 -2,0.9 -2,2s0.9,2 2,2 2,-0.9 2,-2 -0.9,-2 -2,-2z";
+
     private static final class Spec {
         final String glyph; final int c1, c2;
         Spec(String glyph, String a, String b) { this.glyph = glyph; c1 = Color.parseColor(a); c2 = Color.parseColor(b); }
@@ -122,6 +124,16 @@ public final class Icons {
     /** The gear shown at the top of Instagram's home page. */
     public static Drawable settings() {
         return new Glyph(spec(GEAR, "#7C4DFF", "#00B0FF"));
+    }
+
+    /** The "more" button shown on each comment. */
+    public static Drawable more() {
+        return new Glyph(spec(MORE, "#6B7280", "#9CA3AF"));
+    }
+
+    /** The "send a sound file" button above the chat box. */
+    public static Drawable voiceFile() {
+        return new Glyph(spec(MIC, "#7C4DFF", "#FF4081"));
     }
 
     /** The round download glyph used by the buttons drawn over posts. */
