@@ -666,17 +666,22 @@
             <public name="ifl_media_tile" type="string"/>
             <public name="ifl_media_title" type="string"/>
             <public name="ifl_media_video" type="string"/>
+            <public name="ifl_menu_save" type="string"/>
             <public name="ifl_mic_record" type="string"/>
             <public name="ifl_notes_off" type="string"/>
             <public name="ifl_notes_on" type="string"/>
+            <public name="ifl_pick_video" type="string"/>
             <public name="ifl_png_black" type="string"/>
             <public name="ifl_png_bubble" type="string"/>
             <public name="ifl_png_original" type="string"/>
             <public name="ifl_png_rounded" type="string"/>
             <public name="ifl_png_title" type="string"/>
             <public name="ifl_png_white" type="string"/>
+            <public name="ifl_post_caption" type="string"/>
+            <public name="ifl_post_save" type="string"/>
             <public name="ifl_postbtn_off" type="string"/>
             <public name="ifl_postbtn_on" type="string"/>
+            <public name="ifl_profile_save" type="string"/>
             <public name="ifl_rec_clear" type="string"/>
             <public name="ifl_rec_problem" type="string"/>
             <public name="ifl_rec_share" type="string"/>
@@ -1104,17 +1109,22 @@
             <string name="ifl_media_tile">Media saver (reels, stories, photos, voice)</string>
             <string name="ifl_media_title">Media saver</string>
             <string name="ifl_media_video">Video</string>
+            <string name="ifl_menu_save">Save / download</string>
             <string name="ifl_mic_record">Record a voice message</string>
             <string name="ifl_notes_off">Notes tray: shown (tap to stop loading notes)</string>
             <string name="ifl_notes_on">Notes tray: HIDDEN (restart Instagram to apply)</string>
+            <string name="ifl_pick_video">Choose this video</string>
             <string name="ifl_png_black">Black text</string>
             <string name="ifl_png_bubble">Inside a bubble</string>
             <string name="ifl_png_original">Original photo</string>
             <string name="ifl_png_rounded">PNG with see-through corners</string>
             <string name="ifl_png_title">Save as PNG</string>
             <string name="ifl_png_white">White text</string>
+            <string name="ifl_post_caption">Copy or translate caption</string>
+            <string name="ifl_post_save">Download post</string>
             <string name="ifl_postbtn_off">Download buttons on posts: OFF (tap to turn on)</string>
             <string name="ifl_postbtn_on">Download buttons on posts: ON (tap to turn off)</string>
+            <string name="ifl_profile_save">Save picture</string>
             <string name="ifl_rec_clear">Clear and start over</string>
             <string name="ifl_rec_problem">Describe a problem here</string>
             <string name="ifl_rec_share">Share the report</string>
@@ -1502,17 +1512,22 @@
             <string name="ifl_media_tile">حافظ الميديا (ريلز، قصص، صور، بصمات)</string>
             <string name="ifl_media_title">حافظ الميديا</string>
             <string name="ifl_media_video">فيديو</string>
+            <string name="ifl_menu_save">حفظ / تحميل</string>
             <string name="ifl_mic_record">تسجيل بصمة عادية</string>
             <string name="ifl_notes_off">شريط الملاحظات: ظاهر (اضغط لإيقاف تحميل الملاحظات)</string>
             <string name="ifl_notes_on">شريط الملاحظات: مخفي (أعد تشغيل إنستغرام للتطبيق)</string>
+            <string name="ifl_pick_video">اختر الفيديو المطلوب</string>
             <string name="ifl_png_black">نص أسود</string>
             <string name="ifl_png_bubble">داخل فقاعة</string>
             <string name="ifl_png_original">الصورة الأصلية</string>
             <string name="ifl_png_rounded">PNG بزوايا شفافة</string>
             <string name="ifl_png_title">حفظ كصورة PNG</string>
             <string name="ifl_png_white">نص أبيض</string>
+            <string name="ifl_post_caption">نسخ أو ترجمة الوصف</string>
+            <string name="ifl_post_save">تحميل المنشور</string>
             <string name="ifl_postbtn_off">أزرار التنزيل على المنشورات: متوقفة (اضغط للتشغيل)</string>
             <string name="ifl_postbtn_on">أزرار التنزيل على المنشورات: مفعّلة (اضغط للإيقاف)</string>
+            <string name="ifl_profile_save">تحميل الصورة</string>
             <string name="ifl_rec_clear">مسح والبدء من جديد</string>
             <string name="ifl_rec_problem">اكتب المشكلة التي هنا</string>
             <string name="ifl_rec_share">مشاركة التقرير</string>
