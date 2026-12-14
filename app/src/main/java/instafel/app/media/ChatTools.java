@@ -38,7 +38,8 @@ public final class ChatTools extends Overlay {
     @Override protected void anchors(Screen screen, List<View> out) {
         if (screen.first("reel_viewer_media_container", "reel_viewer_media_layout") != null) return;
         View viewer = screen.first(VIEWERS);
-        if (viewer != null) {
+        // the container can sit there empty, so it only counts while it shows a photo or video
+        if (viewer != null && (MediaGrab.largestImage(viewer) != null || MediaGrab.playsVideo(viewer))) {
             out.add(viewer);
             return;
         }
