@@ -55,7 +55,11 @@ public final class ComposeNodes {
     }
 
     /** The nodes known now; cheap. A first or outdated host is searched in small pieces meanwhile. */
+    /** How many accessibility-node queries we have asked Compose for, in all. The expensive call. */
+    public static long queries;
+
     public static List<Node> read(View under) {
+        long t0 = instafel.app.diag.Perf.begin();
         List<Node> out = new ArrayList<>();
         try {
             View host = host(under);
@@ -83,6 +87,7 @@ public final class ComposeNodes {
         } catch (Throwable t) {
             instafel.app.diag.Diag.note("compose.error", String.valueOf(t));
         }
+        instafel.app.diag.Perf.end("compose.read", t0);
         return out;
     }
 
@@ -109,22 +114,27 @@ public final class ComposeNodes {
             int next = 0;
 
             @Override public void run() {
+                long tc = instafel.app.diag.Perf.begin();
                 try {
                     AccessibilityNodeProvider provider = host.getAccessibilityNodeProvider();
                     for (int id = next; id < next + CHUNK; id++) {
                         AccessibilityNodeInfo info = provider.createAccessibilityNodeInfo(id);
                         if (info != null) found.add(id);
                     }
+                    queries += CHUNK;
                     next += CHUNK;
                     // stop well past the last node found, but look far enough when nothing was found yet
                     int enough = found.isEmpty() ? END : Math.min(END, found.last() + 30_000);
                     if (next < enough && host.isAttachedToWindow()) {
+                        instafel.app.diag.Perf.end("compose.search", tc);
                         MAIN.post(this);
                         return;
                     }
                 } catch (Throwable t) {
                     instafel.app.diag.Diag.note("compose.error", String.valueOf(t));
                 }
+                instafel.app.diag.Perf.end("compose.search", tc);
+                instafel.app.diag.Diag.note("compose.lastSearch", "scanned " + next + " ids, found " + found.size());
                 st.searching = false;
                 st.ids.clear();
                 st.ids.addAll(found);
@@ -134,6 +144,7 @@ public final class ComposeNodes {
     }
 
     private static boolean add(AccessibilityNodeProvider provider, int id, List<Node> out) {
+        queries++;
         AccessibilityNodeInfo info = provider.createAccessibilityNodeInfo(id);
         if (info == null) return false;
         if (info.isVisibleToUser() && out.size() < 250) {

@@ -81,11 +81,13 @@ public final class MenuExtras {
 
     private static final Runnable tick = new Runnable() {
         @Override public void run() {
+            long t0 = instafel.app.diag.Perf.begin();
             try {
                 look();
             } catch (Throwable t) {
                 Diag.note("menu.error", android.util.Log.getStackTraceString(t));
             }
+            instafel.app.diag.Perf.end("menu.look", t0);
             if (running) MAIN.postDelayed(this, 300);
         }
     };

@@ -17,6 +17,7 @@ import java.util.Map;
 import java.util.WeakHashMap;
 
 import instafel.app.diag.Diag;
+import instafel.app.diag.Perf;
 import instafel.app.trace.Trace;
 
 /**
@@ -42,6 +43,7 @@ public abstract class Overlay {
 
     private final WeakHashMap<Activity, Screen> active = new WeakHashMap<>();
     private boolean installed;
+    private final String name = getClass().getSimpleName();
 
     /** Views on this screen that should carry a button. */
     protected abstract void anchors(Screen screen, List<View> out);
@@ -171,9 +173,13 @@ public abstract class Overlay {
                 long now = SystemClock.uptimeMillis();
                 if (now - lastScan >= SCAN_MS) {
                     lastScan = now;
+                    long t = Perf.begin();
                     scan();
+                    Perf.end(name + ".scan", t);
                 }
+                long tf = Perf.begin();
                 follow();
+                Perf.end(name + ".follow", tf);
                 layer.setVisibility(View.VISIBLE);
             } catch (Throwable t) {
                 layer.setVisibility(View.GONE); // until the next good frame

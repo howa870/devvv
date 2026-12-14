@@ -21,6 +21,8 @@ import java.util.Map;
 import instafel.app.R;
 import instafel.app.call.CallRecorder;
 import instafel.app.diag.Diag;
+import instafel.app.diag.Perf;
+import instafel.app.ui.ComposeNodes;
 import instafel.app.features.Features;
 import instafel.app.font.FontManager;
 
@@ -105,6 +107,9 @@ public class ifl_a_diag extends Activity {
         sb.append("  recordings started:         ").append(Diag.get("call.sessions")).append('\n');
         sb.append("\nMEDIA\n");
         sb.append("  links captured so far: ").append(Diag.get("media.urls_seen")).append('\n');
+        sb.append("\nPERFORMANCE (scroll smoothness)\n");
+        sb.append("  accessibility queries (Compose): ").append(ComposeNodes.queries).append('\n');
+        sb.append(Perf.report());
         sb.append("\nSWITCHES\n");
         sb.append("  screenshot shield: ").append(Features.get(this, Features.SCREENSHOT_SHIELD)).append('\n');
         sb.append("  employee mode:     ").append(Features.get(this, Features.EMPLOYEE)).append('\n');

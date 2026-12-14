@@ -181,11 +181,13 @@ public final class ChatLayer {
 
     private final Runnable tick = new Runnable() {
         @Override public void run() {
+            long t0 = instafel.app.diag.Perf.begin();
             try {
                 if (!touching) update();
             } catch (Throwable t) {
                 Diag.note("chat.error", android.util.Log.getStackTraceString(t));
             }
+            instafel.app.diag.Perf.end("chatlayer.tick", t0);
             handler.postDelayed(this, EVERY_MS);
         }
     };

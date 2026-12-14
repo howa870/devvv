@@ -131,8 +131,9 @@ public final class Trace {
             application.registerActivityLifecycleCallbacks(new Application.ActivityLifecycleCallbacks() {
                 @Override public void onActivityCreated(Activity a, Bundle b) { event("ACT", "created " + a.getClass().getName()); wrap(a); }
                 @Override public void onActivityStarted(Activity a) { }
-                @Override public void onActivityResumed(Activity a) { event("ACT", "resumed " + a.getClass().getName()); wrap(a); RecorderButton.attach(a); Screens.later(a, 1500); }
-                @Override public void onActivityPaused(Activity a) { event("ACT", "paused " + a.getClass().getSimpleName()); }
+                @Override public void onActivityResumed(Activity a) { event("ACT", "resumed " + a.getClass().getName()); wrap(a); RecorderButton.attach(a); Screens.later(a, 1500);
+                        if (!a.getClass().getName().startsWith("instafel.")) instafel.app.diag.Perf.attach(a); }
+                @Override public void onActivityPaused(Activity a) { event("ACT", "paused " + a.getClass().getSimpleName()); if (!a.getClass().getName().startsWith("instafel.")) instafel.app.diag.Perf.detach(a); }
                 @Override public void onActivityStopped(Activity a) { }
                 @Override public void onActivitySaveInstanceState(Activity a, Bundle b) { }
                 @Override public void onActivityDestroyed(Activity a) { event("ACT", "destroyed " + a.getClass().getSimpleName()); }
