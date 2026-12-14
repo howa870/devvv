@@ -51,6 +51,8 @@ public final class Icons {
     private static final String EYE_OFF = "M12,7c2.76,0 5,2.24 5,5 0,0.65 -0.13,1.26 -0.36,1.83l2.92,2.92c1.51,-1.26 2.7,-2.89 3.43,-4.75 -1.73,-4.39 -6,-7.5 -11,-7.5 -1.4,0 -2.74,0.25 -3.98,0.7l2.16,2.16C10.74,7.13 11.35,7 12,7zM2,4.27l2.28,2.28 0.46,0.46C3.08,8.3 1.78,10.02 1,12c1.73,4.39 6,7.5 11,7.5 1.55,0 3.03,-0.3 4.38,-0.84l0.42,0.42L19.73,22 21,20.73 3.27,3 2,4.27zM7.53,9.8l1.55,1.55c-0.05,0.21 -0.08,0.43 -0.08,0.65 0,1.66 1.34,3 3,3 0.22,0 0.44,-0.03 0.65,-0.08l1.55,1.55c-0.67,0.33 -1.41,0.53 -2.2,0.53 -2.76,0 -5,-2.24 -5,-5 0,-0.79 0.2,-1.53 0.53,-2.2z";
     private static final String TRASH = "M6,19c0,1.1 0.9,2 2,2h8c1.1,0 2,-0.9 2,-2V7H6v12zM19,4h-3.5l-1,-1h-5l-1,1H5v2h14V4z";
 
+    private static final String GEAR = "M12,8a4,4 0 1,0 0.01,0zM10.5,2h3l0.5,2.6 1.7,0.7 2.2,-1.5 2.1,2.1 -1.5,2.2 0.7,1.7 2.8,0.7v3l-2.8,0.5 -0.7,1.7 1.5,2.2 -2.1,2.1 -2.2,-1.5 -1.7,0.7 -0.5,2.8h-3l-0.5,-2.8 -1.7,-0.7 -2.2,1.5 -2.1,-2.1 1.5,-2.2 -0.7,-1.7 -2.8,-0.5v-3l2.8,-0.5 0.7,-1.7 -1.5,-2.2 2.1,-2.1 2.2,1.5 1.7,-0.7z";
+
     private static final class Spec {
         final String glyph; final int c1, c2;
         Spec(String glyph, String a, String b) { this.glyph = glyph; c1 = Color.parseColor(a); c2 = Color.parseColor(b); }
@@ -109,6 +111,17 @@ public final class Icons {
         view.setImageTintList(null);
         view.setImageDrawable(new Glyph(s));
         return true;
+    }
+
+    /** The coloured icon registered for a tile title, or null when there is none. */
+    public static Drawable of(Context c, int titleRes) {
+        Spec s = table(c).get(c.getString(titleRes));
+        return s == null ? null : new Glyph(s);
+    }
+
+    /** The gear shown at the top of Instagram's home page. */
+    public static Drawable settings() {
+        return new Glyph(spec(GEAR, "#7C4DFF", "#00B0FF"));
     }
 
     /** The round download glyph used by the buttons drawn over posts. */

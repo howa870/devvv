@@ -370,4 +370,43 @@
     <string name="ifl_media_downloading">Downloading…</string>
     <!-- CRASH TOAST -->
     <string name="ifl_crash_toast" translatable="false">Instafel crashed, visit Crash Reports for more details.</string>
+    <!-- NEW SETTINGS SCREEN -->
+    <string name="ifl_home_button">Instafel settings</string>
+    <string name="ifl_ui_search">Search settings…</string>
+    <string name="ifl_ui_no_results">Nothing matches</string>
+    <string name="ifl_ui_general">GENERAL</string>
+    <string name="ifl_ui_ghost">Ghost mode</string>
+    <string name="ifl_ui_ghost_d">View stories without being listed</string>
+    <string name="ifl_ui_seen">Hide Seen</string>
+    <string name="ifl_ui_seen_d">Opening a chat does not mark it as seen</string>
+    <string name="ifl_ui_typing">Hide typing</string>
+    <string name="ifl_ui_typing_d">Others do not see that you are typing</string>
+    <string name="ifl_ui_shield">Screenshot shield</string>
+    <string name="ifl_ui_shield_d">No screenshot alerts are sent</string>
+    <string name="ifl_ui_dmsave">Keep deleted messages</string>
+    <string name="ifl_ui_dmsave_d">Deleted and edited, stored on this phone only</string>
+    <string name="ifl_ui_media_d">Reels, stories, photos and voice</string>
+    <string name="ifl_ui_postbtn">Download buttons</string>
+    <string name="ifl_ui_postbtn_d">On posts and reels</string>
+    <string name="ifl_ui_call">Call recording</string>
+    <string name="ifl_ui_call_d">Both sides. Tell the other person</string>
+    <string name="ifl_ui_font">App font</string>
+    <string name="ifl_ui_font_set">App font (custom)</string>
+    <string name="ifl_ui_font_d">Choose a .ttf or .otf file</string>
+    <string name="ifl_ui_emoji">App emoji</string>
+    <string name="ifl_ui_emoji_set">App emoji (custom)</string>
+    <string name="ifl_ui_autoplay">Stop video autoplay</string>
+    <string name="ifl_ui_notes">Hide notes tray</string>
+    <string name="ifl_ui_restart_d">Restart Instagram to apply</string>
+    <string name="ifl_ui_employee">Employee mode</string>
+    <string name="ifl_ui_trace">Trace log</string>
+    <string name="ifl_ui_trace_d">Screens and network paths, no content</string>
+    <string name="ifl_ui_taps">Trace taps</string>
+    <string name="ifl_ui_dmscan">Scan message storage</string>
+    <string name="ifl_ui_crashes">Crash reports</string>
+    <string name="ifl_ui_admin">Admin dashboard</string>
+    <string name="ifl_ui_credit">Instafel by mamiiblt</string>
+    <string name="ifl_ui_chat">Community chat</string>
+    <string name="ifl_ui_guide">Guide</string>
+    <string name="ifl_ui_source">Source code</string>
 </resources>

@@ -344,4 +344,43 @@
     <string name="ifl_section_tools">الأدوات</string>
     <string name="ifl_media_downloading">جارٍ التحميل…</string>
     <!-- CRASH TOAST -->
+    <!-- NEW SETTINGS SCREEN -->
+    <string name="ifl_home_button">إعدادات Instafel</string>
+    <string name="ifl_ui_search">ابحث في الإعدادات…</string>
+    <string name="ifl_ui_no_results">لا توجد نتائج</string>
+    <string name="ifl_ui_general">عام</string>
+    <string name="ifl_ui_ghost">وضع الشبح</string>
+    <string name="ifl_ui_ghost_d">شاهد القصص دون أن يظهر اسمك</string>
+    <string name="ifl_ui_seen">إخفاء تمت المشاهدة</string>
+    <string name="ifl_ui_seen_d">فتح المحادثة لا يظهر كمشاهدة</string>
+    <string name="ifl_ui_typing">إخفاء جارٍ الكتابة</string>
+    <string name="ifl_ui_typing_d">لا يرى الطرف الآخر أنك تكتب</string>
+    <string name="ifl_ui_shield">درع لقطة الشاشة</string>
+    <string name="ifl_ui_shield_d">لا تُرسل تنبيهات عند أخذ لقطة</string>
+    <string name="ifl_ui_dmsave">الاحتفاظ بالرسائل المحذوفة</string>
+    <string name="ifl_ui_dmsave_d">المحذوفة والمعدلة، تُحفظ على هذا الهاتف فقط</string>
+    <string name="ifl_ui_media_d">الريلز والقصص والصور والبصمات</string>
+    <string name="ifl_ui_postbtn">أزرار التحميل</string>
+    <string name="ifl_ui_postbtn_d">على المنشورات والريلز</string>
+    <string name="ifl_ui_call">تسجيل المكالمات</string>
+    <string name="ifl_ui_call_d">الطرفان. أخبر الطرف الآخر</string>
+    <string name="ifl_ui_font">خط التطبيق</string>
+    <string name="ifl_ui_font_set">خط التطبيق (مخصص)</string>
+    <string name="ifl_ui_font_d">اختر ملف ‎.ttf أو ‎.otf</string>
+    <string name="ifl_ui_emoji">إيموجي التطبيق</string>
+    <string name="ifl_ui_emoji_set">إيموجي التطبيق (مخصص)</string>
+    <string name="ifl_ui_autoplay">إيقاف التشغيل التلقائي</string>
+    <string name="ifl_ui_notes">إخفاء الملاحظات</string>
+    <string name="ifl_ui_restart_d">أعد تشغيل إنستغرام للتطبيق</string>
+    <string name="ifl_ui_employee">وضع الموظف</string>
+    <string name="ifl_ui_trace">سجل التتبع</string>
+    <string name="ifl_ui_trace_d">الشاشات ومسارات الشبكة دون المحتوى</string>
+    <string name="ifl_ui_taps">تتبع اللمسات</string>
+    <string name="ifl_ui_dmscan">فحص تخزين الرسائل</string>
+    <string name="ifl_ui_crashes">تقارير الأعطال</string>
+    <string name="ifl_ui_admin">لوحة المشرف</string>
+    <string name="ifl_ui_credit">Instafel من تطوير mamiiblt</string>
+    <string name="ifl_ui_chat">مجموعة المجتمع</string>
+    <string name="ifl_ui_guide">الدليل</string>
+    <string name="ifl_ui_source">الكود المصدري</string>
 </resources>

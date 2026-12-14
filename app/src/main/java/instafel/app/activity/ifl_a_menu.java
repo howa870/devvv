@@ -15,11 +15,9 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.TextView;
 import android.widget.Toast;
 
+import instafel.app.InstafelEnv;
 import instafel.app.R;
 import instafel.app.activity.about.ifl_a_about;
 import instafel.app.activity.admin.ifl_a_admin_dashboard;
@@ -27,129 +25,184 @@ import instafel.app.activity.admin.ifl_a_admin_login;
 import instafel.app.activity.crash_manager.ifl_a_crash_reports;
 import instafel.app.activity.devmode.ifl_a_devmode;
 import instafel.app.activity.library.ifl_a_library_menu;
-import instafel.app.InstafelEnv;
-import instafel.app.managers.PreferenceManager;
-import instafel.app.ui.TileCompact;
-import instafel.app.ui.TileSocials;
-import instafel.app.utils.GeneralFn;
-import instafel.app.utils.InitializeInstafel;
-import instafel.app.utils.InstafelAdminUser;
-import instafel.app.utils.InstafelHomeSheet;
-import instafel.app.utils.types.PreferenceKeys;
-import instafel.app.utils.dialog.InstafelDialog;
 import instafel.app.call.CallRecorder;
 import instafel.app.features.Features;
 import instafel.app.font.FontManager;
 import instafel.app.ghost.GhostMode;
+import instafel.app.managers.PreferenceManager;
+import instafel.app.ui.Icons;
+import instafel.app.ui.MenuView;
+import instafel.app.utils.GeneralFn;
+import instafel.app.utils.InstafelAdminUser;
+import instafel.app.utils.InstafelHomeSheet;
+import instafel.app.utils.dialog.InstafelDialog;
+import instafel.app.utils.types.PreferenceKeys;
 import instafel.app.voice.VoiceBridge;
 
 public class ifl_a_menu extends AppCompatActivity {
+    private static final int REQ_FONT = 4101;
+    private static final int REQ_EMOJI = 4102;
+    private MenuView.Row fontRow;
+    private MenuView.Row emojiRow;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         updateIflUi(this);
         updateIflLocale(this, true);
-        setContentView(R.layout.ifl_at_menu);
 
         PreferenceManager preferenceManager = new PreferenceManager(this);
-        boolean showAdminDash = preferenceManager.getPreferenceBoolean(PreferenceKeys.ifl_show_admin_dash_as_tile, false);
-        if (showAdminDash) {
-            findViewById(R.id.ifl_tile_menu_adminmenu).setVisibility(View.VISIBLE);
-            findViewById(R.id.ifl_tile_menu_adminmenu).setOnClickListener(view -> openAdminDashboard());
-        }
+        boolean dark = InstafelEnv.IFL_THEME != 2;
+        MenuView menu = new MenuView(this, dark, "v" + InstafelEnv.IFL_VERSION + "  •  Instagram " + InstafelEnv.IG_VERSION);
+        addPrivacy(menu);
+        addMedia(menu);
+        addLook(menu);
+        addTools(menu);
+        addGeneral(menu, preferenceManager);
+        addAbout(menu);
+        setContentView(menu);
+        warnAboutDebugMode(preferenceManager);
+    }
 
-        boolean showDebugWarning = preferenceManager.getPreferenceBoolean(PreferenceKeys.ifl_enable_debug_mode, false);
-        if (showDebugWarning)  {
-            boolean showDebugDialogWarning = preferenceManager.getPreferenceBoolean(PreferenceKeys.ifl_debug_mode_warning_dialog, false);
-            if (!showDebugDialogWarning) {
-                InstafelDialog instafelDialog = InstafelDialog.createSimpleDialog(ifl_a_menu.this,
-                        "Warning",
-                        "Debug mode enabled, this mode not designed for Instagram runtime. If you don't know what are you doing, disable this mode!",
-                        "Okay",
-                        null,
-                        null,
-                        null
-                );
-                instafelDialog.show();
-                preferenceManager.setPreferenceBoolean(PreferenceKeys.ifl_debug_mode_warning_dialog, true);
-            }
-        }
-
-        addSendAudioTile();
-        addGhostTile();
-        addMediaSaverTile();
-        addCallRecordingTile();
-        addFontTiles();
-        addShieldTile();
-        addEmployeeTile();
-        addDiagTile();
-        groupTiles();
-
-        findViewById(R.id.ifl_tile_menu_crashlogs).setOnClickListener(v -> GeneralFn.startIntent(ifl_a_menu.this, ifl_a_crash_reports.class));
-        findViewById(R.id.ifl_tile_menu_library).setOnClickListener(v -> GeneralFn.startIntent(ifl_a_menu.this, ifl_a_library_menu.class));
-        findViewById(R.id.ifl_tile_menu_misc).setOnClickListener(v -> GeneralFn.startIntent(ifl_a_menu.this, ifl_a_misc.class));
-        findViewById(R.id.ifl_tile_menu_devopt).setOnClickListener(v -> GeneralFn.startIntent(ifl_a_menu.this, ifl_a_devmode.class));
-        findViewById(R.id.ifl_tile_menu_ota).setOnClickListener(v -> GeneralFn.startIntent(ifl_a_menu.this, ifl_a_ota.class));
-
-        TileSocials tileSocials = findViewById(R.id.ifl_tile_menu_sections);
-        tileSocials.getTileLanguage().setOnClickListener(v -> {
-            GeneralFn.startIntent(ifl_a_menu.this, ifl_a_language.class);
+    private void addPrivacy(MenuView menu) {
+        MenuView.Section s = menu.section(R.string.ifl_section_privacy);
+        s.toggle(Icons.of(this, R.string.ifl_ghost_tile_on), R.string.ifl_ui_ghost, R.string.ifl_ui_ghost_d, new MenuView.Toggle() {
+            @Override public boolean get() { return GhostMode.isStoryGhost(); }
+            @Override public void set(boolean on) { GhostMode.setStoryGhost(ifl_a_menu.this, on); }
         });
-        tileSocials.getTileLanguage().setOnLongClickListener(v -> {
-            InstafelHomeSheet instafelHomeSheet = new InstafelHomeSheet(ifl_a_menu.this);
-            instafelHomeSheet.buildAndShowDialog();
-            return false;
+        feature(s, Features.HIDE_SEEN, R.string.ifl_seen_on, R.string.ifl_ui_seen, R.string.ifl_ui_seen_d);
+        feature(s, Features.HIDE_TYPING, R.string.ifl_typing_on, R.string.ifl_ui_typing, R.string.ifl_ui_typing_d);
+        feature(s, Features.SCREENSHOT_SHIELD, R.string.ifl_shield_on, R.string.ifl_ui_shield, R.string.ifl_ui_shield_d);
+        feature(s, Features.DM_SAVE, R.string.ifl_dmsave_on, R.string.ifl_ui_dmsave, R.string.ifl_ui_dmsave_d);
+        screen(s, R.string.ifl_dmh_tile, R.string.ifl_dmh_tile, 0, ifl_a_dm_history.class);
+    }
+
+    private void addMedia(MenuView menu) {
+        MenuView.Section s = menu.section(R.string.ifl_section_media);
+        screen(s, R.string.ifl_media_tile, R.string.ifl_media_title, R.string.ifl_ui_media_d, ifl_a_media_saver.class);
+        feature(s, Features.POST_BUTTONS, R.string.ifl_postbtn_on, R.string.ifl_ui_postbtn, R.string.ifl_ui_postbtn_d);
+        s.action(Icons.of(this, R.string.ifl_voice_tile_title), R.string.ifl_voice_tile_title, 0,
+                () -> VoiceBridge.pickAudio(ifl_a_menu.this));
+        s.toggle(Icons.of(this, R.string.ifl_call_tile_on), R.string.ifl_ui_call, R.string.ifl_ui_call_d, new MenuView.Toggle() {
+            @Override public boolean get() { return CallRecorder.isEnabled(); }
+            @Override public void set(boolean on) { CallRecorder.setEnabled(ifl_a_menu.this, on); }
         });
-        tileSocials.getTileInfo().setOnClickListener(v -> GeneralFn.startIntent(ifl_a_menu.this, ifl_a_about.class));
-        tileSocials.getTileChat().setOnClickListener(view -> GeneralFn.openInWebBrowser(ifl_a_menu.this, "https://t.me/instafel"));
-        tileSocials.getTileGuide().setOnClickListener(view -> GeneralFn.openInWebBrowser(ifl_a_menu.this, "https://instafel.mamii.dev/wiki"));
-        tileSocials.getTileGithub().setOnClickListener(view -> GeneralFn.openInWebBrowser(ifl_a_menu.this, "https://github.com/mamiiblt/instafel"));
-        tileSocials.getTileInfo().setOnLongClickListener(view -> {
+    }
+
+    private void addLook(MenuView menu) {
+        MenuView.Section s = menu.section(R.string.ifl_section_look);
+        fontRow = s.action(Icons.of(this, R.string.ifl_font_tile), R.string.ifl_ui_font, R.string.ifl_ui_font_d,
+                () -> pickFont(REQ_FONT));
+        emojiRow = s.action(Icons.of(this, R.string.ifl_emoji_tile), R.string.ifl_ui_emoji, R.string.ifl_ui_font_d,
+                () -> pickFont(REQ_EMOJI));
+        s.action(Icons.of(this, R.string.ifl_font_reset), R.string.ifl_font_reset, 0, () -> {
+            FontManager.reset(ifl_a_menu.this);
+            refreshFontRows();
+            Toast.makeText(ifl_a_menu.this, R.string.ifl_font_was_reset, Toast.LENGTH_SHORT).show();
+        });
+        feature(s, Features.NO_AUTOPLAY, R.string.ifl_autoplay_on, R.string.ifl_ui_autoplay, R.string.ifl_ui_restart_d);
+        feature(s, Features.HIDE_NOTES, R.string.ifl_notes_on, R.string.ifl_ui_notes, R.string.ifl_ui_restart_d);
+        refreshFontRows();
+    }
+
+    private void addTools(MenuView menu) {
+        MenuView.Section s = menu.section(R.string.ifl_section_tools);
+        feature(s, Features.EMPLOYEE, R.string.ifl_employee_on, R.string.ifl_ui_employee, R.string.ifl_ui_restart_d);
+        screen(s, R.string.ifl_diag_tile, R.string.ifl_diag_title, 0, ifl_a_diag.class);
+        feature(s, Features.TRACE, R.string.ifl_trace_on, R.string.ifl_ui_trace, R.string.ifl_ui_trace_d);
+        feature(s, Features.TRACE_TAPS, R.string.ifl_taps_on, R.string.ifl_ui_taps, R.string.ifl_ui_restart_d);
+        s.action(Icons.of(this, R.string.ifl_trace_save), R.string.ifl_trace_save, 0, this::saveTrace);
+        s.action(Icons.of(this, R.string.ifl_dmscan_tile), R.string.ifl_ui_dmscan, 0, this::scanMessages);
+    }
+
+    private void addGeneral(MenuView menu, PreferenceManager preferenceManager) {
+        MenuView.Section s = menu.section(R.string.ifl_ui_general);
+        link(s, menu, R.drawable.ifl_developer, R.string.ifl_a0_01, ifl_a_devmode.class);
+        link(s, menu, R.drawable.ifl_approve_backup, R.string.ifl_a0_02, ifl_a_ota.class);
+        link(s, menu, R.drawable.ifl_libraries, R.string.ifl_a0_04, ifl_a_library_menu.class);
+        link(s, menu, R.drawable.ifl_crashlog, R.string.ifl_ui_crashes, ifl_a_crash_reports.class);
+        link(s, menu, R.drawable.ifl_misc, R.string.ifl_a0_08, ifl_a_misc.class);
+        MenuView.Row language = s.action(menu.plain(R.drawable.ifl_language), R.string.ifl_a0_03, 0,
+                () -> GeneralFn.startIntent(ifl_a_menu.this, ifl_a_language.class));
+        language.view.setOnLongClickListener(v -> {
+            new InstafelHomeSheet(ifl_a_menu.this).buildAndShowDialog();
+            return true;
+        });
+        if (preferenceManager.getPreferenceBoolean(PreferenceKeys.ifl_show_admin_dash_as_tile, false)) {
+            s.action(menu.plain(R.drawable.ifl_admin), R.string.ifl_ui_admin, 0, this::openAdminDashboard);
+        }
+    }
+
+    private void addAbout(MenuView menu) {
+        MenuView.Section s = menu.section(R.string.ifl_a1_01);
+        MenuView.Row about = s.action(menu.plain(R.drawable.ifl_about), R.string.ifl_a1_01, R.string.ifl_ui_credit,
+                () -> GeneralFn.startIntent(ifl_a_menu.this, ifl_a_about.class));
+        about.view.setOnLongClickListener(v -> {
             if (InstafelEnv.PRODUCTION_MODE) {
                 openAdminDashboard();
             } else {
                 Toast.makeText(ifl_a_menu.this, "Admin dasboard isn't available on custom generations.", Toast.LENGTH_SHORT).show();
             }
-            return false;
+            return true;
+        });
+        web(s, menu, R.drawable.ifl_community_icon, R.string.ifl_ui_chat, "https://t.me/instafel");
+        web(s, menu, R.drawable.ifl_about, R.string.ifl_ui_guide, "https://instafel.mamii.dev/wiki");
+        web(s, menu, R.drawable.ifl_developer, R.string.ifl_ui_source, "https://github.com/mamiiblt/instafel");
+    }
+
+    private void feature(MenuView.Section s, final String key, int iconRes, int title, int desc) {
+        s.toggle(Icons.of(this, iconRes), title, desc, new MenuView.Toggle() {
+            @Override public boolean get() { return Features.get(ifl_a_menu.this, key); }
+            @Override public void set(boolean on) { Features.set(ifl_a_menu.this, key, on); }
         });
     }
 
-    private static final int REQ_FONT = 4101;
-    private static final int REQ_EMOJI = 4102;
-    private TileCompact fontTile;
-    private TileCompact emojiTile;
-
-    /** Adds the app font, app emoji and reset entries. */
-    private void addFontTiles() {
-        View anchor = findViewById(R.id.ifl_tile_menu_misc);
-        if (anchor == null || !(anchor.getParent() instanceof ViewGroup)) return;
-        ViewGroup parent = (ViewGroup) anchor.getParent();
-        int at = parent.indexOfChild(anchor) + 1;
-        fontTile = new TileCompact(this);
-        emojiTile = new TileCompact(this);
-        TileCompact resetTile = new TileCompact(this);
-        fontTile.setOnClickListener(v -> pickFont(REQ_FONT));
-        emojiTile.setOnClickListener(v -> pickFont(REQ_EMOJI));
-        resetTile.setTitleText(getString(R.string.ifl_font_reset));
-        resetTile.setOnClickListener(v -> {
-            FontManager.reset(ifl_a_menu.this);
-            refreshFontTiles();
-            Toast.makeText(ifl_a_menu.this, R.string.ifl_font_was_reset, Toast.LENGTH_SHORT).show();
-        });
-        for (TileCompact t : new TileCompact[]{fontTile, emojiTile, resetTile}) {
-            t.setTag("look");
-            ViewGroup.LayoutParams ap = anchor.getLayoutParams();
-            ViewGroup.MarginLayoutParams lp = ap instanceof ViewGroup.MarginLayoutParams
-                    ? new ViewGroup.MarginLayoutParams((ViewGroup.MarginLayoutParams) ap)
-                    : new ViewGroup.MarginLayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            parent.addView(t, parent.indexOfChild(anchor) + 1, lp);
-        }
-        refreshFontTiles();
+    private void screen(MenuView.Section s, int iconRes, int title, int desc, Class<?> target) {
+        s.action(Icons.of(this, iconRes), title, desc, () -> startActivity(new Intent(ifl_a_menu.this, target)));
     }
 
-    private void refreshFontTiles() {
-        if (fontTile != null) fontTile.setTitleText(getString(FontManager.hasText() ? R.string.ifl_font_tile_set : R.string.ifl_font_tile));
-        if (emojiTile != null) emojiTile.setTitleText(getString(FontManager.hasEmoji() ? R.string.ifl_emoji_tile_set : R.string.ifl_emoji_tile));
+    private void link(MenuView.Section s, MenuView menu, int icon, int title, Class<?> target) {
+        s.action(menu.plain(icon), title, 0, () -> startActivity(new Intent(ifl_a_menu.this, target)));
+    }
+
+    private void web(MenuView.Section s, MenuView menu, int icon, int title, String url) {
+        s.action(menu.plain(icon), title, 0, () -> GeneralFn.openInWebBrowser(ifl_a_menu.this, url));
+    }
+
+    private void warnAboutDebugMode(PreferenceManager preferenceManager) {
+        if (!preferenceManager.getPreferenceBoolean(PreferenceKeys.ifl_enable_debug_mode, false)) return;
+        if (preferenceManager.getPreferenceBoolean(PreferenceKeys.ifl_debug_mode_warning_dialog, false)) return;
+        InstafelDialog.createSimpleDialog(ifl_a_menu.this,
+                "Warning",
+                "Debug mode enabled, this mode not designed for Instagram runtime. If you don't know what are you doing, disable this mode!",
+                "Okay",
+                null,
+                null,
+                null
+        ).show();
+        preferenceManager.setPreferenceBoolean(PreferenceKeys.ifl_debug_mode_warning_dialog, true);
+    }
+
+    private void saveTrace() {
+        new Thread(() -> {
+            final String where = instafel.app.trace.Trace.export(getApplicationContext());
+            runOnUiThread(() -> Toast.makeText(ifl_a_menu.this,
+                    where == null ? getString(R.string.ifl_trace_failed) : getString(R.string.ifl_trace_saved, where),
+                    Toast.LENGTH_LONG).show());
+        }, "IflTraceExport").start();
+    }
+
+    private void scanMessages() {
+        Toast.makeText(this, R.string.ifl_dmscan_running, Toast.LENGTH_SHORT).show();
+        new Thread(() -> {
+            instafel.app.dm.DmProbe.run(getApplicationContext());
+            runOnUiThread(() -> Toast.makeText(ifl_a_menu.this, R.string.ifl_dmscan_done, Toast.LENGTH_LONG).show());
+        }, "IflDmProbe").start();
+    }
+
+    private void refreshFontRows() {
+        if (fontRow != null) fontRow.setTitle(FontManager.hasText() ? R.string.ifl_ui_font_set : R.string.ifl_ui_font);
+        if (emojiRow != null) emojiRow.setTitle(FontManager.hasEmoji() ? R.string.ifl_ui_emoji_set : R.string.ifl_ui_emoji);
     }
 
     private void pickFont(int request) {
@@ -173,193 +226,9 @@ public class ifl_a_menu extends AppCompatActivity {
                     default: msg = R.string.ifl_font_error; break;
                 }
                 Toast.makeText(ifl_a_menu.this, msg, Toast.LENGTH_LONG).show();
-                refreshFontTiles();
+                refreshFontRows();
             });
         }, "IflFontImport").start();
-    }
-
-    private TileCompact newTile(View anchor, String group) {
-        TileCompact tile = new TileCompact(this);
-        tile.setTag(group);
-        ViewGroup.LayoutParams ap = anchor.getLayoutParams();
-        ViewGroup.MarginLayoutParams lp = ap instanceof ViewGroup.MarginLayoutParams
-                ? new ViewGroup.MarginLayoutParams((ViewGroup.MarginLayoutParams) ap)
-                : new ViewGroup.MarginLayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        ((ViewGroup) anchor.getParent()).addView(tile, ((ViewGroup) anchor.getParent()).indexOfChild(anchor) + 1, lp);
-        return tile;
-    }
-
-    /** A switch tile that stores its state in Features and shows it in the title. */
-    private void addFeatureTile(final String key, final String group, final int onRes, final int offRes) {
-        View anchor = findViewById(R.id.ifl_tile_menu_misc);
-        if (anchor == null || !(anchor.getParent() instanceof ViewGroup)) return;
-        final TileCompact tile = newTile(anchor, group);
-        tile.setTitleText(getString(Features.get(this, key) ? onRes : offRes));
-        tile.setOnClickListener(v -> {
-            Features.set(ifl_a_menu.this, key, !Features.get(ifl_a_menu.this, key));
-            tile.setTitleText(getString(Features.get(ifl_a_menu.this, key) ? onRes : offRes));
-        });
-    }
-
-    private void addShieldTile() {
-        addFeatureTile(Features.SCREENSHOT_SHIELD, "privacy", R.string.ifl_shield_on, R.string.ifl_shield_off);
-    }
-
-    private void addEmployeeTile() {
-        addFeatureTile(Features.EMPLOYEE, "tools", R.string.ifl_employee_on, R.string.ifl_employee_off);
-        addFeatureTile(Features.HIDE_TYPING, "privacy", R.string.ifl_typing_on, R.string.ifl_typing_off);
-        addFeatureTile(Features.HIDE_SEEN, "privacy", R.string.ifl_seen_on, R.string.ifl_seen_off);
-        addFeatureTile(Features.POST_BUTTONS, "media", R.string.ifl_postbtn_on, R.string.ifl_postbtn_off);
-        addFeatureTile(Features.NO_AUTOPLAY, "look", R.string.ifl_autoplay_on, R.string.ifl_autoplay_off);
-        addFeatureTile(Features.HIDE_NOTES, "look", R.string.ifl_notes_on, R.string.ifl_notes_off);
-    }
-
-    private void addDiagTile() {
-        View anchor = findViewById(R.id.ifl_tile_menu_misc);
-        if (anchor == null || !(anchor.getParent() instanceof ViewGroup)) return;
-        TileCompact tile = newTile(anchor, "tools");
-        tile.setTitleText(getString(R.string.ifl_diag_tile));
-        tile.setOnClickListener(v -> startActivity(new Intent(ifl_a_menu.this, ifl_a_diag.class)));
-
-        addFeatureTile(Features.DM_SAVE, "privacy", R.string.ifl_dmsave_on, R.string.ifl_dmsave_off);
-        TileCompact dmh = newTile(anchor, "privacy");
-        dmh.setTitleText(getString(R.string.ifl_dmh_tile));
-        dmh.setOnClickListener(v -> startActivity(new Intent(ifl_a_menu.this, ifl_a_dm_history.class)));
-        addFeatureTile(Features.TRACE, "tools", R.string.ifl_trace_on, R.string.ifl_trace_off);
-        addFeatureTile(Features.TRACE_TAPS, "tools", R.string.ifl_taps_on, R.string.ifl_taps_off);
-        TileCompact save = newTile(anchor, "tools");
-        save.setTitleText(getString(R.string.ifl_trace_save));
-        save.setOnClickListener(v -> new Thread(() -> {
-            final String where = instafel.app.trace.Trace.export(getApplicationContext());
-            runOnUiThread(() -> Toast.makeText(ifl_a_menu.this,
-                    where == null ? getString(R.string.ifl_trace_failed) : getString(R.string.ifl_trace_saved, where),
-                    Toast.LENGTH_LONG).show());
-        }, "IflTraceExport").start());
-
-        TileCompact scan = newTile(anchor, "tools");
-        scan.setTitleText(getString(R.string.ifl_dmscan_tile));
-        scan.setOnClickListener(v -> {
-            Toast.makeText(ifl_a_menu.this, R.string.ifl_dmscan_running, Toast.LENGTH_SHORT).show();
-            new Thread(() -> {
-                instafel.app.dm.DmProbe.run(getApplicationContext());
-                runOnUiThread(() -> Toast.makeText(ifl_a_menu.this, R.string.ifl_dmscan_done, Toast.LENGTH_LONG).show());
-            }, "IflDmProbe").start();
-        });
-    }
-
-    /** Puts the tiles added by this fork into labelled sections, in a fixed order. */
-    private void groupTiles() {
-        View anchor = findViewById(R.id.ifl_tile_menu_misc);
-        if (anchor == null || !(anchor.getParent() instanceof ViewGroup)) return;
-        ViewGroup parent = (ViewGroup) anchor.getParent();
-        String[] order = {"privacy", "media", "look", "tools"};
-        int[] titles = {R.string.ifl_section_privacy, R.string.ifl_section_media, R.string.ifl_section_look, R.string.ifl_section_tools};
-        java.util.List<View> mine = new java.util.ArrayList<>();
-        for (int i = 0; i < parent.getChildCount(); i++) {
-            View c = parent.getChildAt(i);
-            if (c.getTag() instanceof String && java.util.Arrays.asList(order).contains(c.getTag())) mine.add(c);
-        }
-        for (View v : mine) parent.removeView(v);
-        int at = parent.indexOfChild(anchor) + 1;
-        for (int g = 0; g < order.length; g++) {
-            boolean header = false;
-            // tiles were inserted newest first, so walk backwards to keep the order they were added in
-            for (int k = mine.size() - 1; k >= 0; k--) {
-                View v = mine.get(k);
-                if (!order[g].equals(v.getTag())) continue;
-                if (!header) {
-                    parent.addView(sectionHeader(getString(titles[g])), at++);
-                    header = true;
-                }
-                parent.addView(v, at++);
-            }
-        }
-    }
-
-    private TextView sectionHeader(String text) {
-        TextView t = new TextView(this);
-        t.setText(text);
-        t.setTextSize(12);
-        t.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
-        t.setLetterSpacing(0.08f);
-        t.setTextColor(android.graphics.Color.parseColor("#8A94A0"));
-        int h = Math.round(16 * getResources().getDisplayMetrics().density);
-        t.setPadding(h, h, h, Math.round(4 * getResources().getDisplayMetrics().density));
-        return t;
-    }
-
-    /** Adds the call recording switch. */
-    private void addCallRecordingTile() {
-        View anchor = findViewById(R.id.ifl_tile_menu_misc);
-        if (anchor == null || !(anchor.getParent() instanceof ViewGroup)) return;
-        ViewGroup parent = (ViewGroup) anchor.getParent();
-        final TileCompact tile = new TileCompact(this);
-        tile.setTag("media");
-        tile.setTitleText(getString(CallRecorder.isEnabled() ? R.string.ifl_call_tile_on : R.string.ifl_call_tile_off));
-        tile.setOnClickListener(v -> {
-            CallRecorder.setEnabled(ifl_a_menu.this, !CallRecorder.isEnabled());
-            tile.setTitleText(getString(CallRecorder.isEnabled() ? R.string.ifl_call_tile_on : R.string.ifl_call_tile_off));
-        });
-        ViewGroup.LayoutParams anchorParams = anchor.getLayoutParams();
-        ViewGroup.MarginLayoutParams params = anchorParams instanceof ViewGroup.MarginLayoutParams
-                ? new ViewGroup.MarginLayoutParams((ViewGroup.MarginLayoutParams) anchorParams)
-                : new ViewGroup.MarginLayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        parent.addView(tile, parent.indexOfChild(anchor) + 1, params);
-    }
-
-    /** Adds the "Media saver" entry that lists Instagram's stored media and saves it to the gallery. */
-    private void addMediaSaverTile() {
-        View anchor = findViewById(R.id.ifl_tile_menu_misc);
-        if (anchor == null || !(anchor.getParent() instanceof ViewGroup)) return;
-        ViewGroup parent = (ViewGroup) anchor.getParent();
-        TileCompact tile = new TileCompact(this);
-        tile.setTag("media");
-        tile.setTitleText(getString(R.string.ifl_media_tile));
-        tile.setOnClickListener(v -> startActivity(new Intent(ifl_a_menu.this, ifl_a_media_saver.class)));
-        ViewGroup.LayoutParams anchorParams = anchor.getLayoutParams();
-        ViewGroup.MarginLayoutParams params = anchorParams instanceof ViewGroup.MarginLayoutParams
-                ? new ViewGroup.MarginLayoutParams((ViewGroup.MarginLayoutParams) anchorParams)
-                : new ViewGroup.MarginLayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        parent.addView(tile, parent.indexOfChild(anchor) + 1, params);
-    }
-
-    /** Adds a "Ghost mode" switch (hide story views) under the send-audio tile. */
-    private void addGhostTile() {
-        View anchor = findViewById(R.id.ifl_tile_menu_misc);
-        if (anchor == null || !(anchor.getParent() instanceof ViewGroup)) return;
-        final ViewGroup parent = (ViewGroup) anchor.getParent();
-        final TileCompact tile = new TileCompact(this);
-        tile.setTag("privacy");
-        updateGhostTitle(tile);
-        tile.setOnClickListener(v -> {
-            GhostMode.setStoryGhost(ifl_a_menu.this, !GhostMode.isStoryGhost());
-            updateGhostTitle(tile);
-        });
-        ViewGroup.LayoutParams anchorParams = anchor.getLayoutParams();
-        ViewGroup.MarginLayoutParams params = anchorParams instanceof ViewGroup.MarginLayoutParams
-                ? new ViewGroup.MarginLayoutParams((ViewGroup.MarginLayoutParams) anchorParams)
-                : new ViewGroup.MarginLayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        parent.addView(tile, parent.indexOfChild(anchor) + 1, params);
-    }
-
-    private void updateGhostTitle(TileCompact tile) {
-        tile.setTitleText(getString(GhostMode.isStoryGhost() ? R.string.ifl_ghost_tile_on : R.string.ifl_ghost_tile_off));
-    }
-
-    /** Adds "Send audio file as voice message" under the Misc tile, without touching the layout XML. */
-    private void addSendAudioTile() {
-        View anchor = findViewById(R.id.ifl_tile_menu_misc);
-        if (anchor == null || !(anchor.getParent() instanceof ViewGroup)) return;
-        ViewGroup parent = (ViewGroup) anchor.getParent();
-        TileCompact tile = new TileCompact(this);
-        tile.setTag("media");
-        tile.setTitleText(getString(R.string.ifl_voice_tile_title));
-        tile.setOnClickListener(v -> VoiceBridge.pickAudio(ifl_a_menu.this));
-        ViewGroup.LayoutParams anchorParams = anchor.getLayoutParams();
-        ViewGroup.MarginLayoutParams params = anchorParams instanceof ViewGroup.MarginLayoutParams
-                ? new ViewGroup.MarginLayoutParams((ViewGroup.MarginLayoutParams) anchorParams)
-                : new ViewGroup.MarginLayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        parent.addView(tile, parent.indexOfChild(anchor) + 1, params);
     }
 
     @Override
