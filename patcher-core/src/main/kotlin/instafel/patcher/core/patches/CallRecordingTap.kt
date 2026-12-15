@@ -34,8 +34,14 @@ class CallRecordingTap : InstafelPatch() {
         "invoke-static {%s, %s, %s, %s}, Linstafel/app/call/CallRecorder;->onPlayoutBytes(Landroid/media/AudioTrack;[BII)V"
     private val shortsHook =
         "invoke-static {%s, %s, %s, %s}, Linstafel/app/call/CallRecorder;->onPlayoutShorts(Landroid/media/AudioTrack;[SII)V"
+    private val floatsHook =
+        "invoke-static {%s, %s, %s, %s}, Linstafel/app/call/CallRecorder;->onPlayoutFloats(Landroid/media/AudioTrack;[FII)V"
     private val arrayWrite = Regex(
-        """^\s*invoke-virtual\s+\{([^}]*)\},\s*Landroid/media/AudioTrack;->write\((\[B|\[S)II(?:I)?\)I\s*$"""
+        """^\s*invoke-virtual\s+\{([^}]*)\},\s*Landroid/media/AudioTrack;->write\((\[B|\[S|\[F)II(?:I)?\)I\s*$"""
+    )
+    // write(ByteBuffer, size, mode, timestamp): the timestamp is a wide value, so six registers
+    private val timedWrite = Regex(
+        """^\s*invoke-virtual\s+\{([vp]\d+),\s*([vp]\d+),\s*([vp]\d+),\s*[vp]\d+,\s*[vp]\d+,\s*[vp]\d+\},\s*Landroid/media/AudioTrack;->write\(Ljava/nio/ByteBuffer;IIJ\)I\s*$"""
     )
     private val micHook =
         "invoke-static {%s, %s, %s}, Linstafel/app/call/CallRecorder;->onMic(Landroid/media/AudioRecord;Ljava/nio/ByteBuffer;I)V"
@@ -105,7 +111,7 @@ class CallRecordingTap : InstafelPatch() {
                     while (i < content.size) {
                         val line = content[i]
                         if (line.contains("Landroid/media/AudioTrack;->write(")) {
-                            val buf = playoutCall.matchEntire(line)
+                            val buf = playoutCall.matchEntire(line) ?: timedWrite.matchEntire(line)
                             val arr = arrayWrite.matchEntire(line)
                             if (buf != null) {
                                 val r = buf.groupValues
@@ -116,7 +122,11 @@ class CallRecordingTap : InstafelPatch() {
                             } else if (arr != null) {
                                 val regs = arr.groupValues[1].split(",").map { it.trim() }
                                 if (regs.size >= 4 && regs.take(4).all { low(it) }) {
-                                    val hook = if (arr.groupValues[2] == "[B") bytesHook else shortsHook
+                                    val hook = when (arr.groupValues[2]) {
+                                        "[B" -> bytesHook
+                                        "[F" -> floatsHook
+                                        else -> shortsHook
+                                    }
                                     content.add(i, "    " + hook.format(regs[0], regs[1], regs[2], regs[3]))
                                     changed = true; i++
                                 }

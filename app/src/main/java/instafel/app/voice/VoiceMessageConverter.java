@@ -63,11 +63,14 @@ public final class VoiceMessageConverter {
                                     final Callback callback) {
         final Context appContext = context.getApplicationContext();
         final Handler main = new Handler(Looper.getMainLooper());
-        new Thread(new Runnable() {
+        Thread worker = new Thread(new Runnable() {
             @Override
             public void run() {
                 try {
+                    long t0 = android.os.SystemClock.elapsedRealtime();
                     final Result r = convert(appContext, source, maxDurationMs, DEFAULT_WAVEFORM_BARS);
+                    instafel.app.diag.Diag.note("voice.convert", r.durationMs + " ms of audio in "
+                            + (android.os.SystemClock.elapsedRealtime() - t0) + " ms, " + r.file.length() + " bytes");
                     main.post(new Runnable() {
                         @Override public void run() { callback.onSuccess(r); }
                     });
@@ -77,7 +80,9 @@ public final class VoiceMessageConverter {
                     });
                 }
             }
-        }, "ifl-voice-convert").start();
+        }, "ifl-voice-convert");
+        worker.setPriority(Thread.MAX_PRIORITY - 1);
+        worker.start();
     }
 
     public static Result convert(Context context, Uri source, long maxDurationMs, int waveformBars)
@@ -149,29 +154,32 @@ public final class VoiceMessageConverter {
             boolean encoderInputDone = false;
             boolean encoderDone = false;
 
+            // Every stage is drained greedily on each pass, so the codecs never wait on us. When
+            // nothing moved, the loop blocks briefly on the encoder output instead of spinning.
             while (!encoderDone) {
                 boolean progressed = false;
-                // 1) extractor -> decoder
-                if (!extractorDone) {
-                    int inIdx = decoder.dequeueInputBuffer(TIMEOUT_US);
-                    if (inIdx >= 0) {
-                        progressed = true;
-                        ByteBuffer buf = decoder.getInputBuffer(inIdx);
-                        int n = extractor.readSampleData(buf, 0);
-                        if (n < 0 || samplesProduced >= maxSamples) {
-                            decoder.queueInputBuffer(inIdx, 0, 0, 0, MediaCodec.BUFFER_FLAG_END_OF_STREAM);
-                            extractorDone = true;
-                        } else {
-                            decoder.queueInputBuffer(inIdx, 0, n, extractor.getSampleTime(), 0);
-                            extractor.advance();
-                        }
+
+                // 1) extractor -> decoder: every free input buffer
+                while (!extractorDone) {
+                    int inIdx = decoder.dequeueInputBuffer(0);
+                    if (inIdx < 0) break;
+                    progressed = true;
+                    ByteBuffer buf = decoder.getInputBuffer(inIdx);
+                    int n = buf == null ? -1 : extractor.readSampleData(buf, 0);
+                    if (n < 0 || samplesProduced >= maxSamples) {
+                        decoder.queueInputBuffer(inIdx, 0, 0, 0, MediaCodec.BUFFER_FLAG_END_OF_STREAM);
+                        extractorDone = true;
+                    } else {
+                        decoder.queueInputBuffer(inIdx, 0, n, extractor.getSampleTime(), 0);
+                        extractor.advance();
                     }
                 }
 
-                // 2) decoder -> pending mono 44.1k PCM (only while the backlog is small)
-                if (!decoderDone && pending.size() < 8) {
-                    int outIdx = decoder.dequeueOutputBuffer(decInfo, TIMEOUT_US);
-                    if (outIdx >= 0 || outIdx == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED) progressed = true;
+                // 2) decoder -> pending mono PCM, while the backlog stays small
+                while (!decoderDone && pending.size() < 32) {
+                    int outIdx = decoder.dequeueOutputBuffer(decInfo, 0);
+                    if (outIdx == MediaCodec.INFO_TRY_AGAIN_LATER) break;
+                    progressed = true;
                     if (outIdx == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED) {
                         MediaFormat of = decoder.getOutputFormat();
                         int newRate = of.containsKey(MediaFormat.KEY_SAMPLE_RATE)
@@ -183,80 +191,84 @@ public final class VoiceMessageConverter {
                             resampler = new PcmUtils.Resampler(inRate, OUT_SAMPLE_RATE);
                         }
                         channels = newCh;
-                    } else if (outIdx >= 0) {
-                        if (decInfo.size > 0) {
-                            ByteBuffer ob = decoder.getOutputBuffer(outIdx);
-                            ob.position(decInfo.offset);
-                            ob.limit(decInfo.offset + decInfo.size);
-                            ShortBuffer sb = ob.order(ByteOrder.nativeOrder()).asShortBuffer();
-                            short[] interleaved = new short[sb.remaining()];
-                            sb.get(interleaved);
+                        continue;
+                    }
+                    if (outIdx < 0) continue; // output buffers changed (old devices)
+                    if (decInfo.size > 0) {
+                        ByteBuffer ob = decoder.getOutputBuffer(outIdx);
+                        ob.position(decInfo.offset);
+                        ob.limit(decInfo.offset + decInfo.size);
+                        ShortBuffer sb = ob.order(ByteOrder.nativeOrder()).asShortBuffer();
+                        short[] interleaved = new short[sb.remaining()];
+                        sb.get(interleaved);
 
-                            short[] mono = new short[interleaved.length];
-                            int monoN = PcmUtils.downmixToMono(interleaved, interleaved.length, channels, mono);
-                            short[] res = new short[PcmUtils.Resampler.maxOutputSamples(monoN, inRate, OUT_SAMPLE_RATE)];
-                            int resN = resampler.process(mono, monoN, res);
+                        short[] mono = new short[interleaved.length];
+                        int monoN = PcmUtils.downmixToMono(interleaved, interleaved.length, channels, mono);
+                        short[] res = new short[PcmUtils.Resampler.maxOutputSamples(monoN, inRate, OUT_SAMPLE_RATE)];
+                        int resN = resampler.process(mono, monoN, res);
 
-                            long room = maxSamples - samplesProduced;
-                            if (resN > room) resN = (int) Math.max(0, room);
-                            if (resN > 0) {
-                                short[] chunk = new short[resN];
-                                System.arraycopy(res, 0, chunk, 0, resN);
-                                waveform.add(chunk, resN);
-                                pending.add(chunk);
-                                samplesProduced += resN;
-                            }
+                        long room = maxSamples - samplesProduced;
+                        if (resN > room) resN = (int) Math.max(0, room);
+                        if (resN > 0) {
+                            short[] chunk = new short[resN];
+                            System.arraycopy(res, 0, chunk, 0, resN);
+                            waveform.add(chunk, resN);
+                            pending.add(chunk);
+                            samplesProduced += resN;
                         }
-                        boolean eos = (decInfo.flags & MediaCodec.BUFFER_FLAG_END_OF_STREAM) != 0;
-                        decoder.releaseOutputBuffer(outIdx, false);
-                        if (eos) decoderDone = true;
+                    }
+                    boolean eos = (decInfo.flags & MediaCodec.BUFFER_FLAG_END_OF_STREAM) != 0;
+                    decoder.releaseOutputBuffer(outIdx, false);
+                    if (eos) decoderDone = true;
+                    // enough audio for the requested length: stop decoding the rest of the file
+                    if (samplesProduced >= maxSamples) decoderDone = true;
+                }
+
+                // 3) pending PCM -> encoder: every free input buffer
+                while (!encoderInputDone && (!pending.isEmpty() || decoderDone)) {
+                    int inIdx = encoder.dequeueInputBuffer(0);
+                    if (inIdx < 0) break;
+                    progressed = true;
+                    ByteBuffer eb = encoder.getInputBuffer(inIdx);
+                    eb.clear();
+                    eb.order(ByteOrder.nativeOrder());
+                    ShortBuffer view = eb.asShortBuffer();
+                    int capShorts = view.remaining();
+                    int written = 0;
+                    while (written < capShorts && !pending.isEmpty()) {
+                        short[] head = pending.peek();
+                        int take = Math.min(head.length - pendingOffset, capShorts - written);
+                        view.put(head, pendingOffset, take);
+                        written += take;
+                        pendingOffset += take;
+                        if (pendingOffset >= head.length) {
+                            pending.poll();
+                            pendingOffset = 0;
+                        }
+                    }
+                    long ptsUs = samplesToEncoder * 1_000_000L / OUT_SAMPLE_RATE;
+                    if (written > 0) {
+                        encoder.queueInputBuffer(inIdx, 0, written * 2, ptsUs, 0);
+                        samplesToEncoder += written;
+                    } else {
+                        encoder.queueInputBuffer(inIdx, 0, 0, ptsUs, MediaCodec.BUFFER_FLAG_END_OF_STREAM);
+                        encoderInputDone = true;
                     }
                 }
 
-                // 3) pending PCM -> encoder
-                if (!encoderInputDone && (!pending.isEmpty() || decoderDone)) {
-                    int inIdx = encoder.dequeueInputBuffer(TIMEOUT_US);
-                    if (inIdx >= 0) {
-                        progressed = true;
-                        ByteBuffer eb = encoder.getInputBuffer(inIdx);
-                        eb.clear();
-                        eb.order(ByteOrder.nativeOrder());
-                        int capShorts = eb.capacity() / 2;
-                        int written = 0;
-                        while (written < capShorts && !pending.isEmpty()) {
-                            short[] head = pending.peek();
-                            int take = Math.min(head.length - pendingOffset, capShorts - written);
-                            ShortBuffer view = eb.asShortBuffer();
-                            view.position(written);
-                            view.put(head, pendingOffset, take);
-                            written += take;
-                            pendingOffset += take;
-                            if (pendingOffset >= head.length) {
-                                pending.poll();
-                                pendingOffset = 0;
-                            }
-                        }
-                        long ptsUs = samplesToEncoder * 1_000_000L / OUT_SAMPLE_RATE;
-                        if (written > 0) {
-                            encoder.queueInputBuffer(inIdx, 0, written * 2, ptsUs, 0);
-                            samplesToEncoder += written;
-                        } else {
-                            // guarded above: we only get here when the decoder is done and nothing is pending
-                            encoder.queueInputBuffer(inIdx, 0, 0, ptsUs, MediaCodec.BUFFER_FLAG_END_OF_STREAM);
-                            encoderInputDone = true;
-                        }
+                // 4) encoder -> muxer: everything that is ready; wait a little only when idle
+                while (!encoderDone) {
+                    int encIdx = encoder.dequeueOutputBuffer(encInfo, progressed ? 0 : 3000);
+                    if (encIdx == MediaCodec.INFO_TRY_AGAIN_LATER) break;
+                    progressed = true;
+                    if (encIdx == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED) {
+                        if (muxerStarted) throw new IOException("Encoder format changed twice");
+                        muxTrack = muxer.addTrack(encoder.getOutputFormat());
+                        muxer.start();
+                        muxerStarted = true;
+                        continue;
                     }
-                }
-
-                // 4) encoder -> muxer
-                int encIdx = encoder.dequeueOutputBuffer(encInfo, TIMEOUT_US);
-                if (encIdx >= 0 || encIdx == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED) progressed = true;
-                if (encIdx == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED) {
-                    if (muxerStarted) throw new IOException("Encoder format changed twice");
-                    muxTrack = muxer.addTrack(encoder.getOutputFormat());
-                    muxer.start();
-                    muxerStarted = true;
-                } else if (encIdx >= 0) {
+                    if (encIdx < 0) continue;
                     ByteBuffer data = encoder.getOutputBuffer(encIdx);
                     if ((encInfo.flags & MediaCodec.BUFFER_FLAG_CODEC_CONFIG) != 0) {
                         encInfo.size = 0;
@@ -270,14 +282,7 @@ public final class VoiceMessageConverter {
                     encoder.releaseOutputBuffer(encIdx, false);
                     if (eos) encoderDone = true;
                 }
-
-                if (!progressed) {
-                    try {
-                        Thread.sleep(2);
-                    } catch (InterruptedException e) {
-                        throw new IOException("Conversion interrupted");
-                    }
-                }
+                if (Thread.interrupted()) throw new IOException("Conversion interrupted");
             }
 
             if (!muxerStarted || samplesToEncoder == 0) {

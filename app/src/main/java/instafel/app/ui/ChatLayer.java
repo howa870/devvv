@@ -109,6 +109,8 @@ public final class ChatLayer {
     private static void stop(Activity a) {
         ChatLayer c = ACTIVE.remove(a);
         if (c != null) {
+            // a name from a chat that is no longer on screen must not be used for the next one
+            if (c.chat.equals(currentChat) && a.isFinishing()) currentChat = "";
             c.handler.removeCallbacks(c.tick);
             VoiceJob.leaving(a);
             ((ViewGroup) a.getWindow().getDecorView()).removeView(c.layer);
@@ -224,8 +226,9 @@ public final class ChatLayer {
         boolean reread = moved || ticks++ % 4 == 0;
         if (reread || chat.isEmpty()) {
             chat = chatName();
-            if (!chat.isEmpty()) currentChat = chat;
         }
+        // the chat on screen right now, even when its name could not be read
+        currentChat = chat;
         VoiceJob.tick(activity, chat);
         if (VoiceJob.isConverting()) put(converting, dp(96), at[1] - dp(40));
         else converting.setVisibility(View.GONE);

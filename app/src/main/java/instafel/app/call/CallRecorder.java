@@ -151,6 +151,25 @@ public final class CallRecorder {
         }
     }
 
+    /** AudioTrack.write(float[], offset, length, mode) anywhere in the app. */
+    public static void onPlayoutFloats(AudioTrack track, float[] data, int offset, int length) {
+        try {
+            Diag.hit("call.other_calls");
+            if (!isEnabled() || session == null || track == null || data == null || length <= 0) return;
+            if (offset < 0 || offset + length > data.length) return;
+            Diag.hit("call.other_used");
+            short[] part = new short[length];
+            for (int k = 0; k < length; k++) {
+                float v = data[offset + k];
+                part[k] = (short) Math.max(-32768, Math.min(32767, Math.round(v * 32767f)));
+            }
+            int ch = track.getChannelCount();
+            feed(false, false, ch <= 1 ? part : downmix(part, ch), track.getSampleRate());
+        } catch (Throwable t) {
+            Diag.note("call.error", String.valueOf(t));
+        }
+    }
+
     /** Your microphone, right after it was read. */
     public static void onMic(AudioRecord record, ByteBuffer buffer, int bytesRead) {
         try {
@@ -329,6 +348,7 @@ public final class CallRecorder {
         private long startedAt;
         private long emitted;
         private volatile long lastFrameAt = System.currentTimeMillis();
+        private long lastSnapshot;
 
         private Session(File file) {
             super("IflCallRecorder");
@@ -370,7 +390,12 @@ public final class CallRecorder {
                         else peerFifo.push(peerResampler.run(f.pcm, f.rate));
                     }
                     pump(false);
-                    if (queue.isEmpty() && System.currentTimeMillis() - lastFrameAt > IDLE_END_MS) break;
+                    long nowMs = System.currentTimeMillis();
+                    if (nowMs - lastSnapshot > 3000) {
+                        lastSnapshot = nowMs;
+                        snapshotPlayers();
+                    }
+                    if (queue.isEmpty() && nowMs - lastFrameAt > IDLE_END_MS) break;
                 }
                 pump(true);
             } catch (Throwable t) {
@@ -379,7 +404,38 @@ public final class CallRecorder {
                 synchronized (LOCK) { if (session == this) session = null; }
                 saved = close();
             }
+            Diag.note("call.last", "frames=" + framesWritten + " (" + (framesWritten * 1000 / OUT_RATE) + " ms) saved=" + saved
+                    + " micFrames=" + Diag.get("call.frames_mic") + " peerFrames=" + Diag.get("call.frames_peer"));
             if (saved) publish();
+        }
+
+        /**
+         * Notes which players Android sees during the call: their usage and kind (Java AudioTrack,
+         * AAudio, OpenSL). Tells where the other person's voice is played, when no hook sees it.
+         */
+        private void snapshotPlayers() {
+            try {
+                Context c = app();
+                if (c == null) return;
+                android.media.AudioManager am = (android.media.AudioManager) c.getSystemService(Context.AUDIO_SERVICE);
+                if (am == null) return;
+                StringBuilder sb = new StringBuilder();
+                for (android.media.AudioPlaybackConfiguration pc : am.getActivePlaybackConfigurations()) {
+                    android.media.AudioAttributes aa = pc.getAudioAttributes();
+                    String type = "?";
+                    try {
+                        Method m = pc.getClass().getMethod("getPlayerType");
+                        int t = (Integer) m.invoke(pc);
+                        type = t == 1 ? "AudioTrack" : t == 2 ? "MediaPlayer" : t == 3 ? "OpenSL-player" : t == 11 ? "OpenSL-bufferq"
+                                : t == 13 ? "AAudio" : t == 14 ? "HW-source" : t == 15 ? "external" : String.valueOf(t);
+                    } catch (Throwable ignored) { }
+                    sb.append('[').append(type).append(" usage=").append(aa == null ? -1 : aa.getUsage()).append(']');
+                }
+                Diag.note("call.players", sb.length() == 0 ? "none" : sb.toString());
+                Diag.note("call.mode", "audioMode=" + am.getMode() + " speaker=" + am.isSpeakerphoneOn());
+            } catch (Throwable t) {
+                Diag.note("call.players", "failed: " + t);
+            }
         }
 
         private void pump(boolean flush) {
@@ -526,8 +582,10 @@ public final class CallRecorder {
                     if (!file.renameTo(dest)) throw new IOException("Cannot move the recording");
                     where = dest.getAbsolutePath();
                 }
+                Diag.note("call.saved", where);
                 toast(R.string.ifl_call_saved, where);
             } catch (Throwable t) {
+                Diag.note("call.save_failed", String.valueOf(t));
                 toast(R.string.ifl_call_save_failed, String.valueOf(t.getMessage()));
             }
         }

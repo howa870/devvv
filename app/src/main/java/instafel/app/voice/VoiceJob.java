@@ -47,13 +47,15 @@ public final class VoiceJob {
         int mine = ++generation;
         converting = true;
         composer = VoiceBridge.getController();
-        chat = chatName;
+        chat = chatName == null ? "" : chatName;
+        Diag.note("voice.step", "converting; chat='" + chat + "' composer=" + (composer != null));
         VoiceMessageConverter.convertAsync(app, uri, VoiceMessageConverter.DEFAULT_MAX_DURATION_MS,
                 new VoiceMessageConverter.Callback() {
                     @Override public void onSuccess(VoiceMessageConverter.Result result) {
                         if (mine != generation) return;
                         converting = false;
                         ready = result;
+                        Diag.note("voice.step", "ready: " + result.durationMs + " ms, waiting for the chat to show the preview");
                     }
 
                     @Override public void onError(Exception error) {
@@ -66,17 +68,28 @@ public final class VoiceJob {
                 });
     }
 
-    /** Called while a chat is on screen; {@code chatName} is empty when it could not be read. */
+    /**
+     * Called while a chat is on screen; {@code chatName} is empty when it could not be read.
+     * The chat is recognised by Instagram's composer object, not by its name: the name often
+     * cannot be read, and waiting for it used to keep the finished voice message from ever showing.
+     */
     public static void tick(Activity a, String chatName) {
         if (!converting && ready == null) return;
-        boolean otherName = !chat.isEmpty() && !chatName.isEmpty() && !chat.equals(chatName);
-        if (composer != VoiceBridge.getController() || otherName) {
-            close();
-            clear();
-            Toast.makeText(a, Txt.s(R.string.ifl_voice_left_chat), Toast.LENGTH_LONG).show();
-            return;
+        Object now = VoiceBridge.getController();
+        if (composer != now) {
+            boolean otherName = !chat.isEmpty() && !chatName.isEmpty() && !chat.equals(chatName);
+            if (otherName) {
+                Diag.note("voice.step", "dropped: picked in '" + chat + "', now in '" + chatName + "'");
+                close();
+                clear();
+                Toast.makeText(a, Txt.s(R.string.ifl_voice_left_chat), Toast.LENGTH_LONG).show();
+                return;
+            }
+            // Instagram rebuilt the composer of this same chat (for example after the picker): follow it.
+            composer = now;
         }
-        if (ready != null && dialog == null && (chat.isEmpty() || !chatName.isEmpty())) preview(a);
+        if (chat.isEmpty() && !chatName.isEmpty()) chat = chatName;
+        if (ready != null && dialog == null) preview(a);
     }
 
     /** The activity is going away; the result is kept and offered again on return. */
