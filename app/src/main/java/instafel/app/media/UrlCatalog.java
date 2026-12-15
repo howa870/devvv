@@ -166,18 +166,42 @@ public final class UrlCatalog {
         return instafel.app.media.PostButtons.tag(e.url);
     }
 
-    /** The audio stream recorded closest in time to a chunked video, or null. */
+    /**
+     * The sound of a video. Instagram serves a reel's picture and sound as two separate streams
+     * that share the same asset id inside "efg" (xpv_asset_id), so that id is matched first; only
+     * when it is missing is the sound fetched closest in time used. The old time-only match
+     * often picked the sound of the next, preloaded reel or nothing at all: saved reels were silent.
+     */
     public static Entry audioFor(Entry video) {
+        String asset = assetOf(video.url);
         Entry best = null;
         long bestGap = 30_000;
         synchronized (ENTRIES) {
+            if (asset != null) {
+                for (Entry e : ENTRIES.values()) {
+                    if (e.kind == Kind.AUDIO && asset.equals(assetOf(e.url)) && (best == null || e.time > best.time)) best = e;
+                }
+                if (best != null) {
+                    instafel.app.diag.Diag.note("grab.mux", "sound matched by asset id " + asset);
+                    return best;
+                }
+            }
             for (Entry e : ENTRIES.values()) {
                 if (e.kind != Kind.AUDIO || !e.chunked) continue;
                 long gap = Math.abs(e.time - video.time);
                 if (gap <= bestGap) { best = e; bestGap = gap; }
             }
         }
+        instafel.app.diag.Diag.note("grab.mux", "asset=" + asset + " sound by time=" + (best != null));
         return best;
+    }
+
+    /** The xpv_asset_id (or asset id) inside a stream's efg JSON, or null. */
+    public static String assetOf(String url) {
+        String json = PostButtons.tag(url);
+        if (json.isEmpty()) return null;
+        java.util.regex.Matcher m = java.util.regex.Pattern.compile("\"(?:XPV_ASSET_ID|ASSET_ID|VIDEO_ID)\"\\s*:\\s*\"?(\\d{5,})").matcher(json);
+        return m.find() ? m.group(1) : null;
     }
 
     /** Instagram's tiny avatars and previews are noise in the list. */

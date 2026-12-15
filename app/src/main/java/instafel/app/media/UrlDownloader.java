@@ -55,7 +55,7 @@ public final class UrlDownloader {
             }
             // video: a track with no picture is really audio; a picture-only chunk needs its sound
             if (!hasTrack(main, "video/")) return publishAudio(app, main, stamp, "m4a");
-            if (!hasTrack(main, "audio/") && entry.chunked) {
+            if (!hasTrack(main, "audio/")) {
                 UrlCatalog.Entry sound = UrlCatalog.audioFor(entry);
                 if (sound != null) {
                     audio = new File(cache, "a_" + stamp + "." + sound.ext);
@@ -63,9 +63,13 @@ public final class UrlDownloader {
                         fetch(sound.url, audio);
                         muxed = new File(cache, "x_" + stamp + ".mp4");
                         mux(main, audio, muxed);
+                        instafel.app.diag.Diag.note("grab.mux", "picture + sound joined, " + muxed.length() + " bytes");
                     } catch (IOException | RuntimeException e) {
+                        instafel.app.diag.Diag.note("grab.mux", "join failed: " + e);
                         muxed = null; // fall back to the picture-only file
                     }
+                } else {
+                    instafel.app.diag.Diag.note("grab.mux", "no sound stream found for this video");
                 }
             }
             File out = muxed != null ? muxed : main;
