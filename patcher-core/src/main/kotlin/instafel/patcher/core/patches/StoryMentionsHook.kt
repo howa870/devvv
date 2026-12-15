@@ -24,76 +24,90 @@ class StoryMentionsHook : InstafelPatch() {
         @PInfos.TaskInfo("Hand parsed mentions and finished stories to StoryMentions")
         object : InstafelTask() {
             override fun execute() {
+                // The media serializer writes "reel_mentions" from a List field of the media class,
+                // one item at a time through the mention class's static writer:
+                //   iget-object v1, p1, LX/06pb;->A8z:Ljava/util/List;
+                //   const-string/jumbo v0, "reel_mentions"   ...   invoke-static {p0, v0}, LX/025c;->A00(...)
+                // The same mention class parses the items (parseFromJsonParser).
+                var mediaClass = ""
+                var mentionClass = ""
                 val key = Regex("""^\s*const-string(?:/jumbo)?\s+[vp]\d+,\s*"reel_mentions"\s*$""")
                 for (file in smaliUtils.getSmaliFilesByName("/")) {
                     if (file.path.contains("/instafel/")) continue
                     val text = file.readText()
-                    if (!text.contains("\"reel_mentions\"") || !text.contains("parseFromJsonParser")) continue
-                    val content = text.lines().toMutableList()
+                    if (!text.contains("\"reel_mentions\"")) continue
+                    val content = text.lines()
                     val at = content.indexOfFirst { key.matches(it) }
                     if (at < 0) continue
-                    // follow the code that runs when the key is "reel_mentions" (through gotos)
-                    // to the parse call for one mention
-                    val start0 = (at downTo 0).first { content[it].trim().startsWith(".method") }
-                    val end0 = (at until content.size).first { content[it].trim() == ".end method" }
-                    fun labelAt(name: String): Int = (start0..end0).firstOrNull { content[it].trim() == name } ?: -1
-                    var body = -1
-                    for (k in at + 1 until minOf(end0, at + 30)) {
-                        val t = content[k].trim()
-                        val m = Regex("""^if-(eqz|nez)\s+[vp]\d+,\s*(:\w+)$""").find(t) ?: continue
-                        body = if (m.groupValues[1] == "eqz") k + 1 else labelAt(m.groupValues[2])
-                        break
-                    }
-                    var mentionAt = -1
-                    if (body >= 0) {
-                        var k = body
-                        var steps = 0
-                        while (k in start0..end0 && steps < 120) {
-                            val t = content[k].trim()
-                            val g = Regex("""^goto(?:/16|/32)?\s+(:\w+)$""").find(t)
-                            if (g != null) { k = labelAt(g.groupValues[1]); steps++; continue }
-                            if (t.contains("->parseFromJsonParser(")) {
-                                val mr = (k + 1 until minOf(end0, k + 4)).firstOrNull { content[it].trim().startsWith("move-result-object") }
-                                if (mr != null) { mentionAt = mr; break }
-                            }
-                            if (t.startsWith("return") || t.startsWith("throw")) break
-                            k++
-                            if (t.isNotEmpty() && !t.startsWith(".") && !t.startsWith(":") && !t.startsWith("#")) steps++
-                        }
-                    }
-                    Log.info("Story mentions: key at line $at, body ${body}, parse ${mentionAt}")
-                    if (mentionAt < 0) {
-                        Log.info("Story mentions context:\n" + content.subList(maxOf(start0, at - 6), minOf(end0, at + 24)).filter { it.isNotBlank() }.joinToString("\n"))
-                        if (body >= 0) Log.info("Story mentions body:\n" + content.subList(body, minOf(end0, body + 40)).filter { it.isNotBlank() }.joinToString("\n"))
-                    }
-                    if (mentionAt < 0) continue
-                    val start = (at downTo 0).first { content[it].trim().startsWith(".method") }
-                    val end = (at until content.size).first { content[it].trim() == ".end method" }
-                    val returnsObj = !content[start].trim().endsWith(")V")
-                    if (!returnsObj) continue
-                    // 1) after each parsed mention
-                    val r = content[mentionAt].trim().split(Regex("\\s+")).last()
-                    val indent = content[mentionAt].takeWhile { it == ' ' }
-                    content.add(mentionAt + 1, "\n${indent}invoke-static/range {$r .. $r}, Linstafel/app/media/StoryMentions;->mention(Ljava/lang/Object;)V\n")
-                    // 2) before the finished media is returned
-                    var n = 0
-                    var j = end + 1
-                    while (j > start) {
-                        val m = Regex("""^(\s*)return-object\s+([vp]\d+)\s*$""").matchEntire(content[j])
+                    val field = (maxOf(0, at - 4) until at).mapNotNull {
+                        Regex("""iget-object\s+[vp]\d+,\s*[vp]\d+,\s*(L[^;]+;)->\w+:Ljava/util/List;""").find(content[it])?.groupValues?.get(1)
+                    }.lastOrNull() ?: continue
+                    val writer = (at + 1 until minOf(content.size, at + 30)).firstNotNullOfOrNull {
+                        Regex("""invoke-static\s+\{[^}]*\},\s*(L[^;]+;)->\w+\(L[^;]+;L[^;]+;\)V""").find(content[it])?.groupValues?.get(1)
+                    } ?: continue
+                    mediaClass = field; mentionClass = writer
+                    break
+                }
+                if (mediaClass.isEmpty()) { failure("reel_mentions serializer not found."); return }
+                Log.info("Story mentions: media $mediaClass, mention $mentionClass")
+
+                // 1) every parsed mention
+                val mf = smaliUtils.getSmaliFilesByName(mentionClass.removePrefix("L").removeSuffix(";") + ".smali").firstOrNull()
+                    ?: run { failure("Mention class file not found."); return }
+                val mc = smaliUtils.getSmaliFileContent(mf.absolutePath).toMutableList()
+                var parsed = 0
+                var i = mc.size - 1
+                var inParse = false
+                while (i >= 0) {
+                    val t = mc[i].trim()
+                    if (t == ".end method") inParse = false
+                    if (t.startsWith(".method")) inParse = false
+                    i--
+                }
+                // walk forward, marking parse methods
+                var j = 0
+                while (j < mc.size) {
+                    val t = mc[j].trim()
+                    if (t.startsWith(".method")) inParse = t.contains("parseFromJsonParser(") && !t.contains(" abstract ")
+                    if (t == ".end method") inParse = false
+                    if (inParse) {
+                        val m = Regex("""^(\s*)return-object\s+([vp]\d+)\s*$""").matchEntire(mc[j])
                         if (m != null) {
                             val (ind, reg) = m.destructured
-                            content.add(j, "${ind}invoke-static/range {$reg .. $reg}, Linstafel/app/media/StoryMentions;->media(Ljava/lang/Object;)V\n")
-                            n++
+                            mc.add(j, "${ind}invoke-static/range {$reg .. $reg}, Linstafel/app/media/StoryMentions;->mention(Ljava/lang/Object;)V\n")
+                            parsed++
+                            j += 2
+                            continue
                         }
-                        j--
                     }
-                    if (n == 0) continue
-                    smaliUtils.writeContentIntoFile(file.absolutePath, content)
-                    Log.info("Story mentions: ${file.name}, mention register $r, $n return(s)")
-                    success("Mentions hooked in ${file.name} ($n return(s))")
-                    return
+                    j++
                 }
-                failure("Media parser with reel_mentions not found.")
+                if (parsed == 0) { failure("No parseFromJsonParser in $mentionClass"); return }
+                smaliUtils.writeContentIntoFile(mf.absolutePath, mc)
+
+                // 2) every finished media object (end of its constructors)
+                val df = smaliUtils.getSmaliFilesByName(mediaClass.removePrefix("L").removeSuffix(";") + ".smali").firstOrNull()
+                    ?: run { failure("Media class file not found."); return }
+                val dc = smaliUtils.getSmaliFileContent(df.absolutePath).toMutableList()
+                var built = 0
+                var inInit = false
+                j = 0
+                while (j < dc.size) {
+                    val t = dc[j].trim()
+                    if (t.startsWith(".method")) inInit = t.contains(" constructor <init>(")
+                    if (t == ".end method") inInit = false
+                    if (inInit && Regex("""^\s*return-void\s*$""").matches(dc[j])) {
+                        val ind = dc[j].takeWhile { it == ' ' }
+                        dc.add(j, "${ind}invoke-static/range {p0 .. p0}, Linstafel/app/media/StoryMentions;->media(Ljava/lang/Object;)V\n")
+                        built++
+                        j += 2
+                        continue
+                    }
+                    j++
+                }
+                if (built == 0) { failure("No constructor in $mediaClass"); return }
+                smaliUtils.writeContentIntoFile(df.absolutePath, dc)
+                success("Mentions: $parsed parse return(s) in $mentionClass, $built constructor(s) of $mediaClass")
             }
         },
     )
