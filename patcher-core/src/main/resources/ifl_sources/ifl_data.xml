@@ -658,6 +658,22 @@
             <public name="ifl_grab_open_first" type="string"/>
             <public name="ifl_grab_pick_voice" type="string"/>
             <public name="ifl_grab_play_first" type="string"/>
+            <public name="ifl_hidden_code_change" type="string"/>
+            <public name="ifl_hidden_code_short" type="string"/>
+            <public name="ifl_hidden_code_title" type="string"/>
+            <public name="ifl_hidden_done" type="string"/>
+            <public name="ifl_hidden_empty" type="string"/>
+            <public name="ifl_hidden_hide" type="string"/>
+            <public name="ifl_hidden_lock_failed" type="string"/>
+            <public name="ifl_hidden_noname" type="string"/>
+            <public name="ifl_hidden_notif_mask" type="string"/>
+            <public name="ifl_hidden_notif_mute" type="string"/>
+            <public name="ifl_hidden_open" type="string"/>
+            <public name="ifl_hidden_settings_d" type="string"/>
+            <public name="ifl_hidden_title" type="string"/>
+            <public name="ifl_hidden_unhidden" type="string"/>
+            <public name="ifl_hidden_unhide" type="string"/>
+            <public name="ifl_hidden_unhide_all" type="string"/>
             <public name="ifl_home_button" type="string"/>
             <public name="ifl_media_all" type="string"/>
             <public name="ifl_media_audio" type="string"/>
@@ -760,6 +776,8 @@
             <public name="ifl_ui_chat" type="string"/>
             <public name="ifl_ui_crashes" type="string"/>
             <public name="ifl_ui_credit" type="string"/>
+            <public name="ifl_ui_dates" type="string"/>
+            <public name="ifl_ui_dates_d" type="string"/>
             <public name="ifl_ui_dmsave" type="string"/>
             <public name="ifl_ui_dmsave_d" type="string"/>
             <public name="ifl_ui_dmscan" type="string"/>
@@ -778,6 +796,8 @@
             <public name="ifl_ui_notes" type="string"/>
             <public name="ifl_ui_postbtn" type="string"/>
             <public name="ifl_ui_postbtn_d" type="string"/>
+            <public name="ifl_ui_quality" type="string"/>
+            <public name="ifl_ui_quality_d" type="string"/>
             <public name="ifl_ui_restart_d" type="string"/>
             <public name="ifl_ui_search" type="string"/>
             <public name="ifl_ui_seen" type="string"/>
@@ -1142,6 +1162,22 @@
             <string name="ifl_grab_open_first">Open it first, then tap download</string>
             <string name="ifl_grab_pick_voice">Which voice message?</string>
             <string name="ifl_grab_play_first">Play the voice message first, then tap again</string>
+            <string name="ifl_hidden_code_change">Secret code: %1$s</string>
+            <string name="ifl_hidden_code_short">At least 3 characters</string>
+            <string name="ifl_hidden_code_title">New secret code</string>
+            <string name="ifl_hidden_done">"'%1$s' is hidden. Type %2$s in the inbox search to see it."</string>
+            <string name="ifl_hidden_empty">No hidden chats</string>
+            <string name="ifl_hidden_hide">Hide chat</string>
+            <string name="ifl_hidden_lock_failed">The fingerprint / screen lock could not be shown</string>
+            <string name="ifl_hidden_noname">"Could not read this chat's name; try again"</string>
+            <string name="ifl_hidden_notif_mask">Notifications: shown without name or text</string>
+            <string name="ifl_hidden_notif_mute">Notifications: fully muted</string>
+            <string name="ifl_hidden_open">Open</string>
+            <string name="ifl_hidden_settings_d">Secret code, notifications, unhide</string>
+            <string name="ifl_hidden_title">Hidden chats</string>
+            <string name="ifl_hidden_unhidden">"'%1$s' is visible again"</string>
+            <string name="ifl_hidden_unhide">Unhide</string>
+            <string name="ifl_hidden_unhide_all">Unhide all (%1$d)</string>
             <string name="ifl_home_button">Instafel settings</string>
             <string name="ifl_media_all">All</string>
             <string name="ifl_media_audio">Audio</string>
@@ -1244,6 +1280,8 @@
             <string name="ifl_ui_chat">Community chat</string>
             <string name="ifl_ui_crashes">Crash reports</string>
             <string name="ifl_ui_credit">Instafel by mamiiblt</string>
+            <string name="ifl_ui_dates">Full dates in chats</string>
+            <string name="ifl_ui_dates_d">Message times show the date: 2010/11/11 8:30</string>
             <string name="ifl_ui_dmsave">Keep deleted messages</string>
             <string name="ifl_ui_dmsave_d">Deleted and edited, stored on this phone only</string>
             <string name="ifl_ui_dmscan">Scan message storage</string>
@@ -1262,6 +1300,8 @@
             <string name="ifl_ui_notes">Hide notes tray</string>
             <string name="ifl_ui_postbtn">Download buttons</string>
             <string name="ifl_ui_postbtn_d">On posts and reels</string>
+            <string name="ifl_ui_quality">Highest video quality</string>
+            <string name="ifl_ui_quality_d">Reels and videos always play in their best quality (uses more data). Restart Instagram after switching.</string>
             <string name="ifl_ui_restart_d">Restart Instagram to apply</string>
             <string name="ifl_ui_search">Search settings…</string>
             <string name="ifl_ui_seen">Hide Seen</string>
@@ -1586,6 +1626,22 @@
             <string name="ifl_grab_open_first">افتحها أولاً ثم اضغط تحميل</string>
             <string name="ifl_grab_pick_voice">أي بصمة؟</string>
             <string name="ifl_grab_play_first">شغّل البصمة أولاً ثم اضغط مرة ثانية</string>
+            <string name="ifl_hidden_code_change">الرمز السري: %1$s</string>
+            <string name="ifl_hidden_code_short">3 أحرف على الأقل</string>
+            <string name="ifl_hidden_code_title">رمز سري جديد</string>
+            <string name="ifl_hidden_done">تم إخفاء «%1$s». اكتب %2$s في بحث الخاص لرؤيتها.</string>
+            <string name="ifl_hidden_empty">لا توجد محادثات مخفية</string>
+            <string name="ifl_hidden_hide">إخفاء المحادثة</string>
+            <string name="ifl_hidden_lock_failed">تعذّر عرض البصمة أو قفل الشاشة</string>
+            <string name="ifl_hidden_noname">تعذّر قراءة اسم المحادثة، أعد المحاولة</string>
+            <string name="ifl_hidden_notif_mask">الإشعارات: تظهر بدون اسم ولا نص</string>
+            <string name="ifl_hidden_notif_mute">الإشعارات: مكتومة تماماً</string>
+            <string name="ifl_hidden_open">فتح</string>
+            <string name="ifl_hidden_settings_d">الرمز السري، الإشعارات، إلغاء الإخفاء</string>
+            <string name="ifl_hidden_title">المحادثات المخفية</string>
+            <string name="ifl_hidden_unhidden">«%1$s» ظاهرة من جديد</string>
+            <string name="ifl_hidden_unhide">إلغاء الإخفاء</string>
+            <string name="ifl_hidden_unhide_all">إلغاء إخفاء الكل (%1$d)</string>
             <string name="ifl_home_button">إعدادات Instafel</string>
             <string name="ifl_media_all">الكل</string>
             <string name="ifl_media_audio">صوت</string>
@@ -1688,6 +1744,8 @@
             <string name="ifl_ui_chat">مجموعة المجتمع</string>
             <string name="ifl_ui_crashes">تقارير الأعطال</string>
             <string name="ifl_ui_credit">Instafel من تطوير mamiiblt</string>
+            <string name="ifl_ui_dates">التاريخ الكامل في المحادثات</string>
+            <string name="ifl_ui_dates_d">أوقات الرسائل تظهر مع التاريخ: 2010/11/11 8:30</string>
             <string name="ifl_ui_dmsave">الاحتفاظ بالرسائل المحذوفة</string>
             <string name="ifl_ui_dmsave_d">المحذوفة والمعدلة، تُحفظ على هذا الهاتف فقط</string>
             <string name="ifl_ui_dmscan">فحص تخزين الرسائل</string>
@@ -1706,6 +1764,8 @@
             <string name="ifl_ui_notes">إخفاء الملاحظات</string>
             <string name="ifl_ui_postbtn">أزرار التحميل</string>
             <string name="ifl_ui_postbtn_d">على المنشورات والريلز</string>
+            <string name="ifl_ui_quality">أعلى دقة للفيديو والريلز</string>
+            <string name="ifl_ui_quality_d">تشتغل الريلز والفيديوهات دائماً بأعلى دقة (تستهلك بيانات أكثر). أعد تشغيل انستغرام بعد التغيير.</string>
             <string name="ifl_ui_restart_d">أعد تشغيل إنستغرام للتطبيق</string>
             <string name="ifl_ui_search">ابحث في الإعدادات…</string>
             <string name="ifl_ui_seen">إخفاء تمت المشاهدة</string>
