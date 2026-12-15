@@ -1044,7 +1044,7 @@
             <string name="ifl_chatbg_remove">Remove background</string>
             <string name="ifl_chatbg_title">Chat background</string>
             <string name="ifl_comment_copied">Comment copied</string>
-            <string name="ifl_comment_copy">Copy comment</string>
+            <string name="ifl_comment_copy">Copy / select text</string>
             <string name="ifl_comment_failed">Could not save the image</string>
             <string name="ifl_comment_image">Save as image</string>
             <string name="ifl_comment_no_text">No text found in this comment</string>
@@ -1189,7 +1189,7 @@
             <string name="ifl_taps_off">Trace taps: OFF (tap to name every view you touch; restart Instagram)</string>
             <string name="ifl_taps_on">Trace taps: ON (records the id names of touched views; restart Instagram)</string>
             <string name="ifl_text_copied">Copied</string>
-            <string name="ifl_text_copy">Copy</string>
+            <string name="ifl_text_copy">Copy all</string>
             <string name="ifl_text_none">No text found here</string>
             <string name="ifl_text_translate">Translate to %1$s</string>
             <string name="ifl_text_translate_failed">Translation failed, check the connection</string>
@@ -1469,7 +1469,7 @@
             <string name="ifl_chatbg_remove">إزالة الخلفية</string>
             <string name="ifl_chatbg_title">خلفية المحادثة</string>
             <string name="ifl_comment_copied">تم نسخ التعليق</string>
-            <string name="ifl_comment_copy">نسخ التعليق</string>
+            <string name="ifl_comment_copy">نسخ وتحديد النص</string>
             <string name="ifl_comment_failed">تعذّر حفظ الصورة</string>
             <string name="ifl_comment_image">تصدير كصورة</string>
             <string name="ifl_comment_no_text">لم أجد نصاً في هذا التعليق</string>
@@ -1613,7 +1613,7 @@
             <string name="ifl_taps_off">تتبع اللمسات: متوقف (اضغط لتسمية كل عنصر تلمسه، أعد تشغيل إنستغرام)</string>
             <string name="ifl_taps_on">تتبع اللمسات: مفعّل (يسجل أسماء العناصر التي تلمسها، أعد تشغيل إنستغرام)</string>
             <string name="ifl_text_copied">تم النسخ</string>
-            <string name="ifl_text_copy">نسخ</string>
+            <string name="ifl_text_copy">نسخ الكل</string>
             <string name="ifl_text_none">لم أجد نصاً هنا</string>
             <string name="ifl_text_translate">ترجمة إلى %1$s</string>
             <string name="ifl_text_translate_failed">فشلت الترجمة، تأكد من الإنترنت</string>
