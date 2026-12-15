@@ -27,6 +27,7 @@ class LocalBadgeHook : InstafelPatch() {
     private var verifiedField = ""
     private var usernameField = ""
     private var blueField = ""
+    private var userFile: File? = null
 
     private fun classOf(content: List<String>): String =
         content.firstOrNull { it.startsWith(".class") }?.trim()?.split(" ")?.last() ?: ""
@@ -46,6 +47,41 @@ class LocalBadgeHook : InstafelPatch() {
 
     private fun allSmali(): List<File> = smaliUtils.getSmaliFilesByName("/")
 
+    /**
+     * Instagram hides the "username" string behind a getter (jadx: 0BV5.A00()). A field list
+     * elsewhere reads "id", <getter>, "full_name" in a row; the user object's serializer calls
+     * that same getter right next to its username field.
+     */
+    private fun findUsernameField(): String {
+        val getter = Regex("""invoke-static\s+\{\},\s*(L[^;]+;->\w+\(\)Ljava/lang/String;)""")
+        var call: String? = null
+        for (file in allSmali()) {
+            val text = file.readText()
+            if (!text.contains("\"full_name\"") || !text.contains("\"profile_pic_url\"")) continue
+            val lines = text.lines().map { it.trim() }.filter { it.isNotEmpty() }
+            for (k in 0 until lines.size - 6) {
+                if (!lines[k].matches(Regex("""const-string(?:/jumbo)?\s+[vp]\d+,\s*"id""""))) continue
+                val window = lines.subList(k + 1, minOf(lines.size, k + 8))
+                val g = window.firstNotNullOfOrNull { getter.find(it)?.groupValues?.get(1) } ?: continue
+                if (window.any { it.contains("\"full_name\"") }) { call = g; break }
+            }
+            if (call != null) break
+        }
+        if (call == null) { Log.info("username getter not found"); return "" }
+        val content = (userFile ?: return "").readText().lines()
+        val read = Regex("""iget-object\s+[vp]\d+,\s*[vp]\d+,\s*${Regex.escape(userClass)}->(\w+):Ljava/lang/String;""")
+        for (k in content.indices) {
+            if (!content[k].contains(call)) continue
+            for (q in maxOf(0, k - 4)..minOf(content.size - 1, k + 4)) {
+                val m = read.find(content[q]) ?: continue
+                Log.info("username getter $call -> field ${m.groupValues[1]}")
+                return m.groupValues[1]
+            }
+        }
+        Log.info("username getter $call not used next to a field of $userClass")
+        return ""
+    }
+
     override fun initializeTasks() = mutableListOf<InstafelTask>(
         @PInfos.TaskInfo("Find the user object and its id / is_verified fields")
         object : InstafelTask() {
@@ -58,14 +94,15 @@ class LocalBadgeHook : InstafelPatch() {
                     val v = fieldNear(content, "is_verified", cls, "Ljava/lang/Boolean;")
                     val id = fieldNear(content, "id", cls, "Ljava/lang/String;")
                     if (v != null && id != null) {
-                        userClass = cls; verifiedField = v; idField = id
+                        userClass = cls; verifiedField = v; idField = id; userFile = file
                         usernameField = fieldNear(content, "username", cls, "Ljava/lang/String;") ?: ""
                         blueField = fieldNear(content, "show_blue_badge_on_main_profile", cls, "Ljava/lang/Boolean;") ?: ""
                         Log.info("User object $cls: id=$id is_verified=$v username=$usernameField blue=$blueField")
                         break
                     }
                 }
-                if (userClass.isEmpty()) failure("User object not found.") else success("User object $userClass")
+                if (usernameField.isEmpty() && userClass.isNotEmpty()) usernameField = findUsernameField()
+                if (userClass.isEmpty()) failure("User object not found.") else success("User object $userClass, username field '$usernameField'")
             }
         },
         @PInfos.TaskInfo("Write the field names into LocalBadge")
