@@ -498,4 +498,11 @@
     <string name="ifl_reel_info_video">Video</string>
     <string name="ifl_reel_info_audio">Sound</string>
     <string name="ifl_reel_info_expires">Link valid until</string>
+    <string name="ifl_ui_threads">Hide Threads in the feed</string>
+    <string name="ifl_ui_threads_d">Folds away the Threads cards Instagram puts between posts</string>
+    <string name="ifl_ui_badge">Verified badge on my account</string>
+    <string name="ifl_ui_badge_d">Shows the blue badge on your own account, only on this phone. Restart Instagram after switching.</string>
+    <string name="ifl_voice_save_item">Save voice message</string>
+    <string name="ifl_voice_forward">Forward to another chat</string>
+    <string name="ifl_voice_forward_pick">Open the chat to send the voice message to</string>
 </resources>

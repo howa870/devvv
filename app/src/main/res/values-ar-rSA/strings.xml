@@ -472,4 +472,11 @@
     <string name="ifl_reel_info_video">الفيديو</string>
     <string name="ifl_reel_info_audio">الصوت</string>
     <string name="ifl_reel_info_expires">الرابط صالح حتى</string>
+    <string name="ifl_ui_threads">إخفاء ثريدز من الموجز</string>
+    <string name="ifl_ui_threads_d">يخفي بطاقات ثريدز التي يضعها انستغرام بين المنشورات</string>
+    <string name="ifl_ui_badge">علامة التوثيق على حسابي</string>
+    <string name="ifl_ui_badge_d">تظهر العلامة الزرقاء على حسابك أنت فقط وعلى هذا الهاتف فقط. أعد تشغيل انستغرام بعد التغيير.</string>
+    <string name="ifl_voice_save_item">حفظ البصمة</string>
+    <string name="ifl_voice_forward">إعادة إرسال البصمة لمحادثة أخرى</string>
+    <string name="ifl_voice_forward_pick">افتح المحادثة التي تريد إرسال البصمة إليها</string>
 </resources>

@@ -1,0 +1,145 @@
+/*
+ * Local verified badge for Instafel forks.
+ *
+ * Instagram keeps each account in one user object (found by its toMap strings) whose
+ * "is_verified" field every screen reads. Right before every read of that field this patch calls
+ * instafel.app.features.LocalBadge.forObject(user), which sets it to true for your own account
+ * when the switch is on. Your own ID comes from the logged-in-user ("LocalUser") parser, where
+ * the patch calls LocalBadge.self(id). Only this phone sees the badge.
+ */
+package instafel.patcher.core.patches
+
+import instafel.patcher.core.utils.Log
+import instafel.patcher.core.utils.patch.InstafelPatch
+import instafel.patcher.core.utils.patch.InstafelTask
+import instafel.patcher.core.utils.patch.PInfos
+import java.io.File
+
+@PInfos.PatchInfo(
+    name = "Local Badge",
+    shortname = "local_badge",
+    desc = "Switch to show the verified badge on your own account, only on this phone",
+    isSingle = true
+)
+class LocalBadgeHook : InstafelPatch() {
+    private var userClass = ""
+    private var idField = ""
+    private var verifiedField = ""
+
+    private fun classOf(content: List<String>): String =
+        content.firstOrNull { it.startsWith(".class") }?.trim()?.split(" ")?.last() ?: ""
+
+    /** Field read next to `const-string vN, "<key>"` (toMap / serializer style), within 4 lines. */
+    private fun fieldNear(content: List<String>, key: String, cls: String, type: String): String? {
+        val read = Regex("""^\s*iget-object\s+[vp]\d+,\s*[vp]\d+,\s*${Regex.escape(cls)}->(\w+):${Regex.escape(type)}\s*$""")
+        for (i in content.indices) {
+            if (!content[i].trim().matches(Regex("""const-string(?:/jumbo)?\s+[vp]\d+,\s*"${Regex.escape(key)}""""))) continue
+            for (j in maxOf(0, i - 4)..minOf(content.size - 1, i + 4)) {
+                val m = read.matchEntire(content[j]) ?: continue
+                return m.groupValues[1]
+            }
+        }
+        return null
+    }
+
+    private fun allSmali(): List<File> = smaliUtils.getSmaliFilesByName("/")
+
+    override fun initializeTasks() = mutableListOf<InstafelTask>(
+        @PInfos.TaskInfo("Find the user object and its id / is_verified fields")
+        object : InstafelTask() {
+            override fun execute() {
+                for (file in allSmali()) {
+                    val text = file.readText()
+                    if (!text.contains("\"is_verified_search_boosted\"") || !text.contains("\"is_user_eligible_for_threads_edit_profile_ep\"")) continue
+                    val content = text.lines()
+                    val cls = classOf(content)
+                    val v = fieldNear(content, "is_verified", cls, "Ljava/lang/Boolean;")
+                    val id = fieldNear(content, "id", cls, "Ljava/lang/String;")
+                    if (v != null && id != null) {
+                        userClass = cls; verifiedField = v; idField = id
+                        Log.info("User object $cls: id=$id is_verified=$v")
+                        break
+                    }
+                }
+                if (userClass.isEmpty()) failure("User object not found.") else success("User object $userClass")
+            }
+        },
+        @PInfos.TaskInfo("Write the field names into LocalBadge")
+        object : InstafelTask() {
+            override fun execute() {
+                val f = smaliUtils.getSmaliFilesByName("instafel/app/features/LocalBadge.smali").firstOrNull()
+                    ?: run { failure("LocalBadge.smali not found (run after the instafel patch)."); return }
+                val text = f.readText()
+                    .replace("__IFL_BADGE_ID_FIELD__", idField)
+                    .replace("__IFL_BADGE_VERIFIED_FIELD__", verifiedField)
+                f.writeText(text)
+                success("LocalBadge knows $idField / $verifiedField")
+            }
+        },
+        @PInfos.TaskInfo("Call LocalBadge before every is_verified read")
+        object : InstafelTask() {
+            override fun execute() {
+                val target = "$userClass->$verifiedField:Ljava/lang/Boolean;"
+                val read = Regex("""^(\s*)iget-object\s+([vp]\d+),\s*([vp]\d+),\s*${Regex.escape(target)}\s*$""")
+                var hooked = 0
+                for (file in allSmali()) {
+                    if (file.path.contains("/instafel/")) continue
+                    val text = file.readText()
+                    if (!text.contains(target)) continue
+                    val content = text.lines().toMutableList()
+                    var i = 0
+                    var changed = false
+                    while (i < content.size) {
+                        val m = read.matchEntire(content[i])
+                        if (m != null) {
+                            val obj = m.groupValues[3]
+                            content.add(i, "${m.groupValues[1]}invoke-static/range {$obj .. $obj}, Linstafel/app/features/LocalBadge;->forObject(Ljava/lang/Object;)V\n")
+                            i += 2
+                            hooked++
+                            changed = true
+                            continue
+                        }
+                        i++
+                    }
+                    if (changed) smaliUtils.writeContentIntoFile(file.absolutePath, content)
+                }
+                if (hooked == 0) failure("No is_verified read found.") else success("Hooked $hooked is_verified reads")
+            }
+        },
+        @PInfos.TaskInfo("Learn your own account ID from the logged-in-user parser")
+        object : InstafelTask() {
+            override fun execute() {
+                for (file in allSmali()) {
+                    val text = file.readText()
+                    if (!text.contains("\"LocalUser\"") || !text.contains("\"is_verified\"")) continue
+                    val content = text.lines().toMutableList()
+                    // the LocalUser class: the one built with new-instance in this parser and serialised with "id"
+                    val classes = content.mapNotNull { Regex("""new-instance\s+[vp]\d+,\s*(L[^;]+;)""").find(it)?.groupValues?.get(1) }.distinct()
+                    for (cls in classes) {
+                        val idf = fieldNear(content, "id", cls, "Ljava/lang/String;") ?: continue
+                        val put = Regex("""^(\s*)iput-object\s+([vp]\d+),\s*[vp]\d+,\s*${Regex.escape("$cls->$idf:Ljava/lang/String;")}\s*$""")
+                        var n = 0
+                        var i = 0
+                        while (i < content.size) {
+                            val m = put.matchEntire(content[i])
+                            if (m != null) {
+                                val r = m.groupValues[2]
+                                content.add(i + 1, "${m.groupValues[1]}invoke-static/range {$r .. $r}, Linstafel/app/features/LocalBadge;->self(Ljava/lang/String;)V\n")
+                                n++
+                                i += 2
+                                continue
+                            }
+                            i++
+                        }
+                        if (n > 0) {
+                            smaliUtils.writeContentIntoFile(file.absolutePath, content)
+                            success("Own ID taken from $cls->$idf ($n places)")
+                            return
+                        }
+                    }
+                }
+                failure("LocalUser parser not found.")
+            }
+        },
+    )
+}

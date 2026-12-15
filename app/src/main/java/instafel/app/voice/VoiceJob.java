@@ -30,6 +30,9 @@ public final class VoiceJob {
     private static VoiceMessageConverter.Result ready;
     private static Object composer;
     private static String chat = "";
+    /** Forwarding a voice note: offered in the next chat opened, never in the one it came from. */
+    private static boolean forwarding;
+    private static Object fromComposer;
     private static AlertDialog dialog;
     private static Activity dialogOwner;
     private static MediaPlayer player;
@@ -40,10 +43,20 @@ public final class VoiceJob {
         return converting;
     }
 
+    /** Forward a voice note: it is prepared now and offered in the next other chat you open. */
+    public static void startForward(Context context, Uri uri) {
+        start(context, uri, "");
+        forwarding = true;
+        fromComposer = VoiceBridge.getController();
+        composer = null;
+    }
+
     public static void start(Context context, Uri uri, String chatName) {
         Context app = context.getApplicationContext();
         close();
         clear();
+        forwarding = false;
+        fromComposer = null;
         int mine = ++generation;
         converting = true;
         composer = VoiceBridge.getController();
@@ -76,6 +89,14 @@ public final class VoiceJob {
     public static void tick(Activity a, String chatName) {
         if (!converting && ready == null) return;
         Object now = VoiceBridge.getController();
+        if (forwarding) {
+            // wait until a chat other than the one the voice note came from is open
+            if (now == null || now == fromComposer) return;
+            composer = now;
+            chat = chatName;
+            if (ready != null && dialog == null) preview(a);
+            return;
+        }
         if (composer != now) {
             boolean otherName = !chat.isEmpty() && !chatName.isEmpty() && !chat.equals(chatName);
             if (otherName) {

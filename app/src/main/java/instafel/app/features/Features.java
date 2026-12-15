@@ -20,6 +20,8 @@ public final class Features {
     public static final String HIDE_TYPING = "hide_typing";
     public static final String HIDE_SEEN = "hide_seen";
     public static final String KEEP_VIEW_ONCE = "keep_view_once";
+    public static final String LOCAL_BADGE = "local_badge";
+    public static final String HIDE_THREADS = "hide_threads";
 
     private static volatile Boolean shield;
     private static volatile Boolean employee;
@@ -28,6 +30,8 @@ public final class Features {
     private static volatile Boolean hideTyping;
     private static volatile Boolean hideSeen;
     private static volatile Boolean keepViewOnce;
+    private static volatile Boolean localBadge;
+    private static volatile Boolean hideThreads;
 
     private Features() {}
 
@@ -80,6 +84,20 @@ public final class Features {
         return v;
     }
 
+    /** True while your own account shows the blue badge (only on this phone). */
+    public static boolean localBadge() {
+        Boolean v = localBadge;
+        if (v == null) { v = read(LOCAL_BADGE, false); localBadge = v; }
+        return v;
+    }
+
+    /** True while Threads cards are folded away in the feed. */
+    public static boolean hideThreads() {
+        Boolean v = hideThreads;
+        if (v == null) { v = read(HIDE_THREADS, true); hideThreads = v; }
+        return v;
+    }
+
     public static void set(Context context, String key, boolean on) {
         context.getApplicationContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE)
                 .edit().putBoolean(key, on).apply();
@@ -90,10 +108,12 @@ public final class Features {
         if (HIDE_TYPING.equals(key)) hideTyping = on;
         if (HIDE_SEEN.equals(key)) hideSeen = on;
         if (KEEP_VIEW_ONCE.equals(key)) keepViewOnce = on;
+        if (LOCAL_BADGE.equals(key)) localBadge = on;
+        if (HIDE_THREADS.equals(key)) hideThreads = on;
     }
 
     public static boolean get(Context context, String key) {
-        boolean def = EMPLOYEE.equals(key) || TRACE.equals(key) || TRACE_TAPS.equals(key) || DM_SAVE.equals(key) || POST_BUTTONS.equals(key);
+        boolean def = EMPLOYEE.equals(key) || TRACE.equals(key) || TRACE_TAPS.equals(key) || DM_SAVE.equals(key) || POST_BUTTONS.equals(key) || HIDE_THREADS.equals(key);
         return context.getApplicationContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(key, def);
     }
 

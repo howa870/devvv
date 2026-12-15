@@ -73,6 +73,47 @@ public final class DmMedia {
         }, "IflDmMedia").start();
     }
 
+    /**
+     * Forwards the long-pressed voice note: finds it the same way as "save", downloads it, and
+     * goes back to the chat list; the next chat you open offers to send it there.
+     */
+    public static void forwardVoiceLike(Activity a, String label) {
+        Matcher m = Pattern.compile("(\\d{1,2}):(\\d{2})").matcher(label);
+        long seconds = m.find() ? Long.parseLong(m.group(1)) * 60 + Long.parseLong(m.group(2)) : -1;
+        new Thread(() -> {
+            List<Item> fit = new ArrayList<>();
+            List<Item> voices = new ArrayList<>();
+            for (Item i : recent(a.getApplicationContext())) {
+                if (i.kind != UrlCatalog.Kind.AUDIO) continue;
+                voices.add(i);
+                if (Math.abs(i.durationMs / 1000 - seconds) <= 1) fit.add(i);
+            }
+            Item pick = fit.size() >= 1 ? fit.get(0) : null;
+            if (pick == null) {
+                a.runOnUiThread(() -> MediaGrab.toast(a, R.string.ifl_story_none));
+                return;
+            }
+            try {
+                java.io.File out = new java.io.File(a.getCacheDir(), "ifl_forward_voice.m4a");
+                try (InputStream in = new URL(pick.url).openStream();
+                     java.io.FileOutputStream fo = new java.io.FileOutputStream(out)) {
+                    byte[] buf = new byte[64 * 1024];
+                    int n;
+                    while ((n = in.read(buf)) > 0) fo.write(buf, 0, n);
+                }
+                a.runOnUiThread(() -> {
+                    instafel.app.voice.VoiceJob.startForward(a, android.net.Uri.fromFile(out));
+                    android.widget.Toast.makeText(a, Txt.s(R.string.ifl_voice_forward_pick), android.widget.Toast.LENGTH_LONG).show();
+                    a.finish(); // back to the chat list: open the chat to send it to
+                });
+                Diag.note("voice.forward", "ready, " + pick.durationMs + " ms");
+            } catch (Throwable t) {
+                Diag.note("voice.forward", "failed: " + t);
+                a.runOnUiThread(() -> MediaGrab.toast(a, R.string.ifl_story_failed));
+            }
+        }, "IflVoiceForward").start();
+    }
+
     private static void show(Activity a, List<Item> items) {
         if (a.isFinishing()) return;
         if (items.isEmpty()) {

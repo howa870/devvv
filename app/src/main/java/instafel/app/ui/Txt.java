@@ -423,6 +423,20 @@ public final class Txt {
                 "الصوت");
         t(R.string.ifl_reel_info_expires, "Link valid until",
                 "الرابط صالح حتى");
+        t(R.string.ifl_ui_threads, "Hide Threads in the feed",
+                "إخفاء ثريدز من الموجز");
+        t(R.string.ifl_ui_threads_d, "Folds away the Threads cards Instagram puts between posts",
+                "يخفي بطاقات ثريدز التي يضعها انستغرام بين المنشورات");
+        t(R.string.ifl_ui_badge, "Verified badge on my account",
+                "علامة التوثيق على حسابي");
+        t(R.string.ifl_ui_badge_d, "Shows the blue badge on your own account, only on this phone. Restart Instagram after switching.",
+                "تظهر العلامة الزرقاء على حسابك أنت فقط وعلى هذا الهاتف فقط. أعد تشغيل انستغرام بعد التغيير.");
+        t(R.string.ifl_voice_save_item, "Save voice message",
+                "حفظ البصمة");
+        t(R.string.ifl_voice_forward, "Forward to another chat",
+                "إعادة إرسال البصمة لمحادثة أخرى");
+        t(R.string.ifl_voice_forward_pick, "Open the chat to send the voice message to",
+                "افتح المحادثة التي تريد إرسال البصمة إليها");
     }
 
     private Txt() {}
