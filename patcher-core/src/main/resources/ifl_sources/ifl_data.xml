@@ -720,12 +720,15 @@
             <public name="ifl_rec_share" type="string"/>
             <public name="ifl_rec_stop" type="string"/>
             <public name="ifl_rec_title" type="string"/>
+            <public name="ifl_reel_caption" type="string"/>
             <public name="ifl_reel_info" type="string"/>
             <public name="ifl_reel_info_audio" type="string"/>
             <public name="ifl_reel_info_expires" type="string"/>
             <public name="ifl_reel_info_loading" type="string"/>
             <public name="ifl_reel_info_novideo" type="string"/>
             <public name="ifl_reel_info_video" type="string"/>
+            <public name="ifl_reel_link_audio" type="string"/>
+            <public name="ifl_reel_link_video" type="string"/>
             <public name="ifl_reel_save" type="string"/>
             <public name="ifl_section_look" type="string"/>
             <public name="ifl_section_media" type="string"/>
@@ -826,6 +829,8 @@
             <public name="ifl_ui_threads_profile_d" type="string"/>
             <public name="ifl_ui_trace" type="string"/>
             <public name="ifl_ui_trace_d" type="string"/>
+            <public name="ifl_ui_trace_deep" type="string"/>
+            <public name="ifl_ui_trace_deep_d" type="string"/>
             <public name="ifl_ui_typing" type="string"/>
             <public name="ifl_ui_typing_d" type="string"/>
             <public name="ifl_ui_viewonce" type="string"/>
@@ -1240,12 +1245,15 @@
             <string name="ifl_rec_share">Share the report</string>
             <string name="ifl_rec_stop">Stop the recorder</string>
             <string name="ifl_rec_title">Activity recorder</string>
+            <string name="ifl_reel_caption">Caption</string>
             <string name="ifl_reel_info">Reel info</string>
             <string name="ifl_reel_info_audio">Sound</string>
             <string name="ifl_reel_info_expires">Link valid until</string>
             <string name="ifl_reel_info_loading">Reading the video file…</string>
             <string name="ifl_reel_info_novideo">The video file was not found: let the reel play a moment and try again.</string>
             <string name="ifl_reel_info_video">Video</string>
+            <string name="ifl_reel_link_audio">Sound link</string>
+            <string name="ifl_reel_link_video">Video link</string>
             <string name="ifl_reel_save">Save reel</string>
             <string name="ifl_section_look">APPEARANCE</string>
             <string name="ifl_section_media">MEDIA AND CALLS</string>
@@ -1346,6 +1354,8 @@
             <string name="ifl_ui_threads_profile_d">Removes the Threads badge, chip and link from profiles</string>
             <string name="ifl_ui_trace">Trace log</string>
             <string name="ifl_ui_trace_d">Screens and network paths, no content</string>
+            <string name="ifl_ui_trace_deep">Deep trace</string>
+            <string name="ifl_ui_trace_deep_d">Reports include the words on screens, every Instafel step, crashes and the full app log of this run</string>
             <string name="ifl_ui_typing">Hide typing</string>
             <string name="ifl_ui_typing_d">Others do not see that you are typing</string>
             <string name="ifl_ui_viewonce">Keep view-once media</string>
@@ -1720,12 +1730,15 @@
             <string name="ifl_rec_share">مشاركة التقرير</string>
             <string name="ifl_rec_stop">إيقاف المسجل</string>
             <string name="ifl_rec_title">مسجل النشاط</string>
+            <string name="ifl_reel_caption">الوصف</string>
             <string name="ifl_reel_info">معلومات الريلز</string>
             <string name="ifl_reel_info_audio">الصوت</string>
             <string name="ifl_reel_info_expires">الرابط صالح حتى</string>
             <string name="ifl_reel_info_loading">جارٍ قراءة ملف الفيديو…</string>
             <string name="ifl_reel_info_novideo">لم يُعثر على ملف الفيديو: شغّل الريلز لحظة ثم أعد المحاولة.</string>
             <string name="ifl_reel_info_video">الفيديو</string>
+            <string name="ifl_reel_link_audio">رابط الصوت</string>
+            <string name="ifl_reel_link_video">رابط الفيديو</string>
             <string name="ifl_reel_save">تحميل الريلز</string>
             <string name="ifl_section_look">المظهر</string>
             <string name="ifl_section_media">الوسائط والمكالمات</string>
@@ -1826,6 +1839,8 @@
             <string name="ifl_ui_threads_profile_d">يزيل شارة الثريدز ورابطه من الملفات الشخصية</string>
             <string name="ifl_ui_trace">سجل التتبع</string>
             <string name="ifl_ui_trace_d">الشاشات ومسارات الشبكة دون المحتوى</string>
+            <string name="ifl_ui_trace_deep">التتبع العميق</string>
+            <string name="ifl_ui_trace_deep_d">التقرير يشمل نصوص الشاشات وكل خطوة من خطوات Instafel والانهيارات وسجل التطبيق الكامل لهذا التشغيل</string>
             <string name="ifl_ui_typing">إخفاء جارٍ الكتابة</string>
             <string name="ifl_ui_typing_d">لا يرى الطرف الآخر أنك تكتب</string>
             <string name="ifl_ui_viewonce">إبقاء الصور والبصمات الذاتية</string>
