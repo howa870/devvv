@@ -43,7 +43,7 @@ public final class BioTools extends Overlay {
             new android.app.AlertDialog.Builder(a, android.R.style.Theme_DeviceDefault_Dialog_Alert)
                     .setItems(items, (d, which) -> {
                         if (which == 0) TextActions.show(a, bio(screen, name));
-                        else accountInfo(a, name);
+                        else accountInfo(a, screen, name);
                     })
                     .show();
         });
@@ -58,20 +58,55 @@ public final class BioTools extends Overlay {
         return true;
     }
 
-    /** The account's id (from Instagram's own profile request), with copy, and where the join date is. */
-    private void accountInfo(android.app.Activity a, View name) {
+    /**
+     * Everything the profile shows, in one selectable text: username, name, pronouns, counts, bio,
+     * and the account ID (from Instagram's own profile request), with Copy all / Copy ID.
+     */
+    private void accountInfo(android.app.Activity a, Screen screen, View name) {
         String id = ProfileInfo.lastId();
-        String fullName = ViewText.of(name);
         StringBuilder sb = new StringBuilder();
-        if (!fullName.isEmpty()) sb.append(fullName).append("\n\n");
-        sb.append("ID: ").append(id.isEmpty() ? Txt.s(R.string.ifl_account_id_unknown) : id);
-        sb.append("\n\n").append(Txt.s(R.string.ifl_account_joined_hint));
+        line(sb, "@", text(screen, "action_bar_title", "igds_action_bar_title"));
+        line(sb, "", ViewText.of(name));
+        line(sb, "", text(screen, "profile_header_pronouns_above_vanity", "profile_header_pronouns"));
+        line(sb, "ID: ", id.isEmpty() ? Txt.s(R.string.ifl_account_id_unknown) : id);
+        String[][] counts = {
+                {"profile_header_familiar_post_count_value", "profile_header_familiar_post_count_label"},
+                {"profile_header_familiar_followers_value", "profile_header_familiar_followers_label"},
+                {"profile_header_familiar_following_value", "profile_header_familiar_following_label"}};
+        for (String[] c : counts) {
+            String v = text(screen, c[0]), l = text(screen, c[1]);
+            if (!v.isEmpty()) line(sb, "", v + " " + l);
+        }
+        String bio = bio(screen, name);
+        if (!bio.isEmpty()) sb.append("\n").append(bio).append("\n");
+        sb.append("\n").append(Txt.s(R.string.ifl_account_joined_hint));
+        final String all = sb.toString().trim();
+        android.widget.TextView t = new android.widget.TextView(a);
+        int pad = Math.round(20 * a.getResources().getDisplayMetrics().density);
+        t.setPadding(pad, pad, pad, 0);
+        t.setTextSize(15);
+        t.setTextColor(0xFFFFFFFF);
+        t.setTextIsSelectable(true);
+        t.setText(all);
+        android.widget.ScrollView sv = new android.widget.ScrollView(a);
+        sv.addView(t);
         android.app.AlertDialog.Builder b = new android.app.AlertDialog.Builder(a, android.R.style.Theme_DeviceDefault_Dialog_Alert)
                 .setTitle(Txt.s(R.string.ifl_account_info))
-                .setMessage(Txt.s(sb.toString()))
-                .setNegativeButton(Txt.s(android.R.string.cancel), null);
+                .setView(sv)
+                .setNeutralButton(Txt.s(R.string.ifl_text_copy), (d, w) -> TextActions.copy(a, all));
         if (!id.isEmpty()) b.setPositiveButton(Txt.s(R.string.ifl_account_copy_id), (d, w) -> TextActions.copy(a, id));
+        b.setNegativeButton(Txt.s(android.R.string.cancel), null);
         b.show();
+    }
+
+    private static void line(StringBuilder sb, String prefix, String value) {
+        if (value == null || value.trim().isEmpty()) return;
+        sb.append(prefix).append(value.trim()).append('\n');
+    }
+
+    private static String text(Screen screen, String... names) {
+        View v = screen.first(names);
+        return v == null ? "" : ViewText.of(v).replace('\n', ' ').trim();
     }
 
     /**

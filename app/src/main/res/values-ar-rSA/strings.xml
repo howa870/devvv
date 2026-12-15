@@ -466,4 +466,10 @@
     <string name="ifl_account_copy_id">نسخ الـ ID</string>
     <string name="ifl_account_id_unknown">لم يُحمَّل بعد (اسحب الصفحة للأسفل لتحديثها)</string>
     <string name="ifl_account_joined_hint">تاريخ الانضمام: من قائمة \'...\' في الحساب ثم \'حول هذا الحساب\'.</string>
+    <string name="ifl_reel_info">معلومات الريلز</string>
+    <string name="ifl_reel_info_loading">جارٍ قراءة ملف الفيديو…</string>
+    <string name="ifl_reel_info_novideo">لم يُعثر على ملف الفيديو: شغّل الريلز لحظة ثم أعد المحاولة.</string>
+    <string name="ifl_reel_info_video">الفيديو</string>
+    <string name="ifl_reel_info_audio">الصوت</string>
+    <string name="ifl_reel_info_expires">الرابط صالح حتى</string>
 </resources>

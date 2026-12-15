@@ -411,6 +411,18 @@ public final class Txt {
                 "لم يُحمَّل بعد (اسحب الصفحة للأسفل لتحديثها)");
         t(R.string.ifl_account_joined_hint, "Join date: in Instagram's own '...' menu of the profile, 'About this account'.",
                 "تاريخ الانضمام: من قائمة '...' في الحساب ثم 'حول هذا الحساب'.");
+        t(R.string.ifl_reel_info, "Reel info",
+                "معلومات الريلز");
+        t(R.string.ifl_reel_info_loading, "Reading the video file…",
+                "جارٍ قراءة ملف الفيديو…");
+        t(R.string.ifl_reel_info_novideo, "The video file was not found: let the reel play a moment and try again.",
+                "لم يُعثر على ملف الفيديو: شغّل الريلز لحظة ثم أعد المحاولة.");
+        t(R.string.ifl_reel_info_video, "Video",
+                "الفيديو");
+        t(R.string.ifl_reel_info_audio, "Sound",
+                "الصوت");
+        t(R.string.ifl_reel_info_expires, "Link valid until",
+                "الرابط صالح حتى");
     }
 
     private Txt() {}

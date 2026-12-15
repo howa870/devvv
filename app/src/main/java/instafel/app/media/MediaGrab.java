@@ -198,6 +198,14 @@ public final class MediaGrab {
      * Show a frame of each recent one and let the right one be chosen.
      */
     public static void chooseVideo(Activity a, String kind) {
+        // The video playing now is fetched piece by piece, so it is the one asked for most
+        // recently and more than once; videos fetched ahead of time are asked for once.
+        UrlCatalog.Entry playing = UrlCatalog.playingNow(kind, 6_000);
+        if (playing != null) {
+            Diag.note("grab.video", "picked the video playing now, hits=" + playing.hits);
+            saveEntry(a, playing);
+            return;
+        }
         UrlCatalog.Entry sure = UrlCatalog.busiest(kind, 20_000);
         if (sure != null) {
             Diag.note("grab.video", "picked by request count, hits=" + sure.hits);
@@ -205,9 +213,14 @@ public final class MediaGrab {
             return;
         }
         List<UrlCatalog.Entry> found = new ArrayList<>();
-        List<UrlCatalog.Entry> all = UrlCatalog.snapshot(UrlCatalog.Kind.VIDEO);
-        for (UrlCatalog.Entry e : all) if (found.size() < 8 && PostButtons.tag(e.url).contains(kind)) found.add(e);
-        if (found.isEmpty()) for (UrlCatalog.Entry e : all) if (found.size() < 8) found.add(e);
+        List<UrlCatalog.Entry> all = UrlCatalog.snapshot(UrlCatalog.Kind.VIDEO); // newest first
+        long now = System.currentTimeMillis();
+        // only what was on screen lately, newest first, so older posts are not offered
+        for (UrlCatalog.Entry e : all) {
+            if (found.size() < 4 && now - e.time < 45_000 && PostButtons.tag(e.url).contains(kind)) found.add(e);
+        }
+        if (found.isEmpty()) for (UrlCatalog.Entry e : all) if (found.size() < 4 && now - e.time < 45_000) found.add(e);
+        if (found.isEmpty()) for (UrlCatalog.Entry e : all) if (found.size() < 4) found.add(e);
         if (found.isEmpty()) {
             toast(a, R.string.ifl_story_none);
             return;

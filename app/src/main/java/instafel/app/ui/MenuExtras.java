@@ -248,7 +248,16 @@ public final class MenuExtras {
             Diag.note("menu.message", "voice=" + (voice != null) + " media=" + (media != null) + " text=" + (text != null));
             if (voice != null) DmMedia.saveVoiceLike(a, voice.text);
             else if (media != null) DmMedia.chooseVisual(a);
-            else if (text != null) PngExport.show(a, text.text);
+            else if (text != null) {
+                final String words = text.text;
+                String[] items = {Txt.s(R.string.ifl_comment_copy), Txt.s(R.string.ifl_comment_image)};
+                new android.app.AlertDialog.Builder(a, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+                        .setItems(items, (d, which) -> {
+                            if (which == 0) TextActions.show(a, words);
+                            else PngExport.show(a, words);
+                        })
+                        .show();
+            }
             else MediaGrab.toast(a, R.string.ifl_story_none);
         });
     }

@@ -232,8 +232,12 @@ public final class ChatLayer {
         VoiceJob.tick(activity, chat);
         if (VoiceJob.isConverting()) put(converting, dp(96), at[1] - dp(40));
         else converting.setVisibility(View.GONE);
+        // the chat's own full-screen background (behind the header, messages and composer);
+        // the message list alone covered only part of the chat
+        View back = byName("thread_background_view");
+        if (back == null) back = byName("message_list_refresh_container");
         View list = byName("message_list_refresh_container");
-        if (list != null) paint(list);
+        if (back != null) paint(back);
 
 
         if (reread || micTarget == null) {
@@ -346,20 +350,38 @@ public final class ChatLayer {
                 .show();
     }
 
-    private void paint(View list) {
+    /**
+     * Puts the chosen picture on the chat's background view. On Instagram's own background image
+     * view the picture replaces the image (Instagram's theme picture would cover a background), and
+     * it is put back if Instagram sets its own image again.
+     */
+    private void paint(View target) {
         File f = backgroundFile(activity, chat);
         String stamp = f.isFile() ? f.getName() + f.lastModified() : "";
-        Object[] now = painted.get(list);
+        boolean image = target instanceof ImageView;
+        Object[] now = painted.get(target);
         if (now == null) {
             if (stamp.isEmpty()) return;
-            now = new Object[]{"", list.getBackground()};
-            painted.put(list, now);
+            now = new Object[]{"", image ? ((ImageView) target).getDrawable() : target.getBackground(), null};
+            painted.put(target, now);
         }
-        if (now[0].equals(stamp)) return;
+        Drawable shown = image ? ((ImageView) target).getDrawable() : target.getBackground();
+        boolean replaced = now[2] != null && shown != now[2];
+        if (now[0].equals(stamp) && !replaced) return;
+        if (replaced) now[1] = shown; // Instagram changed its own picture: that is the new original
         now[0] = stamp;
         Bitmap b = stamp.isEmpty() ? null : BitmapFactory.decodeFile(f.getAbsolutePath());
-        list.setBackground(b == null ? (Drawable) now[1] : new Cover(b));
-        Diag.note("chatbg.paint", "applied=" + (b != null) + " file=" + (stamp.isEmpty() ? 0 : f.length()));
+        Drawable mine = b == null ? null : new Cover(b);
+        now[2] = mine;
+        if (image) {
+            ImageView iv = (ImageView) target;
+            iv.setImageDrawable(mine == null ? (Drawable) now[1] : mine);
+            iv.setScaleType(ImageView.ScaleType.FIT_XY);
+        } else {
+            target.setBackground(mine == null ? (Drawable) now[1] : mine);
+        }
+        Diag.note("chatbg.paint", "applied=" + (b != null) + " on=" + (image ? "thread_background_view" : "list")
+                + " file=" + (stamp.isEmpty() ? 0 : f.length()));
     }
 
     /** Fills the area, cropping instead of stretching, dimmed so messages stay readable. */

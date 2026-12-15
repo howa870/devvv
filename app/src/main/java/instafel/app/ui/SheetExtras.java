@@ -96,6 +96,7 @@ final class SheetExtras {
             case REEL:
                 row.addView(pill(a, R.string.ifl_reel_save, () -> MediaGrab.chooseVideo(a, "CLIPS")));
                 row.addView(pill(a, R.string.ifl_audio_save, () -> MediaGrab.saveReelAudio(a)));
+                row.addView(pill(a, R.string.ifl_reel_info, () -> instafel.app.media.ReelInfo.show(a, name -> find(a, roots, name))));
                 break;
             case AUDIO:
                 row.addView(pill(a, R.string.ifl_audio_save, () -> MediaGrab.saveLatestAudio(a)));

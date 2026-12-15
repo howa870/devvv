@@ -69,7 +69,7 @@ public final class TextActions {
                 | android.text.util.Linkify.PHONE_NUMBERS);
         t.setLinksClickable(true);
         t.setLinkTextColor(0xFF6EA8FF);
-        t.setText(text);
+        t.setText(tagged(a, text));
         t.setTextSize(16);
         t.setTextColor(0xFFFFFFFF);
         t.setLineSpacing(0, 1.15f);
@@ -88,6 +88,42 @@ public final class TextActions {
             }
         });
         return scroll;
+    }
+
+    private static final java.util.regex.Pattern TAG =
+            java.util.regex.Pattern.compile("(?<![\\p{L}\\p{N}_#])#([\\p{L}\\p{N}_]+)");
+    private static final java.util.regex.Pattern MENTION =
+            java.util.regex.Pattern.compile("(?<![\\p{L}\\p{N}_@.])@([A-Za-z0-9._]{1,30})");
+
+    /** Hashtags and @mentions coloured and tappable; they open inside Instagram. */
+    private static CharSequence tagged(Activity a, String text) {
+        android.text.SpannableString out = new android.text.SpannableString(text);
+        mark(a, out, TAG.matcher(text), "instagram://tag?name=", 0xFF6EA8FF);
+        mark(a, out, MENTION.matcher(text), "instagram://user?username=", 0xFF9B87FF);
+        return out;
+    }
+
+    private static void mark(Activity a, android.text.SpannableString out, java.util.regex.Matcher m, String link, int color) {
+        while (m.find()) {
+            final String target = link + android.net.Uri.encode(m.group(1));
+            out.setSpan(new android.text.style.ClickableSpan() {
+                @Override public void onClick(View widget) {
+                    try {
+                        android.content.Intent i = new android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(target));
+                        i.setPackage(a.getPackageName());
+                        a.startActivity(i);
+                    } catch (Throwable t) {
+                        copy(a, target);
+                    }
+                }
+
+                @Override public void updateDrawState(android.text.TextPaint ds) {
+                    ds.setColor(color);
+                    ds.setUnderlineText(false);
+                    ds.setFakeBoldText(true);
+                }
+            }, m.start(), m.end(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        }
     }
 
     /** The comment's own text in a comment row: the longest written text, not the name or time. */

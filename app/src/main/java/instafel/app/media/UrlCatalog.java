@@ -142,6 +142,26 @@ public final class UrlCatalog {
         return best;
     }
 
+    /**
+     * The video being played right now: asked for again within the last few seconds, at least
+     * three times in all, and clearly more recently than any other video. Null when unsure.
+     */
+    public static Entry playingNow(String kind, long withinMs) {
+        long now = System.currentTimeMillis();
+        Entry best = null, second = null;
+        synchronized (ENTRIES) {
+            for (Entry e : ENTRIES.values()) {
+                if (e.kind != Kind.VIDEO || now - e.time > withinMs || e.hits < 3) continue;
+                if (kind != null && !kind.isEmpty() && !tagOf(e).contains(kind)) continue;
+                if (best == null || e.time > best.time) { second = best; best = e; }
+                else if (second == null || e.time > second.time) second = e;
+            }
+        }
+        if (best == null) return null;
+        if (second != null && best.time - second.time < 1500) return null; // two playing at once
+        return best;
+    }
+
     private static String tagOf(Entry e) {
         return instafel.app.media.PostButtons.tag(e.url);
     }

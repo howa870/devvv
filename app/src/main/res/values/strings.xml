@@ -492,4 +492,10 @@
     <string name="ifl_account_copy_id">Copy ID</string>
     <string name="ifl_account_id_unknown">not loaded yet (pull the profile down to refresh it)</string>
     <string name="ifl_account_joined_hint">Join date: in Instagram\'s own \'...\' menu of the profile, \'About this account\'.</string>
+    <string name="ifl_reel_info">Reel info</string>
+    <string name="ifl_reel_info_loading">Reading the video file…</string>
+    <string name="ifl_reel_info_novideo">The video file was not found: let the reel play a moment and try again.</string>
+    <string name="ifl_reel_info_video">Video</string>
+    <string name="ifl_reel_info_audio">Sound</string>
+    <string name="ifl_reel_info_expires">Link valid until</string>
 </resources>
