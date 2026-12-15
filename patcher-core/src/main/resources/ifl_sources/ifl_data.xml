@@ -753,6 +753,8 @@
             <public name="ifl_typing_on" type="string"/>
             <public name="ifl_ui_admin" type="string"/>
             <public name="ifl_ui_autoplay" type="string"/>
+            <public name="ifl_ui_badge" type="string"/>
+            <public name="ifl_ui_badge_d" type="string"/>
             <public name="ifl_ui_call" type="string"/>
             <public name="ifl_ui_call_d" type="string"/>
             <public name="ifl_ui_chat" type="string"/>
@@ -784,6 +786,8 @@
             <public name="ifl_ui_shield_d" type="string"/>
             <public name="ifl_ui_source" type="string"/>
             <public name="ifl_ui_taps" type="string"/>
+            <public name="ifl_ui_threads" type="string"/>
+            <public name="ifl_ui_threads_d" type="string"/>
             <public name="ifl_ui_trace" type="string"/>
             <public name="ifl_ui_trace_d" type="string"/>
             <public name="ifl_ui_typing" type="string"/>
@@ -794,9 +798,12 @@
             <public name="ifl_voice_another" type="string"/>
             <public name="ifl_voice_convert_error" type="string"/>
             <public name="ifl_voice_converting" type="string"/>
+            <public name="ifl_voice_forward" type="string"/>
+            <public name="ifl_voice_forward_pick" type="string"/>
             <public name="ifl_voice_left_chat" type="string"/>
             <public name="ifl_voice_not_ready" type="string"/>
             <public name="ifl_voice_play" type="string"/>
+            <public name="ifl_voice_save_item" type="string"/>
             <public name="ifl_voice_send" type="string"/>
             <public name="ifl_voice_send_failed" type="string"/>
             <public name="ifl_voice_sent" type="string"/>
@@ -1230,6 +1237,8 @@
             <string name="ifl_typing_on">Hide typing indicator: ON (tap to turn off)</string>
             <string name="ifl_ui_admin">Admin dashboard</string>
             <string name="ifl_ui_autoplay">Stop video autoplay</string>
+            <string name="ifl_ui_badge">Verified badge on my account</string>
+            <string name="ifl_ui_badge_d">Shows the blue badge on your own account, only on this phone. Restart Instagram after switching.</string>
             <string name="ifl_ui_call">Call recording</string>
             <string name="ifl_ui_call_d">Both sides. Tell the other person</string>
             <string name="ifl_ui_chat">Community chat</string>
@@ -1261,6 +1270,8 @@
             <string name="ifl_ui_shield_d">No screenshot alerts are sent</string>
             <string name="ifl_ui_source">Source code</string>
             <string name="ifl_ui_taps">Trace taps</string>
+            <string name="ifl_ui_threads">Hide Threads in the feed</string>
+            <string name="ifl_ui_threads_d">Folds away the Threads cards Instagram puts between posts</string>
             <string name="ifl_ui_trace">Trace log</string>
             <string name="ifl_ui_trace_d">Screens and network paths, no content</string>
             <string name="ifl_ui_typing">Hide typing</string>
@@ -1271,9 +1282,12 @@
             <string name="ifl_voice_another">Another file</string>
             <string name="ifl_voice_convert_error">Could not convert this file: %1$s</string>
             <string name="ifl_voice_converting">Converting audio…</string>
+            <string name="ifl_voice_forward">Forward to another chat</string>
+            <string name="ifl_voice_forward_pick">Open the chat to send the voice message to</string>
             <string name="ifl_voice_left_chat">You left the chat, pick the file again.</string>
             <string name="ifl_voice_not_ready">Open a chat in Instagram first, then try again.</string>
             <string name="ifl_voice_play">▶ Play</string>
+            <string name="ifl_voice_save_item">Save voice message</string>
             <string name="ifl_voice_send">Send</string>
             <string name="ifl_voice_send_failed">Send failed: %1$s</string>
             <string name="ifl_voice_sent">Sent as voice message.</string>
@@ -1667,6 +1681,8 @@
             <string name="ifl_typing_on">إخفاء مؤشر الكتابة: مفعّل (اضغط للإيقاف)</string>
             <string name="ifl_ui_admin">لوحة المشرف</string>
             <string name="ifl_ui_autoplay">إيقاف التشغيل التلقائي</string>
+            <string name="ifl_ui_badge">علامة التوثيق على حسابي</string>
+            <string name="ifl_ui_badge_d">تظهر العلامة الزرقاء على حسابك أنت فقط وعلى هذا الهاتف فقط. أعد تشغيل انستغرام بعد التغيير.</string>
             <string name="ifl_ui_call">تسجيل المكالمات</string>
             <string name="ifl_ui_call_d">الطرفان. أخبر الطرف الآخر</string>
             <string name="ifl_ui_chat">مجموعة المجتمع</string>
@@ -1698,6 +1714,8 @@
             <string name="ifl_ui_shield_d">لا تُرسل تنبيهات عند أخذ لقطة</string>
             <string name="ifl_ui_source">الكود المصدري</string>
             <string name="ifl_ui_taps">تتبع اللمسات</string>
+            <string name="ifl_ui_threads">إخفاء ثريدز من الموجز</string>
+            <string name="ifl_ui_threads_d">يخفي بطاقات ثريدز التي يضعها انستغرام بين المنشورات</string>
             <string name="ifl_ui_trace">سجل التتبع</string>
             <string name="ifl_ui_trace_d">الشاشات ومسارات الشبكة دون المحتوى</string>
             <string name="ifl_ui_typing">إخفاء جارٍ الكتابة</string>
@@ -1708,9 +1726,12 @@
             <string name="ifl_voice_another">ملف آخر</string>
             <string name="ifl_voice_convert_error">تعذّر تحويل هذا الملف: %1$s</string>
             <string name="ifl_voice_converting">جارٍ تحويل الصوت…</string>
+            <string name="ifl_voice_forward">إعادة إرسال البصمة لمحادثة أخرى</string>
+            <string name="ifl_voice_forward_pick">افتح المحادثة التي تريد إرسال البصمة إليها</string>
             <string name="ifl_voice_left_chat">غادرت المحادثة، اختر الملف من جديد.</string>
             <string name="ifl_voice_not_ready">افتح محادثة في إنستغرام أولًا ثم أعد المحاولة.</string>
             <string name="ifl_voice_play">▶ استماع</string>
+            <string name="ifl_voice_save_item">حفظ البصمة</string>
             <string name="ifl_voice_send">إرسال</string>
             <string name="ifl_voice_send_failed">فشل الإرسال: %1$s</string>
             <string name="ifl_voice_sent">تم الإرسال كبصمة صوتية.</string>
