@@ -106,6 +106,52 @@ class LocalBadgeHook : InstafelPatch() {
                 if (hooked == 0) failure("No is_verified read found.") else success("Hooked $hooked is_verified reads")
             }
         },
+        @PInfos.TaskInfo("GraphQL user trees: is_verified getters ask LocalBadge")
+        object : InstafelTask() {
+            // 1565553213 = "is_verified".hashCode()
+            private val hashConst = Regex("""^\s*const\s+([vp]\d+),\s*0x5d50723d\s*$""")
+            override fun execute() {
+                var hooked = 0
+                for (file in allSmali()) {
+                    if (file.path.contains("/instafel/")) continue
+                    val text = file.readText()
+                    if (!text.contains("0x5d50723d") || !text.contains("getOptionalBooleanValueByHashCode")) continue
+                    val content = text.lines().toMutableList()
+                    var changed = false
+                    var i = 0
+                    while (i < content.size) {
+                        val head = content[i].trim()
+                        if (head.startsWith(".method") && head.endsWith(")Ljava/lang/Boolean;") && !head.contains(" static ")) {
+                            val end = (i until content.size).firstOrNull { content[it].trim() == ".end method" } ?: break
+                            val body = content.subList(i, end)
+                            val isGetter = body.any { hashConst.matches(it) } &&
+                                body.any { it.contains("->getOptionalBooleanValueByHashCode(I)Ljava/lang/Boolean;") } &&
+                                body.count { it.trim().startsWith("invoke-") } <= 2
+                            val locals = body.firstOrNull { it.trim().startsWith(".locals") }?.trim()?.split(" ")?.last()?.toIntOrNull()
+                            if (isGetter && locals != null && locals <= 14) {
+                                var j = end - 1
+                                while (j > i) {
+                                    val m = Regex("""^(\s*)return-object\s+([vp]\d+)\s*$""").matchEntire(content[j])
+                                    if (m != null) {
+                                        val (indent, r) = m.destructured
+                                        content.add(j, "${indent}invoke-static {p0, $r}, Linstafel/app/features/LocalBadge;->pando(Ljava/lang/Object;Ljava/lang/Boolean;)Ljava/lang/Boolean;\n\n${indent}move-result-object $r\n")
+                                        hooked++
+                                        changed = true
+                                    }
+                                    j--
+                                }
+                                i = (i until content.size).first { content[it].trim() == ".end method" } + 1
+                                continue
+                            }
+                        }
+                        i++
+                    }
+                    if (changed) smaliUtils.writeContentIntoFile(file.absolutePath, content)
+                }
+                Log.info("GraphQL is_verified getters hooked: $hooked")
+                success("Hooked $hooked GraphQL is_verified getters")
+            }
+        },
         @PInfos.TaskInfo("Learn your own account ID from the logged-in-user parser")
         object : InstafelTask() {
             override fun execute() {

@@ -139,7 +139,7 @@ public final class MenuExtras {
                     addRow(menu, options, R.string.ifl_comment_copy, v -> TextActions.show(activity, commentText(comment)));
                 } else if (find(roots, "message_actions_container") != null) {
                     int x = (int) Trace.lastDownX(), y = (int) Trace.lastDownY();
-                    addRow(menu, options, R.string.ifl_menu_save, v -> saveMessage(x, y));
+                    messageRows(menu, options, x, y);
                 } else if (HiddenChatsUi.inChatList(activity)) {
                     // a chat in the chat list or inbox search was long-pressed: offer to hide it
                     final Activity a = activity;
@@ -230,51 +230,50 @@ public final class MenuExtras {
         MediaGrab.saveCard(activity, row, dp(12));
     }
 
-    /** Finds the message that was pressed and offers what can be saved from it. */
-    private static void saveMessage(int x, int y) {
+    /**
+     * Reads the pressed message once, when the menu opens, and puts its actions straight into
+     * Instagram's menu: a voice message gets "Save voice message" and "Forward to another chat",
+     * a photo or video "Save", a text "Copy / select text" and "Save as image".
+     */
+    private static void messageRows(LinearLayout menu, View options, int x, int y) {
         Activity a = activity;
         int id = id(a, "direct_thread_lazy_column_host");
         View list = id == 0 ? null : a.getWindow().getDecorView().findViewById(id);
         if (list == null) return;
         int width = a.getWindow().getDecorView().getWidth();
-        ComposeNodes.fresh(list, nodes -> {
-            ComposeNodes.Node voice = null, text = null, media = null;
-            for (ComposeNodes.Node n : nodes) {
-                if (n.bounds.top > y || n.bounds.bottom < y) continue;
-                if (!n.desc.isEmpty() && n.bounds.width() > dp(150) && n.bounds.height() < dp(110)) {
-                    for (ComposeNodes.Node time : nodes) {
-                        if (LENGTH.matcher(time.text).matches() && n.bounds.contains(time.bounds)) voice = time;
-                    }
-                }
-                if (n.bounds.width() >= width * 0.85f) continue; // whole rows
-                if (!n.text.isEmpty() && !LENGTH.matcher(n.text).matches()
-                        && (text == null || n.text.length() > text.text.length())) text = n;
-                if (n.text.isEmpty() && n.bounds.width() > dp(120) && n.bounds.height() > dp(150)) media = n;
+        ComposeNodes.Node voice = null, text = null, media = null;
+        for (ComposeNodes.Node n : ComposeNodes.read(list)) {
+            if (n.bounds.top > y || n.bounds.bottom < y) continue;
+            if (!n.desc.isEmpty() && n.bounds.width() > dp(150) && n.bounds.height() < dp(110)) {
+                voice = n; // checked for a length label below
             }
-            Diag.note("menu.message", "voice=" + (voice != null) + " media=" + (media != null) + " text=" + (text != null));
-            if (voice != null) {
-                final String label = voice.text;
-                String[] items = {Txt.s(R.string.ifl_voice_save_item), Txt.s(R.string.ifl_voice_forward)};
-                new android.app.AlertDialog.Builder(a, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-                        .setItems(items, (d, which) -> {
-                            if (which == 0) DmMedia.saveVoiceLike(a, label);
-                            else DmMedia.forwardVoiceLike(a, label);
-                        })
-                        .show();
+            if (n.bounds.width() >= width * 0.85f) continue; // whole rows
+            if (!n.text.isEmpty() && !LENGTH.matcher(n.text).matches()
+                    && (text == null || n.text.length() > text.text.length())) text = n;
+            if (n.text.isEmpty() && n.bounds.width() > dp(120) && n.bounds.height() > dp(150)) media = n;
+        }
+        // a voice message is a short wide bubble holding a length label such as 0:12
+        String length = null;
+        if (voice != null) {
+            for (ComposeNodes.Node t : ComposeNodes.read(list)) {
+                if (LENGTH.matcher(t.text).matches() && voice.bounds.contains(t.bounds)) length = t.text;
             }
-            else if (media != null) DmMedia.chooseVisual(a);
-            else if (text != null) {
-                final String words = text.text;
-                String[] items = {Txt.s(R.string.ifl_comment_copy), Txt.s(R.string.ifl_comment_image)};
-                new android.app.AlertDialog.Builder(a, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-                        .setItems(items, (d, which) -> {
-                            if (which == 0) TextActions.show(a, words);
-                            else PngExport.show(a, words);
-                        })
-                        .show();
-            }
-            else MediaGrab.toast(a, R.string.ifl_story_none);
-        });
+        }
+        Diag.note("menu.message", "voice=" + (length != null) + " media=" + (media != null) + " text=" + (text != null));
+        // rows are inserted at the top, so add them bottom-first
+        if (length != null) {
+            final String label = length;
+            addRow(menu, options, R.string.ifl_voice_forward, v -> DmMedia.forwardVoiceLike(a, label));
+            addRow(menu, options, R.string.ifl_voice_save_item, v -> DmMedia.saveVoiceLike(a, label));
+        } else if (media != null) {
+            addRow(menu, options, R.string.ifl_menu_save, v -> DmMedia.chooseVisual(a));
+        } else if (text != null) {
+            final String words = text.text;
+            addRow(menu, options, R.string.ifl_comment_image, v -> PngExport.show(a, words));
+            addRow(menu, options, R.string.ifl_comment_copy, v -> TextActions.show(a, words));
+        } else {
+            addRow(menu, options, R.string.ifl_menu_save, v -> DmMedia.chooseVisual(a));
+        }
     }
 
     /** Redraws the quick reaction pictures with the chosen emoji font, where the emoji is known. */

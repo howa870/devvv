@@ -33,6 +33,51 @@ public final class LocalBadge {
         }
     }
 
+    private static final java.util.Map<Class<?>, java.lang.reflect.Method> STRING_GETTER = new java.util.HashMap<>();
+    // String.hashCode of the keys a user's ID is stored under in Instagram's GraphQL ("Pando") trees
+    private static final int[] ID_KEYS = {"id".hashCode(), "pk".hashCode(), "strong_id__".hashCode(), "pk_id".hashCode()};
+
+    /**
+     * Called by the patch where a GraphQL ("Pando") user tree answers "is verified": true for your
+     * own account. Comment authors, reel authors and most lists use these trees. Never throws.
+     */
+    public static Boolean pando(Object tree, Boolean value) {
+        if (tree == null || broken || selfId == null || !Features.localBadge()) return value;
+        try {
+            java.lang.reflect.Method m;
+            Class<?> c = tree.getClass();
+            synchronized (STRING_GETTER) {
+                if (!STRING_GETTER.containsKey(c)) {
+                    java.lang.reflect.Method found = null;
+                    for (String name : new String[]{"getOptionalStringValueByHashCode", "getStringValueByHashCode"}) {
+                        try {
+                            found = c.getMethod(name, int.class);
+                            break;
+                        } catch (NoSuchMethodException ignored) { }
+                    }
+                    STRING_GETTER.put(c, found);
+                }
+                m = STRING_GETTER.get(c);
+            }
+            if (m == null) return value;
+            for (int key : ID_KEYS) {
+                Object id;
+                try {
+                    id = m.invoke(tree, key);
+                } catch (Throwable t) {
+                    continue;
+                }
+                if (selfId.equals(id)) {
+                    Diag.hit("badge.pando");
+                    return Boolean.TRUE;
+                }
+            }
+        } catch (Throwable t) {
+            Diag.note("badge.pando_error", String.valueOf(t));
+        }
+        return value;
+    }
+
     /** Called by the patch right before a user object's is_verified is read. Never throws. */
     public static void forObject(Object user) {
         if (user == null || broken || selfId == null || !Features.localBadge()) return;
