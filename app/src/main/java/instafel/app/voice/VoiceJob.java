@@ -44,8 +44,19 @@ public final class VoiceJob {
     }
 
     /** Forward a voice note: it is prepared now and offered in the next other chat you open. */
-    public static void startForward(Context context, Uri uri) {
-        start(context, uri, "");
+    /** @param direct the original voice note ready to send as it is (read off the main thread), or null */
+    public static void startForward(Context context, Uri uri, VoiceMessageConverter.Result direct) {
+        // a voice note is already AAC: send the original file as it is, at once and at full length
+        if (direct != null) {
+            close();
+            clear();
+            ++generation;
+            converting = false;
+            ready = direct;
+            Diag.note("voice.forward", "original file kept, " + direct.durationMs + " ms, no conversion");
+        } else {
+            start(context, uri, "");
+        }
         forwarding = true;
         fromComposer = VoiceBridge.getController();
         composer = null;

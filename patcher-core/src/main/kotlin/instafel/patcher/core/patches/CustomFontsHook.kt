@@ -121,6 +121,46 @@ class CustomFontsHook : InstafelPatch() {
             }
         },
 
+        @PInfos.TaskInfo("Leave EmojiCompat off while the user's emoji font is installed")
+        object : InstafelTask() {
+            override fun execute() {
+                val file = smaliUtils.getSmaliFilesByName("androidx/emoji2/text/EmojiCompatInitializer.smali").firstOrNull()
+                    ?: run { success("EmojiCompat not in this build, nothing to do."); return }
+                val content = smaliUtils.getSmaliFileContent(file.absolutePath).toMutableList()
+                var n = 0
+                var i = 0
+                while (i < content.size) {
+                    val t = content[i].trim()
+                    if (t.startsWith(".method") && !t.contains(" static ") && Regex(""" \w+\(Landroid/content/Context;\)L[^;]+;$""").containsMatchIn(t)) {
+                        val localsAt = (i + 1 until minOf(i + 6, content.size)).firstOrNull { content[it].trim().startsWith(".locals") }
+                        if (localsAt != null) {
+                            val locals = content[localsAt].trim().split(" ").last().toIntOrNull() ?: 0
+                            if (locals < 1) content[localsAt] = "    .locals 1"
+                            content.add(localsAt + 1, """
+    invoke-static {}, Linstafel/app/font/FontManager;->emojiReplaced()Z
+
+    move-result v0
+
+    if-eqz v0, :ifl_emoji_keep_$n
+
+    sget-object v0, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
+
+    return-object v0
+
+    :ifl_emoji_keep_$n
+""")
+                            n++
+                            i = localsAt + 2
+                            continue
+                        }
+                    }
+                    i++
+                }
+                if (n > 0) smaliUtils.writeContentIntoFile(file.absolutePath, content)
+                success("EmojiCompat initializer guarded ($n method(s))")
+            }
+        },
+
         @PInfos.TaskInfo("Route every Paint/TextView setTypeface through FontManager")
         object : InstafelTask() {
             override fun execute() {

@@ -76,6 +76,7 @@ public class ifl_a_menu extends AppCompatActivity {
         feature(s, Features.HIDE_TYPING, R.string.ifl_typing_on, R.string.ifl_ui_typing, R.string.ifl_ui_typing_d);
         feature(s, Features.SCREENSHOT_SHIELD, R.string.ifl_shield_on, R.string.ifl_ui_shield, R.string.ifl_ui_shield_d);
         feature(s, Features.DM_SAVE, R.string.ifl_dmsave_on, R.string.ifl_ui_dmsave, R.string.ifl_ui_dmsave_d);
+        feature(s, Features.DM_ALERTS, R.string.ifl_dmsave_on, R.string.ifl_ui_dmalerts, R.string.ifl_ui_dmalerts_d);
         feature(s, Features.KEEP_VIEW_ONCE, R.string.ifl_viewonce_on, R.string.ifl_ui_viewonce, R.string.ifl_ui_viewonce_d);
         screen(s, R.string.ifl_dmh_tile, R.string.ifl_dmh_tile, 0, ifl_a_dm_history.class);
     }
@@ -119,6 +120,7 @@ public class ifl_a_menu extends AppCompatActivity {
                 () -> instafel.app.ui.HiddenChatsUi.settings(ifl_a_menu.this));
         feature(s, Features.DM_FULL_DATES, R.string.ifl_seen_on, R.string.ifl_ui_dates, R.string.ifl_ui_dates_d);
         feature(s, Features.HIDE_THREADS, R.string.ifl_notes_on, R.string.ifl_ui_threads, R.string.ifl_ui_threads_d);
+        feature(s, Features.HIDE_THREADS_PROFILE, R.string.ifl_notes_on, R.string.ifl_ui_threads_profile, R.string.ifl_ui_threads_profile_d);
         feature(s, Features.LOCAL_BADGE, R.string.ifl_employee_on, R.string.ifl_ui_badge, R.string.ifl_ui_badge_d);
         feature(s, Features.MAX_VIDEO_QUALITY, R.string.ifl_autoplay_on, R.string.ifl_ui_quality, R.string.ifl_ui_quality_d);
         feature(s, Features.NO_AUTOPLAY, R.string.ifl_autoplay_on, R.string.ifl_ui_autoplay, R.string.ifl_ui_restart_d);

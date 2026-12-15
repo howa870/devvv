@@ -46,6 +46,84 @@ public final class StoryTools extends Overlay {
         INSTANCE.copyLink(a);
     }
 
+    /**
+     * Lists the accounts mentioned in the open story. Instagram puts one accessibility view (or a
+     * virtual node) per sticker inside reel_sticker_accessibility_container, labelled with the
+     * sticker's text, so @usernames are read from there. Tapping a name opens that profile.
+     */
+    public static void mentions(Activity a, View container) {
+        java.util.LinkedHashSet<String> names = new java.util.LinkedHashSet<>();
+        java.util.ArrayList<String> labels = new java.util.ArrayList<>();
+        try {
+            if (container != null) gather(container, labels, 0);
+        } catch (Throwable t) {
+            instafel.app.diag.Diag.note("story.mentions", "read failed: " + t);
+        }
+        java.util.regex.Matcher m;
+        for (String l : labels) {
+            m = java.util.regex.Pattern.compile("@([A-Za-z0-9._]{1,30})").matcher(l);
+            boolean any = false;
+            while (m.find()) { names.add(m.group(1)); any = true; }
+            // a mention sticker is often read out as just the username
+            if (!any && l.matches("[A-Za-z0-9._]{2,30}")) names.add(l);
+        }
+        instafel.app.diag.Diag.note("story.mentions", "labels=" + labels.size() + " names=" + names.size() + " " + labels);
+        if (names.isEmpty()) {
+            MediaGrab.toast(a, R.string.ifl_story_no_mentions);
+            return;
+        }
+        final String[] list = names.toArray(new String[0]);
+        String[] shown = new String[list.length];
+        for (int i = 0; i < list.length; i++) shown[i] = "@" + list[i];
+        new android.app.AlertDialog.Builder(a)
+                .setTitle(instafel.app.ui.Txt.s(R.string.ifl_story_mentions))
+                .setItems(shown, (d, i) -> {
+                    try {
+                        android.content.Intent in = new android.content.Intent(android.content.Intent.ACTION_VIEW,
+                                android.net.Uri.parse("instagram://user?username=" + list[i]));
+                        in.setPackage(a.getPackageName());
+                        a.startActivity(in);
+                    } catch (Throwable t) {
+                        instafel.app.diag.Diag.note("story.mentions", "open failed: " + t);
+                    }
+                })
+                .setNegativeButton(instafel.app.ui.Txt.s(android.R.string.cancel), null)
+                .show();
+    }
+
+    private static void gather(View v, java.util.List<String> out, int depth) {
+        if (depth > 12) return;
+        CharSequence d = v.getContentDescription();
+        if (d != null && d.length() > 0) out.add(d.toString());
+        if (v instanceof android.widget.TextView) {
+            CharSequence t = ((android.widget.TextView) v).getText();
+            if (t != null && t.length() > 0) out.add(t.toString());
+        }
+        android.view.accessibility.AccessibilityNodeProvider p = v.getAccessibilityNodeProvider();
+        if (p != null) {
+            android.view.accessibility.AccessibilityNodeInfo root = p.createAccessibilityNodeInfo(View.NO_ID);
+            if (root != null) virt(p, root, out, 0);
+        }
+        if (v instanceof android.view.ViewGroup) {
+            android.view.ViewGroup g = (android.view.ViewGroup) v;
+            for (int i = 0; i < g.getChildCount(); i++) gather(g.getChildAt(i), out, depth + 1);
+        }
+    }
+
+    private static void virt(android.view.accessibility.AccessibilityNodeProvider p,
+                             android.view.accessibility.AccessibilityNodeInfo n, java.util.List<String> out, int depth) {
+        if (n == null || depth > 6) return;
+        if (n.getContentDescription() != null) out.add(n.getContentDescription().toString());
+        if (n.getText() != null) out.add(n.getText().toString());
+        for (int i = 0; i < n.getChildCount() && i < 40; i++) {
+            try {
+                long raw = (long) android.view.accessibility.AccessibilityNodeInfo.class
+                        .getMethod("getChildId", int.class).invoke(n, i);
+                virt(p, p.createAccessibilityNodeInfo((int) (raw >>> 32)), out, depth + 1);
+            } catch (Throwable ignored) { return; }
+        }
+    }
+
     @Override protected ImageView create(Screen screen, View media) {
         ImageView b = new ImageView(screen.activity);
         b.setImageDrawable(Icons.download());

@@ -1,6 +1,12 @@
 package instafel.app.dm;
 
 import android.app.Application;
+import android.app.Notification;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.app.PendingIntent;
+import android.content.Intent;
+import android.os.Build;
 import android.content.ContentValues;
 import android.content.Context;
 import android.database.Cursor;
@@ -107,6 +113,7 @@ public final class DmHistory {
             }
 
             int added = 0, edited = 0, deleted = 0;
+            List<String[]> alerts = new ArrayList<>();
             long t = System.currentTimeMillis();
             db.beginTransaction();
             try {
@@ -126,6 +133,7 @@ public final class DmHistory {
                         v.put("text", r.text); v.put("status", EDITED);
                         db.update("msg", v, "id=?", new String[]{r.id});
                         edited++;
+                        alerts.add(new String[]{"e", r.thread, old.text, r.text, r.id});
                     }
                 }
                 for (Row old : mine.values()) {
@@ -138,6 +146,7 @@ public final class DmHistory {
                         v.put("status", DELETED); v.put("deleted_at", t);
                         db.update("msg", v, "id=?", new String[]{old.id});
                         deleted++;
+                        alerts.add(new String[]{"d", old.thread, old.text, old.type, old.id});
                     }
                 }
                 db.setTransactionSuccessful();
@@ -147,6 +156,7 @@ public final class DmHistory {
             prune(db);
             Diag.note("dm.history", "scan ok: stored=" + now.size() + " new=" + added + " edited=" + edited + " deleted=" + deleted);
             if (deleted > 0) Diag.hit("dm.deleted_found");
+            if (!alerts.isEmpty() && Features.get(context, Features.DM_ALERTS)) alert(context, igdb, alerts);
         } catch (Throwable t) {
             Diag.note("dm.history", "scan failed: " + t.getClass().getSimpleName() + " " + t.getMessage());
         } finally {
@@ -168,6 +178,75 @@ public final class DmHistory {
             if (json == null || json.length() < 2 || json.charAt(0) != '{') return null;
             JSONObject o = new JSONObject(json);
             if (o.has("user_id")) return String.valueOf(o.get("user_id"));
+        } catch (Throwable ignored) { }
+        return null;
+    }
+
+    // ---- notifications ----------------------------------------------------------------------------
+
+    private static final String CHANNEL = "ifl_dm_changes";
+    private static int nextId = 7700;
+
+    /** One notification per deleted or edited message; tapping it opens that conversation's history. */
+    private static void alert(Context context, SQLiteDatabase igdb, List<String[]> alerts) {
+        try {
+            NotificationManager nm = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
+            if (nm == null) return;
+            if (Build.VERSION.SDK_INT >= 26 && nm.getNotificationChannel(CHANNEL) == null) {
+                nm.createNotificationChannel(new NotificationChannel(CHANNEL,
+                        instafel.app.ui.Txt.s(instafel.app.R.string.ifl_dmh_title), NotificationManager.IMPORTANCE_HIGH));
+            }
+            int shown = 0;
+            for (String[] a : alerts) {
+                if (shown++ >= 8) break; // a wiped conversation must not flood the shade
+                boolean del = "d".equals(a[0]);
+                String who = threadTitle(igdb, a[1]);
+                if (who != null && instafel.app.features.HiddenChats.isHidden(who)) continue;
+                String title = (del ? "🗑 " + instafel.app.ui.Txt.s(instafel.app.R.string.ifl_dm_alert_deleted)
+                                    : "✏️ " + instafel.app.ui.Txt.s(instafel.app.R.string.ifl_dm_alert_edited))
+                        + (who != null ? " — " + who : "");
+                String body = del ? (a[2] != null && !a[2].isEmpty() ? a[2] : "[" + (a[3] == null ? "media" : a[3]) + "]")
+                                  : (a[2] + "\n⬇\n" + a[3]);
+                Intent open = new Intent();
+                open.setClassName(context.getPackageName(), "instafel.app.activity.ifl_a_dm_thread");
+                open.putExtra("thread", a[1]);
+                open.putExtra("focus", a[4]);
+                open.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+                int id = nextId++;
+                PendingIntent pi = PendingIntent.getActivity(context, id, open,
+                        PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+                Notification.Builder b = Build.VERSION.SDK_INT >= 26 ? new Notification.Builder(context, CHANNEL) : new Notification.Builder(context);
+                b.setSmallIcon(context.getApplicationInfo().icon)
+                        .setContentTitle(title)
+                        .setContentText(body)
+                        .setStyle(new Notification.BigTextStyle().bigText(body))
+                        .setAutoCancel(true)
+                        .setContentIntent(pi)
+                        .setWhen(System.currentTimeMillis())
+                        .setShowWhen(true);
+                nm.notify("ifl_dm", id, b.build());
+            }
+            Diag.note("dm.alert", "posted " + Math.min(shown, alerts.size()) + " of " + alerts.size());
+        } catch (Throwable t) {
+            Diag.note("dm.alert", "failed: " + t);
+        }
+    }
+
+    /** Conversation name as Instagram stored it, or null. */
+    private static String threadTitle(SQLiteDatabase igdb, String thread) {
+        if (thread == null) return null;
+        // The threads table's layout differs between versions, so look through every text column
+        // of the row for the JSON that carries the title.
+        try (Cursor c = igdb.rawQuery("SELECT * FROM threads WHERE thread_id=? LIMIT 1", new String[]{thread})) {
+            if (c.moveToFirst()) {
+                for (int i = 0; i < c.getColumnCount(); i++) {
+                    if (c.getType(i) != Cursor.FIELD_TYPE_STRING) continue;
+                    String v = c.getString(i);
+                    if (v == null || !v.contains("thread_title")) continue;
+                    String t = new JSONObject(v).optString("thread_title", null);
+                    if (t != null && !t.isEmpty()) return t;
+                }
+            }
         } catch (Throwable ignored) { }
         return null;
     }

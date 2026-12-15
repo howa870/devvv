@@ -477,6 +477,24 @@ public final class Txt {
                 "أعلى دقة للفيديو والريلز");
         t(R.string.ifl_ui_quality_d, "Reels and videos always play in their best quality (uses more data). Restart Instagram after switching.",
                 "تشتغل الريلز والفيديوهات دائماً بأعلى دقة (تستهلك بيانات أكثر). أعد تشغيل انستغرام بعد التغيير.");
+        t(R.string.ifl_hidden_confirm, "Hide the chat '%1$s'?",
+                "إخفاء محادثة «%1$s»؟");
+        t(R.string.ifl_story_mentions, "Mentioned accounts",
+                "الحسابات المذكورة");
+        t(R.string.ifl_story_no_mentions, "No mentioned accounts in this story",
+                "لا توجد حسابات مذكورة في هذه القصة");
+        t(R.string.ifl_dm_alert_deleted, "Message deleted",
+                "تم حذف رسالة");
+        t(R.string.ifl_dm_alert_edited, "Message edited",
+                "تم تعديل رسالة");
+        t(R.string.ifl_ui_dmalerts, "Deleted/edited message alerts",
+                "إشعار الرسائل المحذوفة والمعدّلة");
+        t(R.string.ifl_ui_dmalerts_d, "A notification with the message when someone deletes or edits it; tap it to open the message",
+                "إشعار يحتوي على الرسالة عند حذفها أو تعديلها، والضغط عليه يفتح الرسالة بتفاصيلها");
+        t(R.string.ifl_ui_threads_profile, "Hide Threads on profiles",
+                "إخفاء الثريدز في الملفات الشخصية");
+        t(R.string.ifl_ui_threads_profile_d, "Removes the Threads badge, chip and link from profiles",
+                "يزيل شارة الثريدز ورابطه من الملفات الشخصية");
     }
 
     private Txt() {}

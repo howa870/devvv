@@ -125,6 +125,24 @@ public final class FontManager {
     public static boolean isBroken() { return broken; }
     public static boolean isInstalled() { return app != null; }
     public static String textName() { return textFile == null ? "-" : textFile.getName(); }
+    /**
+     * True when the user's own emoji font is installed. Asked by the patched EmojiCompat
+     * initializer, which runs before Instafel starts: with it on, Android's EmojiCompat would swap
+     * every emoji for its own emoji font (that is why comments showed the phone's emoji), so it is
+     * left off and emoji are drawn from the user's font. Never throws.
+     */
+    public static boolean emojiReplaced() {
+        try {
+            android.app.Application a = (android.app.Application) Class.forName("android.app.ActivityThread")
+                    .getMethod("currentApplication").invoke(null);
+            if (a == null) return false;
+            String path = a.getSharedPreferences(PREFS, android.content.Context.MODE_PRIVATE).getString(KEY_EMOJI, null);
+            return path != null && new File(path).isFile();
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
     public static String emojiName() { return emojiFile == null ? "-" : emojiFile.getName(); }
 
     // ---- choosing and resetting -----------------------------------------------------------------

@@ -92,6 +92,7 @@ final class SheetExtras {
                     StoryTools.save(a, media);
                 }));
                 row.addView(pill(a, R.string.ifl_story_link, () -> StoryTools.link(a)));
+                row.addView(pill(a, R.string.ifl_story_mentions, () -> StoryTools.mentions(a, find(a, roots, "reel_sticker_accessibility_container"))));
                 break;
             case REEL:
                 row.addView(pill(a, R.string.ifl_reel_save, () -> MediaGrab.chooseVideo(a, "CLIPS")));

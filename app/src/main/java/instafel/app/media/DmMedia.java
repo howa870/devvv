@@ -101,8 +101,10 @@ public final class DmMedia {
                     int n;
                     while ((n = in.read(buf)) > 0) fo.write(buf, 0, n);
                 }
+                final instafel.app.voice.VoiceMessageConverter.Result direct =
+                        instafel.app.voice.VoiceMessageConverter.passThrough(out, instafel.app.voice.VoiceMessageConverter.DEFAULT_WAVEFORM_BARS);
                 a.runOnUiThread(() -> {
-                    instafel.app.voice.VoiceJob.startForward(a, android.net.Uri.fromFile(out));
+                    instafel.app.voice.VoiceJob.startForward(a, android.net.Uri.fromFile(out), direct);
                     android.widget.Toast.makeText(a, Txt.s(R.string.ifl_voice_forward_pick), android.widget.Toast.LENGTH_LONG).show();
                     a.finish(); // back to the chat list: open the chat to send it to
                 });

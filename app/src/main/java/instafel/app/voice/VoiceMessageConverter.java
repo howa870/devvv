@@ -53,6 +53,62 @@ public final class VoiceMessageConverter {
         }
     }
 
+    /**
+     * For a file that is already an AAC voice message (a voice note being forwarded): no
+     * re-encoding and no length limit. The length comes from the file, and the waveform from the
+     * size of each compressed frame (louder audio takes more bytes), so nothing is decoded.
+     * Returns null when the file is not AAC; the caller then converts it normally.
+     */
+    public static Result passThrough(File file, int waveformBars) {
+        android.media.MediaExtractor ex = new android.media.MediaExtractor();
+        try {
+            ex.setDataSource(file.getAbsolutePath());
+            int track = -1;
+            for (int i = 0; i < ex.getTrackCount(); i++) {
+                String mime = ex.getTrackFormat(i).getString(MediaFormat.KEY_MIME);
+                if ("audio/mp4a-latm".equals(mime)) { track = i; break; }
+            }
+            if (track < 0) return null;
+            MediaFormat f = ex.getTrackFormat(track);
+            ex.selectTrack(track);
+            java.util.ArrayList<long[]> frames = new java.util.ArrayList<>(); // {timeUs, bytes}
+            long last = 0;
+            while (true) {
+                int size = (int) ex.getSampleSize();
+                if (size < 0) break;
+                last = ex.getSampleTime();
+                frames.add(new long[]{last, size});
+                ex.advance();
+            }
+            if (frames.isEmpty()) return null;
+            long durationMs = f.containsKey(MediaFormat.KEY_DURATION) ? f.getLong(MediaFormat.KEY_DURATION) / 1000 : last / 1000;
+            // levels: one per 100 ms, from bytes per frame, scaled to the loudest stretch
+            int n = (int) Math.max(1, durationMs / 100);
+            float[] levels = new float[n];
+            for (long[] fr : frames) {
+                int k = (int) Math.min(n - 1, fr[0] / 100_000);
+                levels[k] += fr[1];
+            }
+            float max = 1;
+            for (float v : levels) max = Math.max(max, v);
+            float min = max;
+            for (float v : levels) if (v > 0) min = Math.min(min, v);
+            for (int i = 0; i < n; i++) levels[i] = levels[i] <= 0 ? 0 : Math.max(0f, Math.min(1f, (levels[i] - min * 0.8f) / (max - min * 0.8f)));
+            int[] bars = new int[waveformBars];
+            for (int b = 0; b < waveformBars; b++) {
+                int from = b * n / waveformBars, to = Math.max(from + 1, (b + 1) * n / waveformBars);
+                float peak = 0;
+                for (int i = from; i < to && i < n; i++) peak = Math.max(peak, levels[i]);
+                bars[b] = Math.round(peak * 100);
+            }
+            return new Result(file, durationMs, bars, levels);
+        } catch (Throwable t) {
+            return null;
+        } finally {
+            ex.release();
+        }
+    }
+
     public interface Callback {
         void onSuccess(Result result);
         void onError(Exception error);

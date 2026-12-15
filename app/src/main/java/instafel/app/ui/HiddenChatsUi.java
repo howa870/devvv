@@ -107,11 +107,17 @@ public final class HiddenChatsUi {
             Toast.makeText(a, Txt.s(R.string.ifl_hidden_noname), Toast.LENGTH_LONG).show();
             return;
         }
-        HiddenChats.hide(a, name);
-        Toast.makeText(a, Txt.s(R.string.ifl_hidden_done, name, HiddenChats.code(a)), Toast.LENGTH_LONG).show();
         try {
             a.onBackPressed(); // close Instagram's menu
         } catch (Throwable ignored) { }
+        new AlertDialog.Builder(a, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+                .setMessage(Txt.s(R.string.ifl_hidden_confirm, name))
+                .setPositiveButton(Txt.s(R.string.ifl_hidden_hide), (d, w) -> {
+                    HiddenChats.hide(a, name);
+                    Toast.makeText(a, Txt.s(R.string.ifl_hidden_done, name, HiddenChats.code(a)), Toast.LENGTH_LONG).show();
+                })
+                .setNegativeButton(Txt.s(android.R.string.cancel), null)
+                .show();
     }
 
     // ---- where chat rows are ------------------------------------------------------------------------
@@ -151,13 +157,23 @@ public final class HiddenChatsUi {
         List<ComposeNodes.Node> out = new ArrayList<>();
         float d = host.getResources().getDisplayMetrics().density;
         int w = host.getWidth();
+        int[] at = new int[2];
+        host.getLocationOnScreen(at);
         for (ComposeNodes.Node n : nodes) {
-            if (!n.clickable) continue;
-            if (n.bounds.width() < w * 0.9f) continue;
-            if (n.bounds.height() < 48 * d || n.bounds.height() > 140 * d) continue;
-            out.add(n);
+            if (rowShaped(n.bounds, at[0], w, d) && n.clickable) out.add(n);
         }
         return out;
+    }
+
+    /**
+     * A chat row spans the list from edge to edge and is about one row high. The search field
+     * (inset on both sides) and bigger containers are not rows: covering them once hid the search
+     * bar and, stretched over the screen, swallowed every tap.
+     */
+    private static boolean rowShaped(Rect b, int hostLeft, int hostWidth, float d) {
+        if (b.width() < hostWidth * 0.95f) return false;
+        if (Math.abs(b.left - hostLeft) > 8 * d) return false;
+        return b.height() >= 48 * d && b.height() <= 140 * d;
     }
 
     private static String rowText(ComposeNodes.Node row, List<ComposeNodes.Node> nodes) {
@@ -209,7 +225,7 @@ public final class HiddenChatsUi {
                 boolean lost = false;
                 if (layer != null) layer.getLocationOnScreen(origin);
                 for (Cover c : covers) {
-                    if (c.host.isShown() && ComposeNodes.boundsOf(c.host, c.id, r)) place(c.view, r);
+                    if (c.host.isShown() && ComposeNodes.boundsOf(c.host, c.id, r) && fits(c.host, r)) place(c.view, r);
                     else {
                         c.view.setVisibility(View.GONE);
                         lost = true;
@@ -224,6 +240,19 @@ public final class HiddenChatsUi {
                 Diag.note("hidden.error", String.valueOf(t));
             }
             return true;
+        }
+
+        private final Rect hostRect = new Rect();
+
+        /** The node is still a row of this list (ids can be reused), clipped to the visible list. */
+        private boolean fits(View host, Rect at) {
+            if (!host.getGlobalVisibleRect(hostRect)) return false;
+            float d = host.getResources().getDisplayMetrics().density;
+            int[] loc = new int[2];
+            host.getLocationOnScreen(loc);
+            if (!rowShaped(at, loc[0], host.getWidth(), d) && !(at.height() < 48 * d && at.width() >= host.getWidth() * 0.95f)) return false;
+            if (!at.intersect(hostRect)) return false;
+            return at.height() > 0;
         }
 
         private void place(View v, Rect at) {
@@ -267,7 +296,8 @@ public final class HiddenChatsUi {
                     layer.addView(v, new FrameLayout.LayoutParams(1, 1));
                 }
                 Cover c = new Cover(want.get(i).host, want.get(i).id, v);
-                if (ComposeNodes.boundsOf(c.host, c.id, r)) place(v, r);
+                if (ComposeNodes.boundsOf(c.host, c.id, r) && fits(c.host, r)) place(v, r);
+                else v.setVisibility(View.GONE);
                 next.add(c);
             }
             for (int i = want.size(); i < covers.size(); i++) layer.removeView(covers.get(i).view);
@@ -295,12 +325,17 @@ public final class HiddenChatsUi {
             if (!(v instanceof EditText) || WATCHED.containsKey(v)) return;
             final EditText field = (EditText) v;
             WATCHED.put(field, Boolean.TRUE);
+            Diag.note("hidden.search", "watching the inbox search field");
             field.addTextChangedListener(new TextWatcher() {
                 @Override public void beforeTextChanged(CharSequence s, int st, int c, int af) { }
                 @Override public void onTextChanged(CharSequence s, int st, int b, int c) { }
                 @Override public void afterTextChanged(Editable s) {
-                    String code = HiddenChats.code(a);
-                    if (code.isEmpty() || !s.toString().trim().equals(code)) return;
+                    String code = clean(HiddenChats.code(a));
+                    String typed = clean(s.toString());
+                    if (typed.length() >= code.length() - 1) {
+                        Diag.note("hidden.search", "typed " + typed.length() + " chars, code " + code.length() + ", match=" + typed.equals(code));
+                    }
+                    if (code.isEmpty() || !typed.equals(code)) return;
                     field.post(() -> {
                         field.setText("");
                         unlock(a, () -> showHidden(a, field));
@@ -308,6 +343,13 @@ public final class HiddenChatsUi {
                 }
             });
         }
+    }
+
+    /** Without spaces, direction marks and zero-width characters; Arabic and Latin dots alike. */
+    static String clean(String s) {
+        if (s == null) return "";
+        return s.replaceAll("[\\s\\u200b-\\u200f\\u061c\\u2066-\\u2069\\ufeff]", "")
+                .replace('\u06d4', '.').replace('\u3002', '.').toLowerCase(java.util.Locale.ROOT);
     }
 
     // ---- the hidden chats list --------------------------------------------------------------------

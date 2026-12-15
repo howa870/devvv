@@ -67,6 +67,7 @@ public class ifl_a_dm_thread extends Activity {
                 int bg = e.status == DmHistory.DELETED ? Color.parseColor("#5A1E22")
                         : e.status == DmHistory.EDITED ? Color.parseColor("#3D3418") : Color.parseColor("#1B232C");
                 t.setBackgroundColor(bg);
+                if (e.id != null && e.id.equals(focused)) t.setBackgroundColor(Color.parseColor("#1F4E79"));
                 t.setText(Txt.s(describe(e)));
                 return t;
             }
@@ -85,16 +86,32 @@ public class ifl_a_dm_thread extends Activity {
                 items.clear();
                 items.addAll(data);
                 adapter.notifyDataSetChanged();
-                list.setSelection(Math.max(0, items.size() - 1));
+                int at = Math.max(0, items.size() - 1);
+                String focus = getIntent().getStringExtra("focus");
+                if (focus != null) {
+                    for (int k = 0; k < items.size(); k++) {
+                        if (focus.equals(items.get(k).id)) { at = k; focused = focus; break; }
+                    }
+                }
+                list.setSelection(Math.max(0, at - 2));
+                adapter.notifyDataSetChanged();
+                if (focused != null && items.get(at).status == DmHistory.EDITED) showEdits(items.get(at));
             });
         }, "IflDmThread").start();
+    }
+
+    private String focused;
+
+    /** Instagram stores times in microseconds; older rows may hold milliseconds. */
+    private static Date when(long ts) {
+        return new Date(ts > 100_000_000_000_000L ? ts / 1000 : ts);
     }
 
     private String describe(DmHistory.Entry e) {
         StringBuilder sb = new StringBuilder();
         if (e.status == DmHistory.DELETED) sb.append(Txt.s(R.string.ifl_dmh_tag_deleted)).append("  ");
         else if (e.status == DmHistory.EDITED) sb.append(Txt.s(R.string.ifl_dmh_tag_edited)).append("  ");
-        sb.append(DateFormat.format("MM-dd HH:mm", new Date(e.ts)));
+        sb.append(DateFormat.format("yyyy/MM/dd HH:mm", when(e.ts)));
         if (e.sender != null) sb.append("  ·  ").append(e.sender);
         sb.append('\n');
         sb.append(e.text == null || e.text.isEmpty() ? "[" + (e.type == null ? "?" : e.type) + "]" : e.text);
@@ -110,7 +127,7 @@ public class ifl_a_dm_thread extends Activity {
         } else {
             int n = 1;
             for (String[] v : versions) {
-                sb.append(n++).append(".  ").append(DateFormat.format("MM-dd HH:mm", new Date(Long.parseLong(v[2])))).append('\n');
+                sb.append(n++).append(".  ").append(DateFormat.format("yyyy/MM/dd HH:mm", new Date(Long.parseLong(v[2])))).append('\n');
                 sb.append(Txt.s(R.string.ifl_dmh_before)).append(": ").append(v[0]).append('\n');
                 sb.append(Txt.s(R.string.ifl_dmh_after)).append(": ").append(v[1]).append("\n\n");
             }

@@ -80,11 +80,85 @@ public final class ThreadsHider {
                         }
                     }
                 }
+                if (profilePass()) changed = true;
                 return !changed; // skip this frame; the next one is laid out without the card
             } catch (Throwable t) {
                 Diag.note("threads.error", String.valueOf(t));
                 return true;
             }
+        }
+
+        // ---- profile: Threads badge / chip / link ----------------------------------------------
+
+        private long lastProfile;
+        private final WeakHashMap<View, Boolean> gone = new WeakHashMap<>();
+
+        /** Hides every Threads entry on profiles (the chip under the bio, the Threads badge and link). */
+        private boolean profilePass() {
+            long now = android.os.SystemClock.uptimeMillis();
+            if (now - lastProfile < 400) return false;
+            lastProfile = now;
+            boolean on = Features.get(decor.getContext(), Features.HIDE_THREADS_PROFILE);
+            boolean changed = false;
+            if (!on) {
+                for (View v : new ArrayList<>(gone.keySet())) { v.setVisibility(View.VISIBLE); changed = true; }
+                gone.clear();
+                return changed;
+            }
+            ArrayList<View> found = new ArrayList<>();
+            collect(decor, found, 0);
+            for (View v : found) {
+                if (gone.containsKey(v)) continue;
+                v.setVisibility(View.GONE);
+                gone.put(v, Boolean.TRUE);
+                changed = true;
+                String id = "-";
+                try { if (v.getId() != View.NO_ID) id = v.getResources().getResourceEntryName(v.getId()); } catch (Throwable ignored) { }
+                Diag.note("threads.profile", "hidden " + v.getClass().getSimpleName() + "#" + id);
+            }
+            return changed;
+        }
+
+        private static boolean threadsWord(CharSequence c) {
+            if (c == null) return false;
+            String s = c.toString().toLowerCase(java.util.Locale.ROOT);
+            return s.contains("threads") || s.contains("ثريدز") || s.contains("threads.net") || s.contains("threads.com");
+        }
+
+        private void collect(View v, ArrayList<View> out, int depth) {
+            if (depth > 40 || v.getVisibility() != View.VISIBLE) return;
+            String id = null;
+            try { if (v.getId() != View.NO_ID && v.getId() > 0x7f000000) id = v.getResources().getResourceEntryName(v.getId()); } catch (Throwable ignored) { }
+            boolean byId = id != null && (id.contains("threads") || id.contains("barcelona") || id.contains("text_app"))
+                    && !id.contains("thread_") && !id.startsWith("direct");
+            boolean byWord = threadsWord(v.getContentDescription())
+                    || (v instanceof android.widget.TextView && threadsWord(((android.widget.TextView) v).getText())
+                        && ((android.widget.TextView) v).length() < 40);
+            if ((byId || byWord) && v.getHeight() > 0 && v.getHeight() < 260 && inProfile(v)) {
+                View target = v;
+                // a chip label: hide the whole chip
+                View p = v.getParent() instanceof View ? (View) v.getParent() : null;
+                if (p != null && p.getClass().getSimpleName().contains("Chip")) target = p;
+                out.add(target);
+                return;
+            }
+            if (v instanceof ViewGroup) {
+                ViewGroup g = (ViewGroup) v;
+                for (int i = 0; i < g.getChildCount(); i++) collect(g.getChildAt(i), out, depth + 1);
+            }
+        }
+
+        /** Only inside a profile header, never in the feed, DMs or comments. */
+        private static boolean inProfile(View v) {
+            for (Object p = v.getParent(); p instanceof View; p = ((View) p).getParent()) {
+                View pv = (View) p;
+                if (pv.getId() == View.NO_ID || pv.getId() < 0x7f000000) continue;
+                try {
+                    String n = pv.getResources().getResourceEntryName(pv.getId());
+                    if (n.startsWith("profile_header") || n.equals("profile_user_info_compose_view") || n.startsWith("profile_tabs")) return true;
+                } catch (Throwable ignored) { }
+            }
+            return false;
         }
 
         private void fold(View row) {

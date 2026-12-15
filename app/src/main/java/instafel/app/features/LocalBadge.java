@@ -78,6 +78,17 @@ public final class LocalBadge {
         return value;
     }
 
+    private static final int IS_VERIFIED = "is_verified".hashCode(); // 1565553213
+
+    /**
+     * Called by the patch at the end of every GraphQL tree's boolean lookup (TreeJNI / LiveTreeJNI).
+     * Costs one int comparison for every other key; for "is_verified" on your own account: true.
+     */
+    public static Boolean tree(Object tree, int hash, Boolean value) {
+        if (hash != IS_VERIFIED) return value;
+        return pando(tree, value);
+    }
+
     /** Called by the patch right before a user object's is_verified is read. Never throws. */
     public static void forObject(Object user) {
         if (user == null || broken || selfId == null || !Features.localBadge()) return;

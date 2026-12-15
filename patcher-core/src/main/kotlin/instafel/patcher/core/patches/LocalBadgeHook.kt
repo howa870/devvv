@@ -152,6 +152,42 @@ class LocalBadgeHook : InstafelPatch() {
                 success("Hooked $hooked GraphQL is_verified getters")
             }
         },
+        @PInfos.TaskInfo("Every GraphQL tree's boolean lookup asks LocalBadge about is_verified")
+        object : InstafelTask() {
+            override fun execute() {
+                var hooked = 0
+                for (name in listOf("com/facebook/pando/TreeJNI.smali", "com/instagram/pando/livetree/LiveTreeJNI.smali")) {
+                    val file = smaliUtils.getSmaliFilesByName(name).firstOrNull() ?: continue
+                    val content = smaliUtils.getSmaliFileContent(file.absolutePath).toMutableList()
+                    val start = content.indexOfFirst {
+                        val t = it.trim()
+                        t.startsWith(".method") && t.endsWith(" getOptionalBooleanValueByHashCode(I)Ljava/lang/Boolean;")
+                    }
+                    if (start < 0) continue
+                    val end = (start until content.size).first { content[it].trim() == ".end method" }
+                    val localsAt = (start + 1 until end).firstOrNull { content[it].trim().startsWith(".locals") } ?: continue
+                    val locals = content[localsAt].trim().split(" ").last().toInt()
+                    if (locals + 1 > 15) { Log.info("$name: too many registers, skipped"); continue }
+                    var j = end - 1
+                    var n = 0
+                    while (j > start) {
+                        val m = Regex("""^(\s*)return-object\s+(v\d+)\s*$""").matchEntire(content[j])
+                        if (m != null) {
+                            val (indent, r) = m.destructured
+                            content.add(j, "${indent}invoke-static {p0, p1, $r}, Linstafel/app/features/LocalBadge;->tree(Ljava/lang/Object;ILjava/lang/Boolean;)Ljava/lang/Boolean;\n\n${indent}move-result-object $r\n")
+                            n++
+                        }
+                        j--
+                    }
+                    if (n > 0) {
+                        smaliUtils.writeContentIntoFile(file.absolutePath, content)
+                        hooked++
+                        Log.info("$name: $n return(s) hooked")
+                    }
+                }
+                if (hooked == 0) failure("GraphQL tree classes not found.") else success("Hooked $hooked GraphQL tree class(es)")
+            }
+        },
         @PInfos.TaskInfo("Learn your own account ID from the logged-in-user parser")
         object : InstafelTask() {
             override fun execute() {

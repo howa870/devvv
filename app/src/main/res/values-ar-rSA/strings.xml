@@ -499,4 +499,13 @@
     <string name="ifl_ui_dates_d">أوقات الرسائل تظهر مع التاريخ: 2010/11/11 8:30</string>
     <string name="ifl_ui_quality">أعلى دقة للفيديو والريلز</string>
     <string name="ifl_ui_quality_d">تشتغل الريلز والفيديوهات دائماً بأعلى دقة (تستهلك بيانات أكثر). أعد تشغيل انستغرام بعد التغيير.</string>
+    <string name="ifl_hidden_confirm">إخفاء محادثة «%1$s»؟</string>
+    <string name="ifl_story_mentions">الحسابات المذكورة</string>
+    <string name="ifl_story_no_mentions">لا توجد حسابات مذكورة في هذه القصة</string>
+    <string name="ifl_dm_alert_deleted">تم حذف رسالة</string>
+    <string name="ifl_dm_alert_edited">تم تعديل رسالة</string>
+    <string name="ifl_ui_dmalerts">إشعار الرسائل المحذوفة والمعدّلة</string>
+    <string name="ifl_ui_dmalerts_d">إشعار يحتوي على الرسالة عند حذفها أو تعديلها، والضغط عليه يفتح الرسالة بتفاصيلها</string>
+    <string name="ifl_ui_threads_profile">إخفاء الثريدز في الملفات الشخصية</string>
+    <string name="ifl_ui_threads_profile_d">يزيل شارة الثريدز ورابطه من الملفات الشخصية</string>
 </resources>

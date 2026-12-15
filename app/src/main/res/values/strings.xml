@@ -525,4 +525,13 @@
     <string name="ifl_ui_dates_d">Message times show the date: 2010/11/11 8:30</string>
     <string name="ifl_ui_quality">Highest video quality</string>
     <string name="ifl_ui_quality_d">Reels and videos always play in their best quality (uses more data). Restart Instagram after switching.</string>
+    <string name="ifl_hidden_confirm">Hide the chat \'%1$s\'?</string>
+    <string name="ifl_story_mentions">Mentioned accounts</string>
+    <string name="ifl_story_no_mentions">No mentioned accounts in this story</string>
+    <string name="ifl_dm_alert_deleted">Message deleted</string>
+    <string name="ifl_dm_alert_edited">Message edited</string>
+    <string name="ifl_ui_dmalerts">Deleted/edited message alerts</string>
+    <string name="ifl_ui_dmalerts_d">A notification with the message when someone deletes or edits it; tap it to open the message</string>
+    <string name="ifl_ui_threads_profile">Hide Threads on profiles</string>
+    <string name="ifl_ui_threads_profile_d">Removes the Threads badge, chip and link from profiles</string>
 </resources>
