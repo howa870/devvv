@@ -25,6 +25,7 @@ import java.lang.reflect.Proxy;
 import java.text.SimpleDateFormat;
 import java.util.ArrayDeque;
 import java.util.Date;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.WeakHashMap;
@@ -181,8 +182,44 @@ public final class Trace {
 
     /** Wraps the window callback so taps can be named. Only when "trace taps" is switched on. */
     private static void wrap(final Activity activity) {
+        wrapWindow(activity, activity.getWindow());
+    }
+
+    private static boolean dialogNoted;
+
+    /**
+     * Dialogs and pop-up windows have their own window, so taps in them never reach the
+     * activity's: their windows are found from their views and wrapped the same way.
+     */
+    static void wrapDialogs(Activity activity) {
         try {
-            final Window w = activity.getWindow();
+            if (Build.VERSION.SDK_INT < 29 || !deepFast() || !tapsOn()) return;
+            for (View root : android.view.inspector.WindowInspector.getGlobalWindowViews()) {
+                if (root == activity.getWindow().getDecorView() || !root.isShown()) continue;
+                Window w = null;
+                for (String m : new String[]{"getWindow", "getPhoneWindow"}) {
+                    try {
+                        Method mm = root.getClass().getMethod(m);
+                        Object o = mm.invoke(root);
+                        if (o instanceof Window) { w = (Window) o; break; }
+                    } catch (Throwable ignored) { }
+                }
+                if (w == null) {
+                    try {
+                        java.lang.reflect.Field f = root.getClass().getDeclaredField("mWindow");
+                        f.setAccessible(true);
+                        Object o = f.get(root);
+                        if (o instanceof Window) w = (Window) o;
+                    } catch (Throwable ignored) { }
+                }
+                if (!dialogNoted) { dialogNoted = true; event("APP", "dialog windows reachable for taps: " + (w != null)); }
+                if (w != null) wrapWindow(activity, w);
+            }
+        } catch (Throwable ignored) { }
+    }
+
+    private static void wrapWindow(final Activity activity, final Window w) {
+        try {
             if (w == null) return;
             synchronized (WRAPPED) {
                 if (WRAPPED.containsKey(w)) return;
@@ -197,18 +234,14 @@ public final class Trace {
                             if ("dispatchTouchEvent".equals(m.getName()) && args != null && args.length == 1
                                     && args[0] instanceof MotionEvent) {
                                 try {
-                                    MotionEvent e = (MotionEvent) args[0];
-                                    if (e.getActionMasked() == MotionEvent.ACTION_DOWN) {
-                                        downX = e.getRawX();
-                                        downY = e.getRawY();
-                                        downAt = e.getEventTime();
-                                    } else if (e.getActionMasked() == MotionEvent.ACTION_UP && enabled() && tapsOn()) {
-                                        float dx = e.getRawX() - downX, dy = e.getRawY() - downY;
-                                        String kind = Math.hypot(dx, dy) > 40 ? "SWIPE " + (int) dx + "," + (int) dy
-                                                : e.getEventTime() - downAt > 450 ? "LONGPRESS" : "TAP";
-                                        tap(activity, kind, downX, downY);
-                                        Screens.later(activity, 900);
-                                    }
+                                    touch(activity, (MotionEvent) args[0]);
+                                } catch (Throwable ignored) { }
+                            } else if ("dispatchKeyEvent".equals(m.getName()) && args != null && args.length == 1
+                                    && args[0] instanceof android.view.KeyEvent) {
+                                try {
+                                    android.view.KeyEvent k = (android.view.KeyEvent) args[0];
+                                    if (k.getAction() == android.view.KeyEvent.ACTION_UP && enabled() && tapsOn())
+                                        event("KEY", android.view.KeyEvent.keyCodeToString(k.getKeyCode()) + " on " + activity.getClass().getSimpleName());
                                 } catch (Throwable ignored) { }
                             }
                             try {
@@ -224,6 +257,159 @@ public final class Trace {
     }
 
     private static float downX, downY;
+    private static String downTarget = "";
+    private static int pointers;
+
+    /**
+     * Every touch: what was under the finger is worked out when it goes down (the screen as it
+     * was touched), and written when it comes up, with how long and how far it went.
+     */
+    private static void touch(Activity activity, MotionEvent e) {
+        int act = e.getActionMasked();
+        if (act == MotionEvent.ACTION_DOWN) {
+            downX = e.getRawX();
+            downY = e.getRawY();
+            downAt = e.getEventTime();
+            pointers = 1;
+            downTarget = enabled() && tapsOn() ? target(activity, downX, downY) : "";
+            watchTyping(activity);
+        } else if (act == MotionEvent.ACTION_POINTER_DOWN) {
+            pointers = Math.max(pointers, e.getPointerCount());
+        } else if ((act == MotionEvent.ACTION_UP || act == MotionEvent.ACTION_CANCEL) && enabled() && tapsOn()) {
+            float dx = e.getRawX() - downX, dy = e.getRawY() - downY;
+            long held = e.getEventTime() - downAt;
+            String kind = act == MotionEvent.ACTION_CANCEL ? "CANCELLED"
+                    : pointers > 1 ? "PINCH(" + pointers + ")"
+                    : Math.hypot(dx, dy) > 40 ? "SWIPE " + (int) dx + "," + (int) dy
+                    : held > 450 ? "LONGPRESS" : "TAP";
+            event(kind, activity.getClass().getSimpleName() + " at " + (int) downX + "," + (int) downY + " (" + held + "ms)" + downTarget);
+            Screens.later(activity, 900);
+        }
+    }
+
+    /**
+     * What a finger at x,y touches, as fully as can be read: the view chain, the view that takes
+     * the press (first clickable one up the chain) with its label, the Compose item under the
+     * finger, and the words written in the touched area.
+     */
+    private static String target(Activity activity, float x, float y) {
+        List<View> roots = new java.util.ArrayList<>();
+        try { if (Build.VERSION.SDK_INT >= 29) roots.addAll(android.view.inspector.WindowInspector.getGlobalWindowViews()); } catch (Throwable ignored) { }
+        if (roots.isEmpty()) roots.add(activity.getWindow().getDecorView());
+        View hit = null;
+        // the top-most window first
+        for (int i = roots.size() - 1; i >= 0 && hit == null; i--) {
+            View r = roots.get(i);
+            if (!r.isShown()) continue;
+            hit = deepest(r, (int) x, (int) y, 0);
+        }
+        if (hit == null) return ": no view";
+        StringBuilder out = new StringBuilder(": ");
+        if (hit instanceof instafel.app.ui.ComposeCollapser) {
+            // Instafel redraws this list with parts taken out: look in Instagram's own list
+            instafel.app.ui.ComposeCollapser c = (instafel.app.ui.ComposeCollapser) hit;
+            y = c.realY(y);
+            out.append("[through Instafel's list twin] ");
+            View under = deepest(c.host, (int) x, (int) y, 1);
+            hit = under != null ? under : c.host;
+        }
+        View v = hit;
+        for (int depth = 0; v != null && depth < 9; depth++) {
+            if (depth > 0) out.append(" < ");
+            out.append(Screens.describe(v));
+            v = v.getParent() instanceof View ? (View) v.getParent() : null;
+        }
+        // the view that receives the press
+        for (View p = hit; p != null; p = p.getParent() instanceof View ? (View) p.getParent() : null) {
+            if (p.isClickable() || p.isLongClickable()) {
+                out.append(" | pressed ").append(p.getClass().getSimpleName()).append('#').append(idName(p));
+                CharSequence label = p.getContentDescription();
+                if (label == null && p instanceof android.widget.TextView) label = ((android.widget.TextView) p).getText();
+                if (label == null) label = firstWords(p, 0);
+                if (label != null && label.length() > 0) out.append(" \"").append(Screens.cut(label)).append('"');
+                break;
+            }
+        }
+        // Compose: the smallest labelled item under the finger
+        View host = null;
+        for (View p = hit; p != null; p = p.getParent() instanceof View ? (View) p.getParent() : null) {
+            if (p.getClass().getName().endsWith("AndroidComposeView")) { host = p; break; }
+        }
+        if (host != null) {
+            instafel.app.ui.ComposeNodes.Node best = null, click = null;
+            for (instafel.app.ui.ComposeNodes.Node n : instafel.app.ui.ComposeNodes.read(host)) {
+                if (!n.bounds.contains((int) x, (int) y)) continue;
+                int area = n.bounds.width() * n.bounds.height();
+                if (!(n.text + n.desc).isEmpty() && (best == null || area < best.bounds.width() * best.bounds.height())) best = n;
+                if (n.clickable && (click == null || area < click.bounds.width() * click.bounds.height())) click = n;
+            }
+            if (best != null) out.append(" | node \"").append(Screens.cut(best.text.isEmpty() ? best.desc : best.text)).append('"');
+            if (click != null) out.append(" | compose button [").append(click.bounds.left).append(',').append(click.bounds.top).append(' ')
+                    .append(click.bounds.width()).append('x').append(click.bounds.height()).append(']')
+                    .append(click.desc.isEmpty() ? "" : " \"" + Screens.cut(click.desc) + "\"");
+        }
+        CharSequence words = firstWords(hit, 0);
+        if (words != null && words.length() > 0) out.append(" | words \"").append(Screens.cut(words)).append('"');
+        return out.toString();
+    }
+
+    /** The first words written in a view or below it. */
+    private static CharSequence firstWords(View v, int depth) {
+        if (v == null || depth > 6 || v.getVisibility() != View.VISIBLE) return null;
+        if (v instanceof android.widget.TextView && ((android.widget.TextView) v).length() > 0) return ((android.widget.TextView) v).getText();
+        if (v.getContentDescription() != null && v.getContentDescription().length() > 0) return v.getContentDescription();
+        if (v instanceof ViewGroup) {
+            ViewGroup g = (ViewGroup) v;
+            for (int i = 0; i < g.getChildCount(); i++) {
+                CharSequence c = firstWords(g.getChildAt(i), depth + 1);
+                if (c != null) return c;
+            }
+        }
+        return null;
+    }
+
+    // ---- typing ---------------------------------------------------------------------------------
+
+    private static final Map<View, Boolean> WATCHED = new WeakHashMap<>();
+
+    /** Writes what is typed in the focused field (words only in deep mode, never in password fields). */
+    private static void watchTyping(Activity activity) {
+        View f = activity.getCurrentFocus();
+        if (!(f instanceof android.widget.EditText)) {
+            // focus moves after the tap: look again a moment later
+            activity.getWindow().getDecorView().postDelayed(() -> {
+                View g = activity.getCurrentFocus();
+                if (g instanceof android.widget.EditText) attachTyping((android.widget.EditText) g);
+            }, 400);
+            return;
+        }
+        attachTyping((android.widget.EditText) f);
+    }
+
+    private static void attachTyping(final android.widget.EditText e) {
+        synchronized (WATCHED) {
+            if (WATCHED.containsKey(e)) return;
+            WATCHED.put(e, Boolean.TRUE);
+        }
+        final String name = e.getClass().getSimpleName() + "#" + idName(e);
+        final Runnable[] pending = new Runnable[1];
+        e.addTextChangedListener(new android.text.TextWatcher() {
+            public void beforeTextChanged(CharSequence s, int a, int b, int c) { }
+            public void onTextChanged(CharSequence s, int a, int b, int c) { }
+            public void afterTextChanged(android.text.Editable s) {
+                if (pending[0] != null) e.removeCallbacks(pending[0]);
+                pending[0] = () -> {
+                    int type = e.getInputType() & android.text.InputType.TYPE_MASK_VARIATION;
+                    boolean secret = type == android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD
+                            || type == android.text.InputType.TYPE_TEXT_VARIATION_WEB_PASSWORD
+                            || type == android.text.InputType.TYPE_NUMBER_VARIATION_PASSWORD;
+                    String what = secret || !deepFast() ? s.length() + " chars" : s.length() + " chars \"" + Screens.cut(s) + "\"";
+                    event("TYPE", name + ": " + what);
+                };
+                e.postDelayed(pending[0], 900);
+            }
+        });
+    }
 
     public static float lastDownX() { return downX; }
     public static float lastDownY() { return downY; }

@@ -24,7 +24,7 @@ public final class ComposeCollapser extends View {
     /** Pixels the finger's row moved by in the last gesture on a collapsed list. */
     public static volatile int touchShift;
 
-    final View host;
+    public final View host;
     final int background;
     private final Map<String, List<int[]>> owners = new HashMap<>();
     private final List<int[]> cut = new ArrayList<>();
@@ -127,6 +127,13 @@ public final class ComposeCollapser extends View {
                 from = cut.get(i)[1];
             }
         }
+    }
+
+    /** Where a screen point over this twin really is in Instagram's list (for the trace). */
+    public float realY(float rawY) {
+        int[] at = new int[2];
+        getLocationOnScreen(at);
+        return rawY + shiftAt(rawY - at[1]);
     }
 
     private int shiftAt(float y) {

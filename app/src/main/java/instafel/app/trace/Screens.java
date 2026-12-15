@@ -34,6 +34,7 @@ final class Screens {
     }
 
     static void snapshot(Activity a, boolean always) {
+        Trace.wrapDialogs(a);
         try {
             List<View> roots = new ArrayList<>();
             if (Build.VERSION.SDK_INT >= 29) roots.addAll(WindowInspector.getGlobalWindowViews());
