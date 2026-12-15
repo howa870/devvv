@@ -115,6 +115,8 @@ public class ifl_a_menu extends AppCompatActivity {
                         })
                         .show());
         lang[0].setDescription(Translator.NAMES[Translator.selected(this)]);
+        s.action(Icons.of(this, R.string.ifl_ui_seen), R.string.ifl_hidden_title, R.string.ifl_hidden_settings_d,
+                () -> instafel.app.ui.HiddenChatsUi.settings(ifl_a_menu.this));
         feature(s, Features.HIDE_THREADS, R.string.ifl_notes_on, R.string.ifl_ui_threads, R.string.ifl_ui_threads_d);
         feature(s, Features.LOCAL_BADGE, R.string.ifl_employee_on, R.string.ifl_ui_badge, R.string.ifl_ui_badge_d);
         feature(s, Features.NO_AUTOPLAY, R.string.ifl_autoplay_on, R.string.ifl_ui_autoplay, R.string.ifl_ui_restart_d);

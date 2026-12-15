@@ -505,4 +505,20 @@
     <string name="ifl_voice_save_item">Save voice message</string>
     <string name="ifl_voice_forward">Forward to another chat</string>
     <string name="ifl_voice_forward_pick">Open the chat to send the voice message to</string>
+    <string name="ifl_hidden_title">Hidden chats</string>
+    <string name="ifl_hidden_settings_d">Secret code, notifications, unhide</string>
+    <string name="ifl_hidden_hide">Hide chat</string>
+    <string name="ifl_hidden_noname">Could not read this chat\'s name; try again</string>
+    <string name="ifl_hidden_done">\'%1$s\' is hidden. Type %2$s in the inbox search to see it.</string>
+    <string name="ifl_hidden_empty">No hidden chats</string>
+    <string name="ifl_hidden_open">Open</string>
+    <string name="ifl_hidden_unhide">Unhide</string>
+    <string name="ifl_hidden_unhidden">\'%1$s\' is visible again</string>
+    <string name="ifl_hidden_code_change">Secret code: %1$s</string>
+    <string name="ifl_hidden_code_title">New secret code</string>
+    <string name="ifl_hidden_code_short">At least 3 characters</string>
+    <string name="ifl_hidden_notif_mask">Notifications: shown without name or text</string>
+    <string name="ifl_hidden_notif_mute">Notifications: fully muted</string>
+    <string name="ifl_hidden_unhide_all">Unhide all (%1$d)</string>
+    <string name="ifl_hidden_lock_failed">The fingerprint / screen lock could not be shown</string>
 </resources>

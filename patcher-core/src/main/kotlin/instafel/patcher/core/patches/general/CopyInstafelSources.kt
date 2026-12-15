@@ -99,6 +99,16 @@ class CopyInstafelSources: InstafelPatch() {
                 }
                 manifestElement.appendChild(requestPermEl)
 
+                // fingerprint / screen lock before the hidden chats open
+                val declared = (0 until manifestDoc.getElementsByTagName("uses-permission").length).map {
+                    (manifestDoc.getElementsByTagName("uses-permission").item(it) as org.w3c.dom.Element).getAttribute("android:name")
+                }
+                if ("android.permission.USE_BIOMETRIC" !in declared) {
+                    manifestElement.appendChild(manifestDoc.createElement("uses-permission").apply {
+                        setAttribute("android:name", "android.permission.USE_BIOMETRIC")
+                    })
+                }
+
                 ResourceParser.buildXmlFile(manifestDoc, manifestFile) // build manifest xml file
                 success("Activities & providers added successfully from Instafel base")
             }

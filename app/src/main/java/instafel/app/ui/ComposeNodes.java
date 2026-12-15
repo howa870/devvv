@@ -22,6 +22,26 @@ public final class ComposeNodes {
         public String text = "";
         public String desc = "";
         public boolean clickable;
+        /** Compose's virtual id for this node: lets one node be looked up again cheaply. */
+        public int id;
+    }
+
+    /**
+     * Where one node is now, by its virtual id: one query, not a whole walk. False when the node is
+     * gone or off screen. Used to keep something pinned to a row while the list scrolls.
+     */
+    public static boolean boundsOf(View host, int id, Rect out) {
+        try {
+            AccessibilityNodeProvider provider = host == null ? null : host.getAccessibilityNodeProvider();
+            if (provider == null) return false;
+            queries++;
+            AccessibilityNodeInfo info = provider.createAccessibilityNodeInfo(id);
+            if (info == null || !info.isVisibleToUser()) return false;
+            info.getBoundsInScreen(out);
+            return !out.isEmpty();
+        } catch (Throwable t) {
+            return false;
+        }
     }
 
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
@@ -88,6 +108,7 @@ public final class ComposeNodes {
             if (info.getText() != null) n.text = info.getText().toString();
             if (info.getContentDescription() != null) n.desc = info.getContentDescription().toString();
             n.clickable = info.isClickable();
+            n.id = id;
             out.add(n);
         }
         int count = info.getChildCount();

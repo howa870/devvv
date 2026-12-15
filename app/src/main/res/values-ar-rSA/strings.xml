@@ -479,4 +479,20 @@
     <string name="ifl_voice_save_item">حفظ البصمة</string>
     <string name="ifl_voice_forward">إعادة إرسال البصمة لمحادثة أخرى</string>
     <string name="ifl_voice_forward_pick">افتح المحادثة التي تريد إرسال البصمة إليها</string>
+    <string name="ifl_hidden_title">المحادثات المخفية</string>
+    <string name="ifl_hidden_settings_d">الرمز السري، الإشعارات، إلغاء الإخفاء</string>
+    <string name="ifl_hidden_hide">إخفاء المحادثة</string>
+    <string name="ifl_hidden_noname">تعذّر قراءة اسم المحادثة، أعد المحاولة</string>
+    <string name="ifl_hidden_done">تم إخفاء «%1$s». اكتب %2$s في بحث الخاص لرؤيتها.</string>
+    <string name="ifl_hidden_empty">لا توجد محادثات مخفية</string>
+    <string name="ifl_hidden_open">فتح</string>
+    <string name="ifl_hidden_unhide">إلغاء الإخفاء</string>
+    <string name="ifl_hidden_unhidden">«%1$s» ظاهرة من جديد</string>
+    <string name="ifl_hidden_code_change">الرمز السري: %1$s</string>
+    <string name="ifl_hidden_code_title">رمز سري جديد</string>
+    <string name="ifl_hidden_code_short">3 أحرف على الأقل</string>
+    <string name="ifl_hidden_notif_mask">الإشعارات: تظهر بدون اسم ولا نص</string>
+    <string name="ifl_hidden_notif_mute">الإشعارات: مكتومة تماماً</string>
+    <string name="ifl_hidden_unhide_all">إلغاء إخفاء الكل (%1$d)</string>
+    <string name="ifl_hidden_lock_failed">تعذّر عرض البصمة أو قفل الشاشة</string>
 </resources>

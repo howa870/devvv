@@ -1,0 +1,422 @@
+package instafel.app.ui;
+
+import android.app.Activity;
+import android.app.AlertDialog;
+import android.app.Application;
+import android.app.KeyguardManager;
+import android.content.Context;
+import android.graphics.Rect;
+import android.hardware.biometrics.BiometricManager;
+import android.hardware.biometrics.BiometricPrompt;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.CancellationSignal;
+import android.os.SystemClock;
+import android.text.Editable;
+import android.text.InputType;
+import android.text.TextWatcher;
+import android.util.TypedValue;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.ViewTreeObserver;
+import android.widget.EditText;
+import android.widget.FrameLayout;
+import android.widget.Toast;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.WeakHashMap;
+
+import instafel.app.R;
+import instafel.app.diag.Diag;
+import instafel.app.features.HiddenChats;
+
+/**
+ * Hidden chats on screen:
+ *  - in the chat list and in the inbox search, a hidden chat's row is covered (name, picture and
+ *    last message cannot be seen, and it cannot be tapped). Each cover follows its row on every
+ *    frame by asking Compose for that one row's position;
+ *  - typing the secret code into the inbox search opens the hidden chats, after the fingerprint
+ *    or the phone's screen lock;
+ *  - "Hide chat" in a chat's long-press menu (added by MenuExtras through {@link #nameAt}).
+ */
+public final class HiddenChatsUi {
+    private static boolean installed;
+    private static final WeakHashMap<Activity, Tracker> TRACKERS = new WeakHashMap<>();
+    private static final WeakHashMap<EditText, Boolean> WATCHED = new WeakHashMap<>();
+    /** A hidden chat the user chose to open: not covered in the search results meanwhile. */
+    private static String revealed;
+
+    private HiddenChatsUi() {}
+
+    public static void start(Application app) {
+        if (installed) return;
+        installed = true;
+        app.registerActivityLifecycleCallbacks(new Application.ActivityLifecycleCallbacks() {
+            @Override public void onActivityResumed(Activity a) {
+                if (a.getClass().getName().startsWith("instafel.")) return;
+                if (TRACKERS.containsKey(a)) return;
+                Tracker t = new Tracker(a);
+                TRACKERS.put(a, t);
+                a.getWindow().getDecorView().getViewTreeObserver().addOnPreDrawListener(t);
+            }
+            @Override public void onActivityDestroyed(Activity a) {
+                Tracker t = TRACKERS.remove(a);
+                if (t != null) {
+                    try {
+                        a.getWindow().getDecorView().getViewTreeObserver().removeOnPreDrawListener(t);
+                    } catch (Throwable ignored) { }
+                }
+                if (a.getClass().getName().endsWith("ModalActivity")) revealed = null;
+            }
+            @Override public void onActivityCreated(Activity a, Bundle b) { }
+            @Override public void onActivityStarted(Activity a) { }
+            @Override public void onActivityPaused(Activity a) { }
+            @Override public void onActivityStopped(Activity a) { }
+            @Override public void onActivitySaveInstanceState(Activity a, Bundle b) { }
+        });
+    }
+
+    // ---- the chat under the finger (for "Hide chat") -------------------------------------------------
+
+    /** The name of the chat row at this height in the chat list or search, or "". */
+    public static String nameAt(Activity a, int y) {
+        View decor = a.getWindow().getDecorView();
+        for (View host : hosts(a, decor)) {
+            List<ComposeNodes.Node> nodes = ComposeNodes.read(host);
+            for (ComposeNodes.Node row : rows(host, nodes)) {
+                if (y < row.bounds.top || y > row.bounds.bottom) continue;
+                ComposeNodes.Node title = null;
+                for (ComposeNodes.Node n : nodes) {
+                    if (n.text.isEmpty() || !row.bounds.contains(n.bounds) || n == row) continue;
+                    if (title == null || n.bounds.top < title.bounds.top) title = n;
+                }
+                return title != null ? title.text.trim() : "";
+            }
+        }
+        return "";
+    }
+
+    /** True while a chat list or inbox search is on screen (so "Hide chat" belongs in the menu). */
+    public static boolean inChatList(Activity a) {
+        return !hosts(a, a.getWindow().getDecorView()).isEmpty();
+    }
+
+    public static void hideFromMenu(Activity a, String name) {
+        if (name == null || name.isEmpty()) {
+            Toast.makeText(a, Txt.s(R.string.ifl_hidden_noname), Toast.LENGTH_LONG).show();
+            return;
+        }
+        HiddenChats.hide(a, name);
+        Toast.makeText(a, Txt.s(R.string.ifl_hidden_done, name, HiddenChats.code(a)), Toast.LENGTH_LONG).show();
+        try {
+            a.onBackPressed(); // close Instagram's menu
+        } catch (Throwable ignored) { }
+    }
+
+    // ---- where chat rows are ------------------------------------------------------------------------
+
+    private static int id(Activity a, String name) {
+        return MenuExtras.id(a, name);
+    }
+
+    /** Compose views that hold chat rows: the chat list, and each row of the inbox search. */
+    private static List<View> hosts(Activity a, View decor) {
+        List<View> out = new ArrayList<>();
+        int listId = id(a, "list_container"), inbox = id(a, "direct_inbox_action_bar");
+        if (listId != 0 && inbox != 0 && decor.findViewById(inbox) != null && decor.findViewById(inbox).isShown()) {
+            View l = decor.findViewById(listId);
+            View h = l == null || !l.isShown() ? null : ComposeNodes.host(l);
+            if (h != null) out.add(h);
+        }
+        int search = id(a, "search_results_container");
+        View s = search == 0 ? null : decor.findViewById(search);
+        if (s != null && s.isShown()) collectHosts(s, out);
+        return out;
+    }
+
+    private static void collectHosts(View v, List<View> out) {
+        if (v.getClass().getName().endsWith("AndroidComposeView")) {
+            if (v.isShown()) out.add(v);
+            return;
+        }
+        if (v instanceof ViewGroup) {
+            ViewGroup g = (ViewGroup) v;
+            for (int i = 0; i < g.getChildCount(); i++) collectHosts(g.getChildAt(i), out);
+        }
+    }
+
+    /** Chat rows: clickable nodes nearly as wide as the list and about a row high. */
+    private static List<ComposeNodes.Node> rows(View host, List<ComposeNodes.Node> nodes) {
+        List<ComposeNodes.Node> out = new ArrayList<>();
+        float d = host.getResources().getDisplayMetrics().density;
+        int w = host.getWidth();
+        for (ComposeNodes.Node n : nodes) {
+            if (!n.clickable) continue;
+            if (n.bounds.width() < w * 0.9f) continue;
+            if (n.bounds.height() < 48 * d || n.bounds.height() > 140 * d) continue;
+            out.add(n);
+        }
+        return out;
+    }
+
+    private static String rowText(ComposeNodes.Node row, List<ComposeNodes.Node> nodes) {
+        StringBuilder sb = new StringBuilder(row.desc).append('\n').append(row.text);
+        for (ComposeNodes.Node n : nodes) {
+            if (n != row && row.bounds.contains(n.bounds)) sb.append('\n').append(n.text).append(' ').append(n.desc);
+        }
+        return sb.toString();
+    }
+
+    // ---- covering hidden rows --------------------------------------------------------------------
+
+    private static final class Cover {
+        final View host;
+        final int id;
+        final View view;
+
+        Cover(View host, int id, View view) {
+            this.host = host;
+            this.id = id;
+            this.view = view;
+        }
+    }
+
+    private static final class Tracker implements ViewTreeObserver.OnPreDrawListener {
+        final Activity a;
+        FrameLayout layer;
+        final List<Cover> covers = new ArrayList<>();
+        long lastScan;
+        final Rect r = new Rect();
+        final int[] origin = new int[2];
+        int color = 0xFF000000;
+
+        Tracker(Activity a) {
+            this.a = a;
+            TypedValue tv = new TypedValue();
+            if (a.getTheme().resolveAttribute(android.R.attr.colorBackground, tv, true) && tv.type >= TypedValue.TYPE_FIRST_COLOR_INT
+                    && tv.type <= TypedValue.TYPE_LAST_COLOR_INT) color = tv.data | 0xFF000000;
+        }
+
+        @Override public boolean onPreDraw() {
+            try {
+                watchSearch();
+                if (HiddenChats.names().isEmpty()) {
+                    clear();
+                    return true;
+                }
+                View decor = a.getWindow().getDecorView();
+                boolean lost = false;
+                if (layer != null) layer.getLocationOnScreen(origin);
+                for (Cover c : covers) {
+                    if (c.host.isShown() && ComposeNodes.boundsOf(c.host, c.id, r)) place(c.view, r);
+                    else {
+                        c.view.setVisibility(View.GONE);
+                        lost = true;
+                    }
+                }
+                long now = SystemClock.uptimeMillis();
+                if (lost || now - lastScan > 250) {
+                    lastScan = now;
+                    scan(decor);
+                }
+            } catch (Throwable t) {
+                Diag.note("hidden.error", String.valueOf(t));
+            }
+            return true;
+        }
+
+        private void place(View v, Rect at) {
+            v.setVisibility(View.VISIBLE);
+            v.setTranslationX(at.left - origin[0]);
+            v.setTranslationY(at.top - origin[1]);
+            ViewGroup.LayoutParams lp = v.getLayoutParams();
+            if (lp.width != at.width() || lp.height != at.height()) {
+                lp.width = at.width();
+                lp.height = at.height();
+                v.setLayoutParams(lp);
+            }
+        }
+
+        private void scan(View decor) {
+            List<View> hosts = hosts(a, decor);
+            List<Cover> want = new ArrayList<>();
+            for (View host : hosts) {
+                List<ComposeNodes.Node> nodes = ComposeNodes.read(host);
+                for (ComposeNodes.Node row : rows(host, nodes)) {
+                    String who = HiddenChats.match(rowText(row, nodes));
+                    if (who == null) continue;
+                    if (revealed != null && HiddenChats.isHidden(revealed) && who.equalsIgnoreCase(revealed)) continue;
+                    want.add(new Cover(host, row.id, null));
+                }
+            }
+            if (want.isEmpty() && covers.isEmpty()) return;
+            // reuse cover views
+            ensureLayer(decor);
+            layer.getLocationOnScreen(origin);
+            List<Cover> next = new ArrayList<>();
+            for (int i = 0; i < want.size(); i++) {
+                View v;
+                if (i < covers.size()) v = covers.get(i).view;
+                else {
+                    v = new View(a);
+                    v.setBackgroundColor(color);
+                    v.setClickable(true);  // the hidden row cannot be opened by a tap
+                    v.setLongClickable(true);
+                    v.setOnLongClickListener(x -> true);
+                    layer.addView(v, new FrameLayout.LayoutParams(1, 1));
+                }
+                Cover c = new Cover(want.get(i).host, want.get(i).id, v);
+                if (ComposeNodes.boundsOf(c.host, c.id, r)) place(v, r);
+                next.add(c);
+            }
+            for (int i = want.size(); i < covers.size(); i++) layer.removeView(covers.get(i).view);
+            covers.clear();
+            covers.addAll(next);
+        }
+
+        private void ensureLayer(View decor) {
+            if (layer != null && layer.getParent() == decor) return;
+            layer = new FrameLayout(a);
+            layer.setClickable(false);
+            ((ViewGroup) decor).addView(layer, new FrameLayout.LayoutParams(-1, -1));
+            covers.clear();
+        }
+
+        private void clear() {
+            if (layer != null) layer.removeAllViews();
+            covers.clear();
+        }
+
+        /** The inbox search field: the secret code opens the hidden chats. */
+        private void watchSearch() {
+            int sid = id(a, "search_bar_real_field");
+            View v = sid == 0 ? null : a.getWindow().getDecorView().findViewById(sid);
+            if (!(v instanceof EditText) || WATCHED.containsKey(v)) return;
+            final EditText field = (EditText) v;
+            WATCHED.put(field, Boolean.TRUE);
+            field.addTextChangedListener(new TextWatcher() {
+                @Override public void beforeTextChanged(CharSequence s, int st, int c, int af) { }
+                @Override public void onTextChanged(CharSequence s, int st, int b, int c) { }
+                @Override public void afterTextChanged(Editable s) {
+                    String code = HiddenChats.code(a);
+                    if (code.isEmpty() || !s.toString().trim().equals(code)) return;
+                    field.post(() -> {
+                        field.setText("");
+                        unlock(a, () -> showHidden(a, field));
+                    });
+                }
+            });
+        }
+    }
+
+    // ---- the hidden chats list --------------------------------------------------------------------
+
+    private static void showHidden(Activity a, EditText search) {
+        final List<String> names = new ArrayList<>(HiddenChats.names());
+        java.util.Collections.sort(names, String.CASE_INSENSITIVE_ORDER);
+        AlertDialog.Builder b = new AlertDialog.Builder(a, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+                .setTitle(Txt.s(R.string.ifl_hidden_title));
+        if (names.isEmpty()) b.setMessage(Txt.s(R.string.ifl_hidden_empty));
+        else b.setItems(names.toArray(new String[0]), (d, which) -> {
+            String name = names.get(which);
+            String[] acts = {Txt.s(R.string.ifl_hidden_open), Txt.s(R.string.ifl_hidden_unhide)};
+            new AlertDialog.Builder(a, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+                    .setTitle(name)
+                    .setItems(acts, (d2, w2) -> {
+                        if (w2 == 0) {
+                            // show it in the search results, uncovered, so a tap opens it
+                            revealed = name;
+                            if (search != null) {
+                                search.setText(name);
+                                search.setSelection(search.length());
+                            }
+                        } else {
+                            HiddenChats.unhide(a, name);
+                            Toast.makeText(a, Txt.s(R.string.ifl_hidden_unhidden, name), Toast.LENGTH_SHORT).show();
+                        }
+                    })
+                    .show();
+        });
+        b.setNegativeButton(Txt.s(android.R.string.cancel), null).show();
+    }
+
+    /** Settings: change the code, mute or mask notifications, unhide everything. Behind the lock. */
+    public static void settings(Activity a) {
+        unlock(a, () -> {
+            boolean mute = HiddenChats.mute(a);
+            String[] items = {
+                    Txt.s(R.string.ifl_hidden_code_change, HiddenChats.code(a)),
+                    Txt.s(mute ? R.string.ifl_hidden_notif_mute : R.string.ifl_hidden_notif_mask),
+                    Txt.s(R.string.ifl_hidden_unhide_all, HiddenChats.names().size())};
+            new AlertDialog.Builder(a, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+                    .setTitle(Txt.s(R.string.ifl_hidden_title))
+                    .setItems(items, (d, which) -> {
+                        if (which == 0) changeCode(a);
+                        else if (which == 1) {
+                            HiddenChats.setMute(a, !mute);
+                            Toast.makeText(a, Txt.s(!mute ? R.string.ifl_hidden_notif_mute : R.string.ifl_hidden_notif_mask), Toast.LENGTH_SHORT).show();
+                        } else {
+                            HiddenChats.unhideAll(a);
+                            Toast.makeText(a, Txt.s(R.string.ifl_hidden_unhide_all, 0), Toast.LENGTH_SHORT).show();
+                        }
+                    })
+                    .setNegativeButton(Txt.s(android.R.string.cancel), null)
+                    .show();
+        });
+    }
+
+    private static void changeCode(Activity a) {
+        EditText e = new EditText(a);
+        e.setText(HiddenChats.code(a));
+        e.setInputType(InputType.TYPE_CLASS_TEXT);
+        int pad = Math.round(20 * a.getResources().getDisplayMetrics().density);
+        FrameLayout box = new FrameLayout(a);
+        box.setPadding(pad, pad / 2, pad, 0);
+        box.addView(e);
+        new AlertDialog.Builder(a, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+                .setTitle(Txt.s(R.string.ifl_hidden_code_title))
+                .setView(box)
+                .setPositiveButton(android.R.string.ok, (d, w) -> {
+                    String c = e.getText().toString().trim();
+                    if (c.length() >= 3) HiddenChats.setCode(a, c);
+                    else Toast.makeText(a, Txt.s(R.string.ifl_hidden_code_short), Toast.LENGTH_SHORT).show();
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
+    }
+
+    // ---- fingerprint / screen lock -----------------------------------------------------------------
+
+    static void unlock(Activity a, Runnable ok) {
+        KeyguardManager km = (KeyguardManager) a.getSystemService(Context.KEYGUARD_SERVICE);
+        boolean secure = km != null && km.isDeviceSecure();
+        if (!secure) { // no lock on this phone: the secret code is the only key
+            ok.run();
+            return;
+        }
+        try {
+            BiometricPrompt.Builder b = new BiometricPrompt.Builder(a).setTitle(Txt.s(R.string.ifl_hidden_title));
+            if (Build.VERSION.SDK_INT >= 30) {
+                b.setAllowedAuthenticators(BiometricManager.Authenticators.BIOMETRIC_WEAK
+                        | BiometricManager.Authenticators.DEVICE_CREDENTIAL);
+            } else {
+                b.setDeviceCredentialAllowed(true);
+            }
+            b.build().authenticate(new CancellationSignal(), a.getMainExecutor(), new BiometricPrompt.AuthenticationCallback() {
+                @Override public void onAuthenticationSucceeded(BiometricPrompt.AuthenticationResult result) {
+                    ok.run();
+                }
+
+                @Override public void onAuthenticationError(int code, CharSequence msg) {
+                    if (code != BiometricPrompt.BIOMETRIC_ERROR_USER_CANCELED && code != BiometricPrompt.BIOMETRIC_ERROR_CANCELED) {
+                        Toast.makeText(a, String.valueOf(msg), Toast.LENGTH_SHORT).show();
+                    }
+                }
+            });
+        } catch (Throwable t) {
+            Diag.note("hidden.lock", String.valueOf(t));
+            Toast.makeText(a, Txt.s(R.string.ifl_hidden_lock_failed), Toast.LENGTH_LONG).show();
+        }
+    }
+}

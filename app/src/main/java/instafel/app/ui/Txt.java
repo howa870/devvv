@@ -437,6 +437,38 @@ public final class Txt {
                 "إعادة إرسال البصمة لمحادثة أخرى");
         t(R.string.ifl_voice_forward_pick, "Open the chat to send the voice message to",
                 "افتح المحادثة التي تريد إرسال البصمة إليها");
+        t(R.string.ifl_hidden_title, "Hidden chats",
+                "المحادثات المخفية");
+        t(R.string.ifl_hidden_settings_d, "Secret code, notifications, unhide",
+                "الرمز السري، الإشعارات، إلغاء الإخفاء");
+        t(R.string.ifl_hidden_hide, "Hide chat",
+                "إخفاء المحادثة");
+        t(R.string.ifl_hidden_noname, "Could not read this chat's name; try again",
+                "تعذّر قراءة اسم المحادثة، أعد المحاولة");
+        t(R.string.ifl_hidden_done, "'%1$s' is hidden. Type %2$s in the inbox search to see it.",
+                "تم إخفاء «%1$s». اكتب %2$s في بحث الخاص لرؤيتها.");
+        t(R.string.ifl_hidden_empty, "No hidden chats",
+                "لا توجد محادثات مخفية");
+        t(R.string.ifl_hidden_open, "Open",
+                "فتح");
+        t(R.string.ifl_hidden_unhide, "Unhide",
+                "إلغاء الإخفاء");
+        t(R.string.ifl_hidden_unhidden, "'%1$s' is visible again",
+                "«%1$s» ظاهرة من جديد");
+        t(R.string.ifl_hidden_code_change, "Secret code: %1$s",
+                "الرمز السري: %1$s");
+        t(R.string.ifl_hidden_code_title, "New secret code",
+                "رمز سري جديد");
+        t(R.string.ifl_hidden_code_short, "At least 3 characters",
+                "3 أحرف على الأقل");
+        t(R.string.ifl_hidden_notif_mask, "Notifications: shown without name or text",
+                "الإشعارات: تظهر بدون اسم ولا نص");
+        t(R.string.ifl_hidden_notif_mute, "Notifications: fully muted",
+                "الإشعارات: مكتومة تماماً");
+        t(R.string.ifl_hidden_unhide_all, "Unhide all (%1$d)",
+                "إلغاء إخفاء الكل (%1$d)");
+        t(R.string.ifl_hidden_lock_failed, "The fingerprint / screen lock could not be shown",
+                "تعذّر عرض البصمة أو قفل الشاشة");
     }
 
     private Txt() {}

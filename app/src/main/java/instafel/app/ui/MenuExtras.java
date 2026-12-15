@@ -140,6 +140,12 @@ public final class MenuExtras {
                 } else if (find(roots, "message_actions_container") != null) {
                     int x = (int) Trace.lastDownX(), y = (int) Trace.lastDownY();
                     addRow(menu, options, R.string.ifl_menu_save, v -> saveMessage(x, y));
+                } else if (HiddenChatsUi.inChatList(activity)) {
+                    // a chat in the chat list or inbox search was long-pressed: offer to hide it
+                    final Activity a = activity;
+                    final String name = HiddenChatsUi.nameAt(a, (int) Trace.lastDownY());
+                    Diag.note("hidden.menu", "name found=" + !name.isEmpty());
+                    addRow(menu, options, R.string.ifl_hidden_hide, v -> HiddenChatsUi.hideFromMenu(a, name));
                 }
             }
         }
