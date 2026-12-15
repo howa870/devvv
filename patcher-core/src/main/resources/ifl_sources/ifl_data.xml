@@ -568,8 +568,14 @@
             <public name="ifl_a8_09" type="string"/>
             <public name="ifl_a8_10" type="string"/>
             <public name="ifl_a9_01" type="string"/>
+            <public name="ifl_account_copy_id" type="string"/>
+            <public name="ifl_account_id_unknown" type="string"/>
+            <public name="ifl_account_info" type="string"/>
+            <public name="ifl_account_joined_hint" type="string"/>
+            <public name="ifl_audio_save" type="string"/>
             <public name="ifl_autoplay_off" type="string"/>
             <public name="ifl_autoplay_on" type="string"/>
+            <public name="ifl_bio_text" type="string"/>
             <public name="ifl_c1_01" type="string"/>
             <public name="ifl_call_save_failed" type="string"/>
             <public name="ifl_call_saved" type="string"/>
@@ -688,6 +694,7 @@
             <public name="ifl_rec_share" type="string"/>
             <public name="ifl_rec_stop" type="string"/>
             <public name="ifl_rec_title" type="string"/>
+            <public name="ifl_reel_save" type="string"/>
             <public name="ifl_section_look" type="string"/>
             <public name="ifl_section_media" type="string"/>
             <public name="ifl_section_privacy" type="string"/>
@@ -1032,8 +1039,14 @@
             <string name="ifl_a8_09">Reason</string>
             <string name="ifl_a8_10">Stack Trace</string>
             <string name="ifl_a9_01">Details</string>
+            <string name="ifl_account_copy_id">Copy ID</string>
+            <string name="ifl_account_id_unknown">not loaded yet (pull the profile down to refresh it)</string>
+            <string name="ifl_account_info">Account info</string>
+            <string name="ifl_account_joined_hint">"Join date: in Instagram's own '...' menu of the profile, 'About this account'."</string>
+            <string name="ifl_audio_save">Save sound</string>
             <string name="ifl_autoplay_off">Video autoplay: normal (tap to stop videos starting by themselves)</string>
             <string name="ifl_autoplay_on">Video autoplay: OFF (tap a video to play it; restart Instagram)</string>
+            <string name="ifl_bio_text">Bio: copy, select, translate</string>
             <string name="ifl_c1_01">A web browser was not found on your device</string>
             <string name="ifl_call_save_failed">Could not save the call recording: %1$s</string>
             <string name="ifl_call_saved">Call recording saved to %1$s</string>
@@ -1152,6 +1165,7 @@
             <string name="ifl_rec_share">Share the report</string>
             <string name="ifl_rec_stop">Stop the recorder</string>
             <string name="ifl_rec_title">Activity recorder</string>
+            <string name="ifl_reel_save">Save reel</string>
             <string name="ifl_section_look">APPEARANCE</string>
             <string name="ifl_section_media">MEDIA AND CALLS</string>
             <string name="ifl_section_privacy">PRIVACY</string>
@@ -1457,8 +1471,14 @@
             <string name="ifl_a8_09">السبب</string>
             <string name="ifl_a8_10">أثر التتبع</string>
             <string name="ifl_a9_01">التفاصيل</string>
+            <string name="ifl_account_copy_id">نسخ الـ ID</string>
+            <string name="ifl_account_id_unknown">لم يُحمَّل بعد (اسحب الصفحة للأسفل لتحديثها)</string>
+            <string name="ifl_account_info">معلومات الحساب</string>
+            <string name="ifl_account_joined_hint">"تاريخ الانضمام: من قائمة '...' في الحساب ثم 'حول هذا الحساب'."</string>
+            <string name="ifl_audio_save">تحميل الصوت</string>
             <string name="ifl_autoplay_off">التشغيل التلقائي للفيديو: عادي (اضغط لمنع بدء الفيديو تلقائياً)</string>
             <string name="ifl_autoplay_on">التشغيل التلقائي للفيديو: متوقف (اضغط على الفيديو لتشغيله، وأعد تشغيل إنستغرام)</string>
+            <string name="ifl_bio_text">البايو: نسخ وتحديد وترجمة</string>
             <string name="ifl_c1_01">لم يتم العثور على متصفح ويب على جهازك</string>
             <string name="ifl_call_save_failed">تعذّر حفظ تسجيل المكالمة: %1$s</string>
             <string name="ifl_call_saved">تم حفظ تسجيل المكالمة في %1$s</string>
@@ -1576,6 +1596,7 @@
             <string name="ifl_rec_share">مشاركة التقرير</string>
             <string name="ifl_rec_stop">إيقاف المسجل</string>
             <string name="ifl_rec_title">مسجل النشاط</string>
+            <string name="ifl_reel_save">تحميل الريلز</string>
             <string name="ifl_section_look">المظهر</string>
             <string name="ifl_section_media">الوسائط والمكالمات</string>
             <string name="ifl_section_privacy">الخصوصية</string>
