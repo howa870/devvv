@@ -38,7 +38,7 @@ class StoryMentionsHook : InstafelPatch() {
                     val end0 = (at until content.size).first { content[it].trim() == ".end method" }
                     fun labelAt(name: String): Int = (start0..end0).firstOrNull { content[it].trim() == name } ?: -1
                     var body = -1
-                    for (k in at + 1 until minOf(end0, at + 10)) {
+                    for (k in at + 1 until minOf(end0, at + 30)) {
                         val t = content[k].trim()
                         val m = Regex("""^if-(eqz|nez)\s+[vp]\d+,\s*(:\w+)$""").find(t) ?: continue
                         body = if (m.groupValues[1] == "eqz") k + 1 else labelAt(m.groupValues[2])
@@ -62,6 +62,10 @@ class StoryMentionsHook : InstafelPatch() {
                         }
                     }
                     Log.info("Story mentions: key at line $at, body ${body}, parse ${mentionAt}")
+                    if (mentionAt < 0) {
+                        Log.info("Story mentions context:\n" + content.subList(maxOf(start0, at - 6), minOf(end0, at + 24)).filter { it.isNotBlank() }.joinToString("\n"))
+                        if (body >= 0) Log.info("Story mentions body:\n" + content.subList(body, minOf(end0, body + 40)).filter { it.isNotBlank() }.joinToString("\n"))
+                    }
                     if (mentionAt < 0) continue
                     val start = (at downTo 0).first { content[it].trim().startsWith(".method") }
                     val end = (at until content.size).first { content[it].trim() == ".end method" }
