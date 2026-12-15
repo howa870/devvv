@@ -617,6 +617,8 @@
             <public name="ifl_diag_refresh" type="string"/>
             <public name="ifl_diag_tile" type="string"/>
             <public name="ifl_diag_title" type="string"/>
+            <public name="ifl_dm_alert_deleted" type="string"/>
+            <public name="ifl_dm_alert_edited" type="string"/>
             <public name="ifl_dmh_after" type="string"/>
             <public name="ifl_dmh_all" type="string"/>
             <public name="ifl_dmh_before" type="string"/>
@@ -661,6 +663,7 @@
             <public name="ifl_hidden_code_change" type="string"/>
             <public name="ifl_hidden_code_short" type="string"/>
             <public name="ifl_hidden_code_title" type="string"/>
+            <public name="ifl_hidden_confirm" type="string"/>
             <public name="ifl_hidden_done" type="string"/>
             <public name="ifl_hidden_empty" type="string"/>
             <public name="ifl_hidden_hide" type="string"/>
@@ -745,6 +748,8 @@
             <public name="ifl_story_downloading" type="string"/>
             <public name="ifl_story_failed" type="string"/>
             <public name="ifl_story_link" type="string"/>
+            <public name="ifl_story_mentions" type="string"/>
+            <public name="ifl_story_no_mentions" type="string"/>
             <public name="ifl_story_none" type="string"/>
             <public name="ifl_story_photo" type="string"/>
             <public name="ifl_story_save" type="string"/>
@@ -778,6 +783,8 @@
             <public name="ifl_ui_credit" type="string"/>
             <public name="ifl_ui_dates" type="string"/>
             <public name="ifl_ui_dates_d" type="string"/>
+            <public name="ifl_ui_dmalerts" type="string"/>
+            <public name="ifl_ui_dmalerts_d" type="string"/>
             <public name="ifl_ui_dmsave" type="string"/>
             <public name="ifl_ui_dmsave_d" type="string"/>
             <public name="ifl_ui_dmscan" type="string"/>
@@ -808,6 +815,8 @@
             <public name="ifl_ui_taps" type="string"/>
             <public name="ifl_ui_threads" type="string"/>
             <public name="ifl_ui_threads_d" type="string"/>
+            <public name="ifl_ui_threads_profile" type="string"/>
+            <public name="ifl_ui_threads_profile_d" type="string"/>
             <public name="ifl_ui_trace" type="string"/>
             <public name="ifl_ui_trace_d" type="string"/>
             <public name="ifl_ui_typing" type="string"/>
@@ -1121,6 +1130,8 @@
             <string name="ifl_diag_refresh">Refresh</string>
             <string name="ifl_diag_tile">Diagnostics: check that features really run</string>
             <string name="ifl_diag_title">Diagnostics</string>
+            <string name="ifl_dm_alert_deleted">Message deleted</string>
+            <string name="ifl_dm_alert_edited">Message edited</string>
             <string name="ifl_dmh_after">After</string>
             <string name="ifl_dmh_all">All</string>
             <string name="ifl_dmh_before">Before</string>
@@ -1165,6 +1176,7 @@
             <string name="ifl_hidden_code_change">Secret code: %1$s</string>
             <string name="ifl_hidden_code_short">At least 3 characters</string>
             <string name="ifl_hidden_code_title">New secret code</string>
+            <string name="ifl_hidden_confirm">"Hide the chat '%1$s'?"</string>
             <string name="ifl_hidden_done">"'%1$s' is hidden. Type %2$s in the inbox search to see it."</string>
             <string name="ifl_hidden_empty">No hidden chats</string>
             <string name="ifl_hidden_hide">Hide chat</string>
@@ -1249,6 +1261,8 @@
             <string name="ifl_story_downloading">Downloading…</string>
             <string name="ifl_story_failed">Could not save</string>
             <string name="ifl_story_link">Download link</string>
+            <string name="ifl_story_mentions">Mentioned accounts</string>
+            <string name="ifl_story_no_mentions">No mentioned accounts in this story</string>
             <string name="ifl_story_none">No story link captured yet, let it play first</string>
             <string name="ifl_story_photo">Save photo</string>
             <string name="ifl_story_save">Save story</string>
@@ -1282,6 +1296,8 @@
             <string name="ifl_ui_credit">Instafel by mamiiblt</string>
             <string name="ifl_ui_dates">Full dates in chats</string>
             <string name="ifl_ui_dates_d">Message times show the date: 2010/11/11 8:30</string>
+            <string name="ifl_ui_dmalerts">Deleted/edited message alerts</string>
+            <string name="ifl_ui_dmalerts_d">A notification with the message when someone deletes or edits it; tap it to open the message</string>
             <string name="ifl_ui_dmsave">Keep deleted messages</string>
             <string name="ifl_ui_dmsave_d">Deleted and edited, stored on this phone only</string>
             <string name="ifl_ui_dmscan">Scan message storage</string>
@@ -1312,6 +1328,8 @@
             <string name="ifl_ui_taps">Trace taps</string>
             <string name="ifl_ui_threads">Hide Threads in the feed</string>
             <string name="ifl_ui_threads_d">Folds away the Threads cards Instagram puts between posts</string>
+            <string name="ifl_ui_threads_profile">Hide Threads on profiles</string>
+            <string name="ifl_ui_threads_profile_d">Removes the Threads badge, chip and link from profiles</string>
             <string name="ifl_ui_trace">Trace log</string>
             <string name="ifl_ui_trace_d">Screens and network paths, no content</string>
             <string name="ifl_ui_typing">Hide typing</string>
@@ -1585,6 +1603,8 @@
             <string name="ifl_diag_refresh">تحديث</string>
             <string name="ifl_diag_tile">التشخيص: تأكد أن الميزات تعمل فعلاً</string>
             <string name="ifl_diag_title">التشخيص</string>
+            <string name="ifl_dm_alert_deleted">تم حذف رسالة</string>
+            <string name="ifl_dm_alert_edited">تم تعديل رسالة</string>
             <string name="ifl_dmh_after">بعد</string>
             <string name="ifl_dmh_all">الكل</string>
             <string name="ifl_dmh_before">قبل</string>
@@ -1629,6 +1649,7 @@
             <string name="ifl_hidden_code_change">الرمز السري: %1$s</string>
             <string name="ifl_hidden_code_short">3 أحرف على الأقل</string>
             <string name="ifl_hidden_code_title">رمز سري جديد</string>
+            <string name="ifl_hidden_confirm">إخفاء محادثة «%1$s»؟</string>
             <string name="ifl_hidden_done">تم إخفاء «%1$s». اكتب %2$s في بحث الخاص لرؤيتها.</string>
             <string name="ifl_hidden_empty">لا توجد محادثات مخفية</string>
             <string name="ifl_hidden_hide">إخفاء المحادثة</string>
@@ -1713,6 +1734,8 @@
             <string name="ifl_story_downloading">جارٍ التنزيل…</string>
             <string name="ifl_story_failed">تعذّر الحفظ</string>
             <string name="ifl_story_link">رابط التحميل</string>
+            <string name="ifl_story_mentions">الحسابات المذكورة</string>
+            <string name="ifl_story_no_mentions">لا توجد حسابات مذكورة في هذه القصة</string>
             <string name="ifl_story_none">لم يُلتقط رابط بعد، انتظر حتى يشتغل الستوري</string>
             <string name="ifl_story_photo">حفظ كصورة</string>
             <string name="ifl_story_save">حفظ الستوري</string>
@@ -1746,6 +1769,8 @@
             <string name="ifl_ui_credit">Instafel من تطوير mamiiblt</string>
             <string name="ifl_ui_dates">التاريخ الكامل في المحادثات</string>
             <string name="ifl_ui_dates_d">أوقات الرسائل تظهر مع التاريخ: 2010/11/11 8:30</string>
+            <string name="ifl_ui_dmalerts">إشعار الرسائل المحذوفة والمعدّلة</string>
+            <string name="ifl_ui_dmalerts_d">إشعار يحتوي على الرسالة عند حذفها أو تعديلها، والضغط عليه يفتح الرسالة بتفاصيلها</string>
             <string name="ifl_ui_dmsave">الاحتفاظ بالرسائل المحذوفة</string>
             <string name="ifl_ui_dmsave_d">المحذوفة والمعدلة، تُحفظ على هذا الهاتف فقط</string>
             <string name="ifl_ui_dmscan">فحص تخزين الرسائل</string>
@@ -1776,6 +1801,8 @@
             <string name="ifl_ui_taps">تتبع اللمسات</string>
             <string name="ifl_ui_threads">إخفاء ثريدز من الموجز</string>
             <string name="ifl_ui_threads_d">يخفي بطاقات ثريدز التي يضعها انستغرام بين المنشورات</string>
+            <string name="ifl_ui_threads_profile">إخفاء الثريدز في الملفات الشخصية</string>
+            <string name="ifl_ui_threads_profile_d">يزيل شارة الثريدز ورابطه من الملفات الشخصية</string>
             <string name="ifl_ui_trace">سجل التتبع</string>
             <string name="ifl_ui_trace_d">الشاشات ومسارات الشبكة دون المحتوى</string>
             <string name="ifl_ui_typing">إخفاء جارٍ الكتابة</string>
