@@ -339,13 +339,21 @@ public final class ChatLayer {
     private void backgroundMenu() {
         // the info page covers the chat, so the chat we came from is the one meant
         String name = currentChat;
+        // the chat's name could not be read in the chat itself: the info page writes it out
+        if (name.isEmpty()) {
+            View t = byName("thread_title");
+            if (t instanceof TextView && ((TextView) t).getText() != null) name = ((TextView) t).getText().toString().trim();
+            if (!name.isEmpty()) currentChat = name;
+            Diag.note("chatbg.name", "from info page: " + !name.isEmpty());
+        }
+        final String chosen = name;
         String[] items = {Txt.s(R.string.ifl_chatbg_pick), Txt.s(R.string.ifl_chatbg_remove)};
         new AlertDialog.Builder(activity, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-                .setTitle(Txt.s(name.isEmpty() ? Txt.s(R.string.ifl_chatbg_title) : name))
+                .setTitle(Txt.s(chosen.isEmpty() ? Txt.s(R.string.ifl_chatbg_title) : chosen))
                 .setItems(items, (d, which) -> {
-                    if (name.isEmpty()) Toast.makeText(activity, Txt.s(R.string.ifl_voice_not_ready), Toast.LENGTH_LONG).show();
-                    else if (which == 1) backgroundFile(activity, name).delete();
-                    else activity.startActivity(new Intent(activity, ifl_a_chat_bg.class).putExtra("chat", name));
+                    if (chosen.isEmpty()) Toast.makeText(activity, Txt.s(R.string.ifl_voice_not_ready), Toast.LENGTH_LONG).show();
+                    else if (which == 1) backgroundFile(activity, chosen).delete();
+                    else activity.startActivity(new Intent(activity, ifl_a_chat_bg.class).putExtra("chat", chosen));
                 })
                 .show();
     }

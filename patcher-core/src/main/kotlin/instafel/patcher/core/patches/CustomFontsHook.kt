@@ -157,7 +157,48 @@ class CustomFontsHook : InstafelPatch() {
                     i++
                 }
                 if (n > 0) smaliUtils.writeContentIntoFile(file.absolutePath, content)
-                success("EmojiCompat initializer guarded ($n method(s))")
+
+                // Instagram can still set EmojiCompat up on its own, so its process() calls (which
+                // swap every emoji in Compose text, like the comment emoji bar, for the phone's
+                // emoji) hand the text back untouched while the user's emoji font is installed.
+                val initText = file.readText()
+                val compat = Regex("""sput-object\s+[vp]\d+,\s+(L[^;]+;)->\w+:\1""").find(initText)?.groupValues?.get(1)
+                var guarded = 0
+                if (compat != null) {
+                    val cf = smaliUtils.getSmaliFilesByName(compat.removePrefix("L").removeSuffix(";") + ".smali").firstOrNull()
+                    if (cf != null) {
+                        val lines = smaliUtils.getSmaliFileContent(cf.absolutePath).toMutableList()
+                        var j = 0
+                        while (j < lines.size) {
+                            val t = lines[j].trim()
+                            if (t.startsWith(".method") && !t.contains(" static ") && !t.contains(" abstract ")
+                                && Regex("""\(Ljava/lang/CharSequence;I*\)Ljava/lang/CharSequence;$""").containsMatchIn(t)) {
+                                val la = (j + 1 until minOf(j + 6, lines.size)).firstOrNull { lines[it].trim().startsWith(".locals") }
+                                if (la != null) {
+                                    val locals = lines[la].trim().split(" ").last().toIntOrNull() ?: 0
+                                    if (locals < 1) lines[la] = "    .locals 1"
+                                    lines.add(la + 1, """
+    invoke-static {}, Linstafel/app/font/FontManager;->emojiReplaced()Z
+
+    move-result v0
+
+    if-eqz v0, :ifl_emoji_process_$guarded
+
+    return-object p1
+
+    :ifl_emoji_process_$guarded
+""")
+                                    guarded++
+                                    j = la + 2
+                                    continue
+                                }
+                            }
+                            j++
+                        }
+                        if (guarded > 0) smaliUtils.writeContentIntoFile(cf.absolutePath, lines)
+                    }
+                }
+                success("EmojiCompat initializer guarded ($n method(s)), process() guarded in $compat ($guarded method(s))")
             }
         },
 

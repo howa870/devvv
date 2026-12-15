@@ -132,8 +132,10 @@ public final class HiddenChatsUi {
         int listId = id(a, "list_container"), inbox = id(a, "direct_inbox_action_bar");
         if (listId != 0 && inbox != 0 && decor.findViewById(inbox) != null && decor.findViewById(inbox).isShown()) {
             View l = decor.findViewById(listId);
-            View h = l == null || !l.isShown() ? null : ComposeNodes.host(l);
-            if (h != null) out.add(h);
+            // Instagram 459 gives every inbox row its own ComposeView inside a RecyclerView;
+            // older builds drew the whole list in one. Collect them all, so a long-press on any
+            // row finds its name (only the first row was read before: "couldn't read the name").
+            if (l != null && l.isShown()) collectHosts(l, out);
         }
         int search = id(a, "search_results_container");
         View s = search == 0 ? null : decor.findViewById(search);
@@ -267,10 +269,76 @@ public final class HiddenChatsUi {
             }
         }
 
+        /** Rows folded to no height, with the hidden name they showed. */
+        private final java.util.WeakHashMap<View, int[]> folded = new java.util.WeakHashMap<>();
+
+        /** The view a RecyclerView holds for this row, when every row is its own ComposeView. */
+        private View recyclerRow(View host) {
+            View child = host;
+            for (Object p = host.getParent(); p instanceof View; p = ((View) p).getParent()) {
+                if (p.getClass().getName().contains("RecyclerView")) return child;
+                child = (View) p;
+            }
+            return null;
+        }
+
+        /**
+         * Rows that are their own RecyclerView item are folded to no height, like Instagram never
+         * listed them: no gap and nothing to cover. A recycled row that now shows another chat is
+         * given its height back, read from the row's semantics even while it is folded.
+         */
+        private boolean foldRows(List<View> hosts) {
+            boolean changed = false;
+            for (View host : hosts) {
+                View row = recyclerRow(host);
+                if (row == null) continue;
+                List<ComposeNodes.Node> nodes = ComposeNodes.readAny(host);
+                StringBuilder all = new StringBuilder();
+                for (ComposeNodes.Node n : nodes) all.append(n.text).append('\n').append(n.desc).append('\n');
+                String who = nodes.isEmpty() ? null : HiddenChats.match(all.toString());
+                if (who != null && revealed != null && who.equalsIgnoreCase(revealed)) who = null;
+                boolean isFolded = folded.containsKey(row);
+                if (who != null && !isFolded) { fold(row); changed = true; }
+                else if (who == null && isFolded && !nodes.isEmpty()) { unfold(row); changed = true; }
+            }
+            // rows whose chat was unhidden
+            if (HiddenChats.names().isEmpty()) for (View r : new ArrayList<>(folded.keySet())) { unfold(r); changed = true; }
+            return changed;
+        }
+
+        private void fold(View row) {
+            ViewGroup.LayoutParams lp = row.getLayoutParams();
+            if (lp == null) return;
+            int[] old = {lp.height, 0, 0};
+            if (lp instanceof ViewGroup.MarginLayoutParams) {
+                ViewGroup.MarginLayoutParams m = (ViewGroup.MarginLayoutParams) lp;
+                old[1] = m.topMargin; old[2] = m.bottomMargin;
+                m.topMargin = 0; m.bottomMargin = 0;
+            }
+            folded.put(row, old);
+            lp.height = 0;
+            row.setLayoutParams(lp);
+            Diag.note("hidden.fold", "folded rows: " + folded.size());
+        }
+
+        private void unfold(View row) {
+            int[] old = folded.remove(row);
+            ViewGroup.LayoutParams lp = row.getLayoutParams();
+            if (old == null || lp == null) return;
+            lp.height = old[0];
+            if (lp instanceof ViewGroup.MarginLayoutParams) {
+                ((ViewGroup.MarginLayoutParams) lp).topMargin = old[1];
+                ((ViewGroup.MarginLayoutParams) lp).bottomMargin = old[2];
+            }
+            row.setLayoutParams(lp);
+        }
+
         private void scan(View decor) {
             List<View> hosts = hosts(a, decor);
+            foldRows(hosts);
             List<Cover> want = new ArrayList<>();
             for (View host : hosts) {
+                if (recyclerRow(host) != null) continue; // folded instead of covered
                 List<ComposeNodes.Node> nodes = ComposeNodes.read(host);
                 for (ComposeNodes.Node row : rows(host, nodes)) {
                     String who = HiddenChats.match(rowText(row, nodes));
@@ -316,6 +384,7 @@ public final class HiddenChatsUi {
         private void clear() {
             if (layer != null) layer.removeAllViews();
             covers.clear();
+            for (View r : new ArrayList<>(folded.keySet())) unfold(r);
         }
 
         /** The inbox search field: the secret code opens the hidden chats. */

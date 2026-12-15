@@ -73,12 +73,21 @@ public final class ComposeNodes {
     }
 
     public static List<Node> read(View under) {
+        return read(under, false);
+    }
+
+    /** Like read, but also returns nodes that are not on screen (a row folded to no height). */
+    public static List<Node> readAny(View under) {
+        return read(under, true);
+    }
+
+    private static List<Node> read(View under, boolean any) {
         long t0 = instafel.app.diag.Perf.begin();
         List<Node> out = new ArrayList<>();
         try {
             View host = host(under);
             AccessibilityNodeProvider provider = host == null ? null : host.getAccessibilityNodeProvider();
-            if (provider != null) walk(provider, HOST, out, 0);
+            if (provider != null) walk(provider, HOST, out, 0, any);
         } catch (Throwable t) {
             instafel.app.diag.Diag.note("compose.error", String.valueOf(t));
         }
@@ -97,12 +106,12 @@ public final class ComposeNodes {
      * meant querying hundreds of thousands of them every read. A node has a handful of children, so
      * following child links visits only what is actually there — about a dozen nodes, not 300,000.
      */
-    private static void walk(AccessibilityNodeProvider provider, int id, List<Node> out, int depth) {
+    private static void walk(AccessibilityNodeProvider provider, int id, List<Node> out, int depth, boolean any) {
         if (depth > 40 || out.size() >= MAX_NODES) return;
         queries++;
         AccessibilityNodeInfo info = provider.createAccessibilityNodeInfo(id);
         if (info == null) return;
-        if (id != HOST && info.isVisibleToUser()) {
+        if (id != HOST && (any || info.isVisibleToUser())) {
             Node n = new Node();
             info.getBoundsInScreen(n.bounds);
             if (info.getText() != null) n.text = info.getText().toString();
@@ -122,7 +131,7 @@ public final class ComposeNodes {
                 // so the virtual id is the HIGH half. Taking the low half (the host's own id) found
                 // no child at all: bios, chat names and the mic button were never read.
                 int childVid = (int) (packed >>> 32);
-                if (childVid != id) walk(provider, childVid, out, depth + 1);
+                if (childVid != id) walk(provider, childVid, out, depth + 1, any);
             } catch (Throwable t) {
                 break;
             }

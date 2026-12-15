@@ -131,7 +131,17 @@ public final class FontManager {
      * every emoji for its own emoji font (that is why comments showed the phone's emoji), so it is
      * left off and emoji are drawn from the user's font. Never throws.
      */
+    private static volatile Boolean emojiReplacedCache;
+
     public static boolean emojiReplaced() {
+        Boolean c = emojiReplacedCache;
+        if (c != null) return c;
+        boolean r = emojiReplacedNow();
+        emojiReplacedCache = r;
+        return r;
+    }
+
+    private static boolean emojiReplacedNow() {
         try {
             android.app.Application a = (android.app.Application) Class.forName("android.app.ActivityThread")
                     .getMethod("currentApplication").invoke(null);
