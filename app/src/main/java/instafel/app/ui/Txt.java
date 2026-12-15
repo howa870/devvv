@@ -469,6 +469,10 @@ public final class Txt {
                 "إلغاء إخفاء الكل (%1$d)");
         t(R.string.ifl_hidden_lock_failed, "The fingerprint / screen lock could not be shown",
                 "تعذّر عرض البصمة أو قفل الشاشة");
+        t(R.string.ifl_ui_dates, "Full dates in chats",
+                "التاريخ الكامل في المحادثات");
+        t(R.string.ifl_ui_dates_d, "Message times show the date: 2010/11/11 8:30",
+                "أوقات الرسائل تظهر مع التاريخ: 2010/11/11 8:30");
     }
 
     private Txt() {}

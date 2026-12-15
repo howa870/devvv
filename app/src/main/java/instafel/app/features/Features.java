@@ -22,6 +22,7 @@ public final class Features {
     public static final String KEEP_VIEW_ONCE = "keep_view_once";
     public static final String LOCAL_BADGE = "local_badge";
     public static final String HIDE_THREADS = "hide_threads";
+    public static final String DM_FULL_DATES = "dm_full_dates";
 
     private static volatile Boolean shield;
     private static volatile Boolean employee;
@@ -32,6 +33,7 @@ public final class Features {
     private static volatile Boolean keepViewOnce;
     private static volatile Boolean localBadge;
     private static volatile Boolean hideThreads;
+    private static volatile Boolean dmFullDates;
 
     private Features() {}
 
@@ -98,6 +100,13 @@ public final class Features {
         return v;
     }
 
+    /** True while chat message times show their full date (2010/11/11 8:30). */
+    public static boolean dmFullDates() {
+        Boolean v = dmFullDates;
+        if (v == null) { v = read(DM_FULL_DATES, true); dmFullDates = v; }
+        return v;
+    }
+
     public static void set(Context context, String key, boolean on) {
         context.getApplicationContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE)
                 .edit().putBoolean(key, on).apply();
@@ -110,10 +119,11 @@ public final class Features {
         if (KEEP_VIEW_ONCE.equals(key)) keepViewOnce = on;
         if (LOCAL_BADGE.equals(key)) localBadge = on;
         if (HIDE_THREADS.equals(key)) hideThreads = on;
+        if (DM_FULL_DATES.equals(key)) dmFullDates = on;
     }
 
     public static boolean get(Context context, String key) {
-        boolean def = EMPLOYEE.equals(key) || TRACE.equals(key) || TRACE_TAPS.equals(key) || DM_SAVE.equals(key) || POST_BUTTONS.equals(key) || HIDE_THREADS.equals(key);
+        boolean def = EMPLOYEE.equals(key) || TRACE.equals(key) || TRACE_TAPS.equals(key) || DM_SAVE.equals(key) || POST_BUTTONS.equals(key) || HIDE_THREADS.equals(key) || DM_FULL_DATES.equals(key);
         return context.getApplicationContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(key, def);
     }
 

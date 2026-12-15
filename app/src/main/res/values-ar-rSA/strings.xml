@@ -495,4 +495,6 @@
     <string name="ifl_hidden_notif_mute">الإشعارات: مكتومة تماماً</string>
     <string name="ifl_hidden_unhide_all">إلغاء إخفاء الكل (%1$d)</string>
     <string name="ifl_hidden_lock_failed">تعذّر عرض البصمة أو قفل الشاشة</string>
+    <string name="ifl_ui_dates">التاريخ الكامل في المحادثات</string>
+    <string name="ifl_ui_dates_d">أوقات الرسائل تظهر مع التاريخ: 2010/11/11 8:30</string>
 </resources>
