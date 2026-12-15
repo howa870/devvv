@@ -520,4 +520,10 @@
     <string name="ifl_reel_link_audio">رابط الصوت</string>
     <string name="ifl_ui_trace_deep">التتبع العميق</string>
     <string name="ifl_ui_trace_deep_d">التقرير يشمل نصوص الشاشات وكل خطوة من خطوات Instafel والانهيارات وسجل التطبيق الكامل لهذا التشغيل</string>
+    <string name="ifl_msg_info">معلومات الرسالة</string>
+    <string name="ifl_msg_info_pick">أي رسالة؟</string>
+    <string name="ifl_msg_info_type">النوع</string>
+    <string name="ifl_msg_info_time">وقت الإرسال</string>
+    <string name="ifl_msg_info_text">النص</string>
+    <string name="ifl_msg_info_sender">معرّف المرسل</string>
 </resources>

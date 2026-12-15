@@ -10,6 +10,7 @@ import java.util.List;
 import java.util.Map;
 
 import instafel.app.diag.Diag;
+import instafel.app.trace.Trace;
 import instafel.app.features.LocalBadge;
 
 /**
@@ -22,12 +23,42 @@ import instafel.app.features.LocalBadge;
  */
 public final class StoryMentions {
     public static final class Story {
-        public final String owner;
-        public final long takenAt; // seconds
+        public String owner;
+        public long takenAt; // seconds
         public final List<String> names;
-        public final LinkedHashSet<String> files;
-        Story(String owner, long takenAt, List<String> names, LinkedHashSet<String> files) {
-            this.owner = owner; this.takenAt = takenAt; this.names = names; this.files = files;
+        public LinkedHashSet<String> files;
+        final Object media;
+        boolean resolved;
+        Story(Object media, List<String> names) {
+            this.media = media; this.names = names; this.files = new LinkedHashSet<>();
+        }
+
+        /**
+         * Instagram fills the media object in after making it, so owner, time and file names are
+         * read the first time the story is looked up, not when it is made.
+         */
+        void resolve() {
+            if (resolved) return;
+            try {
+                long now = System.currentTimeMillis() / 1000;
+                for (Object v : MediaIndex.values(media)) {
+                    if (v == null) continue;
+                    if (owner == null && LocalBadge.isUser(v)) owner = LocalBadge.usernameOf(v);
+                    else if (owner == null && !(v instanceof Collection) && v.getClass().getName().startsWith("X.")) {
+                        for (Object w : MediaIndex.values(v)) {
+                            if (LocalBadge.isUser(w)) { owner = LocalBadge.usernameOf(w); break; }
+                        }
+                    }
+                    if (v instanceof Long) {
+                        long l = (Long) v;
+                        if (l > 1_400_000_000L && l < now + 100_000 && (takenAt == 0 || l < takenAt)) takenAt = l;
+                    }
+                }
+                collectFiles(media, files, 0, new IdentityHashMap<>());
+                resolved = owner != null || takenAt > 0 || !files.isEmpty();
+            } catch (Throwable t) {
+                Diag.note("mentions.error", "resolve: " + t);
+            }
         }
     }
 
@@ -54,34 +85,12 @@ public final class StoryMentions {
         if (p.isEmpty() || media == null) return;
         List<String> names = new ArrayList<>(new LinkedHashSet<>(p));
         p.clear();
-        try {
-            String owner = null;
-            long taken = 0;
-            long now = System.currentTimeMillis() / 1000;
-            for (Class<?> c = media.getClass(); c != null && c != Object.class; c = c.getSuperclass()) {
-                for (Field f : c.getDeclaredFields()) {
-                    if (Modifier.isStatic(f.getModifiers())) continue;
-                    f.setAccessible(true);
-                    Object v = f.get(media);
-                    if (owner == null && LocalBadge.isUser(v)) owner = LocalBadge.usernameOf(v);
-                    if (v instanceof Long) {
-                        long l = (Long) v;
-                        // posting time: the earliest plausible epoch-seconds value (expiry is a day later)
-                        if (l > 1_400_000_000L && l < now + 100_000 && (taken == 0 || l < taken)) taken = l;
-                    }
-                }
-            }
-            LinkedHashSet<String> files = new LinkedHashSet<>();
-            collectFiles(media, files, 0, new IdentityHashMap<>());
-            synchronized (STORIES) {
-                STORIES.add(new Story(owner, taken, names, files));
-                while (STORIES.size() > KEEP) STORIES.remove(0);
-            }
-            Diag.hit("mentions.stories");
-            Diag.note("mentions.last", "owner=" + (owner != null) + " names=" + names.size() + " files=" + files.size() + " time=" + (taken > 0));
-        } catch (Throwable t) {
-            Diag.note("mentions.error", "media: " + t);
+        synchronized (STORIES) {
+            STORIES.add(new Story(media, names));
+            while (STORIES.size() > KEEP) STORIES.remove(0);
         }
+        Diag.hit("mentions.stories");
+        Trace.step("mentions", "story data with " + names.size() + " mention(s) kept");
     }
 
     public static int count() {
@@ -92,6 +101,7 @@ public final class StoryMentions {
     public static Story find(String owner, String playingUrl, long ageSeconds) {
         String file = fileOf(playingUrl);
         synchronized (STORIES) {
+            for (Story st : STORIES) st.resolve();
             if (file != null) {
                 for (int i = STORIES.size() - 1; i >= 0; i--) if (STORIES.get(i).files.contains(file)) return STORIES.get(i);
             }
@@ -120,6 +130,10 @@ public final class StoryMentions {
         String cn = o.getClass().getName();
         if (o instanceof String) return null;
         if (cn.startsWith("com.facebook.pando") || cn.contains("TreeJNI")) return fromTree(o);
+        if (o instanceof Object[]) {
+            for (Object e : (Object[]) o) { String u = findUsername(e, depth + 1, seen); if (u != null) return u; }
+            return null;
+        }
         if (!cn.startsWith("X.")) return null;
         for (Class<?> c = o.getClass(); c != null && c != Object.class; c = c.getSuperclass()) {
             for (Field f : c.getDeclaredFields()) {
@@ -154,6 +168,7 @@ public final class StoryMentions {
         }
         if (seen.put(o, Boolean.TRUE) != null) return;
         if (o instanceof Collection) { for (Object e : (Collection<?>) o) collectFiles(e, out, depth + 1, seen); return; }
+        if (o instanceof Object[]) { for (Object e : (Object[]) o) collectFiles(e, out, depth + 1, seen); return; }
         if (o instanceof Map) { for (Object e : ((Map<?, ?>) o).values()) collectFiles(e, out, depth + 1, seen); return; }
         if (!o.getClass().getName().startsWith("X.") || LocalBadge.isUser(o)) return;
         for (Class<?> c = o.getClass(); c != null && c != Object.class; c = c.getSuperclass()) {

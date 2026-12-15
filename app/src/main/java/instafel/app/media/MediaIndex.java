@@ -2,9 +2,10 @@ package instafel.app.media;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
+import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Collection;
-import java.util.LinkedHashMap;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -12,85 +13,126 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import instafel.app.diag.Diag;
+import instafel.app.trace.Trace;
 
 /**
- * Instagram's own description of each video as it is read (media objects, through the
- * story_mentions patch): the DASH streams the player uses (picture and sound apart) and the
- * ready-made MP4 versions that carry picture and sound together. Saving a reel can then take the
- * ready-made file, which always has its sound, for the stream that is playing.
+ * Instagram's own description of recent videos. Media objects are remembered as they are made
+ * (story_mentions patch) and read only when needed, once Instagram has filled them in: the DASH
+ * manifest names the picture and sound streams of a video, and the ready-made MP4 versions carry
+ * both together. So a reel can be saved with its sound even when the sound was never played.
  */
 public final class MediaIndex {
     private static final Map<Class<?>, Field[]> FIELDS = new ConcurrentHashMap<>();
     private static final Pattern BASE_URL = Pattern.compile("<BaseURL[^>]*>([^<]+)</BaseURL>");
-    private static final int KEEP = 600;
-    /** DASH file name -> ready-made MP4 address (with sound). */
-    private static final Map<String, String> FULL = new LinkedHashMap<String, String>(64, 0.75f, true) {
-        @Override protected boolean removeEldestEntry(Map.Entry<String, String> e) { return size() > KEEP; }
-    };
+    private static final int KEEP = 400;
+    private static final ArrayDeque<Object> RECENT = new ArrayDeque<>();
 
     private MediaIndex() {}
 
-    /** Called for every finished media object. Cheap when it is not a video. Never throws. */
+    /** Called for every new media object: only remembered. */
     static void onMedia(Object media) {
-        try {
-            String manifest = null;
-            List<String> mp4 = new ArrayList<>();
-            for (Field f : fields(media.getClass())) {
-                Object v = f.get(media);
-                if (v instanceof String) {
-                    String s = (String) v;
-                    if (manifest == null && s.length() > 200 && s.contains("<MPD")) manifest = s;
-                } else if (v instanceof Collection && !((Collection<?>) v).isEmpty()) {
-                    Object first = ((Collection<?>) v).iterator().next();
-                    if (first != null && first.getClass().getName().startsWith("X.")) {
-                        for (Object item : (Collection<?>) v) {
-                            String u = mp4Of(item);
-                            if (u != null) mp4.add(u);
-                            if (mp4.size() > 6) break;
-                        }
-                    }
-                }
-            }
-            if (manifest == null || mp4.isEmpty()) return;
-            Matcher m = BASE_URL.matcher(manifest);
-            int n = 0;
-            synchronized (FULL) {
-                while (m.find()) {
-                    String file = StoryMentions.fileOf(m.group(1).replace("&amp;", "&"));
-                    if (file != null) { FULL.put(file, mp4.get(0)); n++; }
-                }
-            }
-            if (n > 0) Diag.hit("media.index_videos");
-        } catch (Throwable t) {
-            Diag.note("media.index_error", String.valueOf(t));
+        synchronized (RECENT) {
+            RECENT.addFirst(media);
+            while (RECENT.size() > KEEP) RECENT.removeLast();
         }
     }
 
-    /** The ready-made MP4 (picture and sound) of this DASH stream, or null. */
-    public static String fullFor(String dashUrl) {
-        String f = StoryMentions.fileOf(dashUrl);
-        if (f == null) return null;
-        synchronized (FULL) { return FULL.get(f); }
+    public static final class Video {
+        public String manifest, sound, full;
     }
 
-    private static String mp4Of(Object item) throws IllegalAccessException {
-        for (Field f : fields(item.getClass())) {
-            Object v = f.get(item);
+    /** What Instagram knows about the video this DASH stream belongs to, or null. */
+    public static Video forStream(String dashUrl) {
+        String file = StoryMentions.fileOf(dashUrl);
+        if (file == null) return null;
+        List<Object> list;
+        synchronized (RECENT) { list = new ArrayList<>(RECENT); }
+        int manifests = 0;
+        for (Object media : list) {
+            try {
+                String manifest = manifestOf(media);
+                if (manifest == null) continue;
+                manifests++;
+                if (!manifest.contains(file)) continue;
+                Video v = new Video();
+                v.manifest = manifest;
+                v.sound = soundOf(manifest);
+                v.full = fullOf(media);
+                Trace.step("media.index", "found the video among " + list.size() + " (" + manifests + " with manifests): sound "
+                        + (v.sound != null) + ", ready-made " + (v.full != null));
+                return v;
+            } catch (Throwable t) {
+                Diag.note("media.index_error", String.valueOf(t));
+            }
+        }
+        Trace.step("media.index", "video not found among " + list.size() + " media (" + manifests + " with manifests)");
+        return null;
+    }
+
+    private static String manifestOf(Object media) throws IllegalAccessException {
+        for (Object v : values(media)) {
             if (v instanceof String) {
                 String s = (String) v;
-                if (s.startsWith("http") && s.contains(".mp4")) return s;
+                if (s.length() > 200 && s.contains("<MPD")) return s;
+            } else if (v != null && v.getClass().getName().startsWith("X.") && !(v instanceof Collection)) {
+                for (Object w : values(v)) {
+                    if (w instanceof String && ((String) w).length() > 200 && ((String) w).contains("<MPD")) return (String) w;
+                }
             }
         }
         return null;
     }
 
-    private static Field[] fields(Class<?> c) {
+    /** The first stream of the manifest's sound part. */
+    private static String soundOf(String manifest) {
+        String[] sets = manifest.split("<AdaptationSet");
+        for (int i = 1; i < sets.length; i++) {
+            String head = sets[i].substring(0, Math.min(sets[i].length(), 400));
+            if (!head.contains("audio")) continue;
+            Matcher m = BASE_URL.matcher(sets[i]);
+            if (m.find()) return m.group(1).replace("&amp;", "&");
+        }
+        return null;
+    }
+
+    /** The first ready-made MP4 (picture and sound) among the media's lists. */
+    private static String fullOf(Object media) throws IllegalAccessException {
+        for (Object v : values(media)) {
+            if (!(v instanceof Collection) || ((Collection<?>) v).isEmpty()) continue;
+            Iterator<?> it = ((Collection<?>) v).iterator();
+            for (int k = 0; k < 8 && it.hasNext(); k++) {
+                Object item = it.next();
+                if (item == null || !item.getClass().getName().startsWith("X.")) break;
+                for (Object w : values(item)) {
+                    if (w instanceof String && ((String) w).startsWith("http") && ((String) w).contains(".mp4")) return (String) w;
+                }
+            }
+        }
+        return null;
+    }
+
+    /**
+     * The values an object holds: its fields, and the items of an Object[] field (Instagram's
+     * big media model keeps its hundreds of values in one array).
+     */
+    static List<Object> values(Object o) throws IllegalAccessException {
+        List<Object> out = new ArrayList<>();
+        for (Field f : fields(o.getClass())) {
+            if (f.getType().isPrimitive()) { out.add(f.get(o)); continue; }
+            Object v = f.get(o);
+            if (v instanceof Object[]) { for (Object e : (Object[]) v) out.add(e); }
+            else out.add(v);
+        }
+        return out;
+    }
+
+    static Field[] fields(Class<?> c) {
         Field[] fs = FIELDS.get(c);
         if (fs != null) return fs;
         List<Field> out = new ArrayList<>();
         for (Class<?> k = c; k != null && k != Object.class; k = k.getSuperclass()) {
             for (Field f : k.getDeclaredFields()) {
-                if (Modifier.isStatic(f.getModifiers()) || f.getType().isPrimitive()) continue;
+                if (Modifier.isStatic(f.getModifiers())) continue;
                 try { f.setAccessible(true); out.add(f); } catch (Throwable ignored) { }
             }
         }

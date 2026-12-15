@@ -60,10 +60,17 @@ public final class UrlDownloader {
             if (!hasTrack(main, "audio/")) {
                 Trace.event("GRAB", "video without sound: " + main.length() + " bytes, " + describe(main));
                 UrlCatalog.Entry sound = UrlCatalog.audioFor(entry);
-                if (sound != null) {
-                    audio = new File(cache, "a_" + stamp + "." + sound.ext);
+                MediaIndex.Video known = null;
+                String soundUrl = sound != null ? sound.url : null;
+                if (soundUrl == null) {
+                    // the sound was never played: take its address from Instagram's description
+                    known = MediaIndex.forStream(entry.url);
+                    if (known != null) soundUrl = known.sound;
+                }
+                if (soundUrl != null) {
+                    audio = new File(cache, "a_" + stamp + ".m4a");
                     try {
-                        fetch(sound.url, audio);
+                        fetch(soundUrl, audio);
                         muxed = new File(cache, "x_" + stamp + ".mp4");
                         Trace.event("GRAB", "sound file: " + audio.length() + " bytes, " + describe(audio));
                         mux(main, audio, muxed);
@@ -84,7 +91,8 @@ public final class UrlDownloader {
             }
             if (muxed == null && !hasTrack(main, "audio/")) {
                 // Instagram's own MP4 of this video carries picture and sound together
-                String full = MediaIndex.fullFor(entry.url);
+                MediaIndex.Video v = MediaIndex.forStream(entry.url);
+                String full = v == null ? null : v.full;
                 Trace.event("GRAB", "ready-made file with sound: " + (full != null));
                 if (full != null) {
                     File whole = new File(cache, "f_" + stamp + ".mp4");

@@ -519,6 +519,18 @@ public final class Txt {
                 "التتبع العميق");
         t(R.string.ifl_ui_trace_deep_d, "Reports include the words on screens, every Instafel step, crashes and the full app log of this run",
                 "التقرير يشمل نصوص الشاشات وكل خطوة من خطوات Instafel والانهيارات وسجل التطبيق الكامل لهذا التشغيل");
+        t(R.string.ifl_msg_info, "Message info",
+                "معلومات الرسالة");
+        t(R.string.ifl_msg_info_pick, "Which message?",
+                "أي رسالة؟");
+        t(R.string.ifl_msg_info_type, "Type",
+                "النوع");
+        t(R.string.ifl_msg_info_time, "Sent",
+                "وقت الإرسال");
+        t(R.string.ifl_msg_info_text, "Text",
+                "النص");
+        t(R.string.ifl_msg_info_sender, "Sender id",
+                "معرّف المرسل");
     }
 
     private Txt() {}

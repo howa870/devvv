@@ -225,6 +225,14 @@ public final class MediaGrab {
             toast(a, R.string.ifl_story_none);
             return;
         }
+        if ("CLIPS".equals(kind)) {
+            // reels: never ask, the newest reel video fetched is the one on screen
+            UrlCatalog.Entry best = found.get(0);
+            for (UrlCatalog.Entry e : found) if (e.hits > best.hits && best.time - e.time < 4000) best = e;
+            Diag.note("grab.video", "reel picked without asking from " + found.size() + ", hits=" + best.hits);
+            saveEntry(a, best);
+            return;
+        }
         Diag.note("grab.video", "ambiguous, asking: " + found.size() + " candidates");
         LinearLayout box = new LinearLayout(a);
         box.setOrientation(LinearLayout.VERTICAL);

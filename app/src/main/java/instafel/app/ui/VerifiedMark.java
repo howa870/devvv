@@ -87,6 +87,8 @@ public final class VerifiedMark {
                 if (holder == null) return true;
                 View mine = holder.findViewWithTag(TAG);
                 boolean want = LocalBadge.shows(((TextView) t).getText().toString());
+                // Instagram draws its own badge once its data says verified: never two badges
+                if (want && hasOwnBadge(holder)) want = false;
                 if (want && mine == null) {
                     ImageView iv = new ImageView(a);
                     iv.setTag(TAG);
@@ -127,6 +129,15 @@ public final class VerifiedMark {
         e.setFilters(keep.toArray(new android.text.InputFilter[0]));
         e.setTag(0x7f0f1f05, LONG);
         Diag.note("notes.limit", "lifted from " + was + " to 10000");
+    }
+
+    private static boolean hasOwnBadge(ViewGroup holder) {
+        for (int i = 0; i < holder.getChildCount(); i++) {
+            View c = holder.getChildAt(i);
+            if (c.getTag() == TAG || c.getVisibility() != View.VISIBLE) continue;
+            if (c instanceof ImageView && ((ImageView) c).getDrawable() != null) return true;
+        }
+        return false;
     }
 
     /** Instagram's blue scalloped badge with a white check. */

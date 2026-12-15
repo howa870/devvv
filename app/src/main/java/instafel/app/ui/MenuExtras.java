@@ -285,6 +285,14 @@ public final class MenuExtras {
         }
         Diag.note("menu.message", "voice=" + (length != null) + " media=" + (media != null) + " text=" + (text != null));
         // rows are inserted at the top, so add them bottom-first
+        {
+            final String w = text != null && length == null ? text.text : null;
+            final String l = length;
+            int below0 = 0;
+            if (length != null) for (ComposeNodes.Node t : ComposeNodes.read(list)) if (length.equals(t.text) && t.bounds.top > voice.bounds.bottom) below0++;
+            final int nb = below0;
+            addRow(menu, options, R.string.ifl_msg_info, v -> instafel.app.dm.MessageInfo.show(a, w, l, nb));
+        }
         if (length != null) {
             final String label = length;
             // voices of the same length further down the chat are newer: this one is the k-th newest

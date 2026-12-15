@@ -546,4 +546,10 @@
     <string name="ifl_reel_link_audio">Sound link</string>
     <string name="ifl_ui_trace_deep">Deep trace</string>
     <string name="ifl_ui_trace_deep_d">Reports include the words on screens, every Instafel step, crashes and the full app log of this run</string>
+    <string name="ifl_msg_info">Message info</string>
+    <string name="ifl_msg_info_pick">Which message?</string>
+    <string name="ifl_msg_info_type">Type</string>
+    <string name="ifl_msg_info_time">Sent</string>
+    <string name="ifl_msg_info_text">Text</string>
+    <string name="ifl_msg_info_sender">Sender id</string>
 </resources>

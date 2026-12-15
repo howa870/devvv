@@ -156,12 +156,13 @@ public final class LocalBadge {
                 java.lang.reflect.Method m = STRING_GETTER.get(tree.getClass());
                 Object u = m == null ? null : m.invoke(tree, USERNAME_KEY);
                 String key = u + "=" + out + "/" + hash;
-                if (u != null && LOGGED.add(key) && LOGGED.size() < 300)
+                // only the accounts that should carry the badge: the rest is noise
+                if (u != null && shows(String.valueOf(u)) && LOGGED.add(key) && LOGGED.size() < 300)
                     instafel.app.trace.Trace.step("badge", "graph asks " + (hash == SHOW_BLUE ? "show-badge" : "is_verified") + " of @" + u + " -> " + out
                             + (shows(String.valueOf(u)) ? " (should be verified)" : ""));
             } catch (Throwable ignored) { }
         }
-        if (asks++ < 6) Diag.note("badge.tree", "asked, ids=" + idsOf(tree) + " self=…" + (selfId == null ? "?" : selfId.substring(Math.max(0, selfId.length() - 4))) + " -> " + out);
+        if (asks++ < 2) Diag.note("badge.tree", "asked, ids=" + idsOf(tree) + " self=…" + (selfId == null ? "?" : selfId.substring(Math.max(0, selfId.length() - 4))) + " -> " + out);
         return out;
     }
 
