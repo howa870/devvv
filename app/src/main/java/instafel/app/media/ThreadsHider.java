@@ -62,7 +62,7 @@ public final class ThreadsHider {
                 boolean changed = false;
                 // give rows back their height when they no longer hold a Threads card
                 for (View row : new ArrayList<>(FOLDED.keySet())) {
-                    if (!on || row.findViewById(tifu) == null) {
+                    if (!on || !threadsUnit(row)) {
                         unfold(row);
                         changed = true;
                     }
@@ -73,7 +73,7 @@ public final class ThreadsHider {
                         ViewGroup g = (ViewGroup) l;
                         for (int i = 0; i < g.getChildCount(); i++) {
                             View row = g.getChildAt(i);
-                            if (!FOLDED.containsKey(row) && row.findViewById(tifu) != null) {
+                            if (!FOLDED.containsKey(row) && threadsUnit(row)) {
                                 fold(row);
                                 changed = true;
                             }
@@ -86,6 +86,30 @@ public final class ThreadsHider {
                 Diag.note("threads.error", String.valueOf(t));
                 return true;
             }
+        }
+
+        /**
+         * A feed row that is a Threads unit: it holds a Threads card (tifu), or its header says
+         * Threads ("Get Threads" / "الحصول على ثريدز" button, "Threads" title). The carousel's own
+         * cards are recycled as it scrolls, so the card alone came and went and the unit reappeared.
+         */
+        private boolean threadsUnit(View row) {
+            if (tifu != 0 && row.findViewById(tifu) != null) return true;
+            return threadsHeader(row, 0);
+        }
+
+        private static boolean threadsHeader(View v, int depth) {
+            if (depth > 5 || v.getVisibility() != View.VISIBLE) return false;
+            if (v instanceof android.widget.TextView) {
+                android.widget.TextView t = (android.widget.TextView) v;
+                if (t.length() < 30 && threadsWord(t.getText())) return true;
+            }
+            if (v.getContentDescription() != null && v.getContentDescription().length() < 40 && threadsWord(v.getContentDescription())) return true;
+            if (v instanceof ViewGroup) {
+                ViewGroup g = (ViewGroup) v;
+                for (int i = 0, n = Math.min(g.getChildCount(), 8); i < n; i++) if (threadsHeader(g.getChildAt(i), depth + 1)) return true;
+            }
+            return false;
         }
 
         // ---- profile: Threads badge / chip / link ----------------------------------------------

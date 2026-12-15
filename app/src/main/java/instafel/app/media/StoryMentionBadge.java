@@ -27,7 +27,14 @@ public final class StoryMentionBadge {
     private static boolean installed;
     private static final int COLOR = 0xFFF0355B;
 
+    private static volatile java.util.List<String> CURRENT = new java.util.ArrayList<>();
+
     private StoryMentionBadge() {}
+
+    /** The accounts mentioned in the story open now (empty when none or no story). */
+    public static java.util.List<String> current() {
+        return CURRENT;
+    }
 
     public static void start(Application app) {
         if (installed) return;
@@ -52,7 +59,9 @@ public final class StoryMentionBadge {
 
     private static final class Watcher implements ViewTreeObserver.OnPreDrawListener {
         final Activity a;
-        final int titleId, stickersId;
+        final int titleId, rowId, stickersId;
+        String owner;
+        java.util.List<String> names = new java.util.ArrayList<>();
         TextView badge;
         long last;
         int shownCount = -1;
@@ -62,34 +71,71 @@ public final class StoryMentionBadge {
         Watcher(Activity a) {
             this.a = a;
             titleId = a.getResources().getIdentifier("reel_viewer_title", "id", a.getPackageName());
+            rowId = a.getResources().getIdentifier("reel_viewer_title_row_compose", "id", a.getPackageName());
             stickersId = a.getResources().getIdentifier("reel_sticker_accessibility_container", "id", a.getPackageName());
         }
 
         @Override public boolean onPreDraw() {
             try {
-                if (titleId == 0 || stickersId == 0) return true;
+                if (stickersId == 0) return true;
                 View decor = a.getWindow().getDecorView();
-                View title = decor.findViewById(titleId);
+                // Instagram 459 draws the story header (name and age) with Compose
+                View title = rowId == 0 ? null : decor.findViewById(rowId);
+                if (title == null || !title.isShown()) title = titleId == 0 ? null : decor.findViewById(titleId);
                 if (title == null || !title.isShown() || !title.getGlobalVisibleRect(r)) {
                     hide();
                     return true;
                 }
                 long now = SystemClock.uptimeMillis();
-                if (now - last < 450 && badge != null && badge.getVisibility() == View.VISIBLE) {
-                    position(r);
+                if (now - last < 450) {
+                    if (badge != null && badge.getVisibility() == View.VISIBLE) position(r);
                     return true;
                 }
-                if (now - last < 450) return true;
                 last = now;
-                View stickers = decor.findViewById(stickersId);
-                LinkedHashSet<String> names = StoryTools.mentionNames(stickers);
-                if (names.isEmpty()) { hide(); return true; }
-                show(decor, names.size());
+                LinkedHashSet<String> found = new LinkedHashSet<>(StoryTools.mentionNames(decor.findViewById(stickersId)));
+                // Instagram's own data: the story's mentions as it was loaded
+                String user = null;
+                long age = -1;
+                if (title instanceof android.widget.TextView) user = ((android.widget.TextView) title).getText().toString();
+                else for (instafel.app.ui.ComposeNodes.Node n : instafel.app.ui.ComposeNodes.read(title)) {
+                    String t = n.text.trim();
+                    if (user == null && t.matches("[A-Za-z0-9._]{2,30}")) user = t;
+                    else if (age < 0) age = ageOf(t);
+                }
+                UrlCatalog.Entry playing = UrlCatalog.playingNow("", 4000);
+                StoryMentions.Story st = StoryMentions.find(user, playing == null ? null : playing.url, age);
+                if (st != null) found.addAll(st.names);
+                owner = user;
+                names = new java.util.ArrayList<>(found);
+                CURRENT = names;
+                if (found.isEmpty()) { hide(); return true; }
+                show(decor, found.size());
                 position(r);
             } catch (Throwable t) {
                 Diag.note("story.badge", "error: " + t);
             }
             return true;
+        }
+
+        /** "5h", "٥ س", "12m", "2d" … in seconds; -1 when it is not an age. */
+        private static long ageOf(String t) {
+            if (t.isEmpty() || t.length() > 12) return -1;
+            StringBuilder digits = new StringBuilder();
+            StringBuilder unit = new StringBuilder();
+            for (int i = 0; i < t.length(); i++) {
+                char c = t.charAt(i);
+                if (Character.isDigit(c)) digits.append(Character.forDigit(Character.digit(c, 10), 10));
+                else if (!Character.isWhitespace(c)) unit.append(c);
+            }
+            if (digits.length() == 0 || digits.length() > 3) return -1;
+            long n = Long.parseLong(digits.toString());
+            String u = unit.toString().toLowerCase(java.util.Locale.ROOT);
+            if (u.startsWith("s") || u.startsWith("ث")) return n;
+            if (u.startsWith("m") || u.startsWith("د")) return n * 60;
+            if (u.startsWith("h") || u.startsWith("س")) return n * 3600;
+            if (u.startsWith("d") || u.startsWith("ي")) return n * 86400;
+            if (u.startsWith("w") || u.startsWith("أ") || u.startsWith("ا")) return n * 7 * 86400;
+            return -1;
         }
 
         private void show(View decor, int count) {
@@ -104,10 +150,7 @@ public final class StoryMentionBadge {
                 bg.setColor(COLOR);
                 bg.setCornerRadius(dp(9));
                 badge.setBackground(bg);
-                badge.setOnClickListener(v -> {
-                    View s = a.getWindow().getDecorView().findViewById(stickersId);
-                    StoryTools.mentions(a, s);
-                });
+                badge.setOnClickListener(v -> StoryTools.showNames(a, names));
                 ((ViewGroup) decor).addView(badge, new FrameLayout.LayoutParams(
                         ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
             }
@@ -131,6 +174,7 @@ public final class StoryMentionBadge {
         }
 
         private void hide() {
+            CURRENT = new java.util.ArrayList<>();
             if (badge != null) badge.setVisibility(View.GONE);
         }
 

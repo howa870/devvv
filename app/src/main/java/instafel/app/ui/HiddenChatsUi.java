@@ -5,6 +5,7 @@ import android.app.AlertDialog;
 import android.app.Application;
 import android.app.KeyguardManager;
 import android.content.Context;
+import android.graphics.Canvas;
 import android.graphics.Rect;
 import android.hardware.biometrics.BiometricManager;
 import android.hardware.biometrics.BiometricPrompt;
@@ -80,7 +81,11 @@ public final class HiddenChatsUi {
     // ---- the chat under the finger (for "Hide chat") -------------------------------------------------
 
     /** The name of the chat row at this height in the chat list or search, or "". */
+    /** Pixels the collapsed list moved the finger's row by, for the gesture in progress. */
+    static volatile int touchShift;
+
     public static String nameAt(Activity a, int y) {
+        y += touchShift; // the list is drawn with hidden rows taken out: map back to the real row
         View decor = a.getWindow().getDecorView();
         for (View host : hosts(a, decor)) {
             List<ComposeNodes.Node> nodes = ComposeNodes.read(host);
@@ -188,10 +193,105 @@ public final class HiddenChatsUi {
 
     // ---- covering hidden rows --------------------------------------------------------------------
 
+    private static final class Collapser extends View {
+        final View host;
+        final int background;
+        private final List<int[]> cut = new ArrayList<>();
+        private int gestureShift;
+
+        Collapser(Activity a, View host, int background) {
+            super(a);
+            this.host = host;
+            this.background = background;
+            host.setAlpha(0f);
+        }
+
+        void update(List<int[]> ranges, float x, float y) {
+            String before = key();
+            float bx = getTranslationX(), by = getTranslationY();
+            cut.clear();
+            java.util.Collections.sort(ranges, (p, q) -> Integer.compare(p[0], q[0]));
+            for (int[] r : ranges) {
+                int t = Math.max(0, r[0]), b = Math.min(host.getHeight(), r[1]);
+                if (b <= t) continue;
+                if (!cut.isEmpty() && t <= cut.get(cut.size() - 1)[1]) cut.get(cut.size() - 1)[1] = Math.max(b, cut.get(cut.size() - 1)[1]);
+                else cut.add(new int[]{t, b});
+            }
+            ViewGroup.LayoutParams lp = getLayoutParams();
+            if (lp != null && (lp.width != host.getWidth() || lp.height != host.getHeight())) {
+                lp.width = host.getWidth();
+                lp.height = host.getHeight();
+                setLayoutParams(lp);
+            }
+            setTranslationX(x);
+            setTranslationY(y);
+            setVisibility(VISIBLE);
+            if (host.getAlpha() != 0f) host.setAlpha(0f);
+            // redraw only when Instagram's list changed (drawing it clears its dirty mark) or the cut moved
+            if (host.isDirty() || !before.equals(key()) || bx != x || by != y) invalidate();
+        }
+
+        private String key() {
+            StringBuilder b = new StringBuilder();
+            for (int[] r : cut) b.append(r[0]).append('-').append(r[1]).append(',');
+            return b.toString();
+        }
+
+        void release() {
+            host.setAlpha(1f);
+            HiddenChatsUi.touchShift = 0;
+            if (getParent() instanceof ViewGroup) ((ViewGroup) getParent()).removeView(this);
+        }
+
+        @Override protected void onDraw(Canvas canvas) {
+            int w = getWidth(), h = getHeight();
+            canvas.drawColor(background);
+            int from = 0, shift = 0;
+            for (int i = 0; i <= cut.size(); i++) {
+                int to = i < cut.size() ? cut.get(i)[0] : h;
+                if (to > from) {
+                    canvas.save();
+                    canvas.clipRect(0, from - shift, w, to - shift);
+                    canvas.translate(0, -shift);
+                    host.draw(canvas);
+                    canvas.restore();
+                }
+                if (i < cut.size()) {
+                    shift += cut.get(i)[1] - cut.get(i)[0];
+                    from = cut.get(i)[1];
+                }
+            }
+        }
+
+        /** Where a point on the collapsed list really is in Instagram's list. */
+        private int shiftAt(float y) {
+            int shift = 0;
+            for (int[] r : cut) {
+                if (y + shift >= r[0]) shift += r[1] - r[0];
+                else break;
+            }
+            return shift;
+        }
+
+        @Override public boolean dispatchTouchEvent(android.view.MotionEvent ev) {
+            if (ev.getActionMasked() == android.view.MotionEvent.ACTION_DOWN) {
+                gestureShift = shiftAt(ev.getY());
+                HiddenChatsUi.touchShift = gestureShift;
+            }
+            android.view.MotionEvent e = android.view.MotionEvent.obtain(ev);
+            e.offsetLocation(0, gestureShift);
+            boolean r = host.dispatchTouchEvent(e);
+            e.recycle();
+            return r || true;
+        }
+    }
+
     private static final class Cover {
         final View host;
         final int id;
         final View view;
+        /** A row of the chats list itself (collapsed), not of search results (covered). */
+        boolean inList;
 
         Cover(View host, int id, View view) {
             this.host = host;
@@ -233,6 +333,7 @@ public final class HiddenChatsUi {
                         lost = true;
                     }
                 }
+                collapse();
                 long now = SystemClock.uptimeMillis();
                 if (lost || now - lastScan > 250) {
                     lastScan = now;
@@ -245,6 +346,41 @@ public final class HiddenChatsUi {
         }
 
         private final Rect hostRect = new Rect();
+
+        // ---- collapsing: the list is redrawn with hidden rows cut out --------------------------
+
+        Collapser collapser;
+
+        /**
+         * When Instagram draws the whole inbox as one Compose view, a row cannot be removed from
+         * it. So the view is made transparent and a twin draws it again in slices, skipping the
+         * hidden rows and closing the gap, and passes touches on at the matching place. It looks
+         * and works like the chats were never in the list.
+         */
+        private void collapse() {
+            View host = null;
+            List<int[]> cut = new ArrayList<>();
+            int[] at = new int[2];
+            for (Cover c : covers) {
+                if (c.view.getVisibility() != View.VISIBLE || !c.inList) continue;
+                if (host == null) { host = c.host; host.getLocationOnScreen(at); }
+                if (c.host != host) continue;
+                float top = c.view.getTranslationY() + origin[1] - at[1];
+                cut.add(new int[]{Math.round(top), Math.round(top) + c.view.getHeight()});
+            }
+            if (host == null || cut.isEmpty()) {
+                if (collapser != null) { collapser.release(); collapser = null; }
+                return;
+            }
+            for (Cover c : covers) if (c.inList && c.host == host) c.view.setVisibility(View.INVISIBLE);
+            if (collapser == null || collapser.host != host) {
+                if (collapser != null) collapser.release();
+                ensureLayer(a.getWindow().getDecorView());
+                collapser = new Collapser(a, host, color);
+                layer.addView(collapser, 0, new FrameLayout.LayoutParams(host.getWidth(), host.getHeight()));
+            }
+            collapser.update(cut, at[0] - origin[0], at[1] - origin[1]);
+        }
 
         /** The node is still a row of this list (ids can be reused), clipped to the visible list. */
         private boolean fits(View host, Rect at) {
@@ -364,6 +500,7 @@ public final class HiddenChatsUi {
                     layer.addView(v, new FrameLayout.LayoutParams(1, 1));
                 }
                 Cover c = new Cover(want.get(i).host, want.get(i).id, v);
+                c.inList = inChatsList(c.host);
                 if (ComposeNodes.boundsOf(c.host, c.id, r) && fits(c.host, r)) place(v, r);
                 else v.setVisibility(View.GONE);
                 next.add(c);
@@ -371,6 +508,15 @@ public final class HiddenChatsUi {
             for (int i = want.size(); i < covers.size(); i++) layer.removeView(covers.get(i).view);
             covers.clear();
             covers.addAll(next);
+        }
+
+        /** Inside the inbox's list_container (not the search results). */
+        private boolean inChatsList(View host) {
+            int list = id(a, "list_container");
+            for (Object p = host; p instanceof View; p = ((View) p).getParent()) {
+                if (((View) p).getId() == list) return true;
+            }
+            return false;
         }
 
         private void ensureLayer(View decor) {
@@ -382,6 +528,7 @@ public final class HiddenChatsUi {
         }
 
         private void clear() {
+            if (collapser != null) { collapser.release(); collapser = null; }
             if (layer != null) layer.removeAllViews();
             covers.clear();
             for (View r : new ArrayList<>(folded.keySet())) unfold(r);

@@ -1,0 +1,211 @@
+package instafel.app.ui;
+
+import android.app.Activity;
+import android.app.Dialog;
+import android.content.Intent;
+import android.graphics.Color;
+import android.graphics.Typeface;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.GradientDrawable;
+import android.text.TextUtils;
+import android.util.TypedValue;
+import android.view.Gravity;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowManager;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
+import android.widget.TextView;
+
+import java.util.List;
+
+import instafel.app.R;
+
+/**
+ * An account card in Instagram's own look: a dark bottom sheet with the profile picture, name and
+ * @username at the top, then labelled rows (each copies its value on tap), and two buttons.
+ */
+public final class InfoSheet {
+    private static final int BG = 0xFF0C1014, CARD = 0xFF1A1F24, LINE = 0xFF262C31,
+            LABEL = 0xFFA8B0B8, TEXT = 0xFFF5F5F5, BLUE = 0xFF0095F6;
+
+    public static final class Row {
+        final String label, value;
+        final boolean multi;
+        public Row(String label, String value, boolean multi) { this.label = label; this.value = value; this.multi = multi; }
+    }
+
+    private InfoSheet() {}
+
+    public static void show(Activity a, Drawable avatar, String name, String username, List<Row> rows, String copyAll) {
+        Dialog d = new Dialog(a);
+        d.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        LinearLayout root = new LinearLayout(a);
+        root.setOrientation(LinearLayout.VERTICAL);
+        GradientDrawable bg = new GradientDrawable();
+        bg.setColor(BG);
+        float r = dp(a, 22);
+        bg.setCornerRadii(new float[]{r, r, r, r, 0, 0, 0, 0});
+        root.setBackground(bg);
+        root.setPadding(dp(a, 18), dp(a, 10), dp(a, 18), dp(a, 18));
+
+        // grab handle
+        View handle = new View(a);
+        GradientDrawable hb = new GradientDrawable();
+        hb.setColor(0xFF4A5056);
+        hb.setCornerRadius(dp(a, 3));
+        handle.setBackground(hb);
+        LinearLayout.LayoutParams hl = new LinearLayout.LayoutParams(dp(a, 40), dp(a, 4));
+        hl.gravity = Gravity.CENTER_HORIZONTAL;
+        hl.bottomMargin = dp(a, 14);
+        root.addView(handle, hl);
+
+        // header
+        if (avatar != null) {
+            ImageView pic = new ImageView(a);
+            Drawable copy = avatar.getConstantState() != null ? avatar.getConstantState().newDrawable().mutate() : avatar;
+            pic.setImageDrawable(copy);
+            pic.setScaleType(ImageView.ScaleType.CENTER_CROP);
+            pic.setClipToOutline(true);
+            GradientDrawable circle = new GradientDrawable();
+            circle.setShape(GradientDrawable.OVAL);
+            circle.setColor(CARD);
+            pic.setBackground(circle);
+            pic.setOutlineProvider(android.view.ViewOutlineProvider.BACKGROUND);
+            LinearLayout.LayoutParams pl = new LinearLayout.LayoutParams(dp(a, 76), dp(a, 76));
+            pl.gravity = Gravity.CENTER_HORIZONTAL;
+            root.addView(pic, pl);
+        }
+        if (!TextUtils.isEmpty(name)) root.addView(centered(a, name, 18, TEXT, true, dp(a, 10)));
+        if (!TextUtils.isEmpty(username)) root.addView(centered(a, "@" + username, 14, LABEL, false, dp(a, 2)));
+
+        // rows in a rounded card
+        LinearLayout card = new LinearLayout(a);
+        card.setOrientation(LinearLayout.VERTICAL);
+        GradientDrawable cb = new GradientDrawable();
+        cb.setColor(CARD);
+        cb.setCornerRadius(dp(a, 14));
+        card.setBackground(cb);
+        boolean first = true;
+        for (Row row : rows) {
+            if (row.value == null || row.value.trim().isEmpty()) continue;
+            if (!first) {
+                View line = new View(a);
+                line.setBackgroundColor(LINE);
+                LinearLayout.LayoutParams ll = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 1);
+                ll.setMarginStart(dp(a, 14));
+                card.addView(line, ll);
+            }
+            first = false;
+            card.addView(row(a, row));
+        }
+        ScrollView sv = new ScrollView(a) {
+            @Override protected void onMeasure(int w, int h) {
+                int max = (int) (a.getResources().getDisplayMetrics().heightPixels * 0.55f);
+                super.onMeasure(w, MeasureSpec.makeMeasureSpec(max, MeasureSpec.AT_MOST));
+            }
+        };
+        sv.addView(card);
+        LinearLayout.LayoutParams sl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        sl.topMargin = dp(a, 16);
+        root.addView(sv, sl);
+
+        // buttons
+        LinearLayout buttons = new LinearLayout(a);
+        buttons.setOrientation(LinearLayout.HORIZONTAL);
+        LinearLayout.LayoutParams bl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        bl.topMargin = dp(a, 14);
+        root.addView(buttons, bl);
+        buttons.addView(button(a, Txt.s(R.string.ifl_text_copy), BLUE, Color.WHITE, v -> { TextActions.copy(a, copyAll); d.dismiss(); }), weight(a, true));
+        if (!TextUtils.isEmpty(username)) {
+            buttons.addView(button(a, Txt.s(R.string.ifl_account_share), CARD, TEXT, v -> {
+                Intent s = new Intent(Intent.ACTION_SEND);
+                s.setType("text/plain");
+                s.putExtra(Intent.EXTRA_TEXT, "https://www.instagram.com/" + username);
+                a.startActivity(Intent.createChooser(s, null));
+                d.dismiss();
+            }), weight(a, false));
+        }
+
+        d.setContentView(root);
+        Window w = d.getWindow();
+        if (w != null) {
+            w.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+            w.setGravity(Gravity.BOTTOM);
+            w.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            WindowManager.LayoutParams lp = w.getAttributes();
+            lp.windowAnimations = android.R.style.Animation_InputMethod;
+            lp.dimAmount = 0.55f;
+            w.setAttributes(lp);
+            w.addFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND);
+        }
+        d.show();
+    }
+
+    private static View row(Activity a, Row row) {
+        LinearLayout l = new LinearLayout(a);
+        l.setOrientation(LinearLayout.VERTICAL);
+        l.setPadding(dp(a, 14), dp(a, 11), dp(a, 14), dp(a, 11));
+        TypedValue tv = new TypedValue();
+        a.getTheme().resolveAttribute(android.R.attr.selectableItemBackground, tv, true);
+        if (tv.resourceId != 0) l.setForeground(a.getDrawable(tv.resourceId));
+        TextView label = new TextView(a);
+        label.setText(row.label);
+        label.setTextColor(LABEL);
+        label.setTextSize(12.5f);
+        l.addView(label);
+        TextView value = new TextView(a);
+        value.setText(row.value);
+        value.setTextColor(TEXT);
+        value.setTextSize(15.5f);
+        value.setTextIsSelectable(row.multi);
+        if (!row.multi) { value.setSingleLine(false); value.setMaxLines(3); value.setEllipsize(TextUtils.TruncateAt.END); }
+        LinearLayout.LayoutParams vl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        vl.topMargin = dp(a, 2);
+        l.addView(value, vl);
+        l.setOnClickListener(v -> TextActions.copy(a, row.value));
+        return l;
+    }
+
+    private static TextView centered(Activity a, String s, float sp, int color, boolean bold, int top) {
+        TextView t = new TextView(a);
+        t.setText(s);
+        t.setTextSize(sp);
+        t.setTextColor(color);
+        t.setGravity(Gravity.CENTER);
+        if (bold) t.setTypeface(t.getTypeface(), Typeface.BOLD);
+        LinearLayout.LayoutParams l = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        l.topMargin = top;
+        t.setLayoutParams(l);
+        return t;
+    }
+
+    private static TextView button(Activity a, String s, int bgColor, int textColor, View.OnClickListener click) {
+        TextView b = new TextView(a);
+        b.setText(s);
+        b.setTextColor(textColor);
+        b.setTextSize(14.5f);
+        b.setTypeface(b.getTypeface(), Typeface.BOLD);
+        b.setGravity(Gravity.CENTER);
+        b.setPadding(0, dp(a, 11), 0, dp(a, 11));
+        GradientDrawable g = new GradientDrawable();
+        g.setColor(bgColor);
+        g.setCornerRadius(dp(a, 10));
+        b.setBackground(g);
+        b.setOnClickListener(click);
+        return b;
+    }
+
+    private static LinearLayout.LayoutParams weight(Activity a, boolean first) {
+        LinearLayout.LayoutParams l = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        if (!first) l.setMarginStart(dp(a, 8));
+        return l;
+    }
+
+    static int dp(Activity a, float v) {
+        return Math.round(v * a.getResources().getDisplayMetrics().density);
+    }
+}

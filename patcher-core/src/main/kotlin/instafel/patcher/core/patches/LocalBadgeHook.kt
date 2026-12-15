@@ -25,6 +25,8 @@ class LocalBadgeHook : InstafelPatch() {
     private var userClass = ""
     private var idField = ""
     private var verifiedField = ""
+    private var usernameField = ""
+    private var blueField = ""
 
     private fun classOf(content: List<String>): String =
         content.firstOrNull { it.startsWith(".class") }?.trim()?.split(" ")?.last() ?: ""
@@ -57,7 +59,9 @@ class LocalBadgeHook : InstafelPatch() {
                     val id = fieldNear(content, "id", cls, "Ljava/lang/String;")
                     if (v != null && id != null) {
                         userClass = cls; verifiedField = v; idField = id
-                        Log.info("User object $cls: id=$id is_verified=$v")
+                        usernameField = fieldNear(content, "username", cls, "Ljava/lang/String;") ?: ""
+                        blueField = fieldNear(content, "show_blue_badge_on_main_profile", cls, "Ljava/lang/Boolean;") ?: ""
+                        Log.info("User object $cls: id=$id is_verified=$v username=$usernameField blue=$blueField")
                         break
                     }
                 }
@@ -69,23 +73,34 @@ class LocalBadgeHook : InstafelPatch() {
             override fun execute() {
                 val f = smaliUtils.getSmaliFilesByName("instafel/app/features/LocalBadge.smali").firstOrNull()
                     ?: run { failure("LocalBadge.smali not found (run after the instafel patch)."); return }
+                // verified_users.txt in the repository: one username per line
+                val listFile = System.getenv("IFL_VERIFIED_USERS")?.let { File(it) }
+                val users = if (listFile != null && listFile.isFile)
+                    listFile.readLines().map { it.trim().removePrefix("@").lowercase() }
+                        .filter { it.isNotEmpty() && !it.startsWith("#") && it.matches(Regex("[a-z0-9._]{1,30}")) }
+                else emptyList()
                 val text = f.readText()
                     .replace("__IFL_BADGE_ID_FIELD__", idField)
                     .replace("__IFL_BADGE_VERIFIED_FIELD__", verifiedField)
+                    .replace("__IFL_BADGE_USERNAME_FIELD__", usernameField)
+                    .replace("__IFL_BADGE_BLUE_FIELD__", blueField)
+                    .replace("__IFL_BADGE_USERS__", users.joinToString(","))
+                    .replace("__IFL_BADGE_USER_CLASS__", userClass.removePrefix("L").removeSuffix(";").replace('/', '.'))
                 f.writeText(text)
-                success("LocalBadge knows $idField / $verifiedField")
+                success("LocalBadge knows $idField / $verifiedField / $usernameField / $blueField, ${users.size} listed username(s)")
             }
         },
         @PInfos.TaskInfo("Call LocalBadge before every is_verified read")
         object : InstafelTask() {
             override fun execute() {
                 val target = "$userClass->$verifiedField:Ljava/lang/Boolean;"
-                val read = Regex("""^(\s*)iget-object\s+([vp]\d+),\s*([vp]\d+),\s*${Regex.escape(target)}\s*$""")
+                val blue = if (blueField.isEmpty()) target else "$userClass->$blueField:Ljava/lang/Boolean;"
+                val read = Regex("""^(\s*)iget-object\s+([vp]\d+),\s*([vp]\d+),\s*(?:${Regex.escape(target)}|${Regex.escape(blue)})\s*$""")
                 var hooked = 0
                 for (file in allSmali()) {
                     if (file.path.contains("/instafel/")) continue
                     val text = file.readText()
-                    if (!text.contains(target)) continue
+                    if (!text.contains(target) && !text.contains(blue)) continue
                     val content = text.lines().toMutableList()
                     var i = 0
                     var changed = false

@@ -1,0 +1,3 @@
+# Accounts that show the blue verified badge in this Instagram build (on your phone only).
+# One username per line, without @. Lines starting with # are ignored.
+# After editing this file, run the "Build custom patcher and patch Instagram" workflow again.

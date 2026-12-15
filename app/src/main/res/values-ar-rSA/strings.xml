@@ -508,4 +508,9 @@
     <string name="ifl_ui_dmalerts_d">إشعار يحتوي على الرسالة عند حذفها أو تعديلها، والضغط عليه يفتح الرسالة بتفاصيلها</string>
     <string name="ifl_ui_threads_profile">إخفاء الثريدز في الملفات الشخصية</string>
     <string name="ifl_ui_threads_profile_d">يزيل شارة الثريدز ورابطه من الملفات الشخصية</string>
+    <string name="ifl_account_share">مشاركة الحساب</string>
+    <string name="ifl_account_pronouns">الضمائر</string>
+    <string name="ifl_account_bio">النبذة</string>
+    <string name="ifl_account_link">رابط الحساب</string>
+    <string name="ifl_account_joined">تاريخ الانضمام</string>
 </resources>

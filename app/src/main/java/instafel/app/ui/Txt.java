@@ -495,6 +495,16 @@ public final class Txt {
                 "إخفاء الثريدز في الملفات الشخصية");
         t(R.string.ifl_ui_threads_profile_d, "Removes the Threads badge, chip and link from profiles",
                 "يزيل شارة الثريدز ورابطه من الملفات الشخصية");
+        t(R.string.ifl_account_share, "Share profile",
+                "مشاركة الحساب");
+        t(R.string.ifl_account_pronouns, "Pronouns",
+                "الضمائر");
+        t(R.string.ifl_account_bio, "Bio",
+                "النبذة");
+        t(R.string.ifl_account_link, "Profile link",
+                "رابط الحساب");
+        t(R.string.ifl_account_joined, "Date joined",
+                "تاريخ الانضمام");
     }
 
     private Txt() {}

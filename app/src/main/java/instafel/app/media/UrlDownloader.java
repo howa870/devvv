@@ -184,8 +184,7 @@ public final class UrlDownloader {
             int ao = mm.addTrack(ax.getTrackFormat(at));
             mm.start();
             started = true;
-            copy(vx, mm, vo);
-            copy(ax, mm, ao);
+            interleave(vx, ax, mm, vo, ao);
         } finally {
             try { if (mm != null && started) mm.stop(); } catch (Throwable ignored) { }
             try { if (mm != null) mm.release(); } catch (Throwable ignored) { }
@@ -200,6 +199,45 @@ public final class UrlDownloader {
             if (m != null && m.startsWith(prefix)) return i;
         }
         return -1;
+    }
+
+    /**
+     * Writes picture and sound side by side in time order, each moved to start at zero. Instagram's
+     * DASH streams carry the times of the whole broadcast: the sound could start long after the
+     * picture had ended, so players showed a silent video although the sound was in the file.
+     */
+    private static void interleave(MediaExtractor vx, MediaExtractor ax, MediaMuxer mm, int vo, int ao) {
+        ByteBuffer buf = ByteBuffer.allocate(2 * 1024 * 1024);
+        MediaCodec.BufferInfo info = new MediaCodec.BufferInfo();
+        long v0 = vx.getSampleTime(), a0 = ax.getSampleTime();
+        boolean vDone = v0 < 0, aDone = a0 < 0;
+        long vLast = -1, aLast = -1;
+        int vN = 0, aN = 0;
+        while (!vDone || !aDone) {
+            long vt = vDone ? Long.MAX_VALUE : vx.getSampleTime() - v0;
+            long at = aDone ? Long.MAX_VALUE : ax.getSampleTime() - a0;
+            boolean video = vt <= at;
+            MediaExtractor x = video ? vx : ax;
+            buf.clear();
+            int n = x.readSampleData(buf, 0);
+            if (n < 0) {
+                if (video) vDone = true; else aDone = true;
+                continue;
+            }
+            long t = Math.max(0, video ? vt : at);
+            // times must keep growing inside a track
+            if (video) { if (t <= vLast) t = vLast + 1; vLast = t; vN++; }
+            else { if (t <= aLast) t = aLast + 1; aLast = t; aN++; }
+            info.offset = 0;
+            info.size = n;
+            info.presentationTimeUs = t;
+            info.flags = (x.getSampleFlags() & MediaExtractor.SAMPLE_FLAG_SYNC) != 0 ? MediaCodec.BUFFER_FLAG_KEY_FRAME : 0;
+            mm.writeSampleData(video ? vo : ao, buf, info);
+            if (!x.advance()) { if (video) vDone = true; else aDone = true; }
+        }
+        instafel.app.diag.Diag.note("grab.mux_tracks", "video " + vN + " samples from " + v0 + "us, sound " + aN
+                + " samples from " + a0 + "us, lengths " + vLast / 1000 + "/" + aLast / 1000 + " ms");
+        if (aN == 0) throw new IllegalStateException("sound stream had no samples");
     }
 
     private static void copy(MediaExtractor x, MediaMuxer mm, int track) {

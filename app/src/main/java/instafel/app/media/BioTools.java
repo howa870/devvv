@@ -81,22 +81,36 @@ public final class BioTools extends Overlay {
         if (!bio.isEmpty()) sb.append("\n").append(bio).append("\n");
         sb.append("\n").append(Txt.s(R.string.ifl_account_joined_hint));
         final String all = sb.toString().trim();
-        android.widget.TextView t = new android.widget.TextView(a);
-        int pad = Math.round(20 * a.getResources().getDisplayMetrics().density);
-        t.setPadding(pad, pad, pad, 0);
-        t.setTextSize(15);
-        t.setTextColor(0xFFFFFFFF);
-        t.setTextIsSelectable(true);
-        t.setText(all);
-        android.widget.ScrollView sv = new android.widget.ScrollView(a);
-        sv.addView(t);
-        android.app.AlertDialog.Builder b = new android.app.AlertDialog.Builder(a, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-                .setTitle(Txt.s(R.string.ifl_account_info))
-                .setView(sv)
-                .setNeutralButton(Txt.s(R.string.ifl_text_copy), (d, w) -> TextActions.copy(a, all));
-        if (!id.isEmpty()) b.setPositiveButton(Txt.s(R.string.ifl_account_copy_id), (d, w) -> TextActions.copy(a, id));
-        b.setNegativeButton(Txt.s(android.R.string.cancel), null);
-        b.show();
+        String user = text(screen, "action_bar_title", "igds_action_bar_title");
+        java.util.List<instafel.app.ui.InfoSheet.Row> rows = new java.util.ArrayList<>();
+        rows.add(new instafel.app.ui.InfoSheet.Row("ID", id.isEmpty() ? Txt.s(R.string.ifl_account_id_unknown) : id, false));
+        rows.add(new instafel.app.ui.InfoSheet.Row(Txt.s(R.string.ifl_account_pronouns),
+                text(screen, "profile_header_pronouns_above_vanity", "profile_header_pronouns"), false));
+        for (String[] c : counts) {
+            String v = text(screen, c[0]), l = text(screen, c[1]);
+            if (!v.isEmpty()) rows.add(new instafel.app.ui.InfoSheet.Row(l.isEmpty() ? "-" : l, v, false));
+        }
+        rows.add(new instafel.app.ui.InfoSheet.Row(Txt.s(R.string.ifl_account_bio), bio, true));
+        if (!user.isEmpty()) rows.add(new instafel.app.ui.InfoSheet.Row(Txt.s(R.string.ifl_account_link), "https://www.instagram.com/" + user, false));
+        rows.add(new instafel.app.ui.InfoSheet.Row(Txt.s(R.string.ifl_account_joined), Txt.s(R.string.ifl_account_joined_hint), true));
+        android.graphics.drawable.Drawable pic = null;
+        View p = screen.first("avatar_on_profile_header_view", "profile_header_avatar_container_top_left_stub", "row_profile_header_imageview");
+        ImageView iv = firstImage(p, 0);
+        if (iv != null) pic = iv.getDrawable();
+        instafel.app.ui.InfoSheet.show(a, pic, ViewText.of(name).trim(), user, rows, all);
+    }
+
+    private static ImageView firstImage(View v, int depth) {
+        if (v == null || depth > 6) return null;
+        if (v instanceof ImageView && ((ImageView) v).getDrawable() != null) return (ImageView) v;
+        if (v instanceof android.view.ViewGroup) {
+            android.view.ViewGroup g = (android.view.ViewGroup) v;
+            for (int i = 0; i < g.getChildCount(); i++) {
+                ImageView r = firstImage(g.getChildAt(i), depth + 1);
+                if (r != null) return r;
+            }
+        }
+        return null;
     }
 
     private static void line(StringBuilder sb, String prefix, String value) {

@@ -17,6 +17,50 @@ import instafel.app.diag.Diag;
 public final class LocalBadge {
     static String ID_FIELD = "__IFL_BADGE_ID_FIELD__";
     static String VERIFIED_FIELD = "__IFL_BADGE_VERIFIED_FIELD__";
+    static String USERNAME_FIELD = "__IFL_BADGE_USERNAME_FIELD__";
+    static String BLUE_FIELD = "__IFL_BADGE_BLUE_FIELD__";
+    /** Usernames from verified_users.txt in the repository, joined with commas at patch time. */
+    static String USERS = "__IFL_BADGE_USERS__";
+    /** Instagram's user class (dotted name), written by the patch. */
+    static String USER_CLASS = "__IFL_BADGE_USER_CLASS__";
+    private static Field nameOnly;
+
+    /** True for Instagram's user objects. */
+    public static boolean isUser(Object o) {
+        return o != null && o.getClass().getName().equals(USER_CLASS);
+    }
+
+    /** The username of one of Instagram's user objects, or null. Never throws. */
+    public static String usernameOf(Object user) {
+        if (!isUser(user)) return null;
+        try {
+            Field f = nameOnly;
+            if (f == null) {
+                f = user.getClass().getDeclaredField(USERNAME_FIELD);
+                f.setAccessible(true);
+                nameOnly = f;
+            }
+            Object v = f.get(user);
+            return v instanceof String ? (String) v : null;
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+    private static java.util.Set<String> listed;
+    private static Field usernameField, blueField;
+
+    /** Accounts that get the badge: listed usernames (from the repository file). */
+    static boolean listed(String username) {
+        if (username == null) return false;
+        java.util.Set<String> l = listed;
+        if (l == null) {
+            l = new java.util.HashSet<>();
+            if (!USERS.startsWith("__IFL")) for (String u : USERS.split(",")) if (!u.trim().isEmpty()) l.add(u.trim());
+            listed = l;
+            Diag.note("badge.list", l.size() + " username(s) from the repository file");
+        }
+        return !l.isEmpty() && l.contains(username.toLowerCase(java.util.Locale.ROOT));
+    }
 
     private static volatile String selfId;
     private static volatile Class<?> cls;
@@ -42,7 +86,7 @@ public final class LocalBadge {
      * own account. Comment authors, reel authors and most lists use these trees. Never throws.
      */
     public static Boolean pando(Object tree, Boolean value) {
-        if (tree == null || broken || selfId == null || !Features.localBadge()) return value;
+        if (tree == null || broken || !Features.localBadge()) return value;
         try {
             java.lang.reflect.Method m;
             Class<?> c = tree.getClass();
@@ -60,6 +104,11 @@ public final class LocalBadge {
                 m = STRING_GETTER.get(c);
             }
             if (m == null) return value;
+            try {
+                Object u = m.invoke(tree, USERNAME_KEY);
+                if (u instanceof String && listed((String) u)) { Diag.hit("badge.listed_pando"); return Boolean.TRUE; }
+            } catch (Throwable ignored) { }
+            if (selfId == null) return value;
             for (int key : ID_KEYS) {
                 Object id;
                 try {
@@ -79,22 +128,24 @@ public final class LocalBadge {
     }
 
     private static final int IS_VERIFIED = "is_verified".hashCode(); // 1565553213
+    private static final int SHOW_BLUE = "show_blue_badge_on_main_profile".hashCode();
+    private static final int USERNAME_KEY = "username".hashCode();
 
     /**
      * Called by the patch at the end of every GraphQL tree's boolean lookup (TreeJNI / LiveTreeJNI).
      * Costs one int comparison for every other key; for "is_verified" on your own account: true.
      */
     public static Boolean tree(Object tree, int hash, Boolean value) {
-        if (hash != IS_VERIFIED) return value;
+        if (hash != IS_VERIFIED && hash != SHOW_BLUE) return value;
         Diag.hit("badge.tree_asks");
         Boolean out = pando(tree, value);
-        if (asks++ < 6) Diag.note("badge.tree", "asked, ids=" + idsOf(tree) + " self=" + (selfId != null) + " -> " + out);
+        if (asks++ < 6) Diag.note("badge.tree", "asked, ids=" + idsOf(tree) + " self=…" + (selfId == null ? "?" : selfId.substring(Math.max(0, selfId.length() - 4))) + " -> " + out);
         return out;
     }
 
     /** Primitive version for the trees' non-optional boolean lookups. */
     public static boolean treeZ(Object tree, int hash, boolean value) {
-        if (hash != IS_VERIFIED) return value;
+        if (hash != IS_VERIFIED && hash != SHOW_BLUE) return value;
         Boolean b = tree(tree, hash, value);
         return b != null && b;
     }
@@ -117,7 +168,7 @@ public final class LocalBadge {
 
     /** Called by the patch right before a user object's is_verified is read. Never throws. */
     public static void forObject(Object user) {
-        if (user == null || broken || selfId == null || !Features.localBadge()) return;
+        if (user == null || broken || !Features.localBadge()) return;
         try {
             Class<?> c = user.getClass();
             if (c != cls) {
@@ -126,14 +177,20 @@ public final class LocalBadge {
                     verifiedField = c.getDeclaredField(VERIFIED_FIELD);
                     idField.setAccessible(true);
                     verifiedField.setAccessible(true);
+                    try { usernameField = c.getDeclaredField(USERNAME_FIELD); usernameField.setAccessible(true); } catch (Throwable t) { usernameField = null; }
+                    try { blueField = c.getDeclaredField(BLUE_FIELD); blueField.setAccessible(true); } catch (Throwable t) { blueField = null; }
                     cls = c;
                 }
             }
-            if (!selfId.equals(idField.get(user))) return;
+            boolean mine = selfId != null && selfId.equals(idField.get(user));
+            boolean onList = !mine && usernameField != null && listed((String) usernameField.get(user));
+            if (!mine && !onList) return;
             if (!Boolean.TRUE.equals(verifiedField.get(user))) {
                 verifiedField.set(user, Boolean.TRUE);
-                Diag.hit("badge.applied");
+                Diag.hit(mine ? "badge.applied" : "badge.listed_applied");
             }
+            // own profile page: Instagram also asks whether to show the badge there
+            if (blueField != null && !Boolean.TRUE.equals(blueField.get(user))) blueField.set(user, Boolean.TRUE);
         } catch (Throwable t) {
             broken = true;
             Diag.note("badge.error", String.valueOf(t));

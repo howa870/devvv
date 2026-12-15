@@ -70,9 +70,15 @@ public final class StoryTools extends Overlay {
         return names;
     }
 
+    /** From the story's ⋯ menu: sticker labels plus Instagram's own data about the open story. */
     public static void mentions(Activity a, View container) {
         java.util.LinkedHashSet<String> names = mentionNames(container);
+        names.addAll(StoryMentionBadge.current());
         instafel.app.diag.Diag.note("story.mentions", "names=" + names.size());
+        showNames(a, new java.util.ArrayList<>(names));
+    }
+
+    public static void showNames(Activity a, java.util.List<String> names) {
         if (names.isEmpty()) {
             MediaGrab.toast(a, R.string.ifl_story_no_mentions);
             return;
