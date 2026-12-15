@@ -818,6 +818,12 @@
             <public name="ifl_text_translate" type="string"/>
             <public name="ifl_text_translate_failed" type="string"/>
             <public name="ifl_text_translating" type="string"/>
+            <public name="ifl_theme_d" type="string"/>
+            <public name="ifl_theme_dark" type="string"/>
+            <public name="ifl_theme_done" type="string"/>
+            <public name="ifl_theme_light" type="string"/>
+            <public name="ifl_theme_system" type="string"/>
+            <public name="ifl_theme_title" type="string"/>
             <public name="ifl_trace_failed" type="string"/>
             <public name="ifl_trace_off" type="string"/>
             <public name="ifl_trace_on" type="string"/>
@@ -1391,6 +1397,12 @@
             <string name="ifl_text_translate">Translate to %1$s</string>
             <string name="ifl_text_translate_failed">Translation failed, check the connection</string>
             <string name="ifl_text_translating">Translating…</string>
+            <string name="ifl_theme_d">Dark, light or as the phone, for Instagram only</string>
+            <string name="ifl_theme_dark">Dark</string>
+            <string name="ifl_theme_done">Applied: if a screen keeps the old look, close Instagram and open it again</string>
+            <string name="ifl_theme_light">Light</string>
+            <string name="ifl_theme_system">As the phone</string>
+            <string name="ifl_theme_title">App theme</string>
             <string name="ifl_trace_failed">Could not save the trace log.</string>
             <string name="ifl_trace_off">Trace log: OFF (tap to record screens and network paths)</string>
             <string name="ifl_trace_on">Trace log: ON (screens and network paths, no content)</string>
@@ -1924,6 +1936,12 @@
             <string name="ifl_text_translate">ترجمة إلى %1$s</string>
             <string name="ifl_text_translate_failed">فشلت الترجمة، تأكد من الإنترنت</string>
             <string name="ifl_text_translating">جارٍ الترجمة…</string>
+            <string name="ifl_theme_d">داكن أو فاتح أو حسب الهاتف، لانستغرام فقط</string>
+            <string name="ifl_theme_dark">داكن</string>
+            <string name="ifl_theme_done">تم التطبيق: إذا بقيت شاشة بالمظهر القديم أغلق انستغرام وافتحه من جديد</string>
+            <string name="ifl_theme_light">فاتح</string>
+            <string name="ifl_theme_system">حسب الهاتف</string>
+            <string name="ifl_theme_title">مظهر التطبيق</string>
             <string name="ifl_trace_failed">تعذر حفظ سجل التتبع.</string>
             <string name="ifl_trace_off">سجل التتبع: متوقف (اضغط لتسجيل الشاشات ومسارات الشبكة)</string>
             <string name="ifl_trace_on">سجل التتبع: مفعّل (الشاشات ومسارات الشبكة بدون محتوى)</string>
