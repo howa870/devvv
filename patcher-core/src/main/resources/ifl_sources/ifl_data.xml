@@ -594,6 +594,8 @@
             <public name="ifl_comment_copy" type="string"/>
             <public name="ifl_comment_failed" type="string"/>
             <public name="ifl_comment_image" type="string"/>
+            <public name="ifl_comment_media" type="string"/>
+            <public name="ifl_comment_media_title" type="string"/>
             <public name="ifl_comment_no_text" type="string"/>
             <public name="ifl_comment_saved" type="string"/>
             <public name="ifl_comment_scroll" type="string"/>
@@ -1112,6 +1114,8 @@
             <string name="ifl_comment_copy">Copy / select text</string>
             <string name="ifl_comment_failed">Could not save the image</string>
             <string name="ifl_comment_image">Save as image</string>
+            <string name="ifl_comment_media">Save comment pictures and stickers</string>
+            <string name="ifl_comment_media_title">Comment pictures and stickers</string>
             <string name="ifl_comment_no_text">No text found in this comment</string>
             <string name="ifl_comment_saved">Saved to the gallery</string>
             <string name="ifl_comment_scroll">Scroll until the whole comment is visible</string>
@@ -1591,6 +1595,8 @@
             <string name="ifl_comment_copy">نسخ وتحديد النص</string>
             <string name="ifl_comment_failed">تعذّر حفظ الصورة</string>
             <string name="ifl_comment_image">تصدير كصورة</string>
+            <string name="ifl_comment_media">حفظ صور وملصقات التعليقات</string>
+            <string name="ifl_comment_media_title">صور وملصقات التعليقات</string>
             <string name="ifl_comment_no_text">لم أجد نصاً في هذا التعليق</string>
             <string name="ifl_comment_saved">تم الحفظ في المعرض</string>
             <string name="ifl_comment_scroll">مرّر حتى يظهر التعليق كاملاً</string>
