@@ -32,15 +32,36 @@ class StoryMentionsHook : InstafelPatch() {
                     val content = text.lines().toMutableList()
                     val at = content.indexOfFirst { key.matches(it) }
                     if (at < 0) continue
-                    // the parse call for one mention follows the key within a few dozen lines
-                    var mentionAt = -1
-                    for (j in at + 1 until minOf(content.size, at + 80)) {
-                        if (content[j].contains("->parseFromJsonParser(")) {
-                            val mr = (j + 1 until minOf(content.size, j + 4)).firstOrNull { content[it].trim().startsWith("move-result-object") }
-                            if (mr != null) { mentionAt = mr; break }
-                        }
-                        if (content[j].trim().startsWith(".end method")) break
+                    // follow the code that runs when the key is "reel_mentions" (through gotos)
+                    // to the parse call for one mention
+                    val start0 = (at downTo 0).first { content[it].trim().startsWith(".method") }
+                    val end0 = (at until content.size).first { content[it].trim() == ".end method" }
+                    fun labelAt(name: String): Int = (start0..end0).firstOrNull { content[it].trim() == name } ?: -1
+                    var body = -1
+                    for (k in at + 1 until minOf(end0, at + 10)) {
+                        val t = content[k].trim()
+                        val m = Regex("""^if-(eqz|nez)\s+[vp]\d+,\s*(:\w+)$""").find(t) ?: continue
+                        body = if (m.groupValues[1] == "eqz") k + 1 else labelAt(m.groupValues[2])
+                        break
                     }
+                    var mentionAt = -1
+                    if (body >= 0) {
+                        var k = body
+                        var steps = 0
+                        while (k in start0..end0 && steps < 120) {
+                            val t = content[k].trim()
+                            val g = Regex("""^goto(?:/16|/32)?\s+(:\w+)$""").find(t)
+                            if (g != null) { k = labelAt(g.groupValues[1]); steps++; continue }
+                            if (t.contains("->parseFromJsonParser(")) {
+                                val mr = (k + 1 until minOf(end0, k + 4)).firstOrNull { content[it].trim().startsWith("move-result-object") }
+                                if (mr != null) { mentionAt = mr; break }
+                            }
+                            if (t.startsWith("return") || t.startsWith("throw")) break
+                            k++
+                            if (t.isNotEmpty() && !t.startsWith(".") && !t.startsWith(":") && !t.startsWith("#")) steps++
+                        }
+                    }
+                    Log.info("Story mentions: key at line $at, body ${body}, parse ${mentionAt}")
                     if (mentionAt < 0) continue
                     val start = (at downTo 0).first { content[it].trim().startsWith(".method") }
                     val end = (at until content.size).first { content[it].trim() == ".end method" }
