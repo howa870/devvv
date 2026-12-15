@@ -54,21 +54,32 @@ public final class DmMedia {
         }, "IflDmMedia").start();
     }
 
-    /** Saves the stored voice message whose length matches the m:ss written in this label. */
-    public static void saveVoiceLike(Activity a, String label) {
+    /**
+     * The stored voice message that was long-pressed: the one whose length is closest to the m:ss
+     * label; among voices of that same length, the one with as many newer ones as the chat shows
+     * below it. Never a list of every voice note.
+     */
+    static Item pickVoice(Context c, String label, int newer) {
         Matcher m = Pattern.compile("(\\d{1,2}):(\\d{2})").matcher(label);
         long seconds = m.find() ? Long.parseLong(m.group(1)) * 60 + Long.parseLong(m.group(2)) : -1;
+        List<Item> voices = new ArrayList<>();
+        for (Item i : recent(c)) if (i.kind == UrlCatalog.Kind.AUDIO) voices.add(i);
+        if (voices.isEmpty()) return null;
+        long best = Long.MAX_VALUE;
+        for (Item i : voices) best = Math.min(best, Math.abs(Math.round(i.durationMs / 1000.0) - seconds));
+        List<Item> fit = new ArrayList<>();
+        for (Item i : voices) if (Math.abs(Math.round(i.durationMs / 1000.0) - seconds) == best) fit.add(i);
+        java.util.Collections.sort(fit, (x, y) -> Long.compare(y.time, x.time)); // newest first
+        Diag.note("voice.pick", "label=" + label + " gap=" + best + "s same=" + fit.size() + " newer=" + newer);
+        return fit.get(Math.min(newer, fit.size() - 1));
+    }
+
+    public static void saveVoiceLike(Activity a, String label, int newer) {
         new Thread(() -> {
-            List<Item> voices = new ArrayList<>();
-            List<Item> fit = new ArrayList<>();
-            for (Item i : recent(a.getApplicationContext())) {
-                if (i.kind != UrlCatalog.Kind.AUDIO) continue;
-                voices.add(i);
-                if (Math.abs(i.durationMs / 1000 - seconds) <= 1) fit.add(i);
-            }
+            Item pick = pickVoice(a.getApplicationContext(), label, newer);
             a.runOnUiThread(() -> {
-                if (fit.size() == 1) save(a, fit.get(0));
-                else show(a, fit.isEmpty() ? voices : fit);
+                if (pick == null) MediaGrab.toast(a, R.string.ifl_story_none);
+                else store(a, pick);
             });
         }, "IflDmMedia").start();
     }
@@ -77,18 +88,9 @@ public final class DmMedia {
      * Forwards the long-pressed voice note: finds it the same way as "save", downloads it, and
      * goes back to the chat list; the next chat you open offers to send it there.
      */
-    public static void forwardVoiceLike(Activity a, String label) {
-        Matcher m = Pattern.compile("(\\d{1,2}):(\\d{2})").matcher(label);
-        long seconds = m.find() ? Long.parseLong(m.group(1)) * 60 + Long.parseLong(m.group(2)) : -1;
+    public static void forwardVoiceLike(Activity a, String label, int newer) {
         new Thread(() -> {
-            List<Item> fit = new ArrayList<>();
-            List<Item> voices = new ArrayList<>();
-            for (Item i : recent(a.getApplicationContext())) {
-                if (i.kind != UrlCatalog.Kind.AUDIO) continue;
-                voices.add(i);
-                if (Math.abs(i.durationMs / 1000 - seconds) <= 1) fit.add(i);
-            }
-            Item pick = fit.size() >= 1 ? fit.get(0) : null;
+            Item pick = pickVoice(a.getApplicationContext(), label, newer);
             if (pick == null) {
                 a.runOnUiThread(() -> MediaGrab.toast(a, R.string.ifl_story_none));
                 return;

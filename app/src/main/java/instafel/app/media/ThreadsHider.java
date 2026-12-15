@@ -134,6 +134,13 @@ public final class ThreadsHider {
             boolean byWord = threadsWord(v.getContentDescription())
                     || (v instanceof android.widget.TextView && threadsWord(((android.widget.TextView) v).getText())
                         && ((android.widget.TextView) v).length() < 40);
+            // the Threads badge under the bio is a chip in banner_row labelled with the @username
+            if (!byWord && v instanceof android.widget.TextView && "igds_prism_chip_label".equals(id) && inBanner(v)) {
+                CharSequence t = ((android.widget.TextView) v).getText();
+                String label = t == null ? "" : t.toString().trim();
+                if (label.startsWith("@") || label.startsWith("\u200f@") || label.startsWith("\u200e@")) byWord = true;
+                else if (!label.equals(lastLabel)) { lastLabel = label; Diag.note("threads.chip", "kept chip: " + label); }
+            }
             if ((byId || byWord) && v.getHeight() > 0 && v.getHeight() < 260 && inProfile(v)) {
                 View target = v;
                 // a chip label: hide the whole chip
@@ -148,6 +155,18 @@ public final class ThreadsHider {
             }
         }
 
+        private String lastLabel;
+
+        private static boolean inBanner(View v) {
+            for (Object p = v.getParent(); p instanceof View; p = ((View) p).getParent()) {
+                View pv = (View) p;
+                if (pv.getId() == View.NO_ID || pv.getId() < 0x7f000000) continue;
+                try { if ("banner_row".equals(pv.getResources().getResourceEntryName(pv.getId()))) return true; }
+                catch (Throwable ignored) { }
+            }
+            return false;
+        }
+
         /** Only inside a profile header, never in the feed, DMs or comments. */
         private static boolean inProfile(View v) {
             for (Object p = v.getParent(); p instanceof View; p = ((View) p).getParent()) {
@@ -155,7 +174,8 @@ public final class ThreadsHider {
                 if (pv.getId() == View.NO_ID || pv.getId() < 0x7f000000) continue;
                 try {
                     String n = pv.getResources().getResourceEntryName(pv.getId());
-                    if (n.startsWith("profile_header") || n.equals("profile_user_info_compose_view") || n.startsWith("profile_tabs")) return true;
+                    if (n.startsWith("profile_header") || n.equals("profile_user_info_compose_view") || n.startsWith("profile_tabs")
+                            || n.equals("banner_row") || n.equals("row_profile_header")) return true;
                 } catch (Throwable ignored) { }
             }
             return false;

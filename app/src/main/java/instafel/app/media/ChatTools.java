@@ -54,7 +54,7 @@ public final class ChatTools extends Overlay {
         b.setOnClickListener(v -> {
             Icons.pop(v);
             Activity a = screen.activity;
-            if (is(screen, anchor, VOICE)) DmMedia.saveVoiceLike(a, ViewText.of(anchor));
+            if (is(screen, anchor, VOICE)) DmMedia.saveVoiceLike(a, ViewText.of(anchor), 0);
             else if (isViewer(screen, anchor) && MediaGrab.playsVideo(anchor)) MediaGrab.saveEntry(a, newestVideo());
             else MediaGrab.savePicture(a, MediaGrab.largestImage(anchor));
         });

@@ -42,7 +42,7 @@ import instafel.app.trace.Trace;
 public final class MenuExtras {
     private static final String ROW = "ifl_menu_row";
     private static final int TINT = 0xFF7B5CFA;
-    private static final Pattern EMOJI = Pattern.compile(
+    static final Pattern EMOJI = Pattern.compile(
             "[\\x{1F000}-\\x{1FAFF}\\x{2600}-\\x{27BF}\\x{2B00}-\\x{2BFF}][\\x{FE0F}\\x{200D}\\x{1F3FB}-\\x{1F3FF}\\x{2600}-\\x{27BF}\\x{1F000}-\\x{1FAFF}]*");
     private static final Pattern LENGTH = Pattern.compile("\\d{1,2}:\\d{2}");
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
@@ -263,8 +263,14 @@ public final class MenuExtras {
         // rows are inserted at the top, so add them bottom-first
         if (length != null) {
             final String label = length;
-            addRow(menu, options, R.string.ifl_voice_forward, v -> DmMedia.forwardVoiceLike(a, label));
-            addRow(menu, options, R.string.ifl_voice_save_item, v -> DmMedia.saveVoiceLike(a, label));
+            // voices of the same length further down the chat are newer: this one is the k-th newest
+            int below = 0;
+            for (ComposeNodes.Node t : ComposeNodes.read(list)) {
+                if (label.equals(t.text) && t.bounds.top > voice.bounds.bottom) below++;
+            }
+            final int newer = below;
+            addRow(menu, options, R.string.ifl_voice_forward, v -> DmMedia.forwardVoiceLike(a, label, newer));
+            addRow(menu, options, R.string.ifl_voice_save_item, v -> DmMedia.saveVoiceLike(a, label, newer));
         } else if (media != null) {
             addRow(menu, options, R.string.ifl_menu_save, v -> DmMedia.chooseVisual(a));
         } else if (text != null) {
@@ -302,7 +308,7 @@ public final class MenuExtras {
         }
     }
 
-    private static Bitmap draw(String emoji, int size) {
+    static Bitmap draw(String emoji, int size) {
         Bitmap out = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888);
         Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
         paint.setTypeface(FontManager.map(Typeface.DEFAULT));

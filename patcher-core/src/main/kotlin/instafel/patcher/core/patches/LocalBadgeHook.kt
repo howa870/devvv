@@ -159,33 +159,46 @@ class LocalBadgeHook : InstafelPatch() {
                 for (name in listOf("com/facebook/pando/TreeJNI.smali", "com/instagram/pando/livetree/LiveTreeJNI.smali")) {
                     val file = smaliUtils.getSmaliFilesByName(name).firstOrNull() ?: continue
                     val content = smaliUtils.getSmaliFileContent(file.absolutePath).toMutableList()
-                    val start = content.indexOfFirst {
-                        val t = it.trim()
-                        t.startsWith(".method") && t.endsWith(" getOptionalBooleanValueByHashCode(I)Ljava/lang/Boolean;")
+                    // every boolean-by-key lookup: boxed (optional) and primitive
+                    val starts = content.indices.filter {
+                        val t = content[it].trim()
+                        t.startsWith(".method") && !t.contains(" static ") && !t.contains(" native ")
+                            && Regex("""Boolean\w*ByHashCode\(I\)(Ljava/lang/Boolean;|Z)$""").containsMatchIn(t)
                     }
-                    if (start < 0) continue
-                    val end = (start until content.size).first { content[it].trim() == ".end method" }
-                    val localsAt = (start + 1 until end).firstOrNull { content[it].trim().startsWith(".locals") } ?: continue
-                    val locals = content[localsAt].trim().split(" ").last().toInt()
-                    if (locals + 1 > 15) { Log.info("$name: too many registers, skipped"); continue }
-                    var j = end - 1
                     var n = 0
-                    while (j > start) {
-                        val m = Regex("""^(\s*)return-object\s+(v\d+)\s*$""").matchEntire(content[j])
-                        if (m != null) {
-                            val (indent, r) = m.destructured
-                            content.add(j, "${indent}invoke-static {p0, p1, $r}, Linstafel/app/features/LocalBadge;->tree(Ljava/lang/Object;ILjava/lang/Boolean;)Ljava/lang/Boolean;\n\n${indent}move-result-object $r\n")
-                            n++
+                    for (start in starts.reversed()) {
+                        val boxed = content[start].trim().endsWith("Ljava/lang/Boolean;")
+                        val end = (start until content.size).first { content[it].trim() == ".end method" }
+                        val localsAt = (start + 1 until end).firstOrNull { content[it].trim().startsWith(".locals") } ?: continue
+                        val locals = content[localsAt].trim().split(" ").last().toInt()
+                        if (locals + 2 > 15) { Log.info("$name: too many registers, skipped"); continue }
+                        var j = end - 1
+                        while (j > start) {
+                            if (boxed) {
+                                val m = Regex("""^(\s*)return-object\s+(v\d+)\s*$""").matchEntire(content[j])
+                                if (m != null) {
+                                    val (indent, r) = m.destructured
+                                    content.add(j, "${indent}invoke-static {p0, p1, $r}, Linstafel/app/features/LocalBadge;->tree(Ljava/lang/Object;ILjava/lang/Boolean;)Ljava/lang/Boolean;\n\n${indent}move-result-object $r\n")
+                                    n++
+                                }
+                            } else {
+                                val m = Regex("""^(\s*)return\s+(v\d+)\s*$""").matchEntire(content[j])
+                                if (m != null) {
+                                    val (indent, r) = m.destructured
+                                    content.add(j, "${indent}invoke-static {p0, p1, $r}, Linstafel/app/features/LocalBadge;->treeZ(Ljava/lang/Object;IZ)Z\n\n${indent}move-result $r\n")
+                                    n++
+                                }
+                            }
+                            j--
                         }
-                        j--
                     }
                     if (n > 0) {
                         smaliUtils.writeContentIntoFile(file.absolutePath, content)
                         hooked++
-                        Log.info("$name: $n return(s) hooked")
+                        Log.info("$name: $n return(s) hooked in ${starts.size} lookup(s)")
                     }
                 }
-                if (hooked == 0) failure("GraphQL tree classes not found.") else success("Hooked $hooked GraphQL tree class(es)")
+                if (hooked == 0) failure("GraphQL tree classes not found.") else success("Hooked $hooked GraphQL tree class(es) (all boolean lookups)")
             }
         },
         @PInfos.TaskInfo("Learn your own account ID from the logged-in-user parser")

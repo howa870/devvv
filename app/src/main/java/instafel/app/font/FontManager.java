@@ -69,6 +69,16 @@ public final class FontManager {
             app = application;
             loadFiles();
             Diag.note("font.installed", "yes");
+            // build the combined font (the emoji file is large) off the main thread right away,
+            // so the first screen does not wait for it and emoji show in the user's font at once
+            if (textFile != null || emojiFile != null) {
+                new Thread(() -> {
+                    long t0 = android.os.SystemClock.uptimeMillis();
+                    map(Typeface.DEFAULT);
+                    map(Typeface.DEFAULT_BOLD);
+                    Diag.note("font.warmup", (android.os.SystemClock.uptimeMillis() - t0) + " ms");
+                }, "IflFontWarmup").start();
+            }
             application.registerActivityLifecycleCallbacks(new Application.ActivityLifecycleCallbacks() {
                 @Override public void onActivityResumed(Activity a) { attach(a); }
                 @Override public void onActivityDestroyed(Activity a) { detach(a); }

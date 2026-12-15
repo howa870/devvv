@@ -402,9 +402,14 @@ public final class HiddenChatsUi {
                     String code = clean(HiddenChats.code(a));
                     String typed = clean(s.toString());
                     if (typed.length() >= code.length() - 1) {
-                        Diag.note("hidden.search", "typed " + typed.length() + " chars, code " + code.length() + ", match=" + typed.equals(code));
+                        StringBuilder diff = new StringBuilder();
+                        for (int k = 0; k < Math.min(typed.length(), code.length()); k++) {
+                            if (typed.charAt(k) != code.charAt(k)) diff.append(k).append(':').append(Integer.toHexString(typed.charAt(k)))
+                                    .append('/').append(Integer.toHexString(code.charAt(k))).append(' ');
+                        }
+                        Diag.note("hidden.search", "typed " + typed.length() + " chars, code " + code.length() + ", match=" + (typed.equals(code) || typed.equals(swapEnds(code))) + " diff=" + diff);
                     }
-                    if (code.isEmpty() || !typed.equals(code)) return;
+                    if (code.isEmpty() || !(typed.equals(code) || typed.equals(swapEnds(code)))) return;
                     field.post(() -> {
                         field.setText("");
                         unlock(a, () -> showHidden(a, field));
@@ -414,11 +419,27 @@ public final class HiddenChatsUi {
         }
     }
 
+    /**
+     * In a right-to-left field "..سيف" and "سيف.." look the same, so dots typed after the word
+     * count as well as dots typed before it.
+     */
+    static String swapEnds(String code) {
+        int i = 0;
+        while (i < code.length() && !Character.isLetterOrDigit(code.charAt(i))) i++;
+        if (i > 0) return code.substring(i) + code.substring(0, i);
+        int j = code.length();
+        while (j > 0 && !Character.isLetterOrDigit(code.charAt(j - 1))) j--;
+        return code.substring(j) + code.substring(0, j);
+    }
+
     /** Without spaces, direction marks and zero-width characters; Arabic and Latin dots alike. */
     static String clean(String s) {
         if (s == null) return "";
         return s.replaceAll("[\\s\\u200b-\\u200f\\u061c\\u2066-\\u2069\\ufeff]", "")
-                .replace('\u06d4', '.').replace('\u3002', '.').toLowerCase(java.util.Locale.ROOT);
+                .replace('\u06d4', '.').replace('\u3002', '.').replace('\u066b', '.').replace('\u066c', '.')
+                .replace('\u2024', '.').replace('\u00b7', '.').replace('\u2022', '.').replace('\uff0e', '.')
+                .replace('\u06cc', '\u064a').replace('\u0649', '\u064a').replace('\u06a9', '\u0643')
+                .toLowerCase(java.util.Locale.ROOT).replace("\u0640", "");
     }
 
     // ---- the hidden chats list --------------------------------------------------------------------

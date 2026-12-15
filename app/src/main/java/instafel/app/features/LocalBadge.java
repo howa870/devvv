@@ -86,7 +86,33 @@ public final class LocalBadge {
      */
     public static Boolean tree(Object tree, int hash, Boolean value) {
         if (hash != IS_VERIFIED) return value;
-        return pando(tree, value);
+        Diag.hit("badge.tree_asks");
+        Boolean out = pando(tree, value);
+        if (asks++ < 6) Diag.note("badge.tree", "asked, ids=" + idsOf(tree) + " self=" + (selfId != null) + " -> " + out);
+        return out;
+    }
+
+    /** Primitive version for the trees' non-optional boolean lookups. */
+    public static boolean treeZ(Object tree, int hash, boolean value) {
+        if (hash != IS_VERIFIED) return value;
+        Boolean b = tree(tree, hash, value);
+        return b != null && b;
+    }
+
+    private static int asks;
+
+    private static String idsOf(Object tree) {
+        StringBuilder sb = new StringBuilder();
+        try {
+            java.lang.reflect.Method m = STRING_GETTER.get(tree.getClass());
+            if (m == null) return "no-getter";
+            for (int key : ID_KEYS) {
+                Object v;
+                try { v = m.invoke(tree, key); } catch (Throwable t) { v = "!" + t.getClass().getSimpleName(); }
+                if (v != null) sb.append(v.toString().length() > 4 ? "…" + v.toString().substring(v.toString().length() - 4) : v).append(',');
+            }
+        } catch (Throwable ignored) { }
+        return sb.toString();
     }
 
     /** Called by the patch right before a user object's is_verified is read. Never throws. */

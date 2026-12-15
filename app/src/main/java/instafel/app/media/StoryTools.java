@@ -51,7 +51,8 @@ public final class StoryTools extends Overlay {
      * virtual node) per sticker inside reel_sticker_accessibility_container, labelled with the
      * sticker's text, so @usernames are read from there. Tapping a name opens that profile.
      */
-    public static void mentions(Activity a, View container) {
+    /** The @usernames written on the open story's stickers. */
+    public static java.util.LinkedHashSet<String> mentionNames(View container) {
         java.util.LinkedHashSet<String> names = new java.util.LinkedHashSet<>();
         java.util.ArrayList<String> labels = new java.util.ArrayList<>();
         try {
@@ -59,15 +60,19 @@ public final class StoryTools extends Overlay {
         } catch (Throwable t) {
             instafel.app.diag.Diag.note("story.mentions", "read failed: " + t);
         }
-        java.util.regex.Matcher m;
+        java.util.regex.Pattern at = java.util.regex.Pattern.compile("@([A-Za-z0-9._]{1,30})");
         for (String l : labels) {
-            m = java.util.regex.Pattern.compile("@([A-Za-z0-9._]{1,30})").matcher(l);
+            java.util.regex.Matcher m = at.matcher(l);
             boolean any = false;
             while (m.find()) { names.add(m.group(1)); any = true; }
-            // a mention sticker is often read out as just the username
             if (!any && l.matches("[A-Za-z0-9._]{2,30}")) names.add(l);
         }
-        instafel.app.diag.Diag.note("story.mentions", "labels=" + labels.size() + " names=" + names.size() + " " + labels);
+        return names;
+    }
+
+    public static void mentions(Activity a, View container) {
+        java.util.LinkedHashSet<String> names = mentionNames(container);
+        instafel.app.diag.Diag.note("story.mentions", "names=" + names.size());
         if (names.isEmpty()) {
             MediaGrab.toast(a, R.string.ifl_story_no_mentions);
             return;
