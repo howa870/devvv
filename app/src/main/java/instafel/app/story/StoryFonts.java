@@ -276,6 +276,23 @@ public final class StoryFonts {
         }
     }
 
+    /**
+     * Called by patched Instagram code (story_fonts patch) whenever it copies text keeping only
+     * some span types: adds ours, so the font survives the copy into the story sticker. Never throws.
+     */
+    @SuppressWarnings("rawtypes")
+    public static Class[] allow(Class[] types) {
+        try {
+            if (types == null) return null;
+            for (Class c : types) if (c == Span.class) return types;
+            Class[] out = java.util.Arrays.copyOf(types, types.length + 1);
+            out[types.length] = Span.class;
+            return out;
+        } catch (Throwable t) {
+            return types;
+        }
+    }
+
     // ---- adding fonts ---------------------------------------------------------------------------
 
     public interface Progress {

@@ -222,6 +222,22 @@ public final class StoryFontBar {
         edit.invalidate();
         if (strip != null) strip.setSelected(index);
         Diag.note("storyfont.picked", font.getName());
+        MAIN.postDelayed(() -> check(edit), 1200);
+    }
+
+    /** For the report: is our font still on the text a moment later, and what else is there. */
+    private static void check(EditText edit) {
+        try {
+            Editable t = edit.getText();
+            StringBuilder sb = new StringBuilder();
+            for (Object o : t.getSpans(0, t.length(), Object.class)) {
+                String n = o.getClass().getName();
+                if (n.startsWith("android.text.Selection") || n.contains("SpanWatcher") || n.contains("ChangeWatcher")) continue;
+                sb.append(n.substring(n.lastIndexOf('.') + 1)).append(' ');
+            }
+            Diag.note("storyfont.check", "ours=" + (t.getSpans(0, t.length(), StoryFonts.Span.class).length > 0)
+                    + " active=" + (active != null) + " spans=[" + sb.toString().trim() + "]");
+        } catch (Throwable ignored) { }
     }
 
     private static void clear(EditText edit) {

@@ -22,7 +22,7 @@ on:
       patches:
         description: "Patch shortnames to run, in order, separated by spaces"
         required: false
-        default: "unlock_developer_options remove_ads amoled_theme remove_snooze_warning instafel change_channel_name send_audio_as_voice ghost_stories call_recording custom_fonts screenshot_shield employee_mode media_url_capture feed_tweaks privacy_hooks view_once"
+        default: "unlock_developer_options remove_ads amoled_theme remove_snooze_warning instafel change_channel_name send_audio_as_voice ghost_stories call_recording custom_fonts story_fonts screenshot_shield employee_mode media_url_capture feed_tweaks privacy_hooks view_once"
       commit_sources:
         description: "Commit regenerated Instafel sources back to this branch"
         type: boolean
@@ -114,7 +114,7 @@ jobs:
             || { echo "::error::VoiceGlue template missing from the core jar"; exit 1; }
           unzip -p "$core" patches.json | grep -q '"ghost_stories"' \
             || { echo "::error::patches.json in the core jar does not list ghost_stories"; exit 1; }
-          for p in call_recording custom_fonts screenshot_shield employee_mode media_url_capture feed_tweaks privacy_hooks view_once; do
+          for p in call_recording custom_fonts story_fonts screenshot_shield employee_mode media_url_capture feed_tweaks privacy_hooks view_once; do
             unzip -p "$core" patches.json | grep -q "\"$p\"" \
               || { echo "::error::patches.json in the core jar does not list $p"; exit 1; }
           done
