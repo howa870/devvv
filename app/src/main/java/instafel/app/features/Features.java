@@ -23,6 +23,7 @@ public final class Features {
     public static final String LOCAL_BADGE = "local_badge";
     public static final String HIDE_THREADS = "hide_threads";
     public static final String DM_FULL_DATES = "dm_full_dates";
+    public static final String MAX_VIDEO_QUALITY = "max_video_quality";
 
     private static volatile Boolean shield;
     private static volatile Boolean employee;
@@ -34,6 +35,7 @@ public final class Features {
     private static volatile Boolean localBadge;
     private static volatile Boolean hideThreads;
     private static volatile Boolean dmFullDates;
+    private static volatile Boolean maxVideoQuality;
 
     private Features() {}
 
@@ -107,6 +109,13 @@ public final class Features {
         return v;
     }
 
+    /** True while reels and videos must play in the highest quality (asked by the player). */
+    public static boolean maxVideoQuality() {
+        Boolean v = maxVideoQuality;
+        if (v == null) { v = read(MAX_VIDEO_QUALITY, false); maxVideoQuality = v; }
+        return v;
+    }
+
     public static void set(Context context, String key, boolean on) {
         context.getApplicationContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE)
                 .edit().putBoolean(key, on).apply();
@@ -120,6 +129,7 @@ public final class Features {
         if (LOCAL_BADGE.equals(key)) localBadge = on;
         if (HIDE_THREADS.equals(key)) hideThreads = on;
         if (DM_FULL_DATES.equals(key)) dmFullDates = on;
+        if (MAX_VIDEO_QUALITY.equals(key)) maxVideoQuality = on;
     }
 
     public static boolean get(Context context, String key) {

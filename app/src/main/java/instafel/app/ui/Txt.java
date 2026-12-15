@@ -473,6 +473,10 @@ public final class Txt {
                 "التاريخ الكامل في المحادثات");
         t(R.string.ifl_ui_dates_d, "Message times show the date: 2010/11/11 8:30",
                 "أوقات الرسائل تظهر مع التاريخ: 2010/11/11 8:30");
+        t(R.string.ifl_ui_quality, "Highest video quality",
+                "أعلى دقة للفيديو والريلز");
+        t(R.string.ifl_ui_quality_d, "Reels and videos always play in their best quality (uses more data). Restart Instagram after switching.",
+                "تشتغل الريلز والفيديوهات دائماً بأعلى دقة (تستهلك بيانات أكثر). أعد تشغيل انستغرام بعد التغيير.");
     }
 
     private Txt() {}
