@@ -581,6 +581,40 @@ public final class Txt {
                 "معلومات المحادثة");
         t(R.string.ifl_chat_info_name, "Name",
                 "الاسم");
+        t(R.string.ifl_follows_you, "Follows you",
+                "يتابعك");
+        t(R.string.ifl_not_follows_you, "Doesn't follow you",
+                "لا يتابعك");
+        t(R.string.ifl_hidden_open_search, "Could not open it directly: search its name in the chats search",
+                "تعذّر فتحها مباشرة: ابحث عن اسمها في بحث المحادثات");
+        t(R.string.ifl_post_info, "Post info",
+                "معلومات المنشور");
+        t(R.string.ifl_post_media, "Content",
+                "المحتوى");
+        t(R.string.ifl_post_place, "Place / label",
+                "المكان / التصنيف");
+        t(R.string.ifl_post_author, "Author",
+                "الناشر");
+        t(R.string.ifl_archive_title, "Instafel archive",
+                "أرشيف Instafel");
+        t(R.string.ifl_archive_d, "Downloads log, deleted and edited messages, accounts data; export as a page",
+                "سجل التحميلات، الرسائل المحذوفة والمعدلة، بيانات الحسابات؛ مع التصدير كصفحة");
+        t(R.string.ifl_archive_downloads, "Downloads",
+                "التحميلات");
+        t(R.string.ifl_archive_messages, "Deleted & edited",
+                "المحذوف والمعدّل");
+        t(R.string.ifl_archive_people, "Accounts data",
+                "بيانات الحسابات");
+        t(R.string.ifl_archive_export, "Export ⤴",
+                "تصدير ⤴");
+        t(R.string.ifl_archive_before, "Before",
+                "قبل");
+        t(R.string.ifl_archive_seen, "Seen",
+                "شوهد");
+        t(R.string.ifl_archive_empty, "Nothing here yet",
+                "لا يوجد شيء بعد");
+        t(R.string.ifl_archive_exported, "Saved to %1$s",
+                "تم الحفظ في %1$s");
     }
 
     private Txt() {}

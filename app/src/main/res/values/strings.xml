@@ -577,4 +577,21 @@
     <string name="ifl_hidden_hide_short">Hide</string>
     <string name="ifl_chat_info">Chat info</string>
     <string name="ifl_chat_info_name">Name</string>
+    <string name="ifl_follows_you">Follows you</string>
+    <string name="ifl_not_follows_you">Doesn\'t follow you</string>
+    <string name="ifl_hidden_open_search">Could not open it directly: search its name in the chats search</string>
+    <string name="ifl_post_info">Post info</string>
+    <string name="ifl_post_media">Content</string>
+    <string name="ifl_post_place">Place / label</string>
+    <string name="ifl_post_author">Author</string>
+    <string name="ifl_archive_title">Instafel archive</string>
+    <string name="ifl_archive_d">Downloads log, deleted and edited messages, accounts data; export as a page</string>
+    <string name="ifl_archive_downloads">Downloads</string>
+    <string name="ifl_archive_messages">Deleted & edited</string>
+    <string name="ifl_archive_people">Accounts data</string>
+    <string name="ifl_archive_export">Export ⤴</string>
+    <string name="ifl_archive_before">Before</string>
+    <string name="ifl_archive_seen">Seen</string>
+    <string name="ifl_archive_empty">Nothing here yet</string>
+    <string name="ifl_archive_exported">Saved to %1$s</string>
 </resources>

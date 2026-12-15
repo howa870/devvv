@@ -62,7 +62,31 @@ public final class LocalBadge {
         return (selfName != null && selfName.equalsIgnoreCase(u)) || listed(u);
     }
 
+    /** The listed accounts are kept only as salted SHA-256 hashes (written by the patch). */
+    static String hash(String username) {
+        try {
+            byte[] d = java.security.MessageDigest.getInstance("SHA-256")
+                    .digest(("ifl-badge\u0000" + username.toLowerCase(java.util.Locale.ROOT)).getBytes(java.nio.charset.StandardCharsets.UTF_8));
+            StringBuilder sb = new StringBuilder();
+            for (byte b : d) sb.append(String.format(java.util.Locale.US, "%02x", b));
+            return sb.substring(0, 24);
+        } catch (Throwable t) {
+            return "";
+        }
+    }
+
+    private static final java.util.Map<String, Boolean> LISTED_CACHE = new java.util.concurrent.ConcurrentHashMap<>();
+
     static boolean listed(String username) {
+        if (username == null) return false;
+        Boolean c = LISTED_CACHE.get(username);
+        if (c != null) return c;
+        boolean r = listedNow(username);
+        if (LISTED_CACHE.size() < 5000) LISTED_CACHE.put(username, r);
+        return r;
+    }
+
+    private static boolean listedNow(String username) {
         if (username == null) return false;
         java.util.Set<String> l = listed;
         if (l == null) {
@@ -71,7 +95,7 @@ public final class LocalBadge {
             listed = l;
             Diag.note("badge.list", l.size() + " username(s) from the repository file");
         }
-        return !l.isEmpty() && l.contains(username.toLowerCase(java.util.Locale.ROOT));
+        return !l.isEmpty() && l.contains(hash(username));
     }
 
     private static volatile String selfId;

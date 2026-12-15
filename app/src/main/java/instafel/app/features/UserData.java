@@ -57,7 +57,14 @@ public final class UserData {
             Object[] args = new Object[m.getParameterCount()];
             for (int i = 0; i < args.length; i++) args[i] = Boolean.FALSE;
             Object out = m.invoke(tree, args);
-            return out instanceof String ? (String) out : null;
+            if (out instanceof String) {
+                try {
+                    android.app.Application app = (android.app.Application) Class.forName("android.app.ActivityThread").getMethod("currentApplication").invoke(null);
+                    if (app != null) instafel.app.archive.Archive.get(app).savePerson(username.toLowerCase(java.util.Locale.ROOT), (String) out);
+                } catch (Throwable ignored) { }
+                return (String) out;
+            }
+            return null;
         } catch (Throwable t) {
             Trace.step("userdata", "JSON failed: " + t);
             return null;

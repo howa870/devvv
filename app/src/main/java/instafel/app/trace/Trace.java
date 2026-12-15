@@ -276,6 +276,9 @@ public final class Trace {
                 View hit = deepest(g.getChildAt(i), x, y, level + 1);
                 if (hit != null) return hit;
             }
+            // an empty layer over everything (Instagram's overlay container) is not what was
+            // touched: let the search go on to the views under it
+            if (level > 0 && !v.isClickable() && !v.isLongClickable() && v.getContentDescription() == null) return null;
         }
         return v;
     }

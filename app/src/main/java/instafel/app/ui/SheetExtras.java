@@ -25,7 +25,7 @@ import instafel.app.media.StoryTools;
 final class SheetExtras {
     private static final int TINT = 0xFF7B5CFA;
 
-    private enum Kind { STORY, REEL, AUDIO }
+    private enum Kind { STORY, REEL, AUDIO, POST }
 
     private static PopupWindow popup;
     private static Kind shownFor;
@@ -44,6 +44,7 @@ final class SheetExtras {
             } else if (find(a, roots, "action_sheet_container") != null) {
                 if (find(a, roots, "clips_pivot_page_fragment") != null) kind = Kind.AUDIO;
                 else if (find(a, roots, "clips_video_container") != null) kind = Kind.REEL;
+                else if (find(a, roots, "row_feed_photo_imageview") != null || find(a, roots, "media_option_button") != null) kind = Kind.POST;
             }
         }
         if (kind == null) {
@@ -102,6 +103,11 @@ final class SheetExtras {
             case AUDIO:
                 row.addView(pill(a, R.string.ifl_audio_save, () -> MediaGrab.saveLatestAudio(a)));
                 break;
+            case POST: {
+                final float tapY = instafel.app.trace.Trace.lastDownY();
+                row.addView(pill(a, R.string.ifl_post_info, () -> instafel.app.media.PostInfo.show(a, tapY)));
+                break;
+            }
         }
         popup = new PopupWindow(row, -1, height, false);
         popup.setClippingEnabled(false);

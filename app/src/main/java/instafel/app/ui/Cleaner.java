@@ -33,7 +33,8 @@ public final class Cleaner {
 
     private static final Set<String> SUBSCRIPTIONS = new HashSet<>(Arrays.asList("الاشتراكات", "Subscriptions"));
     private static final Set<String> FROM_META = new HashSet<>(Arrays.asList("أيضًا من Meta", "أيضا من Meta", "Also from Meta", "More from Meta"));
-    private static final Set<String> TO_FOLLOW = new HashSet<>(Arrays.asList("حسابات لمتابعتها", "Accounts to follow", "Suggested for you", "اقتراحات لك"));
+    private static final Set<String> TO_FOLLOW = new HashSet<>(Arrays.asList("حسابات لمتابعتها", "Accounts to follow", "Suggested for you", "اقتراحات لك",
+            "اقتراحات قد تعجبك", "المزيد من الاقتراحات", "More suggestions", "رد المتابعة بمتابعة", "Follow back"));
 
     private Cleaner() {}
 
@@ -112,7 +113,7 @@ public final class Cleaner {
         /** Finds the sections to take out in the big Compose lists on screen. */
         private void scanCompose(View decor) {
             sections.clear();
-            if (!subs && !meta && !people) { ComposeCollapser.clearOwner("cleaner"); return; }
+            if (!subs && !meta && !people) { ComposeCollapser.clearOwner("cleaner"); cutHosts.clear(); return; }
             List<View> hosts = new ArrayList<>();
             composeHosts(decor, hosts, 0);
             int screenH = decor.getHeight();
@@ -122,6 +123,7 @@ public final class Cleaner {
                 for (int i = 0; i < nodes.size(); i++) {
                     ComposeNodes.Node n = nodes.get(i);
                     String t = n.text.trim();
+                    if (n.bounds.width() < host.getWidth() * 0.8f) continue; // section titles span the list
                     String what = subs && SUBSCRIPTIONS.contains(t) ? "subscriptions"
                             : meta && FROM_META.contains(t) ? "also from Meta"
                             : people && TO_FOLLOW.contains(t) ? "accounts to follow" : null;
@@ -162,14 +164,14 @@ public final class Cleaner {
         }
 
         /** Every frame: where the sections are now, so they stay out while the list scrolls. */
+        private final java.util.Set<View> cutHosts = new java.util.HashSet<>();
+
         private void cut() {
-            if (sections.isEmpty()) { ComposeCollapser.clearOwner("cleaner"); return; }
-            View host = null;
-            List<int[]> cuts = new ArrayList<>();
-            int[] at = new int[2];
+            java.util.Map<View, List<int[]>> byHost = new java.util.LinkedHashMap<>();
             for (Section s : sections) {
-                if (host == null) { host = s.host; host.getLocationOnScreen(at); }
-                if (s.host != host) continue;
+                View host = s.host;
+                int[] at = new int[2];
+                host.getLocationOnScreen(at);
                 int top;
                 if (ComposeNodes.boundsOf(host, s.startId, r)) top = r.top - at[1];
                 else {
@@ -182,11 +184,17 @@ public final class Cleaner {
                 int bottom;
                 if (s.endId != 0 && ComposeNodes.boundsOf(host, s.endId, e)) bottom = e.top - at[1];
                 else bottom = host.getHeight() + 4000; // to the end
-                // start a little above the header: its padding
                 top = Math.max(0, top - Math.round(12 * a.getResources().getDisplayMetrics().density));
-                cuts.add(new int[]{top, bottom});
+                byHost.computeIfAbsent(host, k -> new ArrayList<>()).add(new int[]{top, bottom});
             }
-            if (host != null) ComposeCollapser.set(a, host, "cleaner", cuts, background);
+            // every host keeps its own cuts (the settings page and the chats list can both be open)
+            for (View old : new ArrayList<>(cutHosts)) {
+                if (!byHost.containsKey(old)) { ComposeCollapser.set(a, old, "cleaner", null, background); cutHosts.remove(old); }
+            }
+            for (java.util.Map.Entry<View, List<int[]>> en : byHost.entrySet()) {
+                ComposeCollapser.set(a, en.getKey(), "cleaner", en.getValue(), background);
+                cutHosts.add(en.getKey());
+            }
         }
 
         /** Plain views: profile suggestions, their button, feed suggestion cards, Threads button. */
@@ -197,6 +205,12 @@ public final class Cleaner {
                 if (s != null) want.add(s);
                 View c = chaining == 0 ? null : decor.findViewById(chaining);
                 if (c != null) want.add(c);
+                // "Connect contacts" / "Connect to Facebook" prompts (they ask for the contacts)
+                for (String n : new String[]{"contacts_button", "facebook_button"}) {
+                    int i = id(n);
+                    View f = i == 0 ? null : decor.findViewById(i);
+                    if (f != null) want.add(f);
+                }
             }
             if (threads) threadsButtons(decor, want, 0);
             for (View v : want) {

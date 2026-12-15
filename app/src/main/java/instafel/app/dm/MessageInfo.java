@@ -43,8 +43,15 @@ public final class MessageInfo {
      * @param newer   voices of the same length below it
      */
     public static void show(Activity a, String words, String length, int newer) {
+        show(a, words, length, newer, -1);
+    }
+
+    /** @param mediaNewer for a picture or video: how many media messages the chat shows below it, else -1 */
+    public static void show(Activity a, String words, String length, int newer, int mediaNewer) {
+        String chatName = instafel.app.ui.ChatLayer.currentChat();
         new Thread(() -> {
-            List<Msg> recent = load(a);
+            ChatList.Chat chat = chatName == null || chatName.isEmpty() ? null : ChatList.named(a, chatName);
+            List<Msg> recent = load(a, chat == null ? null : chat.id);
             Msg pick = null;
             if (words != null) {
                 String w = words.trim();
@@ -62,8 +69,15 @@ public final class MessageInfo {
                     if (d == best) same.add(m);
                 }
                 if (!same.isEmpty()) pick = same.get(Math.min(newer, same.size() - 1));
+            } else if (mediaNewer >= 0) {
+                int seen = 0;
+                for (Msg m : recent) {
+                    if (!isMedia(m.type)) continue;
+                    if (seen++ == mediaNewer) { pick = m; break; }
+                }
             }
-            Trace.step("message.info", "words=" + (words != null) + " voice=" + (length != null) + " rows=" + recent.size() + " found=" + (pick != null));
+            Trace.step("message.info", "chat " + (chat != null ? "known" : "unknown") + ", words=" + (words != null) + " voice=" + (length != null)
+                    + " media#" + mediaNewer + " rows=" + recent.size() + " found=" + (pick != null) + (pick != null ? " type=" + pick.type : ""));
             final Msg found = pick;
             a.runOnUiThread(() -> {
                 if (found != null) sheet(a, found);
@@ -73,16 +87,25 @@ public final class MessageInfo {
     }
 
     /** The newest messages, newest first, from the open chat when its thread is known. */
-    private static List<Msg> load(Activity a) {
+    static boolean isMedia(String type) {
+        if (type == null) return false;
+        String t = type.toLowerCase(java.util.Locale.ROOT);
+        return t.equals("media") || t.contains("raven") || t.contains("media_share") || t.contains("clip") || t.contains("animated")
+                || t.contains("photo") || t.contains("video") && !t.contains("call");
+    }
+
+    private static List<Msg> load(Activity a, String thread) {
         List<Msg> out = new ArrayList<>();
         SQLiteDatabase db = null;
         try {
             File src = a.getDatabasePath("direct.db");
             db = SQLiteDatabase.openDatabase(src.getAbsolutePath(), null, SQLiteDatabase.OPEN_READONLY | SQLiteDatabase.NO_LOCALIZED_COLLATORS);
-            try (Cursor c = db.rawQuery("SELECT server_item_id, client_item_id, thread_id, timestamp, message_type, text, message, user_id FROM messages ORDER BY timestamp DESC LIMIT 400", null)) {
+            String where = thread == null ? "" : " WHERE thread_id=?";
+            String[] args = thread == null ? null : new String[]{thread};
+            try (Cursor c = db.rawQuery("SELECT server_item_id, client_item_id, thread_id, timestamp, message_type, text, message, user_id FROM messages" + where + " ORDER BY timestamp DESC LIMIT 400", args)) {
                 while (c.moveToNext()) out.add(row(c, true));
             } catch (Throwable noUserColumn) {
-                try (Cursor c = db.rawQuery("SELECT server_item_id, client_item_id, thread_id, timestamp, message_type, text, message FROM messages ORDER BY timestamp DESC LIMIT 400", null)) {
+                try (Cursor c = db.rawQuery("SELECT server_item_id, client_item_id, thread_id, timestamp, message_type, text, message FROM messages" + where + " ORDER BY timestamp DESC LIMIT 400", args)) {
                     while (c.moveToNext()) out.add(row(c, false));
                 }
             }

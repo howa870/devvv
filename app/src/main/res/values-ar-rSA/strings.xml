@@ -551,4 +551,21 @@
     <string name="ifl_hidden_hide_short">إخفاء</string>
     <string name="ifl_chat_info">معلومات المحادثة</string>
     <string name="ifl_chat_info_name">الاسم</string>
+    <string name="ifl_follows_you">يتابعك</string>
+    <string name="ifl_not_follows_you">لا يتابعك</string>
+    <string name="ifl_hidden_open_search">تعذّر فتحها مباشرة: ابحث عن اسمها في بحث المحادثات</string>
+    <string name="ifl_post_info">معلومات المنشور</string>
+    <string name="ifl_post_media">المحتوى</string>
+    <string name="ifl_post_place">المكان / التصنيف</string>
+    <string name="ifl_post_author">الناشر</string>
+    <string name="ifl_archive_title">أرشيف Instafel</string>
+    <string name="ifl_archive_d">سجل التحميلات، الرسائل المحذوفة والمعدلة، بيانات الحسابات؛ مع التصدير كصفحة</string>
+    <string name="ifl_archive_downloads">التحميلات</string>
+    <string name="ifl_archive_messages">المحذوف والمعدّل</string>
+    <string name="ifl_archive_people">بيانات الحسابات</string>
+    <string name="ifl_archive_export">تصدير ⤴</string>
+    <string name="ifl_archive_before">قبل</string>
+    <string name="ifl_archive_seen">شوهد</string>
+    <string name="ifl_archive_empty">لا يوجد شيء بعد</string>
+    <string name="ifl_archive_exported">تم الحفظ في %1$s</string>
 </resources>

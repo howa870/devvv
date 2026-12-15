@@ -455,7 +455,9 @@ public final class HiddenChatsUi {
                     if (code.isEmpty() || !(typed.equals(code) || typed.equals(swapEnds(code)))) return;
                     field.post(() -> {
                         field.setText("");
-                        unlock(a, () -> showHidden(a, field));
+                        // the hidden chats open on their own page, never inside the chats list
+                        unlock(a, () -> a.startActivity(new android.content.Intent(a, instafel.app.activity.ifl_a_hidden_chats.class)
+                                .putExtra("vault", true)));
                     });
                 }
             });
@@ -517,6 +519,11 @@ public final class HiddenChatsUi {
     }
 
     /** Settings: change the code, mute or mask notifications, unhide everything. Behind the lock. */
+    /** Lets one hidden chat show while it is opened from the hidden chats page. */
+    public static void reveal(String name) {
+        revealed = name;
+    }
+
     /** Opens the hidden chats page, after the phone's lock check. */
     public static void settings(Activity a) {
         unlock(a, () -> a.startActivity(new android.content.Intent(a, instafel.app.activity.ifl_a_hidden_chats.class)));

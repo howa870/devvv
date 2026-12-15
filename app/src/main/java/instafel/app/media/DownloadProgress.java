@@ -35,7 +35,10 @@ public final class DownloadProgress {
         final String title;
         final Context app;
         volatile boolean cancelled;
-        long lastPost;
+        long lastPost, bytes;
+        final long started = System.currentTimeMillis();
+        final StringBuilder steps = new StringBuilder();
+        String url, saved;
         Job(Context app, int id, String title) { this.app = app; this.id = id; this.title = title; }
     }
 
@@ -54,6 +57,25 @@ public final class DownloadProgress {
     }
 
     /** Called for each piece read. Throws when the user cancelled. */
+    /** One line of what the download did, for the downloads log. */
+    public static void note(String line) {
+        Job j = CURRENT.get();
+        if (j == null) return;
+        j.steps.append(new java.text.SimpleDateFormat("HH:mm:ss.SSS", java.util.Locale.US).format(new java.util.Date())).append("  ").append(line).append('\n');
+    }
+
+    static void source(String url) {
+        Job j = CURRENT.get();
+        if (j != null && j.url == null) j.url = url;
+    }
+
+    static void saved(String where, long size) {
+        Job j = CURRENT.get();
+        if (j == null) return;
+        j.saved = where;
+        j.bytes = size;
+    }
+
     static void step(long done, long total) throws java.io.IOException {
         Job j = CURRENT.get();
         if (j == null) return;
@@ -70,6 +92,18 @@ public final class DownloadProgress {
         CURRENT.remove();
         String text = j.cancelled ? Txt.s(R.string.ifl_dl_cancelled) : ok ? Txt.s(R.string.ifl_dl_done) : Txt.s(R.string.ifl_dl_failed) + (message == null ? "" : ": " + message);
         post(j, 0, 0, true, text);
+        try {
+            instafel.app.archive.Archive.Download d = new instafel.app.archive.Archive.Download();
+            d.at = j.started;
+            d.title = j.title;
+            d.kind = j.title;
+            d.url = j.url;
+            d.saved = j.saved;
+            d.size = j.bytes;
+            d.details = j.steps.toString() + "took " + (System.currentTimeMillis() - j.started) + " ms";
+            d.result = j.cancelled ? "cancelled" : ok ? "saved" : "failed" + (message == null ? "" : ": " + message);
+            instafel.app.archive.Archive.get(j.app).addDownload(d);
+        } catch (Throwable ignored) { }
         Trace.step("download", (j.cancelled ? "cancelled: " : ok ? "saved: " : "failed: ") + j.title + (message == null ? "" : " (" + message + ")"));
     }
 

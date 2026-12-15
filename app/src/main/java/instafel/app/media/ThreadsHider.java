@@ -8,6 +8,7 @@ import android.view.ViewGroup;
 import android.view.ViewTreeObserver;
 
 import java.util.ArrayList;
+import java.util.List;
 import java.util.WeakHashMap;
 
 import instafel.app.diag.Diag;
@@ -67,9 +68,9 @@ public final class ThreadsHider {
                         changed = true;
                     }
                 }
-                if (on && tifu != 0 && list != 0) {
-                    View l = decor.findViewById(list);
-                    if (l instanceof ViewGroup && l.isShown()) {
+                if (on && list != 0) {
+                    // several views carry the id "list" (other tabs keep theirs): every shown one
+                    for (View l : lists()) {
                         ViewGroup g = (ViewGroup) l;
                         for (int i = 0; i < g.getChildCount(); i++) {
                             View row = g.getChildAt(i);
@@ -93,6 +94,30 @@ public final class ThreadsHider {
          * Threads ("Get Threads" / "الحصول على ثريدز" button, "Threads" title). The carousel's own
          * cards are recycled as it scrolls, so the card alone came and went and the unit reappeared.
          */
+        private long listsAt;
+        private final List<View> listsCache = new ArrayList<>();
+
+        private List<View> lists() {
+            long now = android.os.SystemClock.uptimeMillis();
+            if (now - listsAt > 500) {
+                listsAt = now;
+                listsCache.clear();
+                findLists(decor, 0);
+            }
+            List<View> out = new ArrayList<>();
+            for (View v : listsCache) if (v.isShown()) out.add(v);
+            return out;
+        }
+
+        private void findLists(View v, int depth) {
+            if (depth > 30 || v.getVisibility() != View.VISIBLE) return;
+            if (v.getId() == list && v instanceof ViewGroup) { listsCache.add(v); return; }
+            if (v instanceof ViewGroup) {
+                ViewGroup g = (ViewGroup) v;
+                for (int i = 0; i < g.getChildCount(); i++) findLists(g.getChildAt(i), depth + 1);
+            }
+        }
+
         private boolean threadsUnit(View row) {
             if (tifu != 0 && row.findViewById(tifu) != null) return true;
             return threadsHeader(row, 0);

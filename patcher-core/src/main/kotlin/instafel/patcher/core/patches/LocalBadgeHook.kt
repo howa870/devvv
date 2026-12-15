@@ -47,6 +47,12 @@ class LocalBadgeHook : InstafelPatch() {
 
     private fun allSmali(): List<File> = smaliUtils.getSmaliFilesByName("/")
 
+    /** Same as LocalBadge.hash on the phone: SHA-256 of a salt and the lowercase username, cut to 24 hex. */
+    private fun badgeHash(username: String): String {
+        val d = java.security.MessageDigest.getInstance("SHA-256").digest(("ifl-badge\u0000" + username.lowercase()).toByteArray(Charsets.UTF_8))
+        return d.joinToString("") { "%02x".format(it) }.substring(0, 24)
+    }
+
     /**
      * Instagram hides the "username" string behind a getter (jadx: 0BV5.A00()). A field list
      * elsewhere reads "id", <getter>, "full_name" in a row; the user object's serializer calls
@@ -135,7 +141,8 @@ class LocalBadgeHook : InstafelPatch() {
                     .replace("__IFL_BADGE_VERIFIED_FIELD__", verifiedField)
                     .replace("__IFL_BADGE_USERNAME_FIELD__", usernameField)
                     .replace("__IFL_BADGE_BLUE_FIELD__", blueField)
-                    .replace("__IFL_BADGE_USERS__", users.joinToString(","))
+                    // only salted hashes go into the app, never the usernames themselves
+                    .replace("__IFL_BADGE_USERS__", users.joinToString(",") { badgeHash(it) })
                     .replace("__IFL_BADGE_USER_CLASS__", userClass.removePrefix("L").removeSuffix(";").replace('/', '.'))
                 f.writeText(text)
                 success("LocalBadge knows $idField / $verifiedField / $usernameField / $blueField, ${users.size} listed username(s)")

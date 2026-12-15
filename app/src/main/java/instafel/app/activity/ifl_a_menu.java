@@ -118,6 +118,8 @@ public class ifl_a_menu extends AppCompatActivity {
         lang[0].setDescription(Translator.NAMES[Translator.selected(this)]);
         s.action(Icons.of(this, R.string.ifl_ui_seen), R.string.ifl_hidden_title, R.string.ifl_hidden_settings_d,
                 () -> instafel.app.ui.HiddenChatsUi.settings(ifl_a_menu.this));
+        s.action(Icons.of(this, R.string.ifl_ui_seen), R.string.ifl_archive_title, R.string.ifl_archive_d,
+                () -> startActivity(new android.content.Intent(ifl_a_menu.this, ifl_a_archive.class)));
         feature(s, Features.DM_FULL_DATES, R.string.ifl_seen_on, R.string.ifl_ui_dates, R.string.ifl_ui_dates_d);
         feature(s, Features.HIDE_THREADS, R.string.ifl_notes_on, R.string.ifl_ui_threads, R.string.ifl_ui_threads_d);
         feature(s, Features.HIDE_THREADS_PROFILE, R.string.ifl_notes_on, R.string.ifl_ui_threads_profile, R.string.ifl_ui_threads_profile_d);

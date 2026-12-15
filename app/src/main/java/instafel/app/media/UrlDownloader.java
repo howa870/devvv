@@ -72,7 +72,7 @@ public final class UrlDownloader {
             // video: a track with no picture is really audio; a picture-only chunk needs its sound
             if (!hasTrack(main, "video/")) return publishAudio(app, main, stamp, "m4a");
             if (!hasTrack(main, "audio/")) {
-                Trace.event("GRAB", "video without sound: " + main.length() + " bytes, " + describe(main));
+                grab("video without sound: " + main.length() + " bytes, " + describe(main));
                 UrlCatalog.Entry sound = UrlCatalog.audioFor(entry);
                 MediaIndex.Video known = null;
                 String soundUrl = sound != null ? sound.url : null;
@@ -86,11 +86,11 @@ public final class UrlDownloader {
                     try {
                         fetch(soundUrl, audio);
                         muxed = new File(cache, "x_" + stamp + ".mp4");
-                        Trace.event("GRAB", "sound file: " + audio.length() + " bytes, " + describe(audio));
+                        grab("sound file: " + audio.length() + " bytes, " + describe(audio));
                         mux(main, audio, muxed);
                         float level = loudness(muxed);
                         instafel.app.diag.Diag.note("grab.mux", "picture + sound joined, " + muxed.length() + " bytes, sound level " + level);
-                        Trace.event("GRAB", "joined: " + describe(muxed) + ", sound level " + level);
+                        grab("joined: " + describe(muxed) + ", sound level " + level);
                         if (level <= 0f) { // no sound came out: use Instagram's ready-made file instead
                             muxed.delete();
                             muxed = null;
@@ -107,7 +107,7 @@ public final class UrlDownloader {
                 // Instagram's own MP4 of this video carries picture and sound together
                 MediaIndex.Video v = MediaIndex.forStream(entry.url);
                 String full = v == null ? null : v.full;
-                Trace.event("GRAB", "ready-made file with sound: " + (full != null));
+                grab("ready-made file with sound: " + (full != null));
                 if (full != null) {
                     File whole = new File(cache, "f_" + stamp + ".mp4");
                     try {
@@ -118,12 +118,12 @@ public final class UrlDownloader {
                         } else whole.delete();
                     } catch (IOException e) {
                         whole.delete();
-                        Trace.event("GRAB", "ready-made file failed: " + e);
+                        grab("ready-made file failed: " + e);
                     }
                 }
             }
             File out = muxed != null ? muxed : main;
-            Trace.event("GRAB", "saving " + (out == main ? "picture only" : "with sound") + ": " + describe(out));
+            grab("saving " + (out == main ? "picture only" : "with sound") + ": " + describe(out));
             return publish(app, out, "Instafel_" + stamp + ".mp4", "video/mp4", "Movies", MediaStore.Video.Media.EXTERNAL_CONTENT_URI);
         } finally {
             main.delete();
@@ -177,6 +177,8 @@ public final class UrlDownloader {
     }
 
     private static void fetch(String address, File dest) throws IOException {
+        DownloadProgress.source(address);
+        DownloadProgress.note("fetch " + address.substring(0, Math.min(address.length(), 120)) + (address.length() > 120 ? "…" : ""));
         HttpURLConnection c = (HttpURLConnection) new URL(address).openConnection();
         c.setConnectTimeout(15000);
         c.setReadTimeout(30000);
@@ -371,12 +373,18 @@ public final class UrlDownloader {
             }
             return peak / 32768f;
         } catch (Throwable t) {
-            Trace.event("GRAB", "sound check failed: " + t);
+            grab("sound check failed: " + t);
             return -1f; // unknown: keep the joined file
         } finally {
             try { if (dec != null) { dec.stop(); dec.release(); } } catch (Throwable ignored) { }
             x.release();
         }
+    }
+
+    /** A download step: on the timeline and in the downloads log. */
+    private static void grab(String line) {
+        Trace.event("GRAB", line);
+        DownloadProgress.note(line);
     }
 
     private static void copy(MediaExtractor x, MediaMuxer mm, int track) {
@@ -396,6 +404,8 @@ public final class UrlDownloader {
     }
 
     private static String publish(Context app, File file, String name, String mime, String root, Uri collection) throws IOException {
+        DownloadProgress.saved(root + "/" + FOLDER + "/" + name, file.length());
+        DownloadProgress.note("saved as " + root + "/" + FOLDER + "/" + name + " (" + file.length() + " bytes, " + mime + ")");
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             ContentResolver r = app.getContentResolver();
             String rel = root + "/" + FOLDER;

@@ -66,6 +66,67 @@ public final class VerifiedMark {
             noteField = a.getResources().getIdentifier("pog_bubble_text", "id", a.getPackageName());
         }
 
+        TextView follow;
+        String lookedFor;
+        long lookedAt;
+        Boolean lookedState;
+        String followFor;
+        Boolean followState;
+
+        /** Under the username of someone else's profile: whether that account follows you. */
+        private void followsMe(View decor, TextView title, String name) {
+            String self = LocalBadge.selfName;
+            Boolean state = null;
+            long now = SystemClock.uptimeMillis();
+            if (name.equals(lookedFor) && now - lookedAt < 5000) state = lookedState;
+            else if (self == null || !self.equalsIgnoreCase(name.trim())) {
+                String json = instafel.app.features.UserData.json(name.trim());
+                if (json != null) {
+                    try {
+                        org.json.JSONObject o = new org.json.JSONObject(json);
+                        org.json.JSONObject f = o.optJSONObject("friendship_status");
+                        Object v = f != null && f.has("followed_by") ? f.opt("followed_by") : o.opt("followed_by");
+                        if (v instanceof Boolean) state = (Boolean) v;
+                    } catch (Throwable ignored) { }
+                }
+                lookedFor = name;
+                lookedAt = now;
+                lookedState = state;
+            }
+            if (state == null || !title.isShown()) {
+                if (follow != null) follow.setVisibility(View.GONE);
+                return;
+            }
+            ViewGroup root = (ViewGroup) decor;
+            if (follow == null || follow.getParent() == null) {
+                follow = new TextView(a);
+                follow.setTextSize(10.5f);
+                follow.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
+                int p = Math.round(7 * a.getResources().getDisplayMetrics().density);
+                follow.setPadding(p, Math.round(p / 3f), p, Math.round(p / 3f));
+                root.addView(follow, new android.widget.FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            }
+            if (!name.equals(followFor) || !state.equals(followState)) {
+                followFor = name;
+                followState = state;
+                follow.setText(instafel.app.ui.Txt.s(state ? instafel.app.R.string.ifl_follows_you : instafel.app.R.string.ifl_not_follows_you));
+                android.graphics.drawable.GradientDrawable bg = new android.graphics.drawable.GradientDrawable();
+                bg.setColor(state ? 0xFF1F8A4C : 0xFF4A5056);
+                bg.setCornerRadius(40);
+                follow.setBackground(bg);
+                follow.setTextColor(0xFFFFFFFF);
+                instafel.app.trace.Trace.step("follows.me", "@" + name + " follows you: " + state);
+            }
+            int[] at = new int[2], origin = new int[2];
+            title.getLocationOnScreen(at);
+            decor.getLocationOnScreen(origin);
+            follow.measure(View.MeasureSpec.UNSPECIFIED, View.MeasureSpec.UNSPECIFIED);
+            float textBottom = at[1] + title.getHeight() / 2f + title.getTextSize() * 0.75f;
+            follow.setTranslationX(at[0] - origin[0] + (title.getWidth() - follow.getMeasuredWidth()) / 2f);
+            follow.setTranslationY(textBottom - origin[1]);
+            follow.setVisibility(View.VISIBLE);
+        }
+
         private void longNotes(View decor) {
             if (noteField == 0) return;
             View n = decor.findViewById(noteField);
@@ -80,29 +141,30 @@ public final class VerifiedMark {
                 View decor = a.getWindow().getDecorView();
                 longNotes(decor);
                 View t = decor.findViewById(title);
-                if (!(t instanceof TextView) || !t.isShown()) return true;
-                ViewGroup holder = icons != 0 && t.getParent() instanceof ViewGroup
-                        ? (ViewGroup) ((ViewGroup) t.getParent()).findViewById(icons) : null;
-                if (holder == null && t.getParent() instanceof ViewGroup) holder = (ViewGroup) t.getParent();
-                if (holder == null) return true;
-                View mine = holder.findViewWithTag(TAG);
-                boolean want = LocalBadge.shows(((TextView) t).getText().toString());
-                // Instagram draws its own badge once its data says verified: never two badges
-                if (want && hasOwnBadge(holder)) want = false;
-                if (want && mine == null) {
-                    ImageView iv = new ImageView(a);
-                    iv.setTag(TAG);
-                    iv.setImageDrawable(new Badge());
-                    int size = Math.round(((TextView) t).getTextSize() * 0.85f);
-                    LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(size, size);
-                    lp.setMarginStart(Math.round(4 * a.getResources().getDisplayMetrics().density));
-                    lp.gravity = android.view.Gravity.CENTER_VERTICAL;
-                    holder.addView(iv, lp);
-                    if (holder.getVisibility() != View.VISIBLE) holder.setVisibility(View.VISIBLE);
-                    Diag.note("badge.mark", "shown in the top bar");
-                } else if (!want && mine != null) {
-                    holder.removeView(mine);
+                if (!(t instanceof TextView) || !t.isShown()) {
+                    if (follow != null) follow.setVisibility(View.GONE);
+                    return true;
                 }
+                TextView tv = (TextView) t;
+                String name = tv.getText().toString();
+                boolean want = LocalBadge.shows(name) && !hasOwnBadge(tv);
+                android.graphics.drawable.Drawable[] cur = tv.getCompoundDrawablesRelative();
+                boolean has = cur[2] instanceof Badge;
+                if (want && !has) {
+                    // the badge rides on the title itself, right after the name: it can never be
+                    // placed over or under it, and it stays put while the bar redraws
+                    Badge b = new Badge();
+                    int size = Math.round(tv.getTextSize() * 0.9f);
+                    b.setBounds(0, 0, size, size);
+                    tv.setTag(0x7f0f1f09, cur[2]);
+                    tv.setCompoundDrawablesRelative(cur[0], cur[1], b, cur[3]);
+                    tv.setCompoundDrawablePadding(Math.round(5 * a.getResources().getDisplayMetrics().density));
+                    Diag.note("badge.mark", "on the title of @" + name);
+                } else if (!want && has) {
+                    Object old = tv.getTag(0x7f0f1f09);
+                    tv.setCompoundDrawablesRelative(cur[0], cur[1], old instanceof android.graphics.drawable.Drawable ? (android.graphics.drawable.Drawable) old : null, cur[3]);
+                }
+                followsMe(decor, tv, name);
             } catch (Throwable e) {
                 Diag.note("badge.mark", "error: " + e);
             }
@@ -131,11 +193,26 @@ public final class VerifiedMark {
         Diag.note("notes.limit", "lifted from " + was + " to 10000");
     }
 
-    private static boolean hasOwnBadge(ViewGroup holder) {
-        for (int i = 0; i < holder.getChildCount(); i++) {
-            View c = holder.getChildAt(i);
-            if (c.getTag() == TAG || c.getVisibility() != View.VISIBLE) continue;
-            if (c instanceof ImageView && ((ImageView) c).getDrawable() != null) return true;
+    /** Instagram drew its own badge next to this title (a visible picture beside it, not ours). */
+    private static boolean hasOwnBadge(TextView title) {
+        View p = (View) title.getParent();
+        for (int up = 0; up < 3 && p instanceof ViewGroup; up++, p = p.getParent() instanceof View ? (View) p.getParent() : null) {
+            if (ownBadgeIn((ViewGroup) p, 0)) return true;
+        }
+        return false;
+    }
+
+    private static boolean ownBadgeIn(ViewGroup g, int depth) {
+        for (int i = 0; i < g.getChildCount(); i++) {
+            View c = g.getChildAt(i);
+            if (c.getVisibility() != View.VISIBLE || c.getTag() == TAG) continue;
+            if (c instanceof ImageView) {
+                try {
+                    String n = c.getId() == View.NO_ID ? "" : c.getResources().getResourceEntryName(c.getId());
+                    if (n.contains("verified")) return true;
+                } catch (Throwable ignored) { }
+            }
+            if (depth < 2 && c instanceof ViewGroup && ownBadgeIn((ViewGroup) c, depth + 1)) return true;
         }
         return false;
     }

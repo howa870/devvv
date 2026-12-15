@@ -292,7 +292,15 @@ public final class MenuExtras {
             int below0 = 0;
             if (length != null) for (ComposeNodes.Node t : ComposeNodes.read(list)) if (length.equals(t.text) && t.bounds.top > voice.bounds.bottom) below0++;
             final int nb = below0;
-            addRow(menu, options, R.string.ifl_msg_info, v -> instafel.app.dm.MessageInfo.show(a, w, l, nb));
+            int mediaBelow = -1;
+            if (length == null && media != null) {
+                mediaBelow = 0;
+                for (ComposeNodes.Node t : ComposeNodes.read(list)) {
+                    if (t.text.isEmpty() && t.bounds.width() > dp(120) && t.bounds.height() > dp(150) && t.bounds.top > media.bounds.bottom) mediaBelow++;
+                }
+            }
+            final int mb = mediaBelow;
+            addRow(menu, options, R.string.ifl_msg_info, v -> instafel.app.dm.MessageInfo.show(a, w, l, nb, mb));
         }
         if (length != null) {
             final String label = length;

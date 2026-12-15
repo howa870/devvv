@@ -119,15 +119,44 @@ public class ifl_a_hidden_chats extends Activity {
         l.addView(t, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         TextView act = text(Txt.s(hidden ? R.string.ifl_hidden_show : R.string.ifl_hidden_hide_short), 14, hidden ? BLUE : 0xFFED4956, true);
         l.addView(act);
-        l.setOnClickListener(v -> {
+        act.setOnClickListener(v -> {
             if (hidden) HiddenChats.unhide(this, name); else HiddenChats.hide(this, name);
             instafel.app.trace.Trace.event("ACT", "hidden chats page: " + (hidden ? "shown again" : "hidden"));
             render();
         });
+        if (hidden) l.setOnClickListener(v -> open(name)); // a hidden chat opens from here
+        else l.setOnClickListener(v -> act.performClick());
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         lp.topMargin = dp(6);
         l.setLayoutParams(lp);
         return l;
+    }
+
+    /** Opens a hidden chat straight from this page, by its thread id. */
+    private void open(String name) {
+        HiddenChatsUi.reveal(name);
+        ChatList.Chat c = null;
+        for (ChatList.Chat ch : chats) if (name.equalsIgnoreCase(ch.title)) { c = ch; break; }
+        instafel.app.trace.Trace.step("hidden.open", "thread known=" + (c != null && c.id != null));
+        try {
+            android.content.Intent i;
+            if (c != null && c.id != null) {
+                i = new android.content.Intent(android.content.Intent.ACTION_VIEW,
+                        android.net.Uri.parse("https://www.instagram.com/direct/t/" + c.id + "/"));
+            } else if (c != null && c.usernames.size() == 1) {
+                i = new android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse("https://ig.me/m/" + c.usernames.get(0)));
+            } else {
+                android.widget.Toast.makeText(this, Txt.s(R.string.ifl_hidden_open_search), android.widget.Toast.LENGTH_LONG).show();
+                return;
+            }
+            i.setPackage(getPackageName());
+            i.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK);
+            startActivity(i);
+            finish();
+        } catch (Throwable t) {
+            instafel.app.trace.Trace.step("hidden.open", "failed: " + t);
+            android.widget.Toast.makeText(this, Txt.s(R.string.ifl_hidden_open_search), android.widget.Toast.LENGTH_LONG).show();
+        }
     }
 
     private TextView text(String s, float sp, int color, boolean bold) {
