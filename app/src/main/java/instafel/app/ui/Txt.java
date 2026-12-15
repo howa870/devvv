@@ -531,6 +531,56 @@ public final class Txt {
                 "النص");
         t(R.string.ifl_msg_info_sender, "Sender id",
                 "معرّف المرسل");
+        t(R.string.ifl_ui_people_sugg, "Hide people suggestions",
+                "إخفاء اقتراحات الأشخاص");
+        t(R.string.ifl_ui_people_sugg_d, "Explore people under profiles and its button, suggested accounts in the feed and under the chats",
+                "استكشاف الأشخاص تحت الملفات وزره، والحسابات المقترحة بالرئيسية وتحت المحادثات");
+        t(R.string.ifl_ui_hide_subs, "Hide subscriptions",
+                "إخفاء الاشتراكات");
+        t(R.string.ifl_ui_hide_subs_d, "The Subscriptions section in Settings and activity",
+                "قسم الاشتراكات في الإعدادات والنشاط");
+        t(R.string.ifl_ui_hide_meta, "Hide Also from Meta",
+                "إخفاء «أيضًا من Meta»");
+        t(R.string.ifl_ui_hide_meta_d, "Threads, Edits and More from Meta in Settings and activity",
+                "Threads وEdits والمزيد من Meta في الإعدادات والنشاط");
+        t(R.string.ifl_dl_cancelled, "Download cancelled",
+                "تم إلغاء التحميل");
+        t(R.string.ifl_dl_done, "Saved to the gallery",
+                "تم الحفظ في المعرض");
+        t(R.string.ifl_dl_failed, "Download failed",
+                "فشل التحميل");
+        t(R.string.ifl_dl_waiting, "Starting…",
+                "جارٍ البدء…");
+        t(R.string.ifl_dl_cancel, "Cancel",
+                "إلغاء");
+        t(R.string.ifl_dl_channel, "Downloads",
+                "التنزيلات");
+        t(R.string.ifl_dl_video, "Downloading video",
+                "تحميل فيديو");
+        t(R.string.ifl_dl_audio, "Downloading audio",
+                "تحميل صوت");
+        t(R.string.ifl_dl_image, "Downloading picture",
+                "تحميل صورة");
+        t(R.string.ifl_account_hidden, "Hidden data from Instagram",
+                "بيانات مخفية من انستغرام");
+        t(R.string.ifl_follow_hidden, "Show hidden info",
+                "عرض المعلومات المخفية");
+        t(R.string.ifl_follow_not_loaded, "No data yet: scroll the list a little",
+                "لا توجد بيانات بعد: مرّر القائمة قليلًا");
+        t(R.string.ifl_hidden_search, "Search chats",
+                "بحث بالمحادثات");
+        t(R.string.ifl_hidden_section_hidden, "HIDDEN",
+                "المحادثات المخفية");
+        t(R.string.ifl_hidden_section_all, "ALL CHATS (tap to hide)",
+                "كل المحادثات (اضغط للإخفاء)");
+        t(R.string.ifl_hidden_show, "Show",
+                "إظهار");
+        t(R.string.ifl_hidden_hide_short, "Hide",
+                "إخفاء");
+        t(R.string.ifl_chat_info, "Chat info",
+                "معلومات المحادثة");
+        t(R.string.ifl_chat_info_name, "Name",
+                "الاسم");
     }
 
     private Txt() {}

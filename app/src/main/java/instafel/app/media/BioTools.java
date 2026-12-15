@@ -93,11 +93,20 @@ public final class BioTools extends Overlay {
         rows.add(new instafel.app.ui.InfoSheet.Row(Txt.s(R.string.ifl_account_bio), bio, true));
         if (!user.isEmpty()) rows.add(new instafel.app.ui.InfoSheet.Row(Txt.s(R.string.ifl_account_link), "https://www.instagram.com/" + user, false));
         rows.add(new instafel.app.ui.InfoSheet.Row(Txt.s(R.string.ifl_account_joined), Txt.s(R.string.ifl_account_joined_hint), true));
+        // everything else Instagram has about the account, also what the profile never shows
+        String json = instafel.app.features.UserData.json(user);
+        instafel.app.trace.Trace.step("account.info", "hidden data for @" + user + ": " + (json == null ? "not seen yet" : json.length() + " chars"));
+        if (json != null) {
+            rows.add(new instafel.app.ui.InfoSheet.Row("—", Txt.s(R.string.ifl_account_hidden), false));
+            instafel.app.ui.InfoSheet.addJson(json, rows);
+        }
         android.graphics.drawable.Drawable pic = null;
         View p = screen.first("avatar_on_profile_header_view", "profile_header_avatar_container_top_left_stub", "row_profile_header_imageview");
         ImageView iv = firstImage(p, 0);
         if (iv != null) pic = iv.getDrawable();
-        instafel.app.ui.InfoSheet.show(a, pic, ViewText.of(name).trim(), user, rows, all);
+        StringBuilder full = new StringBuilder(all);
+        if (json != null) full.append("\n\n").append(json);
+        instafel.app.ui.InfoSheet.show(a, pic, ViewText.of(name).trim(), user, rows, full.toString());
     }
 
     private static ImageView firstImage(View v, int depth) {

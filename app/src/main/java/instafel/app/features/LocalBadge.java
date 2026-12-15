@@ -151,6 +151,11 @@ public final class LocalBadge {
         if (hash != IS_VERIFIED && hash != SHOW_BLUE) return value;
         Diag.hit("badge.tree_asks");
         Boolean out = pando(tree, value);
+        try {
+            java.lang.reflect.Method g = STRING_GETTER.get(tree.getClass());
+            Object name = g == null ? null : g.invoke(tree, USERNAME_KEY);
+            if (name instanceof String) UserData.remember((String) name, tree);
+        } catch (Throwable ignored) { }
         if (instafel.app.trace.Trace.deepFast()) {
             try {
                 java.lang.reflect.Method m = STRING_GETTER.get(tree.getClass());

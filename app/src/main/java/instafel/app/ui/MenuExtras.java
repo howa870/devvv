@@ -152,6 +152,7 @@ public final class MenuExtras {
                     final String name = HiddenChatsUi.nameAt(a, (int) Trace.lastDownY());
                     Diag.note("hidden.menu", "name found=" + !name.isEmpty());
                     addRow(menu, options, R.string.ifl_hidden_hide, v -> HiddenChatsUi.hideFromMenu(a, name));
+                    addRow(menu, options, R.string.ifl_chat_info, v -> instafel.app.dm.MessageInfo.showChat(a, name));
                 }
             }
         }

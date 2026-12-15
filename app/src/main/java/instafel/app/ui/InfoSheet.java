@@ -212,4 +212,42 @@ public final class InfoSheet {
     static int dp(Activity a, float v) {
         return Math.round(v * a.getResources().getDisplayMetrics().density);
     }
+
+    /** Adds every field of a JSON text as rows: nested ones as a.b.c, long values cut (a tap copies them whole). */
+    public static void addJson(String json, List<Row> rows) {
+        if (json == null) return;
+        try {
+            Object root = new org.json.JSONTokener(json).nextValue();
+            flatten(root, "", rows, 0);
+        } catch (Throwable t) {
+            rows.add(new Row("json", json, true));
+        }
+    }
+
+    private static String when(long ts) {
+        long ms = ts > 100_000_000_000_000L ? ts / 1000 : ts > 100_000_000_000L ? ts : ts * 1000;
+        return new java.text.SimpleDateFormat("yyyy/MM/dd  HH:mm:ss", java.util.Locale.US).format(new java.util.Date(ms));
+    }
+
+    private static void flatten(Object node, String path, List<Row> rows, int depth) throws Exception {
+        if (rows.size() > 160 || depth > 5) return;
+        if (node instanceof org.json.JSONObject) {
+            org.json.JSONObject o = (org.json.JSONObject) node;
+            java.util.Iterator<String> keys = o.keys();
+            while (keys.hasNext()) {
+                String k = keys.next();
+                flatten(o.get(k), path.isEmpty() ? k : path + "." + k, rows, depth + 1);
+            }
+        } else if (node instanceof org.json.JSONArray) {
+            org.json.JSONArray arr = (org.json.JSONArray) node;
+            if (arr.length() == 0) return;
+            for (int i = 0; i < Math.min(arr.length(), 10); i++) flatten(arr.get(i), path + "[" + i + "]", rows, depth + 1);
+        } else if (node != null && node != org.json.JSONObject.NULL) {
+            String v = String.valueOf(node);
+            if (v.isEmpty() || "false".equals(v) && path.startsWith("is_")) return;
+            String shown = v.length() > 120 ? v.substring(0, 70) + "…" + v.substring(v.length() - 30) : v;
+            if (v.matches("\\d{10,16}") && (path.endsWith("timestamp") || path.endsWith("_at") || path.endsWith("time"))) shown = when(Long.parseLong(v)) + "  (" + v + ")";
+            rows.add(new Row(path, shown, v.length() > 60, v));
+        }
+    }
 }

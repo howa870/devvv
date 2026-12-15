@@ -147,7 +147,7 @@ public final class MessageInfo {
         rows.add(new InfoSheet.Row("thread id", String.valueOf(m.thread), false));
         StringBuilder all = new StringBuilder();
         try {
-            if (m.json != null && m.json.startsWith("{")) flatten(new JSONObject(m.json), "", rows, 0);
+            if (m.json != null && m.json.startsWith("{")) InfoSheet.addJson(m.json, rows);
         } catch (Throwable t) {
             rows.add(new InfoSheet.Row("json", m.json == null ? "-" : m.json, true));
         }
@@ -156,26 +156,26 @@ public final class MessageInfo {
         InfoSheet.show(a, null, Txt.s(R.string.ifl_msg_info), null, rows, all.toString().trim());
     }
 
-    /** Every field of the message, nested ones as a.b.c, long values cut (a tap copies them whole). */
-    private static void flatten(Object node, String path, List<InfoSheet.Row> rows, int depth) throws Exception {
-        if (rows.size() > 160 || depth > 5) return;
-        if (node instanceof JSONObject) {
-            JSONObject o = (JSONObject) node;
-            Iterator<String> keys = o.keys();
-            while (keys.hasNext()) {
-                String k = keys.next();
-                flatten(o.get(k), path.isEmpty() ? k : path + "." + k, rows, depth + 1);
-            }
-        } else if (node instanceof JSONArray) {
-            JSONArray arr = (JSONArray) node;
-            if (arr.length() == 0) return;
-            for (int i = 0; i < Math.min(arr.length(), 10); i++) flatten(arr.get(i), path + "[" + i + "]", rows, depth + 1);
-        } else if (node != null && node != JSONObject.NULL) {
-            String v = String.valueOf(node);
-            if (v.isEmpty() || "false".equals(v) && path.startsWith("is_")) return;
-            String shown = v.length() > 120 ? v.substring(0, 70) + "…" + v.substring(v.length() - 30) : v;
-            if (v.matches("\\d{10,16}") && (path.endsWith("timestamp") || path.endsWith("_at") || path.endsWith("time"))) shown = when(Long.parseLong(v)) + "  (" + v + ")";
-            rows.add(new InfoSheet.Row(path, shown, v.length() > 60, v));
-        }
+
+    /** Everything Instagram stores about one chat (its row in direct.db), and its account's data. */
+    public static void showChat(Activity a, String name) {
+        new Thread(() -> {
+            ChatList.Chat c = ChatList.named(a, name);
+            Trace.step("chat.info", "chat found=" + (c != null));
+            a.runOnUiThread(() -> {
+                List<InfoSheet.Row> rows = new ArrayList<>();
+                rows.add(new InfoSheet.Row(Txt.s(R.string.ifl_chat_info_name), name, false));
+                if (c != null) {
+                    if (c.id != null) rows.add(new InfoSheet.Row("thread id", c.id, false));
+                    InfoSheet.addJson(c.json, rows);
+                }
+                String user = c != null && c.usernames.size() == 1 ? c.usernames.get(0) : null;
+                String extra = user == null ? null : instafel.app.features.UserData.json(user);
+                if (extra != null) InfoSheet.addJson(extra, rows);
+                StringBuilder all = new StringBuilder();
+                for (InfoSheet.Row r : rows) all.append(r.label).append(": ").append(r.copy).append('\n');
+                InfoSheet.show(a, null, Txt.s(R.string.ifl_chat_info), user, rows, all.toString().trim());
+            });
+        }, "IflChatInfo").start();
     }
 }

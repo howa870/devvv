@@ -280,6 +280,10 @@ public final class Trace {
         return v;
     }
 
+    public static String idNameOf(View v) {
+        return v.getClass().getSimpleName() + "#" + idName(v);
+    }
+
     static String idName(View v) {
         int id = v.getId();
         if (id == View.NO_ID) return "-";

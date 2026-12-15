@@ -1,6 +1,7 @@
 package instafel.app.media;
 
 import instafel.app.trace.Trace;
+import instafel.app.R;
 
 import android.content.ContentResolver;
 import android.content.ContentValues;
@@ -38,6 +39,19 @@ public final class UrlDownloader {
 
     /** @return a readable place where the file was saved. */
     public static String save(Context context, UrlCatalog.Entry entry) throws IOException {
+        DownloadProgress.Job job = DownloadProgress.begin(context, instafel.app.ui.Txt.s(
+                entry.kind == UrlCatalog.Kind.VIDEO ? R.string.ifl_dl_video : entry.kind == UrlCatalog.Kind.AUDIO ? R.string.ifl_dl_audio : R.string.ifl_dl_image));
+        try {
+            String r = saveInner(context, entry);
+            DownloadProgress.end(job, true, null);
+            return r;
+        } catch (IOException | RuntimeException e) {
+            DownloadProgress.end(job, false, e.getMessage());
+            throw e;
+        }
+    }
+
+    private static String saveInner(Context context, UrlCatalog.Entry entry) throws IOException {
         Context app = context.getApplicationContext();
         File cache = new File(app.getCacheDir(), "ifl_dl");
         if (!cache.isDirectory() && !cache.mkdirs()) throw new IOException("No cache folder");
@@ -171,6 +185,7 @@ public final class UrlDownloader {
             int code = c.getResponseCode();
             if (code != 200 && code != 206) throw new IOException("HTTP " + code);
             long total = 0;
+            long size = c.getContentLengthLong();
             try (InputStream in = c.getInputStream(); OutputStream out = new FileOutputStream(dest)) {
                 byte[] buf = new byte[64 * 1024];
                 int n;
@@ -178,6 +193,7 @@ public final class UrlDownloader {
                     total += n;
                     if (total > MAX_BYTES) throw new IOException("File too large");
                     out.write(buf, 0, n);
+                    DownloadProgress.step(total, size);
                 }
             }
             if (total == 0) throw new IOException("Empty file");

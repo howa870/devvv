@@ -61,6 +61,7 @@ public final class StoryMentionBadge {
         final Activity a;
         final int titleId, rowId, stickersId;
         String owner, lastSeen;
+        final Rect nameRect = new Rect();
         java.util.List<String> names = new java.util.ArrayList<>();
         TextView badge;
         long last;
@@ -99,7 +100,7 @@ public final class StoryMentionBadge {
                 if (title instanceof android.widget.TextView) user = ((android.widget.TextView) title).getText().toString();
                 else for (instafel.app.ui.ComposeNodes.Node n : instafel.app.ui.ComposeNodes.read(title)) {
                     String t = n.text.trim();
-                    if (user == null && t.matches("[A-Za-z0-9._]{2,30}")) user = t;
+                    if (user == null && t.matches("[A-Za-z0-9._]{2,30}")) { user = t; nameRect.set(n.bounds); }
                     else if (age < 0) age = ageOf(t);
                 }
                 UrlCatalog.Entry playing = UrlCatalog.playingNow("", 4000);
@@ -148,35 +149,42 @@ public final class StoryMentionBadge {
             if (badge == null || badge.getParent() == null) {
                 badge = new TextView(a);
                 badge.setTextColor(Color.WHITE);
-                badge.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11);
+                badge.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
+                badge.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
+                badge.setMinWidth(dp(20));
+                badge.setMinHeight(dp(20));
+                badge.setElevation(dp(2));
                 badge.setGravity(Gravity.CENTER);
-                int p = dp(6);
-                badge.setPadding(p, dp(1), p, dp(2));
+                int p = dp(5);
+                badge.setPadding(p, 0, p, 0);
                 GradientDrawable bg = new GradientDrawable();
                 bg.setColor(COLOR);
-                bg.setCornerRadius(dp(9));
+                bg.setCornerRadius(dp(10));
+                bg.setStroke(dp(1), 0xFFFFFFFF);
                 badge.setBackground(bg);
                 badge.setOnClickListener(v -> StoryTools.showNames(a, names));
                 ((ViewGroup) decor).addView(badge, new FrameLayout.LayoutParams(
                         ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
             }
             if (count != shownCount) {
-                badge.setText("@ " + count);
+                badge.setText(count > 1 ? "@" + count : "@");
                 shownCount = count;
                 Diag.note("story.badge", "story mentions " + count);
             }
             badge.setVisibility(View.VISIBLE);
         }
 
-        /** Right under the username, aligned to its start (right side in RTL). */
+        /** Right next to the username at the top, on the side away from the profile picture. */
         private void position(Rect title) {
             if (badge == null) return;
             View decor = a.getWindow().getDecorView();
             decor.getLocationOnScreen(at);
             boolean rtl = decor.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL;
-            float x = rtl ? title.right - badge.getWidth() : title.left;
+            Rect name = nameRect.isEmpty() ? title : nameRect;
+            int w = badge.getWidth() == 0 ? dp(20) : badge.getWidth(), h = badge.getHeight() == 0 ? dp(20) : badge.getHeight();
+            float x = rtl ? name.left - w - dp(5) : name.right + dp(5);
             badge.setTranslationX(x - at[0]);
-            badge.setTranslationY(title.bottom - at[1] + dp(2));
+            badge.setTranslationY(name.centerY() - h / 2f - at[1]);
         }
 
         private void hide() {

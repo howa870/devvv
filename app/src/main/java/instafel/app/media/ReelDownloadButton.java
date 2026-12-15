@@ -53,6 +53,7 @@ public final class ReelDownloadButton {
         final Activity a;
         final int ufi, like;
         ImageView button;
+        boolean shownOnce;
         final Rect r = new Rect();
         final int[] at = new int[2], origin = new int[2];
 
@@ -68,6 +69,7 @@ public final class ReelDownloadButton {
                 ViewGroup decor = (ViewGroup) a.getWindow().getDecorView();
                 View target = visibleLike(decor);
                 if (target == null) { hide(); return true; }
+                if (!shownOnce) { shownOnce = true; Trace.step("reel.button", "shown above the like button"); }
                 target.getLocationOnScreen(at);
                 decor.getLocationOnScreen(origin);
                 int size = Math.round(target.getWidth() * 0.62f);
@@ -90,6 +92,7 @@ public final class ReelDownloadButton {
                 button.setTranslationY(at[1] - origin[1] - size - gap);
                 // follow the column's own fading (e.g. while the caption is open)
                 View column = (View) target.getParent();
+                if (column != null && column.getParent() instanceof View) column = (View) column.getParent();
                 button.setAlpha(column == null ? 1f : column.getAlpha() * target.getAlpha());
                 button.setVisibility(View.VISIBLE);
             } catch (Throwable t) {
@@ -114,7 +117,7 @@ public final class ReelDownloadButton {
 
         private View find(View v, int depth) {
             if (depth > 40 || v.getVisibility() != View.VISIBLE || v == button) return null;
-            if (v.getId() == like && v.getParent() instanceof View && ((View) v.getParent()).getId() == ufi
+            if (v.getId() == like && underUfi(v)
                     && v.getGlobalVisibleRect(r) && r.width() >= v.getWidth() * 0.9f && r.height() >= v.getHeight() * 0.9f) return v;
             if (v instanceof ViewGroup) {
                 ViewGroup g = (ViewGroup) v;
@@ -128,6 +131,15 @@ public final class ReelDownloadButton {
 
         private void hide() {
             if (button != null) button.setVisibility(View.GONE);
+        }
+
+        /** The reel's action column holds it, a few levels up. */
+        private boolean underUfi(View v) {
+            Object p = v.getParent();
+            for (int i = 0; i < 5 && p instanceof View; i++, p = ((View) p).getParent()) {
+                if (((View) p).getId() == ufi) return true;
+            }
+            return false;
         }
     }
 
