@@ -78,6 +78,20 @@ class LocalBadgeHook : InstafelPatch() {
                 return m.groupValues[1]
             }
         }
+        // the user object itself asks the same string class for "username" as a slice:
+        // A01(31, 8, 24) (jadx: C02il.A09(0BV5.A01(31, 8, 24), user.A7S, map))
+        val owner = call.substringBefore("->")
+        for (k in content.indices) {
+            if (!content[k].contains("$owner->") || !content[k].contains("(III)Ljava/lang/String;")) continue
+            val before = content.subList(maxOf(0, k - 10), k).joinToString(" ")
+            if (!Regex("""\b0x1f\b""").containsMatchIn(before) || !Regex("""\b0x18\b""").containsMatchIn(before)
+                || !Regex("""\b0x8\b""").containsMatchIn(before)) continue
+            for (q in maxOf(0, k - 10)..minOf(content.size - 1, k + 6)) {
+                val m = read.find(content[q]) ?: continue
+                Log.info("username slice (31, 8, 24) -> field ${m.groupValues[1]}")
+                return m.groupValues[1]
+            }
+        }
         Log.info("username getter $call not used next to a field of $userClass")
         return ""
     }
