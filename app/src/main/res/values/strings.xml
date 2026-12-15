@@ -587,7 +587,7 @@
     <string name="ifl_archive_title">Instafel archive</string>
     <string name="ifl_archive_d">Downloads log, deleted and edited messages, accounts data; export as a page</string>
     <string name="ifl_archive_downloads">Downloads</string>
-    <string name="ifl_archive_messages">Deleted & edited</string>
+    <string name="ifl_archive_messages">Deleted &amp; edited</string>
     <string name="ifl_archive_people">Accounts data</string>
     <string name="ifl_archive_export">Export ⤴</string>
     <string name="ifl_archive_before">Before</string>
