@@ -571,6 +571,7 @@
             <public name="ifl_a9_01" type="string"/>
             <public name="ifl_account_bio" type="string"/>
             <public name="ifl_account_copy_id" type="string"/>
+            <public name="ifl_account_hidden" type="string"/>
             <public name="ifl_account_id_unknown" type="string"/>
             <public name="ifl_account_info" type="string"/>
             <public name="ifl_account_joined" type="string"/>
@@ -588,6 +589,8 @@
             <public name="ifl_call_started" type="string"/>
             <public name="ifl_call_tile_off" type="string"/>
             <public name="ifl_call_tile_on" type="string"/>
+            <public name="ifl_chat_info" type="string"/>
+            <public name="ifl_chat_info_name" type="string"/>
             <public name="ifl_chatbg_pick" type="string"/>
             <public name="ifl_chatbg_remove" type="string"/>
             <public name="ifl_chatbg_title" type="string"/>
@@ -625,6 +628,15 @@
             <public name="ifl_diag_refresh" type="string"/>
             <public name="ifl_diag_tile" type="string"/>
             <public name="ifl_diag_title" type="string"/>
+            <public name="ifl_dl_audio" type="string"/>
+            <public name="ifl_dl_cancel" type="string"/>
+            <public name="ifl_dl_cancelled" type="string"/>
+            <public name="ifl_dl_channel" type="string"/>
+            <public name="ifl_dl_done" type="string"/>
+            <public name="ifl_dl_failed" type="string"/>
+            <public name="ifl_dl_image" type="string"/>
+            <public name="ifl_dl_video" type="string"/>
+            <public name="ifl_dl_waiting" type="string"/>
             <public name="ifl_dm_alert_deleted" type="string"/>
             <public name="ifl_dm_alert_edited" type="string"/>
             <public name="ifl_dmh_after" type="string"/>
@@ -653,6 +665,8 @@
             <public name="ifl_emoji_tile_set" type="string"/>
             <public name="ifl_employee_off" type="string"/>
             <public name="ifl_employee_on" type="string"/>
+            <public name="ifl_follow_hidden" type="string"/>
+            <public name="ifl_follow_not_loaded" type="string"/>
             <public name="ifl_font_applied" type="string"/>
             <public name="ifl_font_error" type="string"/>
             <public name="ifl_font_needs_text" type="string"/>
@@ -675,12 +689,17 @@
             <public name="ifl_hidden_done" type="string"/>
             <public name="ifl_hidden_empty" type="string"/>
             <public name="ifl_hidden_hide" type="string"/>
+            <public name="ifl_hidden_hide_short" type="string"/>
             <public name="ifl_hidden_lock_failed" type="string"/>
             <public name="ifl_hidden_noname" type="string"/>
             <public name="ifl_hidden_notif_mask" type="string"/>
             <public name="ifl_hidden_notif_mute" type="string"/>
             <public name="ifl_hidden_open" type="string"/>
+            <public name="ifl_hidden_search" type="string"/>
+            <public name="ifl_hidden_section_all" type="string"/>
+            <public name="ifl_hidden_section_hidden" type="string"/>
             <public name="ifl_hidden_settings_d" type="string"/>
+            <public name="ifl_hidden_show" type="string"/>
             <public name="ifl_hidden_title" type="string"/>
             <public name="ifl_hidden_unhidden" type="string"/>
             <public name="ifl_hidden_unhide" type="string"/>
@@ -815,9 +834,15 @@
             <public name="ifl_ui_ghost" type="string"/>
             <public name="ifl_ui_ghost_d" type="string"/>
             <public name="ifl_ui_guide" type="string"/>
+            <public name="ifl_ui_hide_meta" type="string"/>
+            <public name="ifl_ui_hide_meta_d" type="string"/>
+            <public name="ifl_ui_hide_subs" type="string"/>
+            <public name="ifl_ui_hide_subs_d" type="string"/>
             <public name="ifl_ui_media_d" type="string"/>
             <public name="ifl_ui_no_results" type="string"/>
             <public name="ifl_ui_notes" type="string"/>
+            <public name="ifl_ui_people_sugg" type="string"/>
+            <public name="ifl_ui_people_sugg_d" type="string"/>
             <public name="ifl_ui_postbtn" type="string"/>
             <public name="ifl_ui_postbtn_d" type="string"/>
             <public name="ifl_ui_quality" type="string"/>
@@ -1102,6 +1127,7 @@
             <string name="ifl_a9_01">Details</string>
             <string name="ifl_account_bio">Bio</string>
             <string name="ifl_account_copy_id">Copy ID</string>
+            <string name="ifl_account_hidden">Hidden data from Instagram</string>
             <string name="ifl_account_id_unknown">not loaded yet (pull the profile down to refresh it)</string>
             <string name="ifl_account_info">Account info</string>
             <string name="ifl_account_joined">Date joined</string>
@@ -1119,6 +1145,8 @@
             <string name="ifl_call_started">Instafel is recording this call. Let the other person know.</string>
             <string name="ifl_call_tile_off">Call recording: OFF (tap to record calls)</string>
             <string name="ifl_call_tile_on">Call recording: ON (both sides)</string>
+            <string name="ifl_chat_info">Chat info</string>
+            <string name="ifl_chat_info_name">Name</string>
             <string name="ifl_chatbg_pick">Choose a picture</string>
             <string name="ifl_chatbg_remove">Remove background</string>
             <string name="ifl_chatbg_title">Chat background</string>
@@ -1156,6 +1184,15 @@
             <string name="ifl_diag_refresh">Refresh</string>
             <string name="ifl_diag_tile">Diagnostics: check that features really run</string>
             <string name="ifl_diag_title">Diagnostics</string>
+            <string name="ifl_dl_audio">Downloading audio</string>
+            <string name="ifl_dl_cancel">Cancel</string>
+            <string name="ifl_dl_cancelled">Download cancelled</string>
+            <string name="ifl_dl_channel">Downloads</string>
+            <string name="ifl_dl_done">Saved to the gallery</string>
+            <string name="ifl_dl_failed">Download failed</string>
+            <string name="ifl_dl_image">Downloading picture</string>
+            <string name="ifl_dl_video">Downloading video</string>
+            <string name="ifl_dl_waiting">Starting…</string>
             <string name="ifl_dm_alert_deleted">Message deleted</string>
             <string name="ifl_dm_alert_edited">Message edited</string>
             <string name="ifl_dmh_after">After</string>
@@ -1184,6 +1221,8 @@
             <string name="ifl_emoji_tile_set">App emoji: custom emoji font in use (tap to change)</string>
             <string name="ifl_employee_off">Employee mode: OFF (restart Instagram to apply)</string>
             <string name="ifl_employee_on">Employee mode: ON (restart Instagram to apply)</string>
+            <string name="ifl_follow_hidden">Show hidden info</string>
+            <string name="ifl_follow_not_loaded">No data yet: scroll the list a little</string>
             <string name="ifl_font_applied">Applied. It shows on every screen as it is drawn.</string>
             <string name="ifl_font_error">Could not read the file.</string>
             <string name="ifl_font_needs_text">This emoji font also contains letters and digits. Choose an app font first, then add the emoji font.</string>
@@ -1206,12 +1245,17 @@
             <string name="ifl_hidden_done">"'%1$s' is hidden. Type %2$s in the inbox search to see it."</string>
             <string name="ifl_hidden_empty">No hidden chats</string>
             <string name="ifl_hidden_hide">Hide chat</string>
+            <string name="ifl_hidden_hide_short">Hide</string>
             <string name="ifl_hidden_lock_failed">The fingerprint / screen lock could not be shown</string>
             <string name="ifl_hidden_noname">"Could not read this chat's name; try again"</string>
             <string name="ifl_hidden_notif_mask">Notifications: shown without name or text</string>
             <string name="ifl_hidden_notif_mute">Notifications: fully muted</string>
             <string name="ifl_hidden_open">Open</string>
+            <string name="ifl_hidden_search">Search chats</string>
+            <string name="ifl_hidden_section_all">ALL CHATS (tap to hide)</string>
+            <string name="ifl_hidden_section_hidden">HIDDEN</string>
             <string name="ifl_hidden_settings_d">Secret code, notifications, unhide</string>
+            <string name="ifl_hidden_show">Show</string>
             <string name="ifl_hidden_title">Hidden chats</string>
             <string name="ifl_hidden_unhidden">"'%1$s' is visible again"</string>
             <string name="ifl_hidden_unhide">Unhide</string>
@@ -1346,9 +1390,15 @@
             <string name="ifl_ui_ghost">Ghost mode</string>
             <string name="ifl_ui_ghost_d">View stories without being listed</string>
             <string name="ifl_ui_guide">Guide</string>
+            <string name="ifl_ui_hide_meta">Hide Also from Meta</string>
+            <string name="ifl_ui_hide_meta_d">Threads, Edits and More from Meta in Settings and activity</string>
+            <string name="ifl_ui_hide_subs">Hide subscriptions</string>
+            <string name="ifl_ui_hide_subs_d">The Subscriptions section in Settings and activity</string>
             <string name="ifl_ui_media_d">Reels, stories, photos and voice</string>
             <string name="ifl_ui_no_results">Nothing matches</string>
             <string name="ifl_ui_notes">Hide notes tray</string>
+            <string name="ifl_ui_people_sugg">Hide people suggestions</string>
+            <string name="ifl_ui_people_sugg_d">Explore people under profiles and its button, suggested accounts in the feed and under the chats</string>
             <string name="ifl_ui_postbtn">Download buttons</string>
             <string name="ifl_ui_postbtn_d">On posts and reels</string>
             <string name="ifl_ui_quality">Highest video quality</string>
@@ -1594,6 +1644,7 @@
             <string name="ifl_a9_01">التفاصيل</string>
             <string name="ifl_account_bio">النبذة</string>
             <string name="ifl_account_copy_id">نسخ الـ ID</string>
+            <string name="ifl_account_hidden">بيانات مخفية من انستغرام</string>
             <string name="ifl_account_id_unknown">لم يُحمَّل بعد (اسحب الصفحة للأسفل لتحديثها)</string>
             <string name="ifl_account_info">معلومات الحساب</string>
             <string name="ifl_account_joined">تاريخ الانضمام</string>
@@ -1611,6 +1662,8 @@
             <string name="ifl_call_started">إنستافيل يسجّل هذه المكالمة. أخبر الطرف الآخر بذلك.</string>
             <string name="ifl_call_tile_off">تسجيل المكالمات: متوقف (اضغط لتسجيل المكالمات)</string>
             <string name="ifl_call_tile_on">تسجيل المكالمات: مفعّل (الطرفان)</string>
+            <string name="ifl_chat_info">معلومات المحادثة</string>
+            <string name="ifl_chat_info_name">الاسم</string>
             <string name="ifl_chatbg_pick">اختيار صورة</string>
             <string name="ifl_chatbg_remove">إزالة الخلفية</string>
             <string name="ifl_chatbg_title">خلفية المحادثة</string>
@@ -1647,6 +1700,15 @@
             <string name="ifl_diag_refresh">تحديث</string>
             <string name="ifl_diag_tile">التشخيص: تأكد أن الميزات تعمل فعلاً</string>
             <string name="ifl_diag_title">التشخيص</string>
+            <string name="ifl_dl_audio">تحميل صوت</string>
+            <string name="ifl_dl_cancel">إلغاء</string>
+            <string name="ifl_dl_cancelled">تم إلغاء التحميل</string>
+            <string name="ifl_dl_channel">التنزيلات</string>
+            <string name="ifl_dl_done">تم الحفظ في المعرض</string>
+            <string name="ifl_dl_failed">فشل التحميل</string>
+            <string name="ifl_dl_image">تحميل صورة</string>
+            <string name="ifl_dl_video">تحميل فيديو</string>
+            <string name="ifl_dl_waiting">جارٍ البدء…</string>
             <string name="ifl_dm_alert_deleted">تم حذف رسالة</string>
             <string name="ifl_dm_alert_edited">تم تعديل رسالة</string>
             <string name="ifl_dmh_after">بعد</string>
@@ -1675,6 +1737,8 @@
             <string name="ifl_emoji_tile_set">إيموجي التطبيق: خط إيموجي مخصص مفعّل (اضغط للتغيير)</string>
             <string name="ifl_employee_off">وضع الموظف: متوقف (أعد تشغيل إنستغرام للتطبيق)</string>
             <string name="ifl_employee_on">وضع الموظف: مفعّل (أعد تشغيل إنستغرام للتطبيق)</string>
+            <string name="ifl_follow_hidden">عرض المعلومات المخفية</string>
+            <string name="ifl_follow_not_loaded">لا توجد بيانات بعد: مرّر القائمة قليلًا</string>
             <string name="ifl_font_applied">تم التطبيق. يظهر في كل شاشة أثناء رسمها.</string>
             <string name="ifl_font_error">تعذّرت قراءة الملف.</string>
             <string name="ifl_font_needs_text">خط الإيموجي هذا يحتوي أيضاً على أحرف وأرقام. اختر خط التطبيق أولاً ثم أضف خط الإيموجي.</string>
@@ -1697,12 +1761,17 @@
             <string name="ifl_hidden_done">تم إخفاء «%1$s». اكتب %2$s في بحث الخاص لرؤيتها.</string>
             <string name="ifl_hidden_empty">لا توجد محادثات مخفية</string>
             <string name="ifl_hidden_hide">إخفاء المحادثة</string>
+            <string name="ifl_hidden_hide_short">إخفاء</string>
             <string name="ifl_hidden_lock_failed">تعذّر عرض البصمة أو قفل الشاشة</string>
             <string name="ifl_hidden_noname">تعذّر قراءة اسم المحادثة، أعد المحاولة</string>
             <string name="ifl_hidden_notif_mask">الإشعارات: تظهر بدون اسم ولا نص</string>
             <string name="ifl_hidden_notif_mute">الإشعارات: مكتومة تماماً</string>
             <string name="ifl_hidden_open">فتح</string>
+            <string name="ifl_hidden_search">بحث بالمحادثات</string>
+            <string name="ifl_hidden_section_all">كل المحادثات (اضغط للإخفاء)</string>
+            <string name="ifl_hidden_section_hidden">المحادثات المخفية</string>
             <string name="ifl_hidden_settings_d">الرمز السري، الإشعارات، إلغاء الإخفاء</string>
+            <string name="ifl_hidden_show">إظهار</string>
             <string name="ifl_hidden_title">المحادثات المخفية</string>
             <string name="ifl_hidden_unhidden">«%1$s» ظاهرة من جديد</string>
             <string name="ifl_hidden_unhide">إلغاء الإخفاء</string>
@@ -1837,9 +1906,15 @@
             <string name="ifl_ui_ghost">وضع الشبح</string>
             <string name="ifl_ui_ghost_d">شاهد القصص دون أن يظهر اسمك</string>
             <string name="ifl_ui_guide">الدليل</string>
+            <string name="ifl_ui_hide_meta">إخفاء «أيضًا من Meta»</string>
+            <string name="ifl_ui_hide_meta_d">Threads وEdits والمزيد من Meta في الإعدادات والنشاط</string>
+            <string name="ifl_ui_hide_subs">إخفاء الاشتراكات</string>
+            <string name="ifl_ui_hide_subs_d">قسم الاشتراكات في الإعدادات والنشاط</string>
             <string name="ifl_ui_media_d">الريلز والقصص والصور والبصمات</string>
             <string name="ifl_ui_no_results">لا توجد نتائج</string>
             <string name="ifl_ui_notes">إخفاء الملاحظات</string>
+            <string name="ifl_ui_people_sugg">إخفاء اقتراحات الأشخاص</string>
+            <string name="ifl_ui_people_sugg_d">استكشاف الأشخاص تحت الملفات وزره، والحسابات المقترحة بالرئيسية وتحت المحادثات</string>
             <string name="ifl_ui_postbtn">أزرار التحميل</string>
             <string name="ifl_ui_postbtn_d">على المنشورات والريلز</string>
             <string name="ifl_ui_quality">أعلى دقة للفيديو والريلز</string>
