@@ -375,6 +375,7 @@ public final class CallRecorder {
         private volatile long lastFrameAt = System.currentTimeMillis();
         private long lastSnapshot;
         private final long startedWall = System.currentTimeMillis();
+        private long lastStep;
 
         private Session(File file) {
             super("IflCallRecorder");
@@ -389,6 +390,7 @@ public final class CallRecorder {
                 if (!dir.isDirectory() && !dir.mkdirs()) return null;
                 String stamp = new SimpleDateFormat("yyyy-MM-dd_HH-mm-ss", Locale.US).format(new Date());
                 Session s = new Session(new File(dir, "call_" + stamp + ".m4a"));
+                instafel.app.trace.Trace.step("call", "recording started");
                 s.start();
                 toast(R.string.ifl_call_started);
                 return s;
@@ -427,6 +429,11 @@ public final class CallRecorder {
                     // the call screen closed and did not come back: the call is over
                     long gone = callScreenGoneAt;
                     if (gone > startedWall && nowMs - gone > 1500 && nowMs - lastFrameAt > 1500) { Diag.note("call.end", "call screen closed"); break; }
+                    if (nowMs - lastStep > 5000) {
+                        lastStep = nowMs;
+                        instafel.app.trace.Trace.step("call", "mic frames " + Diag.get("call.frames_mic") + ", other sound frames " + Diag.get("call.frames_peer")
+                                + ", webrtc " + Diag.get("call.peer_webrtc_calls") + ", hybrid " + Diag.get("call.peer_hybrid_calls") + ", queue " + queue.size());
+                    }
                 }
                 pump(true);
             } catch (Throwable t) {

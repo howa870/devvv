@@ -24,7 +24,12 @@ public final class Diag {
     }
 
     public static void note(String key, String value) {
-        try { NOTES.put(key, value == null ? "" : value); } catch (Throwable ignored) { }
+        try {
+            String v = value == null ? "" : value;
+            String old = NOTES.put(key, v);
+            // every change also goes on the timeline, so the order of what happened can be read
+            if (!key.startsWith("perf.") && !v.equals(old)) instafel.app.trace.Trace.step(key, v);
+        } catch (Throwable ignored) { }
     }
 
     public static long get(String key) {

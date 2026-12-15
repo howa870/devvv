@@ -509,6 +509,16 @@ public final class Txt {
                 "حفظ صور وملصقات التعليقات");
         t(R.string.ifl_comment_media_title, "Comment pictures and stickers",
                 "صور وملصقات التعليقات");
+        t(R.string.ifl_reel_caption, "Caption",
+                "الوصف");
+        t(R.string.ifl_reel_link_video, "Video link",
+                "رابط الفيديو");
+        t(R.string.ifl_reel_link_audio, "Sound link",
+                "رابط الصوت");
+        t(R.string.ifl_ui_trace_deep, "Deep trace",
+                "التتبع العميق");
+        t(R.string.ifl_ui_trace_deep_d, "Reports include the words on screens, every Instafel step, crashes and the full app log of this run",
+                "التقرير يشمل نصوص الشاشات وكل خطوة من خطوات Instafel والانهيارات وسجل التطبيق الكامل لهذا التشغيل");
     }
 
     private Txt() {}

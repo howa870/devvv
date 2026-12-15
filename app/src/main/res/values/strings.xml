@@ -541,4 +541,9 @@
     <string name="ifl_account_joined">Date joined</string>
     <string name="ifl_comment_media">Save comment pictures and stickers</string>
     <string name="ifl_comment_media_title">Comment pictures and stickers</string>
+    <string name="ifl_reel_caption">Caption</string>
+    <string name="ifl_reel_link_video">Video link</string>
+    <string name="ifl_reel_link_audio">Sound link</string>
+    <string name="ifl_ui_trace_deep">Deep trace</string>
+    <string name="ifl_ui_trace_deep_d">Reports include the words on screens, every Instafel step, crashes and the full app log of this run</string>
 </resources>

@@ -60,7 +60,7 @@ public final class StoryMentionBadge {
     private static final class Watcher implements ViewTreeObserver.OnPreDrawListener {
         final Activity a;
         final int titleId, rowId, stickersId;
-        String owner;
+        String owner, lastSeen;
         java.util.List<String> names = new java.util.ArrayList<>();
         TextView badge;
         long last;
@@ -105,6 +105,12 @@ public final class StoryMentionBadge {
                 UrlCatalog.Entry playing = UrlCatalog.playingNow("", 4000);
                 StoryMentions.Story st = StoryMentions.find(user, playing == null ? null : playing.url, age);
                 if (st != null) found.addAll(st.names);
+                String seen = user + "|" + age + "|" + (st != null) + "|" + found.size();
+                if (!seen.equals(lastSeen)) {
+                    lastSeen = seen;
+                    instafel.app.trace.Trace.step("mentions", "story of @" + user + ", age " + age + "s, data match " + (st != null)
+                            + ", names " + found.size() + ", stored stories " + StoryMentions.count());
+                }
                 owner = user;
                 names = new java.util.ArrayList<>(found);
                 CURRENT = names;

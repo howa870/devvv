@@ -134,6 +134,7 @@ public class ifl_a_menu extends AppCompatActivity {
         screen(s, R.string.ifl_diag_tile, R.string.ifl_diag_title, 0, ifl_a_diag.class);
         feature(s, Features.TRACE, R.string.ifl_trace_on, R.string.ifl_ui_trace, R.string.ifl_ui_trace_d);
         feature(s, Features.TRACE_TAPS, R.string.ifl_taps_on, R.string.ifl_ui_taps, R.string.ifl_ui_restart_d);
+        feature(s, Features.TRACE_DEEP, R.string.ifl_taps_on, R.string.ifl_ui_trace_deep, R.string.ifl_ui_trace_deep_d);
         s.action(Icons.of(this, R.string.ifl_trace_save), R.string.ifl_trace_save, 0, this::saveTrace);
         s.action(Icons.of(this, R.string.ifl_dmscan_tile), R.string.ifl_ui_dmscan, 0, this::scanMessages);
     }

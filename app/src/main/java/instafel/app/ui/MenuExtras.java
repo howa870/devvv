@@ -191,7 +191,10 @@ public final class MenuExtras {
         GradientDrawable tint = new GradientDrawable();
         tint.setColor(TINT);
         row.setBackground(tint);
-        row.setOnClickListener(click);
+        row.setOnClickListener(v -> {
+            instafel.app.trace.Trace.event("ACT", "Instafel menu row: " + Txt.s(label));
+            click.onClick(v);
+        });
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(Math.max(options.getWidth(), dp(160)), dp(44));
         lp.setMargins(dp(6), dp(6), dp(6), dp(2));
         menu.addView(row, 0, lp);
@@ -209,7 +212,10 @@ public final class MenuExtras {
         shape.setColor(TINT);
         shape.setCornerRadius(dp(22));
         b.setBackground(shape);
-        b.setOnClickListener(click);
+        b.setOnClickListener(v -> {
+            instafel.app.trace.Trace.event("ACT", "Instafel button: " + b.getText());
+            click.onClick(v);
+        });
         popup = new PopupWindow(b, ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, false);
         popupFor = anchor;
         int[] at = new int[2];

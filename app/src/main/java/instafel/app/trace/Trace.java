@@ -42,8 +42,9 @@ public final class Trace {
     public static final String PREFS = "ifl_features";
     public static final String KEY_TRACE = "trace";
     public static final String KEY_TAPS = "trace_taps";
-    private static final int MAX = 6000;
-    private static final String BUILD = "recorder-3";
+    public static final String KEY_DEEP = "trace_deep";
+    private static final int MAX = 20000;
+    private static final String BUILD = "recorder-4 (deep)";
 
     private static final ArrayDeque<String> BUFFER = new ArrayDeque<>();
     private static final Map<Window, Boolean> WRAPPED = new WeakHashMap<>();
@@ -58,6 +59,31 @@ public final class Trace {
 
     public static boolean enabled() {
         return flag(KEY_TRACE, true);
+    }
+
+    /**
+     * Deep trace: screens show the words on them (cut short), every Instafel step and decision is
+     * written to the timeline, crashes with their full stack, and this run's whole system log.
+     */
+    public static boolean deep() {
+        return flag(KEY_DEEP, true);
+    }
+
+    private static volatile Boolean deepCache;
+    private static long deepAt;
+
+    /** deep() without reading settings on every call. */
+    public static boolean deepFast() {
+        long now = System.currentTimeMillis();
+        Boolean d = deepCache;
+        if (d == null || now - deepAt > 3000) { d = deep(); deepCache = d; deepAt = now; }
+        return d;
+    }
+
+    /** An Instafel step: what was done or decided and why. Shown in the timeline in deep mode. */
+    public static void step(String area, String message) {
+        if (!deepFast()) return;
+        event("STEP", area + ": " + message);
     }
 
     private static boolean tapsOn() {
@@ -139,7 +165,17 @@ public final class Trace {
                 @Override public void onActivitySaveInstanceState(Activity a, Bundle b) { }
                 @Override public void onActivityDestroyed(Activity a) { event("ACT", "destroyed " + a.getClass().getSimpleName()); }
             });
-            event("APP", "trace started, Android " + Build.VERSION.RELEASE + " SDK " + Build.VERSION.SDK_INT);
+            event("APP", "trace started, Android " + Build.VERSION.RELEASE + " SDK " + Build.VERSION.SDK_INT
+                    + ", process " + android.os.Process.myPid());
+            final Thread.UncaughtExceptionHandler before = Thread.getDefaultUncaughtExceptionHandler();
+            Thread.setDefaultUncaughtExceptionHandler((th, ex) -> {
+                try {
+                    String line = TIME.get().format(new Date()) + " CRASH in thread " + th.getName() + "\n"
+                            + android.util.Log.getStackTraceString(ex);
+                    Journal.writeNow(app, line); // the process dies next: write it right away
+                } catch (Throwable ignored) { }
+                if (before != null) before.uncaughtException(th, ex);
+            });
         } catch (Throwable ignored) { }
     }
 
@@ -207,7 +243,25 @@ public final class Trace {
             v = (View) v.getParent();
             depth++;
         }
-        event(kind, activity.getClass().getSimpleName() + " at " + (int) x + "," + (int) y + ": " + chain);
+        String under = "";
+        if (deepFast()) {
+            View host = hit;
+            for (View p = hit; p != null; p = p.getParent() instanceof View ? (View) p.getParent() : null) {
+                if (p.getClass().getName().endsWith("AndroidComposeView")) { host = p; break; }
+            }
+            if (host.getClass().getName().endsWith("AndroidComposeView")) {
+                instafel.app.ui.ComposeNodes.Node best = null;
+                for (instafel.app.ui.ComposeNodes.Node n : instafel.app.ui.ComposeNodes.read(host)) {
+                    if (!n.bounds.contains((int) x, (int) y)) continue;
+                    if ((n.text + n.desc).isEmpty()) continue;
+                    if (best == null || n.bounds.width() * n.bounds.height() < best.bounds.width() * best.bounds.height()) best = n;
+                }
+                if (best != null) under = " | node \"" + Screens.cut(best.text.isEmpty() ? best.desc : best.text) + "\"";
+            } else if (hit instanceof android.widget.TextView) {
+                under = " | text \"" + Screens.cut(((android.widget.TextView) hit).getText()) + "\"";
+            }
+        }
+        event(kind, activity.getClass().getSimpleName() + " at " + (int) x + "," + (int) y + ": " + chain + under);
     }
 
     private static View deepest(View v, int x, int y, int level) {
@@ -261,6 +315,12 @@ public final class Trace {
         sb.append("Android: ").append(Build.VERSION.RELEASE).append(" (SDK ").append(Build.VERSION.SDK_INT).append(")\n");
         sb.append("Device: ").append(Build.BRAND).append(' ').append(Build.MODEL).append('\n');
         sb.append("Layout direction: ").append(context.getResources().getConfiguration().getLayoutDirection()).append('\n');
+        sb.append("Deep trace: ").append(deep()).append('\n');
+        try {
+            Runtime rt = Runtime.getRuntime();
+            sb.append("Memory: ").append((rt.totalMemory() - rt.freeMemory()) >> 20).append(" / ").append(rt.maxMemory() >> 20).append(" MB, threads ")
+                    .append(Thread.activeCount()).append('\n');
+        } catch (Throwable ignored) { }
 
         sb.append("\n== FEATURES ==\n");
         for (Map.Entry<String, String> e : instafel.app.ui.Overlay.status().entrySet()) sb.append(e.getKey()).append(": ").append(e.getValue()).append('\n');
@@ -280,7 +340,7 @@ public final class Trace {
         synchronized (BUFFER) {
             for (String line : BUFFER) sb.append(line).append('\n');
         }
-        sb.append("\n== APP LOG (warnings and errors) ==\n").append(logTail());
+        sb.append("\n== APP LOG (this run").append(deep() ? ", everything" : ", warnings and errors").append(") ==\n").append(logTail());
         return sb.toString();
     }
 
@@ -298,11 +358,14 @@ public final class Trace {
         StringBuilder sb = new StringBuilder();
         Process p = null;
         try {
-            p = Runtime.getRuntime().exec(new String[]{"logcat", "-d", "-t", "2500", "-v", "time"});
+            boolean deep = deep();
+            // this run only (the log kept crashes of days ago); everything in deep mode
+            p = Runtime.getRuntime().exec(new String[]{"logcat", "-d", "-t", deep ? "6000" : "2500", "-v", "time",
+                    "--pid=" + android.os.Process.myPid()});
             BufferedReader r = new BufferedReader(new InputStreamReader(p.getInputStream()));
             String line;
             while ((line = r.readLine()) != null) {
-                if (line.contains(" W/") || line.contains(" E/") || line.contains(" F/") || line.toLowerCase(Locale.US).contains("instafel")) {
+                if (deep || line.contains(" W/") || line.contains(" E/") || line.contains(" F/") || line.toLowerCase(Locale.US).contains("instafel")) {
                     sb.append(Redact.line(line)).append('\n');
                 }
             }

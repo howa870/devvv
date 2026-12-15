@@ -111,6 +111,35 @@ public final class FontManager {
     public static boolean hasText() { return textFile != null; }
     public static boolean hasEmoji() { return emojiFile != null; }
 
+    private static final java.util.Map<String, Typeface> WITH_EMOJI = new java.util.HashMap<>();
+
+    /**
+     * A font file followed by the user's emoji font (then the system fonts), so text in that font
+     * (a story font) shows the chosen emoji instead of the phone's. Falls back to the plain file.
+     */
+    public static Typeface withEmoji(File file) {
+        if (file == null) return null;
+        synchronized (WITH_EMOJI) {
+            String key = file.getAbsolutePath() + "|" + (emojiFile == null ? "" : emojiFile.getAbsolutePath());
+            Typeface t = WITH_EMOJI.get(key);
+            if (t != null) return t;
+            try {
+                if (emojiFile != null && Build.VERSION.SDK_INT >= 29) {
+                    Typeface.CustomFallbackBuilder b = new Typeface.CustomFallbackBuilder(family(file));
+                    b.addCustomFallback(family(emojiFile));
+                    b.setSystemFallback("sans-serif");
+                    t = b.build();
+                }
+            } catch (Throwable e) {
+                Diag.note("font.story_emoji", "failed: " + e);
+                t = null;
+            }
+            if (t == null) t = Typeface.createFromFile(file);
+            WITH_EMOJI.put(key, t);
+            return t;
+        }
+    }
+
 
     /**
      * Called by patched Instagram code every time it obtains a Typeface (its font repository and

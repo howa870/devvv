@@ -1,5 +1,7 @@
 package instafel.app.media;
 
+import instafel.app.trace.Trace;
+
 import android.content.ContentResolver;
 import android.content.ContentValues;
 import android.content.Context;
@@ -56,14 +58,22 @@ public final class UrlDownloader {
             // video: a track with no picture is really audio; a picture-only chunk needs its sound
             if (!hasTrack(main, "video/")) return publishAudio(app, main, stamp, "m4a");
             if (!hasTrack(main, "audio/")) {
+                Trace.event("GRAB", "video without sound: " + main.length() + " bytes, " + describe(main));
                 UrlCatalog.Entry sound = UrlCatalog.audioFor(entry);
                 if (sound != null) {
                     audio = new File(cache, "a_" + stamp + "." + sound.ext);
                     try {
                         fetch(sound.url, audio);
                         muxed = new File(cache, "x_" + stamp + ".mp4");
+                        Trace.event("GRAB", "sound file: " + audio.length() + " bytes, " + describe(audio));
                         mux(main, audio, muxed);
-                        instafel.app.diag.Diag.note("grab.mux", "picture + sound joined, " + muxed.length() + " bytes");
+                        float level = loudness(muxed);
+                        instafel.app.diag.Diag.note("grab.mux", "picture + sound joined, " + muxed.length() + " bytes, sound level " + level);
+                        Trace.event("GRAB", "joined: " + describe(muxed) + ", sound level " + level);
+                        if (level <= 0f) { // no sound came out: use Instagram's ready-made file instead
+                            muxed.delete();
+                            muxed = null;
+                        }
                     } catch (IOException | RuntimeException e) {
                         instafel.app.diag.Diag.note("grab.mux", "join failed: " + e);
                         muxed = null; // fall back to the picture-only file
@@ -72,7 +82,26 @@ public final class UrlDownloader {
                     instafel.app.diag.Diag.note("grab.mux", "no sound stream found for this video");
                 }
             }
+            if (muxed == null && !hasTrack(main, "audio/")) {
+                // Instagram's own MP4 of this video carries picture and sound together
+                String full = MediaIndex.fullFor(entry.url);
+                Trace.event("GRAB", "ready-made file with sound: " + (full != null));
+                if (full != null) {
+                    File whole = new File(cache, "f_" + stamp + ".mp4");
+                    try {
+                        fetch(full, whole);
+                        if (hasTrack(whole, "audio/")) {
+                            muxed = whole;
+                            instafel.app.diag.Diag.note("grab.mux", "saved Instagram's file with sound, " + describe(whole));
+                        } else whole.delete();
+                    } catch (IOException e) {
+                        whole.delete();
+                        Trace.event("GRAB", "ready-made file failed: " + e);
+                    }
+                }
+            }
             File out = muxed != null ? muxed : main;
+            Trace.event("GRAB", "saving " + (out == main ? "picture only" : "with sound") + ": " + describe(out));
             return publish(app, out, "Instafel_" + stamp + ".mp4", "video/mp4", "Movies", MediaStore.Video.Media.EXTERNAL_CONTENT_URI);
         } finally {
             main.delete();
@@ -238,6 +267,92 @@ public final class UrlDownloader {
         instafel.app.diag.Diag.note("grab.mux_tracks", "video " + vN + " samples from " + v0 + "us, sound " + aN
                 + " samples from " + a0 + "us, lengths " + vLast / 1000 + "/" + aLast / 1000 + " ms");
         if (aN == 0) throw new IllegalStateException("sound stream had no samples");
+    }
+
+    /** Tracks of a media file: mime, size, length, rate. For the trace. */
+    static String describe(File f) {
+        MediaExtractor x = new MediaExtractor();
+        try {
+            x.setDataSource(f.getAbsolutePath());
+            StringBuilder sb = new StringBuilder("[");
+            for (int i = 0; i < x.getTrackCount(); i++) {
+                MediaFormat m = x.getTrackFormat(i);
+                if (i > 0) sb.append("; ");
+                sb.append(m.getString(MediaFormat.KEY_MIME));
+                if (m.containsKey(MediaFormat.KEY_WIDTH)) sb.append(' ').append(m.getInteger(MediaFormat.KEY_WIDTH)).append('x').append(m.getInteger(MediaFormat.KEY_HEIGHT));
+                if (m.containsKey(MediaFormat.KEY_SAMPLE_RATE)) sb.append(' ').append(m.getInteger(MediaFormat.KEY_SAMPLE_RATE)).append("Hz");
+                if (m.containsKey(MediaFormat.KEY_CHANNEL_COUNT)) sb.append(" ch").append(m.getInteger(MediaFormat.KEY_CHANNEL_COUNT));
+                if (m.containsKey(MediaFormat.KEY_DURATION)) sb.append(' ').append(m.getLong(MediaFormat.KEY_DURATION) / 1000).append("ms");
+                sb.append(m.containsKey("csd-0") ? " csd" : " no-csd");
+            }
+            return sb.append(']').toString();
+        } catch (Throwable t) {
+            return "[unreadable: " + t.getClass().getSimpleName() + "]";
+        } finally {
+            x.release();
+        }
+    }
+
+    /**
+     * How loud the first seconds of a file's sound are (0 = silent or no sound, else peak 0..1):
+     * decodes them to be sure the saved video really plays sound.
+     */
+    static float loudness(File f) {
+        MediaExtractor x = new MediaExtractor();
+        MediaCodec dec = null;
+        try {
+            x.setDataSource(f.getAbsolutePath());
+            int track = -1;
+            for (int i = 0; i < x.getTrackCount(); i++) {
+                String mime = x.getTrackFormat(i).getString(MediaFormat.KEY_MIME);
+                if (mime != null && mime.startsWith("audio/")) { track = i; break; }
+            }
+            if (track < 0) return 0f;
+            MediaFormat fmt = x.getTrackFormat(track);
+            x.selectTrack(track);
+            dec = MediaCodec.createDecoderByType(fmt.getString(MediaFormat.KEY_MIME));
+            dec.configure(fmt, null, null, 0);
+            dec.start();
+            MediaCodec.BufferInfo info = new MediaCodec.BufferInfo();
+            int peak = 0;
+            long until = 4_000_000; // first 4 s
+            boolean inDone = false;
+            for (int guard = 0; guard < 2000; guard++) {
+                if (!inDone) {
+                    int in = dec.dequeueInputBuffer(5000);
+                    if (in >= 0) {
+                        ByteBuffer b = dec.getInputBuffer(in);
+                        int n = b == null ? -1 : x.readSampleData(b, 0);
+                        if (n < 0 || x.getSampleTime() > until) {
+                            dec.queueInputBuffer(in, 0, 0, 0, MediaCodec.BUFFER_FLAG_END_OF_STREAM);
+                            inDone = true;
+                        } else {
+                            dec.queueInputBuffer(in, 0, n, x.getSampleTime(), 0);
+                            x.advance();
+                        }
+                    }
+                }
+                int out = dec.dequeueOutputBuffer(info, 5000);
+                if (out >= 0) {
+                    ByteBuffer o = dec.getOutputBuffer(out);
+                    if (o != null && info.size > 0) {
+                        o.position(info.offset);
+                        o.limit(info.offset + info.size);
+                        java.nio.ShortBuffer sb = o.order(java.nio.ByteOrder.LITTLE_ENDIAN).asShortBuffer();
+                        while (sb.hasRemaining()) peak = Math.max(peak, Math.abs((int) sb.get()));
+                    }
+                    dec.releaseOutputBuffer(out, false);
+                    if ((info.flags & MediaCodec.BUFFER_FLAG_END_OF_STREAM) != 0) break;
+                }
+            }
+            return peak / 32768f;
+        } catch (Throwable t) {
+            Trace.event("GRAB", "sound check failed: " + t);
+            return -1f; // unknown: keep the joined file
+        } finally {
+            try { if (dec != null) { dec.stop(); dec.release(); } } catch (Throwable ignored) { }
+            x.release();
+        }
     }
 
     private static void copy(MediaExtractor x, MediaMuxer mm, int track) {

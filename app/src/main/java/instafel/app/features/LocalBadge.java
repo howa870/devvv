@@ -50,6 +50,18 @@ public final class LocalBadge {
     private static Field usernameField, blueField;
 
     /** Accounts that get the badge: listed usernames (from the repository file). */
+    /** The signed-in account's username, once one of its user objects was seen. */
+    public static volatile String selfName;
+
+    /** Whether this username shows the badge on this phone: the own account or a listed one. */
+    public static boolean shows(String username) {
+        if (username == null || !Features.localBadge()) return false;
+        java.util.regex.Matcher m = java.util.regex.Pattern.compile("[A-Za-z0-9._]{1,30}").matcher(username);
+        if (!m.find()) return false;
+        String u = m.group();
+        return (selfName != null && selfName.equalsIgnoreCase(u)) || listed(u);
+    }
+
     static boolean listed(String username) {
         if (username == null) return false;
         java.util.Set<String> l = listed;
@@ -139,6 +151,16 @@ public final class LocalBadge {
         if (hash != IS_VERIFIED && hash != SHOW_BLUE) return value;
         Diag.hit("badge.tree_asks");
         Boolean out = pando(tree, value);
+        if (instafel.app.trace.Trace.deepFast()) {
+            try {
+                java.lang.reflect.Method m = STRING_GETTER.get(tree.getClass());
+                Object u = m == null ? null : m.invoke(tree, USERNAME_KEY);
+                String key = u + "=" + out + "/" + hash;
+                if (u != null && LOGGED.add(key) && LOGGED.size() < 300)
+                    instafel.app.trace.Trace.step("badge", "graph asks " + (hash == SHOW_BLUE ? "show-badge" : "is_verified") + " of @" + u + " -> " + out
+                            + (shows(String.valueOf(u)) ? " (should be verified)" : ""));
+            } catch (Throwable ignored) { }
+        }
         if (asks++ < 6) Diag.note("badge.tree", "asked, ids=" + idsOf(tree) + " self=…" + (selfId == null ? "?" : selfId.substring(Math.max(0, selfId.length() - 4))) + " -> " + out);
         return out;
     }
@@ -151,6 +173,7 @@ public final class LocalBadge {
     }
 
     private static int asks;
+    private static final java.util.Set<String> LOGGED = java.util.Collections.synchronizedSet(new java.util.HashSet<>());
 
     private static String idsOf(Object tree) {
         StringBuilder sb = new StringBuilder();
@@ -185,6 +208,10 @@ public final class LocalBadge {
             boolean mine = selfId != null && selfId.equals(idField.get(user));
             boolean onList = !mine && usernameField != null && listed((String) usernameField.get(user));
             if (!mine && !onList) return;
+            if (mine && selfName == null && usernameField != null) {
+                Object n = usernameField.get(user);
+                if (n instanceof String) { selfName = (String) n; Diag.note("badge.self_name", "known"); }
+            }
             if (!Boolean.TRUE.equals(verifiedField.get(user))) {
                 verifiedField.set(user, Boolean.TRUE);
                 Diag.hit(mine ? "badge.applied" : "badge.listed_applied");

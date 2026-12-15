@@ -10,10 +10,13 @@ import android.widget.TextView;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.HashMap;
+import java.util.List;
+import java.util.ArrayList;
 import java.util.Locale;
 import java.util.function.Function;
 
 import instafel.app.R;
+import instafel.app.ui.InfoSheet;
 import instafel.app.ui.TextActions;
 import instafel.app.ui.Txt;
 import instafel.app.ui.ViewText;
@@ -28,58 +31,63 @@ public final class ReelInfo {
 
     /** @param find looks a view up by its id name in the open windows */
     public static void show(Activity a, Function<String, View> find) {
-        StringBuilder sb = new StringBuilder();
-        add(sb, "👤 ", text(find, "clips_author_username"));
-        add(sb, "📝 ", text(find, "clips_caption_component"));
-        add(sb, "❤ ", desc(find, "like_count"));
-        add(sb, "💬 ", desc(find, "comment_count"));
-        add(sb, "🔁 ", desc(find, "repost_count"));
-        add(sb, "📤 ", desc(find, "ufi_text_component"));
-        add(sb, "🔖 ", desc(find, "save_count"));
-        add(sb, "🎵 ", text(find, "clips_audio_attribution_component"));
-        add(sb, "", desc(find, "clips_video_container"));
+        final String user = text(find, "clips_author_username");
+        final List<InfoSheet.Row> rows = new ArrayList<>();
+        row(rows, Txt.s(R.string.ifl_reel_caption), text(find, "clips_caption_component"), true);
+        row(rows, "❤", desc(find, "like_count"), false);
+        row(rows, "💬", desc(find, "comment_count"), false);
+        row(rows, "🔁", desc(find, "repost_count"), false);
+        row(rows, "📤", desc(find, "ufi_text_component"), false);
+        row(rows, "🔖", desc(find, "save_count"), false);
+        row(rows, "🎵", text(find, "clips_audio_attribution_component"), false);
 
         UrlCatalog.Entry video = UrlCatalog.playingNow("CLIPS", 8_000);
         if (video == null) video = UrlCatalog.busiest("CLIPS", 20_000);
-        UrlCatalog.Entry audio = video == null ? null : UrlCatalog.audioFor(video);
-        final String head = sb.toString().trim();
-
-        TextView t = new TextView(a);
-        int pad = Math.round(20 * a.getResources().getDisplayMetrics().density);
-        t.setPadding(pad, pad, pad, 0);
-        t.setTextSize(14);
-        t.setTextColor(0xFFFFFFFF);
-        t.setTextIsSelectable(true);
-        t.setText(head + "\n\n" + Txt.s(R.string.ifl_reel_info_loading));
-        ScrollView sv = new ScrollView(a);
-        sv.addView(t);
-        final StringBuilder all = new StringBuilder(head);
-        AlertDialog dialog = new AlertDialog.Builder(a, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-                .setTitle(Txt.s(R.string.ifl_reel_info))
-                .setView(sv)
-                .setPositiveButton(Txt.s(R.string.ifl_text_copy), (d, w) -> TextActions.copy(a, all.toString()))
-                .setNegativeButton(Txt.s(android.R.string.cancel), null)
-                .show();
-
-        final UrlCatalog.Entry v = video, s = audio;
+        final UrlCatalog.Entry v = video, s = video == null ? null : UrlCatalog.audioFor(video);
+        MediaGrab.toast(a, R.string.ifl_reel_info_loading);
         new Thread(() -> {
-            StringBuilder tech = new StringBuilder();
-            if (v == null) {
-                tech.append(Txt.s(R.string.ifl_reel_info_novideo));
+            StringBuilder all = new StringBuilder();
+            if (!user.isEmpty()) all.append("@").append(user).append('\n');
+            if (v != null) {
+                StringBuilder tech = new StringBuilder();
+                file(tech, "", v, true);
+                rows.add(new InfoSheet.Row(Txt.s(R.string.ifl_reel_info_video), tech.toString().replace("— ", "").replace(" —\n", "").trim(), true));
+                rows.add(new InfoSheet.Row(Txt.s(R.string.ifl_reel_link_video), shortLink(v.url), false, v.url));
             } else {
-                file(tech, Txt.s(R.string.ifl_reel_info_video), v, true);
-                if (s != null) file(tech, Txt.s(R.string.ifl_reel_info_audio), s, false);
+                rows.add(new InfoSheet.Row(Txt.s(R.string.ifl_reel_info_video), Txt.s(R.string.ifl_reel_info_novideo), true));
             }
-            a.runOnUiThread(() -> {
-                if (!dialog.isShowing()) return;
-                all.append("\n\n").append(tech);
-                t.setText(all.toString());
-            });
+            if (s != null) {
+                StringBuilder tech = new StringBuilder();
+                file(tech, "", s, false);
+                rows.add(new InfoSheet.Row(Txt.s(R.string.ifl_reel_info_audio), tech.toString().replace("— ", "").replace(" —\n", "").trim(), true));
+                rows.add(new InfoSheet.Row(Txt.s(R.string.ifl_reel_link_audio), shortLink(s.url), false, s.url));
+            }
+            for (InfoSheet.Row r : rows) if (r.copy != null && !r.copy.isEmpty()) all.append(r.label).append(": ").append(r.copy).append('\n');
+            a.runOnUiThread(() -> InfoSheet.show(a, null, Txt.s(R.string.ifl_reel_info), user, rows, all.toString().trim()));
         }, "IflReelInfo").start();
     }
 
+    private static void row(List<InfoSheet.Row> rows, String label, String value, boolean multi) {
+        if (value != null && !value.trim().isEmpty()) rows.add(new InfoSheet.Row(label, value.trim(), multi));
+    }
+
+    /** "fbcdn.net/…/AQN3x…kL.mp4": host and the file name cut short; a tap copies the whole link. */
+    static String shortLink(String url) {
+        try {
+            android.net.Uri u = android.net.Uri.parse(url);
+            String host = u.getHost() == null ? "" : u.getHost();
+            String[] parts = host.split("\\.");
+            String shortHost = parts.length >= 2 ? parts[parts.length - 2] + "." + parts[parts.length - 1] : host;
+            String name = u.getLastPathSegment() == null ? "" : u.getLastPathSegment();
+            if (name.length() > 18) name = name.substring(0, 8) + "…" + name.substring(name.length() - 8);
+            return shortHost + "/…/" + name;
+        } catch (Throwable t) {
+            return url.length() > 40 ? url.substring(0, 38) + "…" : url;
+        }
+    }
+
     private static void file(StringBuilder out, String title, UrlCatalog.Entry e, boolean video) {
-        out.append("— ").append(title).append(" —\n");
+        if (!title.isEmpty()) out.append("— ").append(title).append(" —\n");
         MediaMetadataRetriever r = new MediaMetadataRetriever();
         try {
             r.setDataSource(e.url, new HashMap<>());

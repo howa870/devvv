@@ -130,6 +130,7 @@ final class SheetExtras {
         b.setBackground(shape);
         b.setElevation(dp(a, 6));
         b.setOnClickListener(v -> {
+            instafel.app.trace.Trace.event("ACT", "Instafel button: " + Txt.s(label));
             Icons.pop(v);
             try {
                 action.run();

@@ -49,6 +49,7 @@ public final class StoryMentions {
 
     /** Called by the patch when a media object is complete. Never throws. */
     public static void media(Object media) {
+        if (media != null) MediaIndex.onMedia(media);
         ArrayList<String> p = PENDING.get();
         if (p.isEmpty() || media == null) return;
         List<String> names = new ArrayList<>(new LinkedHashSet<>(p));
@@ -81,6 +82,10 @@ public final class StoryMentions {
         } catch (Throwable t) {
             Diag.note("mentions.error", "media: " + t);
         }
+    }
+
+    public static int count() {
+        synchronized (STORIES) { return STORIES.size(); }
     }
 
     /** The stored story of this owner that best fits: the playing video, else the closest age. */

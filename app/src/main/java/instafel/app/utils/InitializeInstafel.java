@@ -47,6 +47,7 @@ public class InitializeInstafel {
         start("ThreadsHider", () -> instafel.app.media.ThreadsHider.start(application));
         start("StoryMentionBadge", () -> instafel.app.media.StoryMentionBadge.start(application));
         start("CallWatch", () -> instafel.app.call.CallRecorder.watch(application));
+        start("VerifiedMark", () -> instafel.app.ui.VerifiedMark.start(application));
         start("EmojiImages", () -> instafel.app.ui.EmojiImages.start(application));
         start("HiddenChats", () -> instafel.app.ui.HiddenChatsUi.start(application));
         Log.v("IFL", "InstafelEnv.IFL_LANG is set to " + LocalizationUtils.convertToLangCode(iflLocale));

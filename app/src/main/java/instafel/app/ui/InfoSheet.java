@@ -33,9 +33,13 @@ public final class InfoSheet {
             LABEL = 0xFFA8B0B8, TEXT = 0xFFF5F5F5, BLUE = 0xFF0095F6;
 
     public static final class Row {
-        final String label, value;
-        final boolean multi;
-        public Row(String label, String value, boolean multi) { this.label = label; this.value = value; this.multi = multi; }
+        public final String label, value, copy;
+        public final boolean multi;
+        public Row(String label, String value, boolean multi) { this(label, value, multi, value); }
+        /** @param copy what a tap copies (a full link behind a short one) */
+        public Row(String label, String value, boolean multi, String copy) {
+            this.label = label; this.value = value; this.multi = multi; this.copy = copy;
+        }
     }
 
     private InfoSheet() {}
@@ -166,7 +170,7 @@ public final class InfoSheet {
         LinearLayout.LayoutParams vl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         vl.topMargin = dp(a, 2);
         l.addView(value, vl);
-        l.setOnClickListener(v -> TextActions.copy(a, row.value));
+        l.setOnClickListener(v -> TextActions.copy(a, row.copy));
         return l;
     }
 

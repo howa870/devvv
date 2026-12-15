@@ -515,4 +515,9 @@
     <string name="ifl_account_joined">تاريخ الانضمام</string>
     <string name="ifl_comment_media">حفظ صور وملصقات التعليقات</string>
     <string name="ifl_comment_media_title">صور وملصقات التعليقات</string>
+    <string name="ifl_reel_caption">الوصف</string>
+    <string name="ifl_reel_link_video">رابط الفيديو</string>
+    <string name="ifl_reel_link_audio">رابط الصوت</string>
+    <string name="ifl_ui_trace_deep">التتبع العميق</string>
+    <string name="ifl_ui_trace_deep_d">التقرير يشمل نصوص الشاشات وكل خطوة من خطوات Instafel والانهيارات وسجل التطبيق الكامل لهذا التشغيل</string>
 </resources>

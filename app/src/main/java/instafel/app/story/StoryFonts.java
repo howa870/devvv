@@ -234,7 +234,9 @@ public final class StoryFonts {
 
     private static Loaded open(File f) {
         try {
-            Typeface t = Typeface.createFromFile(f);
+            // the story font, then the user's emoji font: emoji written in this font show the chosen
+            // emoji, not the phone's
+            Typeface t = instafel.app.font.FontManager.withEmoji(f);
             if (t == null || t == Typeface.DEFAULT) return null;
             Paint p = new Paint();
             p.setTypeface(t);

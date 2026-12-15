@@ -18,6 +18,7 @@ public final class Features {
     public static final String HIDE_THREADS_PROFILE = "hide_threads_profile";
     public static final String TRACE = "trace";
     public static final String TRACE_TAPS = "trace_taps";
+    public static final String TRACE_DEEP = "trace_deep";
     public static final String POST_BUTTONS = "post_buttons";
     public static final String HIDE_TYPING = "hide_typing";
     public static final String HIDE_SEEN = "hide_seen";
@@ -135,7 +136,7 @@ public final class Features {
     }
 
     public static boolean get(Context context, String key) {
-        boolean def = EMPLOYEE.equals(key) || TRACE.equals(key) || TRACE_TAPS.equals(key) || DM_SAVE.equals(key) || DM_ALERTS.equals(key) || HIDE_THREADS_PROFILE.equals(key) || POST_BUTTONS.equals(key) || HIDE_THREADS.equals(key) || DM_FULL_DATES.equals(key);
+        boolean def = EMPLOYEE.equals(key) || TRACE.equals(key) || TRACE_TAPS.equals(key) || TRACE_DEEP.equals(key) || DM_SAVE.equals(key) || DM_ALERTS.equals(key) || HIDE_THREADS_PROFILE.equals(key) || POST_BUTTONS.equals(key) || HIDE_THREADS.equals(key) || DM_FULL_DATES.equals(key);
         return context.getApplicationContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(key, def);
     }
 

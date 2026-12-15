@@ -12,7 +12,7 @@ import java.nio.charset.StandardCharsets;
 
 /** Writes events to a private file as they happen, so they survive a crash or restart. */
 final class Journal {
-    private static final long LIMIT = 1024 * 1024;
+    private static final long LIMIT = 6L * 1024 * 1024;
     private static Handler handler;
 
     private Journal() {}
@@ -43,10 +43,19 @@ final class Journal {
         });
     }
 
+    /** Written on the calling thread, for a crash just before the process dies. */
+    static void writeNow(Context c, String line) {
+        if (c == null) return;
+        File f = now(c);
+        try (OutputStream out = new FileOutputStream(f, true)) {
+            out.write((line + "\n").getBytes(StandardCharsets.UTF_8));
+        } catch (Throwable ignored) { }
+    }
+
     /** The end of the previous run, for crashes. */
     static String previous(Context c) {
         try (RandomAccessFile f = new RandomAccessFile(before(c), "r")) {
-            long from = Math.max(0, f.length() - 60_000);
+            long from = Math.max(0, f.length() - 300_000);
             byte[] bytes = new byte[(int) (f.length() - from)];
             f.seek(from);
             f.readFully(bytes);
