@@ -31,7 +31,7 @@ class StoryFontsHook : InstafelPatch() {
     private val allowCall =
         "    invoke-static/range {p2 .. p2}, Linstafel/app/story/StoryFonts;->allow([Ljava/lang/Class;)[Ljava/lang/Class;\n\n    move-result-object p2\n"
 
-    override fun initializeTasks() = mutableListOf(
+    override fun initializeTasks() = mutableListOf<InstafelTask>(
         @PInfos.TaskInfo("Let the story text sticker keep Instafel's font span")
         object : InstafelTask() {
             override fun execute() {
