@@ -513,4 +513,6 @@
     <string name="ifl_account_bio">النبذة</string>
     <string name="ifl_account_link">رابط الحساب</string>
     <string name="ifl_account_joined">تاريخ الانضمام</string>
+    <string name="ifl_comment_media">حفظ صور وملصقات التعليقات</string>
+    <string name="ifl_comment_media_title">صور وملصقات التعليقات</string>
 </resources>

@@ -539,4 +539,6 @@
     <string name="ifl_account_bio">Bio</string>
     <string name="ifl_account_link">Profile link</string>
     <string name="ifl_account_joined">Date joined</string>
+    <string name="ifl_comment_media">Save comment pictures and stickers</string>
+    <string name="ifl_comment_media_title">Comment pictures and stickers</string>
 </resources>

@@ -66,6 +66,31 @@ public final class CallRecorder {
 
     // ---- switch -------------------------------------------------------------------------------
 
+    /** When Instagram's call screen was last closed (0 while it is open). */
+    private static volatile long callScreenGoneAt;
+    private static boolean watching;
+
+    /** Ends a recording when the call screen closes, instead of waiting for silence. */
+    public static void watch(android.app.Application app) {
+        if (watching) return;
+        watching = true;
+        app.registerActivityLifecycleCallbacks(new android.app.Application.ActivityLifecycleCallbacks() {
+            private int open;
+            private boolean isCall(android.app.Activity a) { return a.getClass().getName().contains("RtcCallActivity"); }
+            @Override public void onActivityCreated(android.app.Activity a, android.os.Bundle b) {
+                if (isCall(a)) { open++; callScreenGoneAt = 0; }
+            }
+            @Override public void onActivityDestroyed(android.app.Activity a) {
+                if (isCall(a) && --open <= 0) { open = 0; callScreenGoneAt = System.currentTimeMillis(); }
+            }
+            @Override public void onActivityStarted(android.app.Activity a) { }
+            @Override public void onActivityResumed(android.app.Activity a) { }
+            @Override public void onActivityPaused(android.app.Activity a) { }
+            @Override public void onActivityStopped(android.app.Activity a) { }
+            @Override public void onActivitySaveInstanceState(android.app.Activity a, android.os.Bundle b) { }
+        });
+    }
+
     public static boolean isEnabled() {
         Boolean cached = enabled;
         if (cached != null) return cached;
@@ -197,7 +222,7 @@ public final class CallRecorder {
             if (s == null) return;
         }
         Diag.hit(mic ? "call.frames_mic" : "call.frames_peer");
-        s.offer(mic, mono, rate);
+        s.offer(mic, opens, mono, rate);
     }
 
     private static short[] downmix(short[] all, int channels) {
@@ -349,6 +374,7 @@ public final class CallRecorder {
         private long emitted;
         private volatile long lastFrameAt = System.currentTimeMillis();
         private long lastSnapshot;
+        private final long startedWall = System.currentTimeMillis();
 
         private Session(File file) {
             super("IflCallRecorder");
@@ -371,8 +397,10 @@ public final class CallRecorder {
             }
         }
 
-        void offer(boolean mic, short[] pcm, int rate) {
-            lastFrameAt = System.currentTimeMillis();
+        void offer(boolean mic, boolean ofCall, short[] pcm, int rate) {
+            // only the call's own audio keeps the recording open: other sounds of the app (a reel
+            // played after hanging up) kept it running forever, so it was never saved
+            if (ofCall) lastFrameAt = System.currentTimeMillis();
             queue.offer(new Frame(mic, pcm, rate));
         }
 
@@ -396,6 +424,9 @@ public final class CallRecorder {
                         snapshotPlayers();
                     }
                     if (queue.isEmpty() && nowMs - lastFrameAt > IDLE_END_MS) break;
+                    // the call screen closed and did not come back: the call is over
+                    long gone = callScreenGoneAt;
+                    if (gone > startedWall && nowMs - gone > 1500 && nowMs - lastFrameAt > 1500) { Diag.note("call.end", "call screen closed"); break; }
                 }
                 pump(true);
             } catch (Throwable t) {

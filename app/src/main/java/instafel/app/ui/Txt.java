@@ -505,6 +505,10 @@ public final class Txt {
                 "رابط الحساب");
         t(R.string.ifl_account_joined, "Date joined",
                 "تاريخ الانضمام");
+        t(R.string.ifl_comment_media, "Save comment pictures and stickers",
+                "حفظ صور وملصقات التعليقات");
+        t(R.string.ifl_comment_media_title, "Comment pictures and stickers",
+                "صور وملصقات التعليقات");
     }
 
     private Txt() {}

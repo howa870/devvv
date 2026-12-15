@@ -53,7 +53,8 @@ public final class UrlCatalog {
     public static void record(String url) {
         try {
             if (url == null || url.length() > 3000) return;
-            if (!url.contains("fbcdn.net") && !url.contains("cdninstagram.com")) return;
+            boolean giphy = url.contains("giphy.com");
+            if (!giphy && !url.contains("fbcdn.net") && !url.contains("cdninstagram.com")) return;
             int q = url.indexOf('?');
             String path = q < 0 ? url : url.substring(0, q);
             String query = q < 0 ? "" : url.substring(q + 1);
@@ -63,9 +64,9 @@ public final class UrlCatalog {
 
             Kind kind;
             switch (ext) {
-                case "jpg": case "jpeg": case "png": case "webp": case "heic":
+                case "jpg": case "jpeg": case "png": case "webp": case "heic": case "gif":
                     kind = Kind.IMAGE;
-                    if (isSmallThumbnail(path, query)) return;
+                    if (!giphy && isSmallThumbnail(path, query)) return;
                     break;
                 case "mp4":
                     kind = isAudioTrack(query) ? Kind.AUDIO : Kind.VIDEO;
@@ -105,6 +106,23 @@ public final class UrlCatalog {
         } catch (Throwable ignored) {
             // never break Instagram's networking
         }
+    }
+
+    /**
+     * Pictures and animated stickers (GIFs, also when served as video) fetched since a moment:
+     * what the comments that were open showed. Newest first.
+     */
+    public static List<Entry> commentMedia(long since) {
+        List<Entry> out = new ArrayList<>();
+        synchronized (ENTRIES) {
+            for (Entry e : ENTRIES.values()) {
+                if (e.time < since) continue;
+                boolean sticker = e.url.contains("giphy.com") || "gif".equals(e.ext);
+                if (e.kind == Kind.IMAGE || (sticker && e.kind == Kind.VIDEO)) out.add(e);
+            }
+        }
+        java.util.Collections.reverse(out);
+        return out;
     }
 
     /** Newest first, optionally only one kind. */

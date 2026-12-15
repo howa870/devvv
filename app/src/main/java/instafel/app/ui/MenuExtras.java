@@ -126,6 +126,11 @@ public final class MenuExtras {
             Diag.note("sheet.error", android.util.Log.getStackTraceString(t));
         }
         View comment = find(roots, "comment_row_view_container");
+        boolean commentsOpen = comment != null || find(roots, "layout_comment_thread_edittext") != null
+                || find(roots, "comment_composer_text_view") != null;
+        if (commentsOpen && commentsSince == 0) commentsSince = System.currentTimeMillis();
+        else if (!commentsOpen && commentsSince != 0 && System.currentTimeMillis() - lastCommentsSeen > 60_000) commentsSince = 0;
+        if (commentsOpen) lastCommentsSeen = System.currentTimeMillis();
         View options = find(roots, "context_menu_options_list");
         View picture = find(roots, "expanded_profile_pic");
         View reactions = find(roots, "emoji_reaction_row");
@@ -137,6 +142,7 @@ public final class MenuExtras {
                 if (comment != null) {
                     addRow(menu, options, R.string.ifl_comment_image, v -> saveComment(comment));
                     addRow(menu, options, R.string.ifl_comment_copy, v -> TextActions.show(activity, commentText(comment)));
+                    addRow(menu, options, R.string.ifl_comment_media, v -> openCommentMedia(activity));
                 } else if (find(roots, "message_actions_container") != null) {
                     int x = (int) Trace.lastDownX(), y = (int) Trace.lastDownY();
                     messageRows(menu, options, x, y);
@@ -154,6 +160,18 @@ public final class MenuExtras {
         if (picture != null) popup(picture, R.string.ifl_profile_save, v -> MediaGrab.savePhoto(activity, picture));
         else if (comment != null && options == null) popup(comment, R.string.ifl_comment_image, v -> saveComment(comment));
         else dismiss();
+    }
+
+    /** When the comments were opened (first seen); pictures loaded since then are theirs. */
+    private static long commentsSince, lastCommentsSeen;
+
+    /** The pictures and animated stickers of the open comments, to save one. */
+    static void openCommentMedia(Activity a) {
+        long since = commentsSince > 0 ? commentsSince : System.currentTimeMillis() - 10 * 60_000L;
+        android.content.Intent i = new android.content.Intent();
+        i.setClassName(a.getPackageName(), "instafel.app.activity.ifl_a_media_saver");
+        i.putExtra("comments_since", since - 2000);
+        a.startActivity(i);
     }
 
     private static int dp(int v) {

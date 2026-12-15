@@ -67,7 +67,8 @@ public class ifl_a_media_saver extends Activity {
         root.setBackgroundColor(Color.parseColor("#101418"));
         root.setPadding(dp(12), dp(36), dp(12), dp(8));
 
-        TextView title = text(Txt.s(R.string.ifl_media_title), 22, Color.WHITE, true);
+        boolean comments = getIntent().getLongExtra("comments_since", 0) > 0;
+        TextView title = text(Txt.s(comments ? R.string.ifl_comment_media_title : R.string.ifl_media_title), 22, Color.WHITE, true);
         root.addView(title);
         root.addView(text(Txt.s(R.string.ifl_media_hint), 12, Color.parseColor("#8A94A0"), false));
 
@@ -119,7 +120,13 @@ public class ifl_a_media_saver extends Activity {
     }
 
     private void reload() {
-        items = UrlCatalog.snapshot(filter);
+        long since = getIntent().getLongExtra("comments_since", 0);
+        items = since > 0 ? UrlCatalog.commentMedia(since) : UrlCatalog.snapshot(filter);
+        if (since > 0 && filter != null) {
+            List<UrlCatalog.Entry> only = new ArrayList<>();
+            for (UrlCatalog.Entry e : items) if (e.kind == filter) only.add(e);
+            items = only;
+        }
         count.setText(Txt.s(items.isEmpty() ? Txt.s(R.string.ifl_media_empty) : Txt.s(R.string.ifl_media_count, items.size())));
         adapter.notifyDataSetChanged();
     }
