@@ -580,6 +580,16 @@
             <public name="ifl_account_link" type="string"/>
             <public name="ifl_account_pronouns" type="string"/>
             <public name="ifl_account_share" type="string"/>
+            <public name="ifl_archive_before" type="string"/>
+            <public name="ifl_archive_d" type="string"/>
+            <public name="ifl_archive_downloads" type="string"/>
+            <public name="ifl_archive_empty" type="string"/>
+            <public name="ifl_archive_export" type="string"/>
+            <public name="ifl_archive_exported" type="string"/>
+            <public name="ifl_archive_messages" type="string"/>
+            <public name="ifl_archive_people" type="string"/>
+            <public name="ifl_archive_seen" type="string"/>
+            <public name="ifl_archive_title" type="string"/>
             <public name="ifl_audio_save" type="string"/>
             <public name="ifl_autoplay_off" type="string"/>
             <public name="ifl_autoplay_on" type="string"/>
@@ -668,6 +678,7 @@
             <public name="ifl_employee_on" type="string"/>
             <public name="ifl_follow_hidden" type="string"/>
             <public name="ifl_follow_not_loaded" type="string"/>
+            <public name="ifl_follows_you" type="string"/>
             <public name="ifl_font_applied" type="string"/>
             <public name="ifl_font_error" type="string"/>
             <public name="ifl_font_needs_text" type="string"/>
@@ -696,6 +707,7 @@
             <public name="ifl_hidden_notif_mask" type="string"/>
             <public name="ifl_hidden_notif_mute" type="string"/>
             <public name="ifl_hidden_open" type="string"/>
+            <public name="ifl_hidden_open_search" type="string"/>
             <public name="ifl_hidden_search" type="string"/>
             <public name="ifl_hidden_section_all" type="string"/>
             <public name="ifl_hidden_section_hidden" type="string"/>
@@ -728,6 +740,7 @@
             <public name="ifl_msg_info_text" type="string"/>
             <public name="ifl_msg_info_time" type="string"/>
             <public name="ifl_msg_info_type" type="string"/>
+            <public name="ifl_not_follows_you" type="string"/>
             <public name="ifl_notes_off" type="string"/>
             <public name="ifl_notes_on" type="string"/>
             <public name="ifl_pick_video" type="string"/>
@@ -737,7 +750,11 @@
             <public name="ifl_png_rounded" type="string"/>
             <public name="ifl_png_title" type="string"/>
             <public name="ifl_png_white" type="string"/>
+            <public name="ifl_post_author" type="string"/>
             <public name="ifl_post_caption" type="string"/>
+            <public name="ifl_post_info" type="string"/>
+            <public name="ifl_post_media" type="string"/>
+            <public name="ifl_post_place" type="string"/>
             <public name="ifl_post_save" type="string"/>
             <public name="ifl_postbtn_off" type="string"/>
             <public name="ifl_postbtn_on" type="string"/>
@@ -1136,6 +1153,16 @@
             <string name="ifl_account_link">Profile link</string>
             <string name="ifl_account_pronouns">Pronouns</string>
             <string name="ifl_account_share">Share profile</string>
+            <string name="ifl_archive_before">Before</string>
+            <string name="ifl_archive_d">Downloads log, deleted and edited messages, accounts data; export as a page</string>
+            <string name="ifl_archive_downloads">Downloads</string>
+            <string name="ifl_archive_empty">Nothing here yet</string>
+            <string name="ifl_archive_export">Export ⤴</string>
+            <string name="ifl_archive_exported">Saved to %1$s</string>
+            <string name="ifl_archive_messages">Deleted &amp; edited</string>
+            <string name="ifl_archive_people">Accounts data</string>
+            <string name="ifl_archive_seen">Seen</string>
+            <string name="ifl_archive_title">Instafel archive</string>
             <string name="ifl_audio_save">Save sound</string>
             <string name="ifl_autoplay_off">Video autoplay: normal (tap to stop videos starting by themselves)</string>
             <string name="ifl_autoplay_on">Video autoplay: OFF (tap a video to play it; restart Instagram)</string>
@@ -1224,6 +1251,7 @@
             <string name="ifl_employee_on">Employee mode: ON (restart Instagram to apply)</string>
             <string name="ifl_follow_hidden">Show hidden info</string>
             <string name="ifl_follow_not_loaded">No data yet: scroll the list a little</string>
+            <string name="ifl_follows_you">Follows you</string>
             <string name="ifl_font_applied">Applied. It shows on every screen as it is drawn.</string>
             <string name="ifl_font_error">Could not read the file.</string>
             <string name="ifl_font_needs_text">This emoji font also contains letters and digits. Choose an app font first, then add the emoji font.</string>
@@ -1252,6 +1280,7 @@
             <string name="ifl_hidden_notif_mask">Notifications: shown without name or text</string>
             <string name="ifl_hidden_notif_mute">Notifications: fully muted</string>
             <string name="ifl_hidden_open">Open</string>
+            <string name="ifl_hidden_open_search">Could not open it directly: search its name in the chats search</string>
             <string name="ifl_hidden_search">Search chats</string>
             <string name="ifl_hidden_section_all">ALL CHATS (tap to hide)</string>
             <string name="ifl_hidden_section_hidden">HIDDEN</string>
@@ -1284,6 +1313,7 @@
             <string name="ifl_msg_info_text">Text</string>
             <string name="ifl_msg_info_time">Sent</string>
             <string name="ifl_msg_info_type">Type</string>
+            <string name="ifl_not_follows_you">"Doesn't follow you"</string>
             <string name="ifl_notes_off">Notes tray: shown (tap to stop loading notes)</string>
             <string name="ifl_notes_on">Notes tray: HIDDEN (restart Instagram to apply)</string>
             <string name="ifl_pick_video">Choose this video</string>
@@ -1293,7 +1323,11 @@
             <string name="ifl_png_rounded">PNG with see-through corners</string>
             <string name="ifl_png_title">Save as PNG</string>
             <string name="ifl_png_white">White text</string>
+            <string name="ifl_post_author">Author</string>
             <string name="ifl_post_caption">Copy or translate caption</string>
+            <string name="ifl_post_info">Post info</string>
+            <string name="ifl_post_media">Content</string>
+            <string name="ifl_post_place">Place / label</string>
             <string name="ifl_post_save">Download post</string>
             <string name="ifl_postbtn_off">Download buttons on posts: OFF (tap to turn on)</string>
             <string name="ifl_postbtn_on">Download buttons on posts: ON (tap to turn off)</string>
@@ -1653,6 +1687,16 @@
             <string name="ifl_account_link">رابط الحساب</string>
             <string name="ifl_account_pronouns">الضمائر</string>
             <string name="ifl_account_share">مشاركة الحساب</string>
+            <string name="ifl_archive_before">قبل</string>
+            <string name="ifl_archive_d">سجل التحميلات، الرسائل المحذوفة والمعدلة، بيانات الحسابات؛ مع التصدير كصفحة</string>
+            <string name="ifl_archive_downloads">التحميلات</string>
+            <string name="ifl_archive_empty">لا يوجد شيء بعد</string>
+            <string name="ifl_archive_export">تصدير ⤴</string>
+            <string name="ifl_archive_exported">تم الحفظ في %1$s</string>
+            <string name="ifl_archive_messages">المحذوف والمعدّل</string>
+            <string name="ifl_archive_people">بيانات الحسابات</string>
+            <string name="ifl_archive_seen">شوهد</string>
+            <string name="ifl_archive_title">أرشيف Instafel</string>
             <string name="ifl_audio_save">تحميل الصوت</string>
             <string name="ifl_autoplay_off">التشغيل التلقائي للفيديو: عادي (اضغط لمنع بدء الفيديو تلقائياً)</string>
             <string name="ifl_autoplay_on">التشغيل التلقائي للفيديو: متوقف (اضغط على الفيديو لتشغيله، وأعد تشغيل إنستغرام)</string>
@@ -1740,6 +1784,7 @@
             <string name="ifl_employee_on">وضع الموظف: مفعّل (أعد تشغيل إنستغرام للتطبيق)</string>
             <string name="ifl_follow_hidden">عرض المعلومات المخفية</string>
             <string name="ifl_follow_not_loaded">لا توجد بيانات بعد: مرّر القائمة قليلًا</string>
+            <string name="ifl_follows_you">يتابعك</string>
             <string name="ifl_font_applied">تم التطبيق. يظهر في كل شاشة أثناء رسمها.</string>
             <string name="ifl_font_error">تعذّرت قراءة الملف.</string>
             <string name="ifl_font_needs_text">خط الإيموجي هذا يحتوي أيضاً على أحرف وأرقام. اختر خط التطبيق أولاً ثم أضف خط الإيموجي.</string>
@@ -1768,6 +1813,7 @@
             <string name="ifl_hidden_notif_mask">الإشعارات: تظهر بدون اسم ولا نص</string>
             <string name="ifl_hidden_notif_mute">الإشعارات: مكتومة تماماً</string>
             <string name="ifl_hidden_open">فتح</string>
+            <string name="ifl_hidden_open_search">تعذّر فتحها مباشرة: ابحث عن اسمها في بحث المحادثات</string>
             <string name="ifl_hidden_search">بحث بالمحادثات</string>
             <string name="ifl_hidden_section_all">كل المحادثات (اضغط للإخفاء)</string>
             <string name="ifl_hidden_section_hidden">المحادثات المخفية</string>
@@ -1800,6 +1846,7 @@
             <string name="ifl_msg_info_text">النص</string>
             <string name="ifl_msg_info_time">وقت الإرسال</string>
             <string name="ifl_msg_info_type">النوع</string>
+            <string name="ifl_not_follows_you">لا يتابعك</string>
             <string name="ifl_notes_off">شريط الملاحظات: ظاهر (اضغط لإيقاف تحميل الملاحظات)</string>
             <string name="ifl_notes_on">شريط الملاحظات: مخفي (أعد تشغيل إنستغرام للتطبيق)</string>
             <string name="ifl_pick_video">اختر الفيديو المطلوب</string>
@@ -1809,7 +1856,11 @@
             <string name="ifl_png_rounded">PNG بزوايا شفافة</string>
             <string name="ifl_png_title">حفظ كصورة PNG</string>
             <string name="ifl_png_white">نص أبيض</string>
+            <string name="ifl_post_author">الناشر</string>
             <string name="ifl_post_caption">نسخ أو ترجمة الوصف</string>
+            <string name="ifl_post_info">معلومات المنشور</string>
+            <string name="ifl_post_media">المحتوى</string>
+            <string name="ifl_post_place">المكان / التصنيف</string>
             <string name="ifl_post_save">تحميل المنشور</string>
             <string name="ifl_postbtn_off">أزرار التنزيل على المنشورات: متوقفة (اضغط للتشغيل)</string>
             <string name="ifl_postbtn_on">أزرار التنزيل على المنشورات: مفعّلة (اضغط للإيقاف)</string>
