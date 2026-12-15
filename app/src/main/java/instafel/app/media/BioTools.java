@@ -7,6 +7,7 @@ import android.widget.ImageView;
 
 import java.util.List;
 
+import instafel.app.ui.ComposeNodes;
 import instafel.app.ui.Icons;
 import instafel.app.ui.Overlay;
 import instafel.app.ui.TextActions;
@@ -35,7 +36,7 @@ public final class BioTools extends Overlay {
         b.setImageDrawable(Icons.text());
         b.setOnClickListener(v -> {
             Icons.pop(v);
-            TextActions.show(screen.activity, bio(name));
+            TextActions.show(screen.activity, bio(screen, name));
         });
         return b;
     }
@@ -48,8 +49,37 @@ public final class BioTools extends Overlay {
         return true;
     }
 
-    /** Everything the header shows under the name. */
-    private String bio(View name) {
+    /**
+     * The bio. Instagram draws it with Jetpack Compose (profile_user_info_compose_view), which has
+     * no text views, so it is read from Compose's own nodes, top to bottom. Older layouts with
+     * plain views are still read the old way.
+     */
+    private String bio(Screen screen, View name) {
+        View compose = screen.first("profile_user_info_compose_view");
+        if (compose != null) {
+            java.util.List<ComposeNodes.Node> nodes = new java.util.ArrayList<>();
+            for (ComposeNodes.Node n : ComposeNodes.read(compose)) {
+                String t = n.text.trim();
+                if (t.isEmpty()) continue;
+                // a parent node repeats the text of its children: keep only the innermost ones
+                boolean repeated = false;
+                for (ComposeNodes.Node m : nodes) {
+                    if (m.text.trim().equals(t)) { repeated = true; break; }
+                }
+                if (!repeated) nodes.add(n);
+            }
+            java.util.Collections.sort(nodes, (a, b) -> a.bounds.top != b.bounds.top
+                    ? Integer.compare(a.bounds.top, b.bounds.top) : Integer.compare(a.bounds.left, b.bounds.left));
+            StringBuilder out = new StringBuilder();
+            for (ComposeNodes.Node n : nodes) {
+                String t = n.text.trim();
+                if (out.indexOf(t) >= 0) continue;
+                if (out.length() > 0) out.append('\n');
+                out.append(t);
+            }
+            instafel.app.diag.Diag.note("bio.read", "compose nodes=" + nodes.size() + " chars=" + out.length());
+            if (out.length() > 0) return out.toString();
+        }
         if (!(name.getParent() instanceof ViewGroup)) return "";
         ViewGroup header = (ViewGroup) name.getParent();
         StringBuilder out = new StringBuilder();

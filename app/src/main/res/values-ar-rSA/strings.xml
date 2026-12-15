@@ -384,7 +384,7 @@
     <string name="ifl_ui_guide">الدليل</string>
     <string name="ifl_ui_source">الكود المصدري</string>
     <!-- COMMENTS AND VOICE PREVIEW -->
-    <string name="ifl_comment_copy">نسخ التعليق</string>
+    <string name="ifl_comment_copy">نسخ وتحديد النص</string>
     <string name="ifl_comment_image">تصدير كصورة</string>
     <string name="ifl_comment_copied">تم نسخ التعليق</string>
     <string name="ifl_comment_no_text">لم أجد نصاً في هذا التعليق</string>
@@ -397,7 +397,7 @@
     <string name="ifl_voice_another">ملف آخر</string>
     <!-- CAPTION, BIO, STORY -->
     <string name="ifl_translate_to">لغة الترجمة</string>
-    <string name="ifl_text_copy">نسخ</string>
+    <string name="ifl_text_copy">نسخ الكل</string>
     <string name="ifl_text_translate">ترجمة إلى %1$s</string>
     <string name="ifl_text_copied">تم النسخ</string>
     <string name="ifl_text_none">لم أجد نصاً هنا</string>

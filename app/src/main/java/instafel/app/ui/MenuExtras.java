@@ -130,6 +130,7 @@ public final class MenuExtras {
             if (menu.findViewWithTag(ROW) == null) {
                 if (comment != null) {
                     addRow(menu, options, R.string.ifl_comment_image, v -> saveComment(comment));
+                    addRow(menu, options, R.string.ifl_comment_copy, v -> TextActions.show(activity, commentText(comment)));
                 } else if (find(roots, "message_actions_container") != null) {
                     int x = (int) Trace.lastDownX(), y = (int) Trace.lastDownY();
                     addRow(menu, options, R.string.ifl_menu_save, v -> saveMessage(x, y));
@@ -197,6 +198,19 @@ public final class MenuExtras {
                 p.dismiss();
             } catch (Throwable ignored) { }
         }
+    }
+
+    /** The comment's own words: its text view when it has one, else the longest text in the row. */
+    private static String commentText(View row) {
+        for (String name : new String[]{"row_comment_textview_comment", "comment_textview"}) {
+            int id = id(activity, name);
+            View v = id == 0 ? null : row.findViewById(id);
+            if (v != null) {
+                String t = ViewText.of(v);
+                if (!t.isEmpty()) return t;
+            }
+        }
+        return TextActions.longestText(row);
     }
 
     /** The comment exactly as Instagram shows it: picture, name, time and text. */

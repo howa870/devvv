@@ -410,7 +410,7 @@
     <string name="ifl_ui_guide">Guide</string>
     <string name="ifl_ui_source">Source code</string>
     <!-- COMMENTS AND VOICE PREVIEW -->
-    <string name="ifl_comment_copy">Copy comment</string>
+    <string name="ifl_comment_copy">Copy / select text</string>
     <string name="ifl_comment_image">Save as image</string>
     <string name="ifl_comment_copied">Comment copied</string>
     <string name="ifl_comment_no_text">No text found in this comment</string>
@@ -423,7 +423,7 @@
     <string name="ifl_voice_another">Another file</string>
     <!-- CAPTION, BIO, STORY -->
     <string name="ifl_translate_to">Translate to</string>
-    <string name="ifl_text_copy">Copy</string>
+    <string name="ifl_text_copy">Copy all</string>
     <string name="ifl_text_translate">Translate to %1$s</string>
     <string name="ifl_text_copied">Copied</string>
     <string name="ifl_text_none">No text found here</string>

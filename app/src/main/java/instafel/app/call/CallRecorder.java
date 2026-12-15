@@ -112,7 +112,7 @@ public final class CallRecorder {
     /** Any other AudioTrack.write(ByteBuffer) in the app; used only while a call recording is already running. */
     public static void onPlayoutAny(AudioTrack track, ByteBuffer buffer, int sizeInBytes) {
         try {
-            Diag.hit("call.other_calls");
+            if (session == null) return; // the common case: no call is being recorded
             if (!isEnabled() || session == null || track == null || buffer == null || sizeInBytes <= 0) return;
             Diag.hit("call.other_used");
             feed(false, false, toMono(buffer, sizeInBytes, track.getChannelCount()), track.getSampleRate());
@@ -124,7 +124,7 @@ public final class CallRecorder {
     /** AudioTrack.write(byte[], offset, length[, mode]) anywhere in the app. */
     public static void onPlayoutBytes(AudioTrack track, byte[] data, int offset, int length) {
         try {
-            Diag.hit("call.other_calls");
+            if (session == null) return; // the common case: no call is being recorded
             if (!isEnabled() || session == null || track == null || data == null || length <= 0) return;
             if (offset < 0 || offset + length > data.length) return;
             Diag.hit("call.other_used");
@@ -138,7 +138,7 @@ public final class CallRecorder {
     /** AudioTrack.write(short[], offset, length[, mode]) anywhere in the app. */
     public static void onPlayoutShorts(AudioTrack track, short[] data, int offset, int length) {
         try {
-            Diag.hit("call.other_calls");
+            if (session == null) return; // the common case: no call is being recorded
             if (!isEnabled() || session == null || track == null || data == null || length <= 0) return;
             if (offset < 0 || offset + length > data.length) return;
             Diag.hit("call.other_used");
@@ -154,7 +154,7 @@ public final class CallRecorder {
     /** AudioTrack.write(float[], offset, length, mode) anywhere in the app. */
     public static void onPlayoutFloats(AudioTrack track, float[] data, int offset, int length) {
         try {
-            Diag.hit("call.other_calls");
+            if (session == null) return; // the common case: no call is being recorded
             if (!isEnabled() || session == null || track == null || data == null || length <= 0) return;
             if (offset < 0 || offset + length > data.length) return;
             Diag.hit("call.other_used");

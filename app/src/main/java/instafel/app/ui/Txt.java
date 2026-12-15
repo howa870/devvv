@@ -47,8 +47,8 @@ public final class Txt {
                 "خلفية المحادثة");
         t(R.string.ifl_comment_copied, "Comment copied",
                 "تم نسخ التعليق");
-        t(R.string.ifl_comment_copy, "Copy comment",
-                "نسخ التعليق");
+        t(R.string.ifl_comment_copy, "Copy / select text",
+                "نسخ وتحديد النص");
         t(R.string.ifl_comment_failed, "Could not save the image",
                 "تعذّر حفظ الصورة");
         t(R.string.ifl_comment_image, "Save as image",
@@ -229,8 +229,8 @@ public final class Txt {
                 "تتبع اللمسات: مفعّل (يسجل أسماء العناصر التي تلمسها، أعد تشغيل إنستغرام)");
         t(R.string.ifl_text_copied, "Copied",
                 "تم النسخ");
-        t(R.string.ifl_text_copy, "Copy",
-                "نسخ");
+        t(R.string.ifl_text_copy, "Copy all",
+                "نسخ الكل");
         t(R.string.ifl_text_none, "No text found here",
                 "لم أجد نصاً هنا");
         t(R.string.ifl_text_translate, "Translate to %1$s",

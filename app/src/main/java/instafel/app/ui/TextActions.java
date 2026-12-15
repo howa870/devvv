@@ -5,12 +5,20 @@ import android.app.AlertDialog;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
+import android.text.method.LinkMovementMethod;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ScrollView;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import instafel.app.R;
 import instafel.app.features.Translator;
 
-/** The "copy or translate" dialog used for captions and bios. */
+/**
+ * The text dialog used for captions, bios and comments: the whole text, selectable, so any part
+ * can be copied, plus "copy all" and "translate".
+ */
 public final class TextActions {
     private TextActions() {}
 
@@ -19,12 +27,14 @@ public final class TextActions {
             Toast.makeText(activity, Txt.s(R.string.ifl_text_none), Toast.LENGTH_SHORT).show();
             return;
         }
-        String[] items = {Txt.s(R.string.ifl_text_copy),
-                Txt.s(R.string.ifl_text_translate, Translator.NAMES[Translator.selected(activity)])};
-        dialog(activity).setItems(items, (d, which) -> {
-            if (which == 0) copy(activity, text);
-            else translate(activity, text);
-        }).show();
+        final String all = text.trim();
+        dialog(activity)
+                .setView(selectable(activity, all))
+                .setPositiveButton(Txt.s(R.string.ifl_text_copy), (d, w) -> copy(activity, all))
+                .setNeutralButton(Txt.s(R.string.ifl_text_translate, Translator.NAMES[Translator.selected(activity)]),
+                        (d, w) -> translate(activity, all))
+                .setNegativeButton(Txt.s(android.R.string.cancel), null)
+                .show();
     }
 
     public static void copy(Context c, String text) {
@@ -42,11 +52,57 @@ public final class TextActions {
                 return;
             }
             dialog(activity)
-                    .setMessage(Txt.s(out))
+                    .setView(selectable(activity, out))
                     .setPositiveButton(Txt.s(R.string.ifl_text_copy), (d, w) -> copy(activity, out))
                     .setNegativeButton(Txt.s(android.R.string.cancel), null)
                     .show();
         });
+    }
+
+    /** The text in a scrolling, selectable view: long-press a word and drag to choose any part. */
+    private static View selectable(Activity a, String text) {
+        float density = a.getResources().getDisplayMetrics().density;
+        int pad = Math.round(22 * density);
+        TextView t = new TextView(a);
+        t.setText(text);
+        t.setTextSize(16);
+        t.setTextColor(0xFFFFFFFF);
+        t.setLineSpacing(0, 1.15f);
+        t.setPadding(pad, pad, pad, Math.round(8 * density));
+        t.setTextIsSelectable(true);
+        t.setTextDirection(View.TEXT_DIRECTION_FIRST_STRONG);
+        t.setMovementMethod(LinkMovementMethod.getInstance());
+        t.setTextIsSelectable(true);
+        ScrollView scroll = new ScrollView(a);
+        scroll.addView(t, new ViewGroup.LayoutParams(-1, -2));
+        int max = Math.round(a.getResources().getDisplayMetrics().heightPixels * 0.55f);
+        scroll.setLayoutParams(new ViewGroup.LayoutParams(-1, -2));
+        scroll.post(() -> {
+            if (scroll.getHeight() > max) {
+                ViewGroup.LayoutParams lp = scroll.getLayoutParams();
+                lp.height = max;
+                scroll.setLayoutParams(lp);
+            }
+        });
+        return scroll;
+    }
+
+    /** The comment's own text in a comment row: the longest written text, not the name or time. */
+    public static String longestText(View v) {
+        String best = "";
+        if (v == null || v.getVisibility() != View.VISIBLE) return best;
+        if (!(v instanceof ViewGroup)) {
+            String own = ViewText.firstWritten(v);
+            return own;
+        }
+        ViewGroup g = (ViewGroup) v;
+        String own = g.getChildCount() == 0 ? ViewText.firstWritten(v) : "";
+        best = own;
+        for (int i = 0; i < g.getChildCount(); i++) {
+            String s = longestText(g.getChildAt(i));
+            if (s.length() > best.length()) best = s;
+        }
+        return best;
     }
 
     private static AlertDialog.Builder dialog(Context c) {
