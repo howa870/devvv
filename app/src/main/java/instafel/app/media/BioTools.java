@@ -7,7 +7,9 @@ import android.widget.ImageView;
 
 import java.util.List;
 
+import instafel.app.R;
 import instafel.app.ui.ComposeNodes;
+import instafel.app.ui.Txt;
 import instafel.app.ui.Icons;
 import instafel.app.ui.Overlay;
 import instafel.app.ui.TextActions;
@@ -36,7 +38,14 @@ public final class BioTools extends Overlay {
         b.setImageDrawable(Icons.text());
         b.setOnClickListener(v -> {
             Icons.pop(v);
-            TextActions.show(screen.activity, bio(screen, name));
+            android.app.Activity a = screen.activity;
+            String[] items = {Txt.s(R.string.ifl_bio_text), Txt.s(R.string.ifl_account_info)};
+            new android.app.AlertDialog.Builder(a, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+                    .setItems(items, (d, which) -> {
+                        if (which == 0) TextActions.show(a, bio(screen, name));
+                        else accountInfo(a, name);
+                    })
+                    .show();
         });
         return b;
     }
@@ -47,6 +56,22 @@ public final class BioTools extends Overlay {
         out[0] = rtl ? screen.dp(12) : screen.layer.getWidth() - size - screen.dp(12);
         out[1] += (name.getHeight() - size) / 2;
         return true;
+    }
+
+    /** The account's id (from Instagram's own profile request), with copy, and where the join date is. */
+    private void accountInfo(android.app.Activity a, View name) {
+        String id = ProfileInfo.lastId();
+        String fullName = ViewText.of(name);
+        StringBuilder sb = new StringBuilder();
+        if (!fullName.isEmpty()) sb.append(fullName).append("\n\n");
+        sb.append("ID: ").append(id.isEmpty() ? Txt.s(R.string.ifl_account_id_unknown) : id);
+        sb.append("\n\n").append(Txt.s(R.string.ifl_account_joined_hint));
+        android.app.AlertDialog.Builder b = new android.app.AlertDialog.Builder(a, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+                .setTitle(Txt.s(R.string.ifl_account_info))
+                .setMessage(Txt.s(sb.toString()))
+                .setNegativeButton(Txt.s(android.R.string.cancel), null);
+        if (!id.isEmpty()) b.setPositiveButton(Txt.s(R.string.ifl_account_copy_id), (d, w) -> TextActions.copy(a, id));
+        b.show();
     }
 
     /**

@@ -459,4 +459,11 @@
     <string name="ifl_sf_yes_delete">حذف</string>
     <string name="ifl_sf_cancel">إلغاء</string>
     <string name="ifl_sf_busy">انتظر حتى تنتهي الإضافة الحالية</string>
+    <string name="ifl_reel_save">تحميل الريلز</string>
+    <string name="ifl_audio_save">تحميل الصوت</string>
+    <string name="ifl_bio_text">البايو: نسخ وتحديد وترجمة</string>
+    <string name="ifl_account_info">معلومات الحساب</string>
+    <string name="ifl_account_copy_id">نسخ الـ ID</string>
+    <string name="ifl_account_id_unknown">لم يُحمَّل بعد (اسحب الصفحة للأسفل لتحديثها)</string>
+    <string name="ifl_account_joined_hint">تاريخ الانضمام: من قائمة \'...\' في الحساب ثم \'حول هذا الحساب\'.</string>
 </resources>

@@ -44,8 +44,11 @@ public final class PostButtons extends Overlay {
     @Override protected void anchors(Screen screen, List<View> out) {
         // an open comment sheet covers the feed, so no post buttons on top of it
         if (screen.first("comment_composer_edit_text", "layout_comment_thread_edittext", "comment_list_view") != null) return;
-        screen.collect(screen.decor, out, "clips_video_container");
-        if (out.isEmpty()) screen.collect(screen.decor, out, "row_feed_button_save");
+        // Reels: "save video" and "save sound" are in the reel's own "..." menu (SheetExtras).
+        if (screen.first("clips_video_container") != null) return;
+        screen.collect(screen.decor, out, "row_feed_button_save");
+        // every page of a carousel gets its own button, so each photo or video can be saved
+        screen.collect(screen.decor, out, "carousel_image", "carousel_video_image");
     }
 
     @Override protected ImageView create(Screen screen, View anchor) {
@@ -58,6 +61,12 @@ public final class PostButtons extends Overlay {
         int pad = screen.dp(6);
         b.setPadding(pad, pad, pad, pad);
         b.setOnClickListener(v -> {
+            int aid = anchor.getId();
+            if (aid != 0 && (aid == screen.id("carousel_image") || aid == screen.id("carousel_video_image"))) {
+                Icons.pop(v);
+                MediaGrab.saveCarouselPage(screen.activity, anchor, aid == screen.id("carousel_video_image"));
+                return;
+            }
             if (anchor.getId() == screen.id("clips_video_container")) {
                 new Saver(screen).onTap((ImageView) v, anchor);
                 return;
@@ -81,9 +90,16 @@ public final class PostButtons extends Overlay {
             out[1] = (int) (screen.layer.getHeight() * 0.14f);
             return true;
         }
+        int aid = anchor.getId();
+        boolean page = aid != 0 && (aid == screen.id("carousel_image") || aid == screen.id("carousel_video_image"));
         // on a top corner of the picture, where no Instagram button sits
-        View media = new Saver(screen).mediaAbove(anchor);
+        View media = page ? anchor : new Saver(screen).mediaAbove(anchor);
         if (media == null) return false;
+        // a carousel's pages carry their own buttons; the post's button would sit on top of them
+        if (!page) {
+            int mid = media.getId();
+            if (mid != 0 && (mid == screen.id("carousel_image") || mid == screen.id("carousel_video_image"))) return false;
+        }
         Rect visible = new Rect();
         if (!media.getGlobalVisibleRect(visible) || visible.height() < size + screen.dp(24)) return false;
         int[] at = new int[2];

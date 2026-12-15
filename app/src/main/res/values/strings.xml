@@ -485,4 +485,11 @@
     <string name="ifl_sf_yes_delete">Delete</string>
     <string name="ifl_sf_cancel">Cancel</string>
     <string name="ifl_sf_busy">Please wait until the current import finishes</string>
+    <string name="ifl_reel_save">Save reel</string>
+    <string name="ifl_audio_save">Save sound</string>
+    <string name="ifl_bio_text">Bio: copy, select, translate</string>
+    <string name="ifl_account_info">Account info</string>
+    <string name="ifl_account_copy_id">Copy ID</string>
+    <string name="ifl_account_id_unknown">not loaded yet (pull the profile down to refresh it)</string>
+    <string name="ifl_account_joined_hint">Join date: in Instagram\'s own \'...\' menu of the profile, \'About this account\'.</string>
 </resources>

@@ -101,6 +101,7 @@ public final class Trace {
 
     /** Called from patched smali for every network request. Must never throw. */
     public static void http(String method, String url) {
+        instafel.app.media.ProfileInfo.record(url);
         try {
             if (!enabled() || url == null) return;
             String clean = url;

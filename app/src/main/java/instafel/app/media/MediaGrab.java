@@ -263,6 +263,46 @@ public final class MediaGrab {
         }, "IflFrames").start();
     }
 
+    /**
+     * Saves the sound of the reel playing now: Instagram streams a reel's sound as its own track,
+     * so the audio track that came with the reel's video is saved as an .m4a file.
+     */
+    public static void saveReelAudio(Activity a) {
+        UrlCatalog.Entry video = UrlCatalog.busiest("CLIPS", 20_000);
+        if (video == null) {
+            for (UrlCatalog.Entry e : UrlCatalog.snapshot(UrlCatalog.Kind.VIDEO)) {
+                if (PostButtons.tag(e.url).contains("CLIPS")) { video = e; break; }
+            }
+        }
+        UrlCatalog.Entry audio = video == null ? null : UrlCatalog.audioFor(video);
+        Diag.note("grab.audio", "reel video=" + (video != null) + " audio=" + (audio != null));
+        if (audio == null) audio = newestAudio(60_000);
+        saveEntry(a, audio);
+    }
+
+    /** Saves the newest sound Instagram played: on an audio page, that sound's preview. */
+    public static void saveLatestAudio(Activity a) {
+        UrlCatalog.Entry audio = newestAudio(120_000);
+        Diag.note("grab.audio", "latest audio=" + (audio != null));
+        saveEntry(a, audio);
+    }
+
+    private static UrlCatalog.Entry newestAudio(long withinMs) {
+        long now = System.currentTimeMillis();
+        UrlCatalog.Entry best = null;
+        for (UrlCatalog.Entry e : UrlCatalog.snapshot(UrlCatalog.Kind.AUDIO)) {
+            if (now - e.time > withinMs) continue;
+            if (best == null || e.time > best.time) best = e;
+        }
+        return best;
+    }
+
+    /** The picture or video shown in this carousel page. */
+    public static void saveCarouselPage(Activity a, View page, boolean video) {
+        if (video) chooseVideo(a, "FEED");
+        else savePhoto(a, page);
+    }
+
     static void saveEntry(Activity a, UrlCatalog.Entry e) {
         if (e == null) {
             toast(a, R.string.ifl_story_none);

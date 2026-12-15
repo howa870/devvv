@@ -397,6 +397,20 @@ public final class Txt {
                 "إلغاء");
         t(R.string.ifl_sf_busy, "Please wait until the current import finishes",
                 "انتظر حتى تنتهي الإضافة الحالية");
+        t(R.string.ifl_reel_save, "Save reel",
+                "تحميل الريلز");
+        t(R.string.ifl_audio_save, "Save sound",
+                "تحميل الصوت");
+        t(R.string.ifl_bio_text, "Bio: copy, select, translate",
+                "البايو: نسخ وتحديد وترجمة");
+        t(R.string.ifl_account_info, "Account info",
+                "معلومات الحساب");
+        t(R.string.ifl_account_copy_id, "Copy ID",
+                "نسخ الـ ID");
+        t(R.string.ifl_account_id_unknown, "not loaded yet (pull the profile down to refresh it)",
+                "لم يُحمَّل بعد (اسحب الصفحة للأسفل لتحديثها)");
+        t(R.string.ifl_account_joined_hint, "Join date: in Instagram's own '...' menu of the profile, 'About this account'.",
+                "تاريخ الانضمام: من قائمة '...' في الحساب ثم 'حول هذا الحساب'.");
     }
 
     private Txt() {}

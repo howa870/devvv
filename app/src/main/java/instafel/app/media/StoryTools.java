@@ -30,8 +30,20 @@ public final class StoryTools extends Overlay {
     }
 
     @Override protected void anchors(Screen screen, List<View> out) {
-        View media = screen.first("reel_viewer_media_container", "reel_viewer_media_layout");
-        if (media != null) out.add(media);
+        // No floating button any more: "save" and "copy link" sit in the story's own "..." menu
+        // (see instafel.app.ui.SheetExtras), for stories and highlights alike.
+    }
+
+    /** Saves the story on screen: its video, or its picture. */
+    public static void save(Activity a, View media) {
+        if (media != null && MediaGrab.playsVideo(media)) MediaGrab.chooseVideo(a, "STORY");
+        else if (media != null) MediaGrab.savePhoto(a, media);
+        else MediaGrab.toast(a, R.string.ifl_story_none);
+    }
+
+    /** Shows and copies the story's direct link. */
+    public static void link(Activity a) {
+        INSTANCE.copyLink(a);
     }
 
     @Override protected ImageView create(Screen screen, View media) {

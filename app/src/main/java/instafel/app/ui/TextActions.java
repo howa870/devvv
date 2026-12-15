@@ -5,7 +5,6 @@ import android.app.AlertDialog;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
-import android.text.method.LinkMovementMethod;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ScrollView;
@@ -64,6 +63,12 @@ public final class TextActions {
         float density = a.getResources().getDisplayMetrics().density;
         int pad = Math.round(22 * density);
         TextView t = new TextView(a);
+        // links, e-mail addresses and phone numbers are highlighted and open on a tap, while the
+        // text stays selectable (TextView handles taps on auto-links in selectable text itself)
+        t.setAutoLinkMask(android.text.util.Linkify.WEB_URLS | android.text.util.Linkify.EMAIL_ADDRESSES
+                | android.text.util.Linkify.PHONE_NUMBERS);
+        t.setLinksClickable(true);
+        t.setLinkTextColor(0xFF6EA8FF);
         t.setText(text);
         t.setTextSize(16);
         t.setTextColor(0xFFFFFFFF);
@@ -71,8 +76,6 @@ public final class TextActions {
         t.setPadding(pad, pad, pad, Math.round(8 * density));
         t.setTextIsSelectable(true);
         t.setTextDirection(View.TEXT_DIRECTION_FIRST_STRONG);
-        t.setMovementMethod(LinkMovementMethod.getInstance());
-        t.setTextIsSelectable(true);
         ScrollView scroll = new ScrollView(a);
         scroll.addView(t, new ViewGroup.LayoutParams(-1, -2));
         int max = Math.round(a.getResources().getDisplayMetrics().heightPixels * 0.55f);

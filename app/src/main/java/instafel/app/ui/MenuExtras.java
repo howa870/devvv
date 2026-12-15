@@ -70,6 +70,7 @@ public final class MenuExtras {
                 running = false;
                 MAIN.removeCallbacks(tick);
                 dismiss();
+                SheetExtras.dismiss();
             }
             @Override public void onActivityDestroyed(Activity a) { if (activity == a) activity = null; }
             @Override public void onActivityCreated(Activity a, Bundle b) { }
@@ -119,6 +120,11 @@ public final class MenuExtras {
     private static void look() {
         if (activity == null) return;
         List<View> roots = new ArrayList<>(WindowInspector.getGlobalWindowViews());
+        try {
+            SheetExtras.look(activity, roots);
+        } catch (Throwable t) {
+            Diag.note("sheet.error", android.util.Log.getStackTraceString(t));
+        }
         View comment = find(roots, "comment_row_view_container");
         View options = find(roots, "context_menu_options_list");
         View picture = find(roots, "expanded_profile_pic");

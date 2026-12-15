@@ -97,7 +97,10 @@ public final class ComposeNodes {
         for (int i = 0; i < count && out.size() < MAX_NODES; i++) {
             try {
                 long packed = (Long) child.invoke(info, i);
-                int childVid = (int) packed; // low 32 bits = the virtual descendant id
+                // Android packs a child id as (virtualDescendantId << 32) | hostAccessibilityViewId,
+                // so the virtual id is the HIGH half. Taking the low half (the host's own id) found
+                // no child at all: bios, chat names and the mic button were never read.
+                int childVid = (int) (packed >>> 32);
                 if (childVid != id) walk(provider, childVid, out, depth + 1);
             } catch (Throwable t) {
                 break;
