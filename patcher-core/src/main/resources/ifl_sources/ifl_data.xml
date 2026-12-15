@@ -701,6 +701,12 @@
             <public name="ifl_media_video" type="string"/>
             <public name="ifl_menu_save" type="string"/>
             <public name="ifl_mic_record" type="string"/>
+            <public name="ifl_msg_info" type="string"/>
+            <public name="ifl_msg_info_pick" type="string"/>
+            <public name="ifl_msg_info_sender" type="string"/>
+            <public name="ifl_msg_info_text" type="string"/>
+            <public name="ifl_msg_info_time" type="string"/>
+            <public name="ifl_msg_info_type" type="string"/>
             <public name="ifl_notes_off" type="string"/>
             <public name="ifl_notes_on" type="string"/>
             <public name="ifl_pick_video" type="string"/>
@@ -1226,6 +1232,12 @@
             <string name="ifl_media_video">Video</string>
             <string name="ifl_menu_save">Save / download</string>
             <string name="ifl_mic_record">Record a voice message</string>
+            <string name="ifl_msg_info">Message info</string>
+            <string name="ifl_msg_info_pick">Which message?</string>
+            <string name="ifl_msg_info_sender">Sender id</string>
+            <string name="ifl_msg_info_text">Text</string>
+            <string name="ifl_msg_info_time">Sent</string>
+            <string name="ifl_msg_info_type">Type</string>
             <string name="ifl_notes_off">Notes tray: shown (tap to stop loading notes)</string>
             <string name="ifl_notes_on">Notes tray: HIDDEN (restart Instagram to apply)</string>
             <string name="ifl_pick_video">Choose this video</string>
@@ -1711,6 +1723,12 @@
             <string name="ifl_media_video">فيديو</string>
             <string name="ifl_menu_save">حفظ / تحميل</string>
             <string name="ifl_mic_record">تسجيل بصمة عادية</string>
+            <string name="ifl_msg_info">معلومات الرسالة</string>
+            <string name="ifl_msg_info_pick">أي رسالة؟</string>
+            <string name="ifl_msg_info_sender">معرّف المرسل</string>
+            <string name="ifl_msg_info_text">النص</string>
+            <string name="ifl_msg_info_time">وقت الإرسال</string>
+            <string name="ifl_msg_info_type">النوع</string>
             <string name="ifl_notes_off">شريط الملاحظات: ظاهر (اضغط لإيقاف تحميل الملاحظات)</string>
             <string name="ifl_notes_on">شريط الملاحظات: مخفي (أعد تشغيل إنستغرام للتطبيق)</string>
             <string name="ifl_pick_video">اختر الفيديو المطلوب</string>
