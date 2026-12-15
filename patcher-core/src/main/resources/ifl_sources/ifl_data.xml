@@ -568,10 +568,15 @@
             <public name="ifl_a8_09" type="string"/>
             <public name="ifl_a8_10" type="string"/>
             <public name="ifl_a9_01" type="string"/>
+            <public name="ifl_account_bio" type="string"/>
             <public name="ifl_account_copy_id" type="string"/>
             <public name="ifl_account_id_unknown" type="string"/>
             <public name="ifl_account_info" type="string"/>
+            <public name="ifl_account_joined" type="string"/>
             <public name="ifl_account_joined_hint" type="string"/>
+            <public name="ifl_account_link" type="string"/>
+            <public name="ifl_account_pronouns" type="string"/>
+            <public name="ifl_account_share" type="string"/>
             <public name="ifl_audio_save" type="string"/>
             <public name="ifl_autoplay_off" type="string"/>
             <public name="ifl_autoplay_on" type="string"/>
@@ -1081,10 +1086,15 @@
             <string name="ifl_a8_09">Reason</string>
             <string name="ifl_a8_10">Stack Trace</string>
             <string name="ifl_a9_01">Details</string>
+            <string name="ifl_account_bio">Bio</string>
             <string name="ifl_account_copy_id">Copy ID</string>
             <string name="ifl_account_id_unknown">not loaded yet (pull the profile down to refresh it)</string>
             <string name="ifl_account_info">Account info</string>
+            <string name="ifl_account_joined">Date joined</string>
             <string name="ifl_account_joined_hint">"Join date: in Instagram's own '...' menu of the profile, 'About this account'."</string>
+            <string name="ifl_account_link">Profile link</string>
+            <string name="ifl_account_pronouns">Pronouns</string>
+            <string name="ifl_account_share">Share profile</string>
             <string name="ifl_audio_save">Save sound</string>
             <string name="ifl_autoplay_off">Video autoplay: normal (tap to stop videos starting by themselves)</string>
             <string name="ifl_autoplay_on">Video autoplay: OFF (tap a video to play it; restart Instagram)</string>
@@ -1555,10 +1565,15 @@
             <string name="ifl_a8_09">السبب</string>
             <string name="ifl_a8_10">أثر التتبع</string>
             <string name="ifl_a9_01">التفاصيل</string>
+            <string name="ifl_account_bio">النبذة</string>
             <string name="ifl_account_copy_id">نسخ الـ ID</string>
             <string name="ifl_account_id_unknown">لم يُحمَّل بعد (اسحب الصفحة للأسفل لتحديثها)</string>
             <string name="ifl_account_info">معلومات الحساب</string>
+            <string name="ifl_account_joined">تاريخ الانضمام</string>
             <string name="ifl_account_joined_hint">"تاريخ الانضمام: من قائمة '...' في الحساب ثم 'حول هذا الحساب'."</string>
+            <string name="ifl_account_link">رابط الحساب</string>
+            <string name="ifl_account_pronouns">الضمائر</string>
+            <string name="ifl_account_share">مشاركة الحساب</string>
             <string name="ifl_audio_save">تحميل الصوت</string>
             <string name="ifl_autoplay_off">التشغيل التلقائي للفيديو: عادي (اضغط لمنع بدء الفيديو تلقائياً)</string>
             <string name="ifl_autoplay_on">التشغيل التلقائي للفيديو: متوقف (اضغط على الفيديو لتشغيله، وأعد تشغيل إنستغرام)</string>
