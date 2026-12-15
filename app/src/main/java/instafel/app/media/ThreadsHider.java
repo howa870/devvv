@@ -110,7 +110,7 @@ public final class ThreadsHider {
         }
 
         private void findLists(View v, int depth) {
-            if (depth > 30 || v.getVisibility() != View.VISIBLE) return;
+            if (depth > 70 || v.getVisibility() != View.VISIBLE) return;
             if (v.getId() == list && v instanceof ViewGroup) { listsCache.add(v); return; }
             if (v instanceof ViewGroup) {
                 ViewGroup g = (ViewGroup) v;
@@ -175,7 +175,7 @@ public final class ThreadsHider {
         }
 
         private void collect(View v, ArrayList<View> out, int depth) {
-            if (depth > 40 || v.getVisibility() != View.VISIBLE) return;
+            if (depth > 90 || v.getVisibility() != View.VISIBLE) return;
             String id = null;
             try { if (v.getId() != View.NO_ID && v.getId() > 0x7f000000) id = v.getResources().getResourceEntryName(v.getId()); } catch (Throwable ignored) { }
             boolean byId = id != null && (id.contains("threads") || id.contains("barcelona") || id.contains("text_app"))

@@ -594,4 +594,10 @@
     <string name="ifl_archive_seen">Seen</string>
     <string name="ifl_archive_empty">Nothing here yet</string>
     <string name="ifl_archive_exported">Saved to %1$s</string>
+    <string name="ifl_theme_title">App theme</string>
+    <string name="ifl_theme_d">Dark, light or as the phone, for Instagram only</string>
+    <string name="ifl_theme_dark">Dark</string>
+    <string name="ifl_theme_light">Light</string>
+    <string name="ifl_theme_system">As the phone</string>
+    <string name="ifl_theme_done">Applied: if a screen keeps the old look, close Instagram and open it again</string>
 </resources>

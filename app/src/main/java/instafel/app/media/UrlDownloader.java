@@ -73,6 +73,24 @@ public final class UrlDownloader {
             if (!hasTrack(main, "video/")) return publishAudio(app, main, stamp, "m4a");
             if (!hasTrack(main, "audio/")) {
                 grab("video without sound: " + main.length() + " bytes, " + describe(main));
+                // first choice: Instagram's own ready-made MP4 of this video (picture and sound
+                // together, H.264 that every player plays); joining the streams comes second
+                MediaIndex.Video first = MediaIndex.forStream(entry.url);
+                if (first != null && first.full != null) {
+                    File whole = new File(cache, "f_" + stamp + ".mp4");
+                    try {
+                        fetch(first.full, whole);
+                        float lvl = hasTrack(whole, "audio/") ? loudness(whole) : 0f;
+                        grab("ready-made file: " + describe(whole) + ", sound level " + lvl);
+                        if (lvl != 0f) {
+                            return publish(app, whole, "Instafel_" + stamp + ".mp4", "video/mp4", "Movies", MediaStore.Video.Media.EXTERNAL_CONTENT_URI);
+                        }
+                    } catch (IOException e) {
+                        grab("ready-made file failed: " + e);
+                    } finally {
+                        whole.delete();
+                    }
+                }
                 UrlCatalog.Entry sound = UrlCatalog.audioFor(entry);
                 MediaIndex.Video known = null;
                 String soundUrl = sound != null ? sound.url : null;

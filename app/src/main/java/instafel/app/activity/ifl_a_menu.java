@@ -120,6 +120,7 @@ public class ifl_a_menu extends AppCompatActivity {
                 () -> instafel.app.ui.HiddenChatsUi.settings(ifl_a_menu.this));
         s.action(Icons.of(this, R.string.ifl_ui_seen), R.string.ifl_archive_title, R.string.ifl_archive_d,
                 () -> startActivity(new android.content.Intent(ifl_a_menu.this, ifl_a_archive.class)));
+        s.action(Icons.of(this, R.string.ifl_ui_seen), R.string.ifl_theme_title, R.string.ifl_theme_d, this::chooseTheme);
         feature(s, Features.DM_FULL_DATES, R.string.ifl_seen_on, R.string.ifl_ui_dates, R.string.ifl_ui_dates_d);
         feature(s, Features.HIDE_THREADS, R.string.ifl_notes_on, R.string.ifl_ui_threads, R.string.ifl_ui_threads_d);
         feature(s, Features.HIDE_THREADS_PROFILE, R.string.ifl_notes_on, R.string.ifl_ui_threads_profile, R.string.ifl_ui_threads_profile_d);
@@ -288,5 +289,28 @@ public class ifl_a_menu extends AppCompatActivity {
             recreate();
             preferenceManager.setPreferenceBoolean(PreferenceKeys.ifl_ui_recreate, false);
         }
+    }
+
+    /**
+     * Instagram's look for this app only (Android 12+): dark, light or as the phone. Android
+     * applies it to every screen, so no colour fights another; the app restarts its screens.
+     */
+    private void chooseTheme() {
+        String[] items = {Txt.s(R.string.ifl_theme_dark), Txt.s(R.string.ifl_theme_light), Txt.s(R.string.ifl_theme_system)};
+        new android.app.AlertDialog.Builder(this)
+                .setTitle(Txt.s(R.string.ifl_theme_title))
+                .setItems(items, (d, which) -> {
+                    try {
+                        android.app.UiModeManager ui = (android.app.UiModeManager) getSystemService(UI_MODE_SERVICE);
+                        int mode = which == 0 ? android.app.UiModeManager.MODE_NIGHT_YES
+                                : which == 1 ? android.app.UiModeManager.MODE_NIGHT_NO : android.app.UiModeManager.MODE_NIGHT_AUTO;
+                        if (android.os.Build.VERSION.SDK_INT >= 31) ui.setApplicationNightMode(mode);
+                        instafel.app.trace.Trace.event("ACT", "theme set to " + items[which]);
+                        android.widget.Toast.makeText(this, Txt.s(R.string.ifl_theme_done), android.widget.Toast.LENGTH_LONG).show();
+                    } catch (Throwable t) {
+                        android.widget.Toast.makeText(this, String.valueOf(t), android.widget.Toast.LENGTH_LONG).show();
+                    }
+                })
+                .show();
     }
 }

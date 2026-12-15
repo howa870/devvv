@@ -51,7 +51,7 @@ final class Screens {
     }
 
     private static void walk(View v, int level, StringBuilder tree, StringBuilder shape, int[] count) {
-        if (v.getVisibility() != View.VISIBLE || v instanceof RecorderButton.Bubble || "ifl_layer".equals(v.getTag()) || count[0] >= 450 || level > 45) return;
+        if (v.getVisibility() != View.VISIBLE || v instanceof RecorderButton.Bubble || "ifl_layer".equals(v.getTag()) || count[0] >= (Trace.deepFast() ? 1500 : 450) || level > 90) return;
         count[0]++;
         // plain unnamed containers add depth but no information
         boolean plain = v instanceof ViewGroup && v.getId() == View.NO_ID && !v.isClickable()

@@ -116,7 +116,7 @@ public final class ReelDownloadButton {
         }
 
         private View find(View v, int depth) {
-            if (depth > 40 || v.getVisibility() != View.VISIBLE || v == button) return null;
+            if (depth > 90 || v.getVisibility() != View.VISIBLE || v == button) return null;
             if (v.getId() == like && underUfi(v)
                     && v.getGlobalVisibleRect(r) && r.width() >= v.getWidth() * 0.9f && r.height() >= v.getHeight() * 0.9f) return v;
             if (v instanceof ViewGroup) {

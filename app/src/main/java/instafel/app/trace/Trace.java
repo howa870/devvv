@@ -159,7 +159,7 @@ public final class Trace {
             application.registerActivityLifecycleCallbacks(new Application.ActivityLifecycleCallbacks() {
                 @Override public void onActivityCreated(Activity a, Bundle b) { event("ACT", "created " + a.getClass().getName()); wrap(a); }
                 @Override public void onActivityStarted(Activity a) { }
-                @Override public void onActivityResumed(Activity a) { event("ACT", "resumed " + a.getClass().getName()); wrap(a); RecorderButton.attach(a); Screens.later(a, 1500);
+                @Override public void onActivityResumed(Activity a) { lastActivity = a; event("ACT", "resumed " + a.getClass().getName()); wrap(a); RecorderButton.attach(a); Screens.later(a, 1500);
                         if (!a.getClass().getName().startsWith("instafel.")) instafel.app.diag.Perf.attach(a); }
                 @Override public void onActivityPaused(Activity a) { event("ACT", "paused " + a.getClass().getSimpleName()); if (!a.getClass().getName().startsWith("instafel.")) instafel.app.diag.Perf.detach(a); }
                 @Override public void onActivityStopped(Activity a) { }
@@ -256,6 +256,7 @@ public final class Trace {
         } catch (Throwable ignored) { }
     }
 
+    private static volatile Activity lastActivity;
     private static float downX, downY;
     private static String downTarget = "";
     private static int pointers;
@@ -451,7 +452,7 @@ public final class Trace {
     }
 
     private static View deepest(View v, int x, int y, int level) {
-        if (v == null || v.getVisibility() != View.VISIBLE || level > 60 || "ifl_layer".equals(v.getTag()) || "ifl_rec".equals(v.getTag())) return null;
+        if (v == null || v.getVisibility() != View.VISIBLE || level > 120 || "ifl_layer".equals(v.getTag()) || "ifl_rec".equals(v.getTag())) return null;
         int[] loc = new int[2];
         v.getLocationOnScreen(loc);
         Rect r = new Rect(loc[0], loc[1], loc[0] + v.getWidth(), loc[1] + v.getHeight());
@@ -500,6 +501,7 @@ public final class Trace {
     /** The whole report as text. */
     static String report(Context context) {
         StringBuilder sb = new StringBuilder();
+        try { if (lastActivity != null) Screens.snapshot(lastActivity, true); } catch (Throwable ignored) { }
         sb.append("Instafel activity report\n");
         sb.append("Recorder build: ").append(BUILD).append('\n');
         sb.append("Time: ").append(new SimpleDateFormat("yyyy-MM-dd HH:mm:ss Z", Locale.US).format(new Date())).append('\n');
@@ -528,6 +530,9 @@ public final class Trace {
         for (Map.Entry<String, Long> e : Diag.counters().entrySet()) sb.append(e.getKey()).append(" = ").append(e.getValue()).append('\n');
         for (Map.Entry<String, String> e : Diag.notes().entrySet()) sb.append(e.getKey()).append(": ").append(e.getValue()).append('\n');
 
+        try { sb.append("\n== INSTAFEL STATE ==\n").append(state(context)); } catch (Throwable t) { sb.append("(state failed: ").append(t).append(")\n"); }
+        try { sb.append("\n== STORAGE ==\n").append(storage(context)); } catch (Throwable t) { sb.append("(storage failed: ").append(t).append(")\n"); }
+        try { sb.append("\n== EVENT COUNTS ==\n").append(counts()); } catch (Throwable ignored) { }
         sb.append("\n== PREVIOUS RUN (tail) ==\n").append(Journal.previous(context));
         sb.append("\n== EVENTS (oldest first) ==\n");
         synchronized (BUFFER) {
@@ -535,6 +540,87 @@ public final class Trace {
         }
         sb.append("\n== APP LOG (this run").append(deep() ? ", everything" : ", warnings and errors").append(") ==\n").append(logTail());
         return sb.toString();
+    }
+
+    /** What Instafel holds right now: the inputs every feature decides from. */
+    private static String state(Context c) {
+        StringBuilder sb = new StringBuilder();
+        sb.append("hidden chats: ").append(instafel.app.features.HiddenChats.names().size()).append('\n');
+        sb.append("media objects kept (for sound / ready-made files): ").append(instafel.app.media.MediaIndex.count()).append('\n');
+        sb.append("stories with mentions kept: ").append(instafel.app.media.StoryMentions.count()).append('\n');
+        sb.append("account records seen: ").append(instafel.app.features.UserData.count()).append('\n');
+        sb.append("own username known: ").append(instafel.app.features.LocalBadge.selfName != null).append('\n');
+        sb.append("last media links (newest first: kind, age, hits, ranged, tag):\n");
+        long now = System.currentTimeMillis();
+        int n = 0;
+        for (instafel.app.media.UrlCatalog.Entry e : instafel.app.media.UrlCatalog.snapshot(null)) {
+            if (n++ >= 40) break;
+            String tag = instafel.app.media.PostButtons.tag(e.url);
+            sb.append("  ").append(e.kind).append(' ').append((now - e.time) / 1000).append("s ").append(e.hits).append("x ")
+                    .append(e.chunked ? "ranged " : "").append(e.ext).append(' ')
+                    .append(tag.length() > 90 ? tag.substring(0, 90) + "…" : tag)
+                    .append(" asset=").append(instafel.app.media.UrlCatalog.assetOf(e.url)).append('\n');
+        }
+        sb.append("last downloads:\n");
+        n = 0;
+        for (instafel.app.archive.Archive.Download d : instafel.app.archive.Archive.get(c).downloads()) {
+            if (n++ >= 8) break;
+            sb.append("  ").append(new SimpleDateFormat("HH:mm:ss", Locale.US).format(new Date(d.at))).append(' ').append(d.title)
+                    .append(" -> ").append(d.result).append(", ").append(d.size).append(" bytes\n");
+            if (d.details != null) for (String line : d.details.split("\n")) sb.append("      ").append(Redact.line(line)).append('\n');
+        }
+        return sb.toString();
+    }
+
+    /** Instagram's and Instafel's databases: tables and how many rows each has. */
+    private static String storage(Context c) {
+        StringBuilder sb = new StringBuilder();
+        java.io.File dir = c.getDatabasePath("x").getParentFile();
+        java.io.File[] files = dir == null ? null : dir.listFiles();
+        if (files == null) return "(no databases)\n";
+        java.util.Arrays.sort(files);
+        for (java.io.File f : files) {
+            String name = f.getName();
+            if (name.endsWith("-journal") || name.endsWith("-wal") || name.endsWith("-shm")) continue;
+            sb.append(name).append("  ").append(f.length() / 1024).append(" KB\n");
+            if (!deep() || f.length() > 200L * 1024 * 1024) continue;
+            if (!(name.startsWith("direct") || name.startsWith("ifl") || name.contains("msys") || name.contains("thread") || name.contains("message"))) continue;
+            android.database.sqlite.SQLiteDatabase db = null;
+            try {
+                db = android.database.sqlite.SQLiteDatabase.openDatabase(f.getAbsolutePath(), null,
+                        android.database.sqlite.SQLiteDatabase.OPEN_READONLY | android.database.sqlite.SQLiteDatabase.NO_LOCALIZED_COLLATORS);
+                try (android.database.Cursor t = db.rawQuery("SELECT name FROM sqlite_master WHERE type='table'", null)) {
+                    while (t.moveToNext()) {
+                        String table = t.getString(0);
+                        long rows = -1;
+                        String cols = "";
+                        try (android.database.Cursor k = db.rawQuery("SELECT COUNT(*) FROM \"" + table + "\"", null)) { if (k.moveToFirst()) rows = k.getLong(0); } catch (Throwable ignored) { }
+                        try (android.database.Cursor k = db.rawQuery("SELECT * FROM \"" + table + "\" LIMIT 0", null)) { cols = String.join(",", k.getColumnNames()); } catch (Throwable ignored) { }
+                        sb.append("   ").append(table).append(": ").append(rows).append(" rows [").append(cols.length() > 200 ? cols.substring(0, 200) + "…" : cols).append("]\n");
+                    }
+                }
+            } catch (Throwable t) {
+                sb.append("   (cannot open: ").append(t.getClass().getSimpleName()).append(")\n");
+            } finally {
+                if (db != null) try { db.close(); } catch (Throwable ignored) { }
+            }
+        }
+        return sb.toString();
+    }
+
+    /** How many events of each kind the timeline holds. */
+    private static String counts() {
+        Map<String, Integer> m = new java.util.TreeMap<>();
+        synchronized (BUFFER) {
+            for (String line : BUFFER) {
+                int a = line.indexOf(' ');
+                int b = a < 0 ? -1 : line.indexOf(' ', a + 1);
+                if (b < 0) continue;
+                String tag = line.substring(a + 1, b);
+                m.put(tag, m.getOrDefault(tag, 0) + 1);
+            }
+        }
+        return m.toString() + "\n";
     }
 
     /** @return where the report was written, or null. */

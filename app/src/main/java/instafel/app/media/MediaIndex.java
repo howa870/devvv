@@ -37,6 +37,10 @@ public final class MediaIndex {
         }
     }
 
+    public static int count() {
+        synchronized (RECENT) { return RECENT.size(); }
+    }
+
     public static final class Video {
         public String manifest, sound, full;
     }

@@ -109,7 +109,7 @@ public final class FollowListTools {
         }
 
         private void collect(View v, LinkedHashSet<String> out, int depth) {
-            if (depth > 50 || v.getVisibility() != View.VISIBLE) return;
+            if (depth > 90 || v.getVisibility() != View.VISIBLE) return;
             if (v.getId() == nameId && v instanceof TextView) out.add(((TextView) v).getText().toString().trim());
             if (v instanceof ViewGroup) {
                 ViewGroup g = (ViewGroup) v;

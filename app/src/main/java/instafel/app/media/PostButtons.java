@@ -112,7 +112,7 @@ public final class PostButtons extends Overlay {
         return true;
     }
 
-    static String tag(String url) {
+    public static String tag(String url) {
         try {
             int i = url.indexOf("efg=");
             if (i < 0) return "";

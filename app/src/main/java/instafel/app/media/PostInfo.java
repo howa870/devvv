@@ -74,7 +74,7 @@ public final class PostInfo {
     }
 
     private static void collectHeads(View v, int menuId, List<Rect> out, int depth) {
-        if (depth > 50 || v.getVisibility() != View.VISIBLE) return;
+        if (depth > 90 || v.getVisibility() != View.VISIBLE) return;
         if (v.getId() == menuId) {
             Rect r = new Rect();
             if (v.getGlobalVisibleRect(r) && r.left >= 0 && r.left < v.getResources().getDisplayMetrics().widthPixels) out.add(r);
@@ -86,7 +86,7 @@ public final class PostInfo {
     }
 
     private static void collect(View v, int from, int to, List<String[]> out, LinkedHashSet<String> seen, int depth) {
-        if (depth > 50 || v.getVisibility() != View.VISIBLE) return;
+        if (depth > 90 || v.getVisibility() != View.VISIBLE) return;
         Rect r = new Rect();
         if (!v.getGlobalVisibleRect(r) || r.bottom < from || r.top > to) return;
         int w = v.getResources().getDisplayMetrics().widthPixels;

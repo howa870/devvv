@@ -125,6 +125,14 @@ public final class DmHistory {
                         v.put("text", r.text); v.put("sender", r.sender); v.put("first_seen", t); v.put("status", OK);
                         db.insertWithOnConflict("msg", null, v, SQLiteDatabase.CONFLICT_IGNORE);
                         added++;
+                    } else if (goneInPlace(old, r)) {
+                        // Instagram keeps the row but empties it ("placeholder"): the message was unsent
+                        ContentValues v = new ContentValues();
+                        v.put("status", DELETED); v.put("deleted_at", t);
+                        db.update("msg", v, "id=?", new String[]{old.id});
+                        deleted++;
+                        alerts.add(new String[]{"d", old.thread, old.text, old.type, old.id});
+                        instafel.app.trace.Trace.step("dm.history", "message emptied in place: " + old.type + " -> " + r.type);
                     } else if (r.text != null && old.text != null && !r.text.equals(old.text)) {
                         ContentValues e = new ContentValues();
                         e.put("id", r.id); e.put("old_text", old.text); e.put("new_text", r.text); e.put("at", t);
@@ -180,6 +188,14 @@ public final class DmHistory {
             if (o.has("user_id")) return String.valueOf(o.get("user_id"));
         } catch (Throwable ignored) { }
         return null;
+    }
+
+    /** The same row now stands for an unsent message: its type became a placeholder, or its words went. */
+    private static boolean goneInPlace(Row old, Row now) {
+        String o = old.type == null ? "" : old.type, n = now.type == null ? "" : now.type;
+        if (o.equals(n)) return old.text != null && !old.text.isEmpty() && (now.text == null || now.text.isEmpty()) && "text".equals(n);
+        String l = n.toLowerCase(java.util.Locale.ROOT);
+        return l.contains("placeholder") || l.contains("deleted") || l.contains("unsen") || l.contains("unavailable") || l.contains("tombstone");
     }
 
     // ---- notifications ----------------------------------------------------------------------------

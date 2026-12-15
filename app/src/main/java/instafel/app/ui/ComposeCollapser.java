@@ -75,8 +75,23 @@ public final class ComposeCollapser extends View {
         if (getParent() instanceof ViewGroup) ((ViewGroup) getParent()).removeView(this);
     }
 
+    private long coverCheckAt;
+    private boolean coveredNow;
+
     private void update(ViewGroup root) {
         if (!host.isAttachedToWindow() || !host.isShown()) { release(); return; }
+        // Instagram keeps a list "shown" under other pages (settings over the chats): then the
+        // twin must not sit over those pages, nor take their touches
+        long now = android.os.SystemClock.uptimeMillis();
+        if (now - coverCheckAt > 150) { coverCheckAt = now; coveredNow = covered(root); }
+        if (coveredNow) {
+            if (getVisibility() != GONE) {
+                setVisibility(GONE);
+                host.setAlpha(1f);
+                instafel.app.trace.Trace.step("collapser", "list covered by another page: twin put away");
+            }
+            return;
+        }
         List<int[]> all = new ArrayList<>();
         for (List<int[]> l : owners.values()) all.addAll(l);
         all.sort((p, q) -> Integer.compare(p[0], q[0]));
@@ -107,6 +122,43 @@ public final class ComposeCollapser extends View {
         if (host.getAlpha() != 0f) host.setAlpha(0f);
         // redraw when Instagram's list changed (drawing it clears its dirty mark) or the cuts moved
         if (host.isDirty() || moved || !key.equals(drawnKey)) { drawnKey = key; invalidate(); }
+    }
+
+    /** True when, at three points down the list, what is on top is not the list. */
+    private boolean covered(ViewGroup root) {
+        android.graphics.Rect vis = new android.graphics.Rect();
+        if (!host.getGlobalVisibleRect(vis) || vis.width() < host.getWidth() / 2) return true;
+        int x = vis.centerX();
+        int inList = 0;
+        for (float f : new float[]{0.25f, 0.5f, 0.75f}) {
+            int y = vis.top + Math.round(vis.height() * f);
+            View top = topAt(root, x, y, 0);
+            for (View p = top; p != null; p = p.getParent() instanceof View ? (View) p.getParent() : null) {
+                if (p == host) { inList++; break; }
+            }
+        }
+        return inList == 0;
+    }
+
+    /** The view drawn on top at a screen point (skipping Instafel's own layers and empty layers). */
+    private View topAt(View v, int x, int y, int depth) {
+        if (v == null || v.getVisibility() != VISIBLE || depth > 120 || v instanceof ComposeCollapser) return null;
+        if (v != host && v.getAlpha() == 0f) return null;
+        Object tag = v.getTag();
+        if (tag instanceof String && ((String) tag).startsWith("ifl")) return null;
+        int[] loc = new int[2];
+        v.getLocationOnScreen(loc);
+        if (x < loc[0] || y < loc[1] || x >= loc[0] + v.getWidth() || y >= loc[1] + v.getHeight()) return null;
+        if (v == host) return v;
+        if (v instanceof ViewGroup) {
+            ViewGroup g = (ViewGroup) v;
+            for (int i = g.getChildCount() - 1; i >= 0; i--) {
+                View hit = topAt(g.getChildAt(i), x, y, depth + 1);
+                if (hit != null) return hit;
+            }
+            if (!v.isClickable() && v.getBackground() == null) return null; // an empty layer
+        }
+        return v;
     }
 
     @Override protected void onDraw(Canvas canvas) {
@@ -149,6 +201,8 @@ public final class ComposeCollapser extends View {
         if (ev.getActionMasked() == MotionEvent.ACTION_DOWN) {
             gestureShift = shiftAt(ev.getY());
             touchShift = gestureShift;
+            instafel.app.trace.Trace.step("collapser", "touch at y=" + (int) ev.getY() + " goes to the list at y=" + (int) (ev.getY() + gestureShift)
+                    + " (cuts " + drawnKey + ")");
         }
         MotionEvent e = MotionEvent.obtain(ev);
         e.offsetLocation(0, gestureShift);

@@ -71,6 +71,10 @@ public final class UserData {
         }
     }
 
+    public static int count() {
+        synchronized (TREES) { return TREES.size(); }
+    }
+
     public static boolean known(String username) {
         synchronized (TREES) { return username != null && TREES.containsKey(username.toLowerCase(java.util.Locale.ROOT)); }
     }

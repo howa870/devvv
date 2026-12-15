@@ -154,7 +154,7 @@ public final class Cleaner {
         }
 
         private void composeHosts(View v, List<View> out, int depth) {
-            if (depth > 40 || v.getVisibility() != View.VISIBLE) return;
+            if (depth > 90 || v.getVisibility() != View.VISIBLE) return;
             if (v instanceof ComposeCollapser) return;
             if (v.getClass().getName().endsWith("AndroidComposeView")) { out.add(v); return; }
             if (v instanceof ViewGroup) {
@@ -229,7 +229,7 @@ public final class Cleaner {
         }
 
         private void threadsButtons(View v, List<View> out, int depth) {
-            if (depth > 30) return;
+            if (depth > 90) return;
             CharSequence d = v.getContentDescription();
             if (d != null && d.length() < 60 && d.toString().contains("Threads") && v.getHeight() < 260 && inActionBar(v)) out.add(v);
             if (v instanceof ViewGroup && v.getVisibility() == View.VISIBLE) {
@@ -266,7 +266,7 @@ public final class Cleaner {
         }
 
         private void findCards(View v, List<View> rows, int depth) {
-            if (depth > 45) return;
+            if (depth > 90) return;
             if (v.getId() == card) {
                 View row = feedRow(v);
                 if (row != null && !rows.contains(row)) rows.add(row);

@@ -615,6 +615,18 @@ public final class Txt {
                 "لا يوجد شيء بعد");
         t(R.string.ifl_archive_exported, "Saved to %1$s",
                 "تم الحفظ في %1$s");
+        t(R.string.ifl_theme_title, "App theme",
+                "مظهر التطبيق");
+        t(R.string.ifl_theme_d, "Dark, light or as the phone, for Instagram only",
+                "داكن أو فاتح أو حسب الهاتف، لانستغرام فقط");
+        t(R.string.ifl_theme_dark, "Dark",
+                "داكن");
+        t(R.string.ifl_theme_light, "Light",
+                "فاتح");
+        t(R.string.ifl_theme_system, "As the phone",
+                "حسب الهاتف");
+        t(R.string.ifl_theme_done, "Applied: if a screen keeps the old look, close Instagram and open it again",
+                "تم التطبيق: إذا بقيت شاشة بالمظهر القديم أغلق انستغرام وافتحه من جديد");
     }
 
     private Txt() {}
