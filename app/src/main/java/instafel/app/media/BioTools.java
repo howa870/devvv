@@ -136,7 +136,7 @@ public final class BioTools extends Overlay {
     }
 
     /** Without a link: the picture as the profile shows it. */
-    private static void savePictureFromScreen(Activity a, Screen screen) {
+    private static void savePictureFromScreen(android.app.Activity a, Screen screen) {
         View p = screen.first("avatar_on_profile_header_view", "profile_header_avatar_container_top_left_stub", "row_profile_header_imageview");
         ImageView iv = firstImage(p, 0);
         if (iv == null || !(iv.getDrawable() instanceof android.graphics.drawable.BitmapDrawable)) { MediaGrab.toast(a, R.string.ifl_story_none); return; }
