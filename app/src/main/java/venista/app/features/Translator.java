@@ -52,15 +52,16 @@ public final class Translator {
     }
 
     private static String request(String text, String to) throws Exception {
-        String body = "q=" + URLEncoder.encode(text, "UTF-8");
-        HttpURLConnection c = (HttpURLConnection) new URL(
-                "https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&dt=t&tl=" + to).openConnection();
+        // Google's gtx endpoint is most reliable as a GET with the text in the q= query parameter;
+        // the old POST form often came back as a non-JSON error page and the parse failed.
+        String url = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&dt=t"
+                + "&tl=" + URLEncoder.encode(to, "UTF-8")
+                + "&q=" + URLEncoder.encode(text, "UTF-8");
+        HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
         c.setConnectTimeout(10000);
         c.setReadTimeout(15000);
-        c.setDoOutput(true);
-        c.setRequestProperty("Content-Type", "application/x-www-form-urlencoded");
+        c.setRequestProperty("User-Agent", "Mozilla/5.0");
         try {
-            c.getOutputStream().write(body.getBytes("UTF-8"));
             ByteArrayOutputStream bytes = new ByteArrayOutputStream();
             try (InputStream in = c.getInputStream()) {
                 byte[] buffer = new byte[4096];
@@ -69,7 +70,10 @@ public final class Translator {
             }
             JSONArray parts = new JSONArray(bytes.toString("UTF-8")).getJSONArray(0);
             StringBuilder out = new StringBuilder();
-            for (int i = 0; i < parts.length(); i++) out.append(parts.getJSONArray(i).getString(0));
+            for (int i = 0; i < parts.length(); i++) {
+                JSONArray seg = parts.optJSONArray(i);
+                if (seg != null && seg.length() > 0 && !seg.isNull(0)) out.append(seg.getString(0));
+            }
             return out.toString();
         } finally {
             c.disconnect();
