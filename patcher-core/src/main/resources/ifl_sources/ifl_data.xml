@@ -592,6 +592,7 @@
             <public name="ifl_archive_people" type="string"/>
             <public name="ifl_archive_seen" type="string"/>
             <public name="ifl_archive_title" type="string"/>
+            <public name="ifl_archive_visits" type="string"/>
             <public name="ifl_audio_save" type="string"/>
             <public name="ifl_autoplay_off" type="string"/>
             <public name="ifl_autoplay_on" type="string"/>
@@ -690,6 +691,15 @@
             <public name="ifl_font_tile_set" type="string"/>
             <public name="ifl_font_too_big" type="string"/>
             <public name="ifl_font_was_reset" type="string"/>
+            <public name="ifl_fx_3d" type="string"/>
+            <public name="ifl_fx_dark_box" type="string"/>
+            <public name="ifl_fx_glow" type="string"/>
+            <public name="ifl_fx_gradient" type="string"/>
+            <public name="ifl_fx_light_box" type="string"/>
+            <public name="ifl_fx_neon" type="string"/>
+            <public name="ifl_fx_none" type="string"/>
+            <public name="ifl_fx_outline" type="string"/>
+            <public name="ifl_fx_shadow" type="string"/>
             <public name="ifl_ghost_tile_off" type="string"/>
             <public name="ifl_ghost_tile_on" type="string"/>
             <public name="ifl_grab_chat" type="string"/>
@@ -720,6 +730,26 @@
             <public name="ifl_hidden_unhide" type="string"/>
             <public name="ifl_hidden_unhide_all" type="string"/>
             <public name="ifl_home_button" type="string"/>
+            <public name="ifl_look_change" type="string"/>
+            <public name="ifl_look_chosen" type="string"/>
+            <public name="ifl_look_count" type="string"/>
+            <public name="ifl_look_d" type="string"/>
+            <public name="ifl_look_draws" type="string"/>
+            <public name="ifl_look_effects" type="string"/>
+            <public name="ifl_look_effects_d" type="string"/>
+            <public name="ifl_look_emoji_mode" type="string"/>
+            <public name="ifl_look_emoji_phone" type="string"/>
+            <public name="ifl_look_emoji_user" type="string"/>
+            <public name="ifl_look_file" type="string"/>
+            <public name="ifl_look_how" type="string"/>
+            <public name="ifl_look_kind" type="string"/>
+            <public name="ifl_look_none" type="string"/>
+            <public name="ifl_look_now" type="string"/>
+            <public name="ifl_look_old_android" type="string"/>
+            <public name="ifl_look_open" type="string"/>
+            <public name="ifl_look_phone" type="string"/>
+            <public name="ifl_look_size" type="string"/>
+            <public name="ifl_look_title" type="string"/>
             <public name="ifl_media_all" type="string"/>
             <public name="ifl_media_audio" type="string"/>
             <public name="ifl_media_count" type="string"/>
@@ -895,7 +925,10 @@
             <public name="ifl_ui_typing_d" type="string"/>
             <public name="ifl_ui_viewonce" type="string"/>
             <public name="ifl_ui_viewonce_d" type="string"/>
+            <public name="ifl_ui_visits" type="string"/>
+            <public name="ifl_ui_visits_d" type="string"/>
             <public name="ifl_viewonce_on" type="string"/>
+            <public name="ifl_visit_stayed" type="string"/>
             <public name="ifl_voice_another" type="string"/>
             <public name="ifl_voice_convert_error" type="string"/>
             <public name="ifl_voice_converting" type="string"/>
@@ -1174,6 +1207,7 @@
             <string name="ifl_archive_people">Accounts data</string>
             <string name="ifl_archive_seen">Seen</string>
             <string name="ifl_archive_title">Instafel archive</string>
+            <string name="ifl_archive_visits">Visits &amp; searches</string>
             <string name="ifl_audio_save">Save sound</string>
             <string name="ifl_autoplay_off">Video autoplay: normal (tap to stop videos starting by themselves)</string>
             <string name="ifl_autoplay_on">Video autoplay: OFF (tap a video to play it; restart Instagram)</string>
@@ -1272,6 +1306,15 @@
             <string name="ifl_font_tile_set">App font: custom font in use (tap to change)</string>
             <string name="ifl_font_too_big">This font file is too large (limit 40 MB).</string>
             <string name="ifl_font_was_reset">Font and emoji reset.</string>
+            <string name="ifl_fx_3d">3D</string>
+            <string name="ifl_fx_dark_box">Dark box</string>
+            <string name="ifl_fx_glow">Glow</string>
+            <string name="ifl_fx_gradient">Gradient</string>
+            <string name="ifl_fx_light_box">Light box</string>
+            <string name="ifl_fx_neon">Neon</string>
+            <string name="ifl_fx_none">✕</string>
+            <string name="ifl_fx_outline">Outline</string>
+            <string name="ifl_fx_shadow">Shadow</string>
             <string name="ifl_ghost_tile_off">Ghost mode: OFF (tap to hide story views)</string>
             <string name="ifl_ghost_tile_on">Ghost mode: ON (story views hidden)</string>
             <string name="ifl_grab_chat">Save chat media</string>
@@ -1302,6 +1345,26 @@
             <string name="ifl_hidden_unhide">Unhide</string>
             <string name="ifl_hidden_unhide_all">Unhide all (%1$d)</string>
             <string name="ifl_home_button">Instafel settings</string>
+            <string name="ifl_look_change">Change</string>
+            <string name="ifl_look_chosen">Chosen for Instagram</string>
+            <string name="ifl_look_count">Fonts added</string>
+            <string name="ifl_look_d">Theme, text font, emoji font and story fonts with all their details</string>
+            <string name="ifl_look_draws">Can draw</string>
+            <string name="ifl_look_effects">Text effects in stories</string>
+            <string name="ifl_look_effects_d">Shadow, outline, glow, neon, dark and light backgrounds, gradient, 3D — above the font bar</string>
+            <string name="ifl_look_emoji_mode">Emoji drawn by</string>
+            <string name="ifl_look_emoji_phone">"The phone's emoji"</string>
+            <string name="ifl_look_emoji_user">Your emoji font (everywhere, also pictures of emoji)</string>
+            <string name="ifl_look_file">File</string>
+            <string name="ifl_look_how">Applied by</string>
+            <string name="ifl_look_kind">Type</string>
+            <string name="ifl_look_none">"Not chosen (Instagram's font)"</string>
+            <string name="ifl_look_now">In use now</string>
+            <string name="ifl_look_old_android">Needs Android 12 or newer</string>
+            <string name="ifl_look_open">Open</string>
+            <string name="ifl_look_phone">Phone theme</string>
+            <string name="ifl_look_size">Size</string>
+            <string name="ifl_look_title">Theme &amp; fonts</string>
             <string name="ifl_media_all">All</string>
             <string name="ifl_media_audio">Audio</string>
             <string name="ifl_media_count">%1$d items, newest first</string>
@@ -1477,7 +1540,10 @@
             <string name="ifl_ui_typing_d">Others do not see that you are typing</string>
             <string name="ifl_ui_viewonce">Keep view-once media</string>
             <string name="ifl_ui_viewonce_d">Photos and voice messages received after this stay replayable and savable. Restart Instagram</string>
+            <string name="ifl_ui_visits">Visits and searches log</string>
+            <string name="ifl_ui_visits_d">Keeps the profiles you open and what you type in search, with all details, in the archive</string>
             <string name="ifl_viewonce_on">View-once media stays: ON (tap to turn off)</string>
+            <string name="ifl_visit_stayed">stayed %1$s</string>
             <string name="ifl_voice_another">Another file</string>
             <string name="ifl_voice_convert_error">Could not convert this file: %1$s</string>
             <string name="ifl_voice_converting">Converting audio…</string>
@@ -1717,6 +1783,7 @@
             <string name="ifl_archive_people">بيانات الحسابات</string>
             <string name="ifl_archive_seen">شوهد</string>
             <string name="ifl_archive_title">أرشيف Instafel</string>
+            <string name="ifl_archive_visits">الزيارات والبحث</string>
             <string name="ifl_audio_save">تحميل الصوت</string>
             <string name="ifl_autoplay_off">التشغيل التلقائي للفيديو: عادي (اضغط لمنع بدء الفيديو تلقائياً)</string>
             <string name="ifl_autoplay_on">التشغيل التلقائي للفيديو: متوقف (اضغط على الفيديو لتشغيله، وأعد تشغيل إنستغرام)</string>
@@ -1814,6 +1881,15 @@
             <string name="ifl_font_tile_set">خط التطبيق: خط مخصص مفعّل (اضغط للتغيير)</string>
             <string name="ifl_font_too_big">ملف الخط كبير جداً (الحد 40 ميغابايت).</string>
             <string name="ifl_font_was_reset">تمت إعادة الخط والإيموجي.</string>
+            <string name="ifl_fx_3d">ثلاثي الأبعاد</string>
+            <string name="ifl_fx_dark_box">خلفية داكنة</string>
+            <string name="ifl_fx_glow">توهج</string>
+            <string name="ifl_fx_gradient">تدرج</string>
+            <string name="ifl_fx_light_box">خلفية فاتحة</string>
+            <string name="ifl_fx_neon">نيون</string>
+            <string name="ifl_fx_none">✕</string>
+            <string name="ifl_fx_outline">حدود</string>
+            <string name="ifl_fx_shadow">ظل</string>
             <string name="ifl_ghost_tile_off">وضع الشبح: متوقف (اضغط لإخفاء مشاهدة القصص)</string>
             <string name="ifl_ghost_tile_on">وضع الشبح: مفعّل (مشاهدة القصص مخفية)</string>
             <string name="ifl_grab_chat">تحميل وسائط المحادثة</string>
@@ -1844,6 +1920,26 @@
             <string name="ifl_hidden_unhide">إلغاء الإخفاء</string>
             <string name="ifl_hidden_unhide_all">إلغاء إخفاء الكل (%1$d)</string>
             <string name="ifl_home_button">إعدادات Instafel</string>
+            <string name="ifl_look_change">تغيير</string>
+            <string name="ifl_look_chosen">المختارة لإنستجرام</string>
+            <string name="ifl_look_count">الخطوط المضافة</string>
+            <string name="ifl_look_d">السمة وخط النص وخط الإيموجي وخطوط الستوري مع كل التفاصيل</string>
+            <string name="ifl_look_draws">يدعم رسم</string>
+            <string name="ifl_look_effects">تأثيرات النص في الستوري</string>
+            <string name="ifl_look_effects_d">ظل، حدود، توهج، نيون، خلفية داكنة وفاتحة، تدرج، ثلاثي الأبعاد — فوق شريط الخطوط</string>
+            <string name="ifl_look_emoji_mode">الإيموجي يُرسم بواسطة</string>
+            <string name="ifl_look_emoji_phone">إيموجي الهاتف</string>
+            <string name="ifl_look_emoji_user">خط الإيموجي الخاص بك (في كل مكان حتى صور الإيموجي)</string>
+            <string name="ifl_look_file">الملف</string>
+            <string name="ifl_look_how">تُطبق عبر</string>
+            <string name="ifl_look_kind">النوع</string>
+            <string name="ifl_look_none">غير محدد (خط إنستجرام)</string>
+            <string name="ifl_look_now">المستخدمة الآن</string>
+            <string name="ifl_look_old_android">تحتاج أندرويد 12 أو أحدث</string>
+            <string name="ifl_look_open">فتح</string>
+            <string name="ifl_look_phone">سمة الهاتف</string>
+            <string name="ifl_look_size">الحجم</string>
+            <string name="ifl_look_title">السمات والخطوط</string>
             <string name="ifl_media_all">الكل</string>
             <string name="ifl_media_audio">صوت</string>
             <string name="ifl_media_count">%1$d عنصر، الأحدث أولًا</string>
@@ -2019,7 +2115,10 @@
             <string name="ifl_ui_typing_d">لا يرى الطرف الآخر أنك تكتب</string>
             <string name="ifl_ui_viewonce">إبقاء الصور والبصمات الذاتية</string>
             <string name="ifl_ui_viewonce_d">ما يصلك بعد التفعيل يبقى قابلاً لإعادة الفتح والحفظ. أعد تشغيل انستجرام</string>
+            <string name="ifl_ui_visits">سجل الزيارات والبحث</string>
+            <string name="ifl_ui_visits_d">يحفظ الحسابات التي تفتحها وما تكتبه في البحث بكل التفاصيل داخل الأرشيف</string>
             <string name="ifl_viewonce_on">إبقاء الوسائط ذاتية الاختفاء: مفعّل (اضغط للإيقاف)</string>
+            <string name="ifl_visit_stayed">البقاء %1$s</string>
             <string name="ifl_voice_another">ملف آخر</string>
             <string name="ifl_voice_convert_error">تعذّر تحويل هذا الملف: %1$s</string>
             <string name="ifl_voice_converting">جارٍ تحويل الصوت…</string>
