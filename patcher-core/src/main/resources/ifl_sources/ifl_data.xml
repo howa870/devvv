@@ -751,6 +751,26 @@
             <public name="ifl_look_phone" type="string"/>
             <public name="ifl_look_size" type="string"/>
             <public name="ifl_look_title" type="string"/>
+            <public name="ifl_mc_actions" type="string"/>
+            <public name="ifl_mc_backup" type="string"/>
+            <public name="ifl_mc_bad" type="string"/>
+            <public name="ifl_mc_changed" type="string"/>
+            <public name="ifl_mc_current" type="string"/>
+            <public name="ifl_mc_desc" type="string"/>
+            <public name="ifl_mc_done" type="string"/>
+            <public name="ifl_mc_entries" type="string"/>
+            <public name="ifl_mc_export" type="string"/>
+            <public name="ifl_mc_folder" type="string"/>
+            <public name="ifl_mc_import" type="string"/>
+            <public name="ifl_mc_imported" type="string"/>
+            <public name="ifl_mc_none" type="string"/>
+            <public name="ifl_mc_remove" type="string"/>
+            <public name="ifl_mc_restart" type="string"/>
+            <public name="ifl_mc_restart_q" type="string"/>
+            <public name="ifl_mc_restore" type="string"/>
+            <public name="ifl_mc_short" type="string"/>
+            <public name="ifl_mc_title" type="string"/>
+            <public name="ifl_mc_view" type="string"/>
             <public name="ifl_media_all" type="string"/>
             <public name="ifl_media_audio" type="string"/>
             <public name="ifl_media_count" type="string"/>
@@ -1373,6 +1393,26 @@
             <string name="ifl_look_phone">Phone theme</string>
             <string name="ifl_look_size">Size</string>
             <string name="ifl_look_title">Theme &amp; fonts</string>
+            <string name="ifl_mc_actions">Actions</string>
+            <string name="ifl_mc_backup">Backup from</string>
+            <string name="ifl_mc_bad">Not a valid JSON file</string>
+            <string name="ifl_mc_changed">Last changed</string>
+            <string name="ifl_mc_current">Current file</string>
+            <string name="ifl_mc_desc">Instagram reads its hidden feature switches from files/mobileconfig/mc_overrides.json when it starts. Import a preset here (the old file is backed up first), then restart Instagram.</string>
+            <string name="ifl_mc_done">Done</string>
+            <string name="ifl_mc_entries">Values it sets</string>
+            <string name="ifl_mc_export">Export to Downloads</string>
+            <string name="ifl_mc_folder">files/mobileconfig folder</string>
+            <string name="ifl_mc_import">Import a file</string>
+            <string name="ifl_mc_imported">Imported: %1$s values</string>
+            <string name="ifl_mc_none">None</string>
+            <string name="ifl_mc_remove">Remove the file</string>
+            <string name="ifl_mc_restart">Restart Instagram</string>
+            <string name="ifl_mc_restart_q">Restart Instagram now so the settings take effect?</string>
+            <string name="ifl_mc_restore">Restore the backup</string>
+            <string name="ifl_mc_short">Import, export and view mc_overrides.json</string>
+            <string name="ifl_mc_title">MetaConfig settings</string>
+            <string name="ifl_mc_view">View contents</string>
             <string name="ifl_media_all">All</string>
             <string name="ifl_media_audio">Audio</string>
             <string name="ifl_media_count">%1$d items, newest first</string>
@@ -1955,6 +1995,26 @@
             <string name="ifl_look_phone">سمة الهاتف</string>
             <string name="ifl_look_size">الحجم</string>
             <string name="ifl_look_title">السمات والخطوط</string>
+            <string name="ifl_mc_actions">الإجراءات</string>
+            <string name="ifl_mc_backup">نسخة احتياطية بتاريخ</string>
+            <string name="ifl_mc_bad">الملف ليس JSON صالحاً</string>
+            <string name="ifl_mc_changed">آخر تعديل</string>
+            <string name="ifl_mc_current">الملف الحالي</string>
+            <string name="ifl_mc_desc">يقرأ إنستجرام مفاتيح الميزات المخفية من الملف files/mobileconfig/mc_overrides.json عند التشغيل. استورد ملف الإعدادات هنا (تُحفظ نسخة احتياطية من القديم أولاً) ثم أعد تشغيل إنستجرام.</string>
+            <string name="ifl_mc_done">تم</string>
+            <string name="ifl_mc_entries">عدد القيم</string>
+            <string name="ifl_mc_export">تصدير إلى التنزيلات</string>
+            <string name="ifl_mc_folder">مجلد files/mobileconfig</string>
+            <string name="ifl_mc_import">استيراد ملف</string>
+            <string name="ifl_mc_imported">تم الاستيراد: %1$s قيمة</string>
+            <string name="ifl_mc_none">لا يوجد</string>
+            <string name="ifl_mc_remove">حذف الملف</string>
+            <string name="ifl_mc_restart">إعادة تشغيل إنستجرام</string>
+            <string name="ifl_mc_restart_q">إعادة تشغيل إنستجرام الآن حتى تُطبق الإعدادات؟</string>
+            <string name="ifl_mc_restore">استعادة النسخة الاحتياطية</string>
+            <string name="ifl_mc_short">استيراد وتصدير وعرض ملف mc_overrides.json</string>
+            <string name="ifl_mc_title">إعدادات MetaConfig</string>
+            <string name="ifl_mc_view">عرض المحتوى</string>
             <string name="ifl_media_all">الكل</string>
             <string name="ifl_media_audio">صوت</string>
             <string name="ifl_media_count">%1$d عنصر، الأحدث أولًا</string>
