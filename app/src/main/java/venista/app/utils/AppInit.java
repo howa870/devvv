@@ -59,6 +59,9 @@ public class AppInit {
         start("FollowListTools", () -> venista.app.ui.FollowListTools.start(application));
         start("EmojiImages", () -> venista.app.ui.EmojiImages.start(application));
         start("HiddenChats", () -> venista.app.ui.HiddenChatsUi.start(application));
+        start("VisitLog", () -> venista.app.archive.VisitLog.start(application));
+        start("Usage", () -> venista.app.features.Usage.start(application));
+        start("FullReport", () -> venista.app.trace.Trace.snapshotOnOpen(application));
         Log.v("IFL", "AppEnv.IFL_LANG is set to " + LocalizationUtils.convertToLangCode(iflLocale));
     }
 

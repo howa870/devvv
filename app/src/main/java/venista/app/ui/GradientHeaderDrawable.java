@@ -2,29 +2,22 @@ package venista.app.ui;
 
 import android.graphics.Canvas;
 import android.graphics.ColorFilter;
-import android.graphics.Matrix;
+import android.graphics.LinearGradient;
 import android.graphics.Paint;
 import android.graphics.PixelFormat;
 import android.graphics.RectF;
-import android.graphics.RadialGradient;
 import android.graphics.Shader;
-import android.graphics.SweepGradient;
 import android.graphics.drawable.Drawable;
 import android.os.SystemClock;
 
 /**
- * A soft, slowly swimming gradient in Venista's colours, used behind the headers. A sweep of
- * colours rotates gently while its centre drifts along an ellipse, so the colours glide and fade
- * into one another — no hard edges, no visible seam. Drawn as a Drawable so it sizes itself to the
- * view it backs and animates through the Drawable callback while that view is attached.
+ * The original Venista header gradient: the brand colours (purple -> pink -> gold) in a mirrored
+ * linear band that drifts slowly side to side. Drawn as a Drawable so it sizes itself to the view
+ * it backs and animates through the Drawable callback while that view is attached.
  */
 public final class GradientHeaderDrawable extends Drawable implements Runnable {
-    // the original vivid brand colours (purple -> pink -> gold), repeated so the sweep closes
-    private static final int[] SWEEP = {
-        0xFF6D28D9, 0xFFDB2777, 0xFFF59E0B, 0xFFDB2777, 0xFF6D28D9
-    };
+    private static final int[] COLORS = {0xFF6D28D9, 0xFFDB2777, 0xFFF59E0B, 0xFFDB2777, 0xFF6D28D9};
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final Paint glow = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final float radius;
     private float phase;
     private long last;
@@ -40,28 +33,15 @@ public final class GradientHeaderDrawable extends Drawable implements Runnable {
         if (w <= 0 || h <= 0) return;
 
         long now = SystemClock.uptimeMillis();
-        if (last != 0) phase += (now - last) / 14000f; // ~14s per full turn: calm
+        if (last != 0) phase += (now - last) / 7000f; // ~7s per cycle: slow drift
         last = now;
         if (phase > 1f) phase -= 1f;
 
-        double a = phase * 2 * Math.PI;
-        // centre swims along a gentle ellipse
-        float cx = b.left + w * (0.5f + 0.18f * (float) Math.cos(a));
-        float cy = b.top + h * (0.5f + 0.22f * (float) Math.sin(a * 1.3));
-
-        // rotating sweep of colours => they drift and fade into each other
-        SweepGradient sweep = new SweepGradient(cx, cy, SWEEP, null);
-        Matrix m = new Matrix();
-        m.setRotate(phase * 360f, cx, cy);
-        sweep.setLocalMatrix(m);
-        paint.setShader(sweep);
+        float dx = (float) Math.sin(phase * 2 * Math.PI) * (w * 0.5f);
+        float span = w * 1.6f;
+        paint.setShader(new LinearGradient(b.left + dx, b.top, b.left + dx + span, b.bottom,
+                COLORS, null, Shader.TileMode.MIRROR));
         canvas.drawRoundRect(b, radius, radius, paint);
-
-        // a faint breathing bloom — kept subtle so the colours stay vivid
-        float bloom = 0.5f + 0.5f * (float) Math.sin(a);
-        glow.setShader(new RadialGradient(cx, cy, Math.max(w, h) * (0.45f + 0.15f * bloom),
-                new int[]{0x1AFFFFFF, 0x00FFFFFF}, null, Shader.TileMode.CLAMP));
-        canvas.drawRoundRect(b, radius, radius, glow);
 
         if (!scheduled) { scheduled = true; scheduleSelf(this, now + 16); }
     }

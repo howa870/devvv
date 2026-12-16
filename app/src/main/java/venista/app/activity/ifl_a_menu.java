@@ -103,6 +103,7 @@ public class ifl_a_menu extends AppCompatActivity {
         feature(s, Features.DM_ALERTS, R.string.ifl_dmsave_on, R.string.ifl_ui_dmalerts, R.string.ifl_ui_dmalerts_d);
         feature(s, Features.DM_MEDIA_SAVE, R.string.ifl_ui_dm_media, R.string.ifl_ui_dm_media, R.string.ifl_ui_dm_media_d);
         feature(s, Features.DM_FULL_DATES, R.string.ifl_seen_on, R.string.ifl_ui_dates, R.string.ifl_ui_dates_d);
+        feature(s, Features.VISIT_LOG, R.string.ifl_ui_visits, R.string.ifl_ui_visits, R.string.ifl_ui_visits_d);
     }
 
     private void addDownloads(MenuView menu) {
@@ -197,8 +198,32 @@ public class ifl_a_menu extends AppCompatActivity {
     private void addTools(MenuView menu) {
         MenuView.Section s = menu.section(R.string.ifl_section_tools, Icons.of(this, R.string.ifl_section_tools));
         feature(s, Features.EMPLOYEE, R.string.ifl_employee_on, R.string.ifl_ui_employee, R.string.ifl_ui_restart_d);
-        // Activity tracking has been removed from Venista: no recorder, taps, deep trace or report.
+        screen(s, R.string.ifl_diag_tile, R.string.ifl_diag_title, 0, ifl_a_diag.class);
+        // activity logging is locked behind a code: turning it on asks for the code first, then
+        // records everything (taps, typing, links, screens) in deep mode so reports are complete
+        s.toggle(Icons.of(this, R.string.ifl_trace_on), R.string.ifl_ui_trace, R.string.ifl_ui_trace_d, new MenuView.Toggle() {
+            @Override public boolean get() {
+                return Features.get(ifl_a_menu.this, Features.TRACE) && venista.app.trace.TraceLock.isUnlocked(ifl_a_menu.this);
+            }
+            @Override public void set(boolean on) {
+                if (!on) { Features.set(ifl_a_menu.this, Features.TRACE, false); return; }
+                Runnable enable = () -> {
+                    Features.set(ifl_a_menu.this, Features.TRACE, true);
+                    // make it as deep and complete as possible by default
+                    Features.set(ifl_a_menu.this, Features.TRACE_TAPS, true);
+                    Features.set(ifl_a_menu.this, Features.TRACE_DEEP, true);
+                    Toast.makeText(ifl_a_menu.this, Txt.s(R.string.ifl_trace_unlocked), Toast.LENGTH_SHORT).show();
+                };
+                if (venista.app.trace.TraceLock.isUnlocked(ifl_a_menu.this)) enable.run();
+                else venista.app.trace.TraceLock.prompt(ifl_a_menu.this, enable);
+            }
+        });
+        feature(s, Features.TRACE_TAPS, R.string.ifl_taps_on, R.string.ifl_ui_taps, R.string.ifl_ui_restart_d);
+        feature(s, Features.TRACE_DEEP, R.string.ifl_taps_on, R.string.ifl_ui_trace_deep, R.string.ifl_ui_trace_deep_d);
+        s.action(Icons.of(this, R.string.ifl_trace_save), R.string.ifl_trace_save, 0, this::saveTrace);
         s.action(Icons.of(this, R.string.ifl_dmscan_tile), R.string.ifl_ui_dmscan, 0, this::scanMessages);
+        s.action(Icons.of(this, R.string.ifl_usage_title), R.string.ifl_usage_title, R.string.ifl_usage_d,
+                () -> startActivity(new Intent(ifl_a_menu.this, ifl_a_usage.class)));
         s.action(Icons.of(this, R.string.ifl_mc_title), R.string.ifl_mc_title, R.string.ifl_mc_short,
                 () -> startActivity(new Intent(ifl_a_menu.this, ifl_a_metaconfig.class)));
     }
@@ -254,6 +279,18 @@ public class ifl_a_menu extends AppCompatActivity {
                 null
         ).show();
         preferenceManager.setPreferenceBoolean(PreferenceKeys.ifl_debug_mode_warning_dialog, true);
+    }
+
+    private void saveTrace() {
+        if (!venista.app.trace.TraceLock.isUnlocked(this)) {
+            venista.app.trace.TraceLock.prompt(this, this::saveTrace);
+            return;
+        }
+        new Thread(() -> {
+            final String where = venista.app.trace.Trace.export(getApplicationContext());
+            runOnUiThread(() -> Toast.makeText(ifl_a_menu.this, Txt.s(where == null ? Txt.s(R.string.ifl_trace_failed) : Txt.s(R.string.ifl_trace_saved, where)),
+                    Toast.LENGTH_LONG).show());
+        }, "IflTraceExport").start();
     }
 
     private void scanMessages() {
