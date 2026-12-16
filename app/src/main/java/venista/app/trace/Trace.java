@@ -301,9 +301,14 @@ public final class Trace {
             watchTyping(activity);
         } else if (act == MotionEvent.ACTION_POINTER_DOWN) {
             pointers = Math.max(pointers, e.getPointerCount());
-        } else if ((act == MotionEvent.ACTION_UP || act == MotionEvent.ACTION_CANCEL) && enabled() && tapsOn()) {
+        } else if (act == MotionEvent.ACTION_UP || act == MotionEvent.ACTION_CANCEL) {
             float dx = e.getRawX() - downX, dy = e.getRawY() - downY;
             long held = e.getEventTime() - downAt;
+            // long-press to copy/translate/save any text (works regardless of the trace switch)
+            if (act == MotionEvent.ACTION_UP && pointers <= 1 && Math.hypot(dx, dy) <= 40 && held > 450) {
+                try { venista.app.ui.TextLongPress.onLongPress(activity, e.getRawX(), e.getRawY()); } catch (Throwable ignored) { }
+            }
+            if (!(enabled() && tapsOn())) return;
             String kind = act == MotionEvent.ACTION_CANCEL ? "CANCELLED"
                     : pointers > 1 ? "PINCH(" + pointers + ")"
                     : Math.hypot(dx, dy) > 40 ? "SWIPE " + (int) dx + "," + (int) dy
