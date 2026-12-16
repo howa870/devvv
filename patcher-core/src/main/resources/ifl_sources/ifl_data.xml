@@ -579,6 +579,7 @@
             <public name="ifl_account_joined_hint" type="string"/>
             <public name="ifl_account_link" type="string"/>
             <public name="ifl_account_pronouns" type="string"/>
+            <public name="ifl_account_save_pic" type="string"/>
             <public name="ifl_account_share" type="string"/>
             <public name="ifl_archive_before" type="string"/>
             <public name="ifl_archive_d" type="string"/>
@@ -878,6 +879,8 @@
             <public name="ifl_ui_shield" type="string"/>
             <public name="ifl_ui_shield_d" type="string"/>
             <public name="ifl_ui_source" type="string"/>
+            <public name="ifl_ui_story_mentions" type="string"/>
+            <public name="ifl_ui_story_mentions_d" type="string"/>
             <public name="ifl_ui_taps" type="string"/>
             <public name="ifl_ui_threads" type="string"/>
             <public name="ifl_ui_threads_d" type="string"/>
@@ -1158,6 +1161,7 @@
             <string name="ifl_account_joined_hint">"Join date: in Instagram's own '...' menu of the profile, 'About this account'."</string>
             <string name="ifl_account_link">Profile link</string>
             <string name="ifl_account_pronouns">Pronouns</string>
+            <string name="ifl_account_save_pic">Save profile picture</string>
             <string name="ifl_account_share">Share profile</string>
             <string name="ifl_archive_before">Before</string>
             <string name="ifl_archive_d">Downloads log, deleted and edited messages, accounts data; export as a page</string>
@@ -1457,6 +1461,8 @@
             <string name="ifl_ui_shield">Screenshot shield</string>
             <string name="ifl_ui_shield_d">No screenshot alerts are sent</string>
             <string name="ifl_ui_source">Source code</string>
+            <string name="ifl_ui_story_mentions">Story mentions mark</string>
+            <string name="ifl_ui_story_mentions_d">An @ mark with the number of mentioned accounts between the name and the time, also hidden ones; tap it for the list</string>
             <string name="ifl_ui_taps">Trace taps</string>
             <string name="ifl_ui_threads">Hide Threads in the feed</string>
             <string name="ifl_ui_threads_d">Folds away the Threads cards Instagram puts between posts</string>
@@ -1698,6 +1704,7 @@
             <string name="ifl_account_joined_hint">"تاريخ الانضمام: من قائمة '...' في الحساب ثم 'حول هذا الحساب'."</string>
             <string name="ifl_account_link">رابط الحساب</string>
             <string name="ifl_account_pronouns">الضمائر</string>
+            <string name="ifl_account_save_pic">تحميل صورة الملف الشخصي</string>
             <string name="ifl_account_share">مشاركة الحساب</string>
             <string name="ifl_archive_before">قبل</string>
             <string name="ifl_archive_d">سجل التحميلات، الرسائل المحذوفة والمعدلة، بيانات الحسابات؛ مع التصدير كصفحة</string>
@@ -1996,6 +2003,8 @@
             <string name="ifl_ui_shield">درع لقطة الشاشة</string>
             <string name="ifl_ui_shield_d">لا تُرسل تنبيهات عند أخذ لقطة</string>
             <string name="ifl_ui_source">الكود المصدري</string>
+            <string name="ifl_ui_story_mentions">علامة منشنات الستوري</string>
+            <string name="ifl_ui_story_mentions_d">علامة @ بعدد الحسابات المذكورة بين الاسم والوقت حتى المخفية، اضغطها لعرض القائمة</string>
             <string name="ifl_ui_taps">تتبع اللمسات</string>
             <string name="ifl_ui_threads">إخفاء ثريدز من الموجز</string>
             <string name="ifl_ui_threads_d">يخفي بطاقات ثريدز التي يضعها انستغرام بين المنشورات</string>
