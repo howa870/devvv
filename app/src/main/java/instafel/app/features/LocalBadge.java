@@ -137,6 +137,11 @@ public final class LocalBadge {
      * own account. Comment authors, reel authors and most lists use these trees. Never throws.
      */
     public static Boolean pando(Object tree, Boolean value) {
+        Boolean b = pandoAnswer(tree, value);
+        return OWN_DRAWING ? value : b;
+    }
+
+    private static Boolean pandoAnswer(Object tree, Boolean value) {
         if (tree == null || broken || !Features.localBadge()) return value;
         try {
             java.lang.reflect.Method m;
@@ -178,6 +183,13 @@ public final class LocalBadge {
         return value;
     }
 
+    /**
+     * Instagram's own answers are left exactly as they are: the badge is drawn by Instafel itself
+     * (BadgePainter, VerifiedMark) next to the names of your account and the listed ones. Changing
+     * Instagram's values made its own badge show up broken or empty in places.
+     */
+    public static final boolean OWN_DRAWING = true;
+
     private static final int IS_VERIFIED = "is_verified".hashCode(); // 1565553213
     private static final int SHOW_BLUE = "show_blue_badge_on_main_profile".hashCode();
     private static final int USERNAME_KEY = "username".hashCode();
@@ -189,7 +201,7 @@ public final class LocalBadge {
     public static Boolean tree(Object tree, int hash, Boolean value) {
         if (hash != IS_VERIFIED && hash != SHOW_BLUE) return value;
         Diag.hit("badge.tree_asks");
-        Boolean out = pando(tree, value);
+        Boolean out = pandoAnswer(tree, value);
         try {
             java.lang.reflect.Method g = STRING_GETTER.get(tree.getClass());
             Object name = g == null ? null : g.invoke(tree, USERNAME_KEY);
@@ -207,7 +219,7 @@ public final class LocalBadge {
             } catch (Throwable ignored) { }
         }
         if (asks++ < 2) Diag.note("badge.tree", "asked, ids=" + idsOf(tree) + " self=…" + (selfId == null ? "?" : selfId.substring(Math.max(0, selfId.length() - 4))) + " -> " + out);
-        return out;
+        return OWN_DRAWING ? value : out;
     }
 
     /** Primitive version for the trees' non-optional boolean lookups. */
@@ -264,6 +276,7 @@ public final class LocalBadge {
                     } catch (Throwable ignored) { }
                 }
             }
+            if (OWN_DRAWING) return; // Instagram's values untouched: Instafel draws the badge itself
             if (!Boolean.TRUE.equals(verifiedField.get(user))) {
                 verifiedField.set(user, Boolean.TRUE);
                 Diag.hit(mine ? "badge.applied" : "badge.listed_applied");

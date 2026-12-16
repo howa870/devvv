@@ -51,6 +51,7 @@ public class InitializeInstafel {
         start("VerifiedMark", () -> instafel.app.ui.VerifiedMark.start(application));
         start("VisitLog", () -> instafel.app.archive.VisitLog.start(application));
         start("FeedHider", () -> instafel.app.ui.FeedHider.start(application));
+        start("BadgePainter", () -> instafel.app.ui.BadgePainter.start(application));
         start("Usage", () -> instafel.app.features.Usage.start(application));
         start("ReelDownloadButton", () -> instafel.app.media.ReelDownloadButton.start(application));
         start("Cleaner", () -> instafel.app.ui.Cleaner.start(application));

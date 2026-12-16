@@ -52,20 +52,40 @@ public final class ComposeCollapser extends View {
             }
             return;
         }
-        ViewGroup root = (ViewGroup) a.getWindow().getDecorView();
         if (c == null || c.getParent() == null) {
+            // the twin sits right above the list inside the list's own container, not on top of
+            // the whole window: pages and sheets Instagram opens over the list stay over the twin
+            // too, so it never has to step aside (stepping aside showed the cut rows: the flicker)
+            ViewGroup root = container(host);
+            if (root == null) root = (ViewGroup) a.getWindow().getDecorView();
             c = new ComposeCollapser(a, host, background);
             BY_HOST.put(host, c);
-            root.addView(c, new FrameLayout.LayoutParams(host.getWidth(), host.getHeight()));
+            int at = -1;
+            for (int i = 0; i < root.getChildCount(); i++) if (isAncestor(root.getChildAt(i), host)) at = i;
+            root.addView(c, at < 0 ? root.getChildCount() : at + 1, new FrameLayout.LayoutParams(host.getWidth(), host.getHeight()));
             // laid out at once, so it draws in this very frame (not a frame later, with the list
             // already hidden: that frame was empty)
             c.measure(View.MeasureSpec.makeMeasureSpec(host.getWidth(), View.MeasureSpec.EXACTLY),
                     View.MeasureSpec.makeMeasureSpec(host.getHeight(), View.MeasureSpec.EXACTLY));
             c.layout(0, 0, host.getWidth(), host.getHeight());
-            instafel.app.trace.Trace.step("collapser", "twin made for a list of " + host.getWidth() + "x" + host.getHeight());
+            instafel.app.trace.Trace.step("collapser", "twin made for a list of " + host.getWidth() + "x" + host.getHeight()
+                    + " inside " + root.getClass().getSimpleName());
         }
         c.owners.put(owner, new ArrayList<>(cuts));
-        c.update(root);
+        c.update((ViewGroup) c.getParent());
+    }
+
+    /** The nearest FrameLayout holding the list (Compose's own views take no children). */
+    private static ViewGroup container(View host) {
+        for (Object p = host.getParent(); p instanceof ViewGroup; p = ((ViewGroup) p).getParent()) {
+            if (p instanceof FrameLayout && !p.getClass().getName().contains("Compose")) return (ViewGroup) p;
+        }
+        return null;
+    }
+
+    private static boolean isAncestor(View v, View of) {
+        for (Object p = of; p instanceof View; p = ((View) p).getParent()) if (p == v) return true;
+        return false;
     }
 
     /** Takes this owner's cuts away for good on this host (the twin goes when no owner is left). */
@@ -97,26 +117,10 @@ public final class ComposeCollapser extends View {
     private int coveredStreak;
 
     private void update(ViewGroup root) {
-        if (!host.isAttachedToWindow() || !host.isShown()) { release(); return; }
-        // Instagram keeps a list "shown" under other pages (settings over the chats): then the
-        // twin must not sit over those pages, nor take their touches
-        long now = android.os.SystemClock.uptimeMillis();
-        if (now - coverCheckAt > 60) {
-            coverCheckAt = now;
-            // twice in a row before the twin steps aside: one odd frame (a ripple, a toast, a
-            // pull-to-refresh spinner) must not show the cut parts for a moment
-            boolean c = covered(root);
-            coveredStreak = c ? coveredStreak + 1 : 0;
-            coveredNow = coveredStreak >= 2;
-        }
-        if (coveredNow) {
-            if (getVisibility() != GONE) {
-                setVisibility(GONE);
-                host.setAlpha(1f);
-                instafel.app.trace.Trace.step("collapser", "list covered by another page: twin put away");
-            }
-            return;
-        }
+        if (!host.isAttachedToWindow()) { release(); return; }
+        // the list stays hidden (alpha 0) while it is off screen too: coming back to it (from a
+        // chat, from the background) its first frame is the twin's, never the full list
+        if (!host.isShown()) { if (host.getAlpha() != 0f) host.setAlpha(0f); return; }
         List<int[]> all = new ArrayList<>();
         for (List<int[]> l : owners.values()) all.addAll(l);
         all.sort((p, q) -> Integer.compare(p[0], q[0]));
