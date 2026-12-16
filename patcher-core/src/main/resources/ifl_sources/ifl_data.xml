@@ -599,6 +599,12 @@
             <public name="ifl_autoplay_off" type="string"/>
             <public name="ifl_autoplay_on" type="string"/>
             <public name="ifl_bio_text" type="string"/>
+            <public name="ifl_bulk_all_pages" type="string"/>
+            <public name="ifl_bulk_all_stories" type="string"/>
+            <public name="ifl_bulk_carousel" type="string"/>
+            <public name="ifl_bulk_done" type="string"/>
+            <public name="ifl_bulk_none" type="string"/>
+            <public name="ifl_bulk_stories" type="string"/>
             <public name="ifl_c1_01" type="string"/>
             <public name="ifl_call_save_failed" type="string"/>
             <public name="ifl_call_saved" type="string"/>
@@ -732,6 +738,12 @@
             <public name="ifl_hidden_unhide" type="string"/>
             <public name="ifl_hidden_unhide_all" type="string"/>
             <public name="ifl_home_button" type="string"/>
+            <public name="ifl_lock_cover" type="string"/>
+            <public name="ifl_lock_done_off" type="string"/>
+            <public name="ifl_lock_done_on" type="string"/>
+            <public name="ifl_lock_off" type="string"/>
+            <public name="ifl_lock_on" type="string"/>
+            <public name="ifl_lock_title" type="string"/>
             <public name="ifl_look_change" type="string"/>
             <public name="ifl_look_chosen" type="string"/>
             <public name="ifl_look_count" type="string"/>
@@ -788,12 +800,14 @@
             <public name="ifl_media_video" type="string"/>
             <public name="ifl_menu_save" type="string"/>
             <public name="ifl_mic_record" type="string"/>
+            <public name="ifl_msg_copy_part" type="string"/>
             <public name="ifl_msg_info" type="string"/>
             <public name="ifl_msg_info_pick" type="string"/>
             <public name="ifl_msg_info_sender" type="string"/>
             <public name="ifl_msg_info_text" type="string"/>
             <public name="ifl_msg_info_time" type="string"/>
             <public name="ifl_msg_info_type" type="string"/>
+            <public name="ifl_msg_translate" type="string"/>
             <public name="ifl_not_follows_you" type="string"/>
             <public name="ifl_notes_off" type="string"/>
             <public name="ifl_notes_on" type="string"/>
@@ -814,6 +828,7 @@
             <public name="ifl_postbtn_on" type="string"/>
             <public name="ifl_profile_save" type="string"/>
             <public name="ifl_rec_clear" type="string"/>
+            <public name="ifl_rec_note_send" type="string"/>
             <public name="ifl_rec_problem" type="string"/>
             <public name="ifl_rec_share" type="string"/>
             <public name="ifl_rec_stop" type="string"/>
@@ -864,6 +879,11 @@
             <public name="ifl_story_video" type="string"/>
             <public name="ifl_t1_01" type="string"/>
             <public name="ifl_t1_03" type="string"/>
+            <public name="ifl_tab_camera" type="string"/>
+            <public name="ifl_tab_create" type="string"/>
+            <public name="ifl_tab_messages" type="string"/>
+            <public name="ifl_tab_reels" type="string"/>
+            <public name="ifl_tab_search" type="string"/>
             <public name="ifl_taps_off" type="string"/>
             <public name="ifl_taps_on" type="string"/>
             <public name="ifl_text_copied" type="string"/>
@@ -887,6 +907,7 @@
             <public name="ifl_trash_all" type="string"/>
             <public name="ifl_trash_empty" type="string"/>
             <public name="ifl_trash_gone" type="string"/>
+            <public name="ifl_trash_media_saved" type="string"/>
             <public name="ifl_trash_sender" type="string"/>
             <public name="ifl_trash_sent" type="string"/>
             <public name="ifl_trash_title" type="string"/>
@@ -900,10 +921,14 @@
             <public name="ifl_ui_call" type="string"/>
             <public name="ifl_ui_call_d" type="string"/>
             <public name="ifl_ui_chat" type="string"/>
+            <public name="ifl_ui_counts" type="string"/>
+            <public name="ifl_ui_counts_d" type="string"/>
             <public name="ifl_ui_crashes" type="string"/>
             <public name="ifl_ui_credit" type="string"/>
             <public name="ifl_ui_dates" type="string"/>
             <public name="ifl_ui_dates_d" type="string"/>
+            <public name="ifl_ui_dm_media" type="string"/>
+            <public name="ifl_ui_dm_media_d" type="string"/>
             <public name="ifl_ui_dmalerts" type="string"/>
             <public name="ifl_ui_dmalerts_d" type="string"/>
             <public name="ifl_ui_dmsave" type="string"/>
@@ -919,6 +944,8 @@
             <public name="ifl_ui_ghost" type="string"/>
             <public name="ifl_ui_ghost_d" type="string"/>
             <public name="ifl_ui_guide" type="string"/>
+            <public name="ifl_ui_h264" type="string"/>
+            <public name="ifl_ui_h264_d" type="string"/>
             <public name="ifl_ui_hide_meta" type="string"/>
             <public name="ifl_ui_hide_meta_d" type="string"/>
             <public name="ifl_ui_hide_subs" type="string"/>
@@ -941,6 +968,10 @@
             <public name="ifl_ui_source" type="string"/>
             <public name="ifl_ui_story_mentions" type="string"/>
             <public name="ifl_ui_story_mentions_d" type="string"/>
+            <public name="ifl_ui_sugg_posts" type="string"/>
+            <public name="ifl_ui_sugg_posts_d" type="string"/>
+            <public name="ifl_ui_tabs" type="string"/>
+            <public name="ifl_ui_tabs_d" type="string"/>
             <public name="ifl_ui_taps" type="string"/>
             <public name="ifl_ui_threads" type="string"/>
             <public name="ifl_ui_threads_d" type="string"/>
@@ -956,6 +987,19 @@
             <public name="ifl_ui_viewonce_d" type="string"/>
             <public name="ifl_ui_visits" type="string"/>
             <public name="ifl_ui_visits_d" type="string"/>
+            <public name="ifl_usage_avg" type="string"/>
+            <public name="ifl_usage_d" type="string"/>
+            <public name="ifl_usage_home" type="string"/>
+            <public name="ifl_usage_messages" type="string"/>
+            <public name="ifl_usage_opens" type="string"/>
+            <public name="ifl_usage_other" type="string"/>
+            <public name="ifl_usage_profiles" type="string"/>
+            <public name="ifl_usage_reels" type="string"/>
+            <public name="ifl_usage_search" type="string"/>
+            <public name="ifl_usage_stories" type="string"/>
+            <public name="ifl_usage_title" type="string"/>
+            <public name="ifl_usage_today" type="string"/>
+            <public name="ifl_usage_week" type="string"/>
             <public name="ifl_viewonce_on" type="string"/>
             <public name="ifl_visit_stayed" type="string"/>
             <public name="ifl_voice_another" type="string"/>
@@ -1241,6 +1285,12 @@
             <string name="ifl_autoplay_off">Video autoplay: normal (tap to stop videos starting by themselves)</string>
             <string name="ifl_autoplay_on">Video autoplay: OFF (tap a video to play it; restart Instagram)</string>
             <string name="ifl_bio_text">Bio: copy, select, translate</string>
+            <string name="ifl_bulk_all_pages">Save all pages</string>
+            <string name="ifl_bulk_all_stories">Save all stories</string>
+            <string name="ifl_bulk_carousel">Saving every page of the post</string>
+            <string name="ifl_bulk_done">Saved %1$s</string>
+            <string name="ifl_bulk_none">Nothing found to save yet: open it first and try again</string>
+            <string name="ifl_bulk_stories">Saving the stories of @%1$s</string>
             <string name="ifl_c1_01">A web browser was not found on your device</string>
             <string name="ifl_call_save_failed">Could not save the call recording: %1$s</string>
             <string name="ifl_call_saved">Call recording saved to %1$s</string>
@@ -1374,6 +1424,12 @@
             <string name="ifl_hidden_unhide">Unhide</string>
             <string name="ifl_hidden_unhide_all">Unhide all (%1$d)</string>
             <string name="ifl_home_button">Instafel settings</string>
+            <string name="ifl_lock_cover">Locked chat — tap to unlock</string>
+            <string name="ifl_lock_done_off">Chat lock removed</string>
+            <string name="ifl_lock_done_on">Chat locked</string>
+            <string name="ifl_lock_off">Remove the chat lock</string>
+            <string name="ifl_lock_on">Lock this chat with fingerprint</string>
+            <string name="ifl_lock_title">Locked chat</string>
             <string name="ifl_look_change">Change</string>
             <string name="ifl_look_chosen">Chosen for Instagram</string>
             <string name="ifl_look_count">Fonts added</string>
@@ -1430,12 +1486,14 @@
             <string name="ifl_media_video">Video</string>
             <string name="ifl_menu_save">Save / download</string>
             <string name="ifl_mic_record">Record a voice message</string>
+            <string name="ifl_msg_copy_part">Copy part of the text</string>
             <string name="ifl_msg_info">Message info</string>
             <string name="ifl_msg_info_pick">Which message?</string>
             <string name="ifl_msg_info_sender">Sender id</string>
             <string name="ifl_msg_info_text">Text</string>
             <string name="ifl_msg_info_time">Sent</string>
             <string name="ifl_msg_info_type">Type</string>
+            <string name="ifl_msg_translate">Translate</string>
             <string name="ifl_not_follows_you">"Doesn't follow you"</string>
             <string name="ifl_notes_off">Notes tray: shown (tap to stop loading notes)</string>
             <string name="ifl_notes_on">Notes tray: HIDDEN (restart Instagram to apply)</string>
@@ -1456,6 +1514,7 @@
             <string name="ifl_postbtn_on">Download buttons on posts: ON (tap to turn off)</string>
             <string name="ifl_profile_save">Save picture</string>
             <string name="ifl_rec_clear">Clear and start over</string>
+            <string name="ifl_rec_note_send">Save and send</string>
             <string name="ifl_rec_problem">Describe a problem here</string>
             <string name="ifl_rec_share">Share the report</string>
             <string name="ifl_rec_stop">Stop the recorder</string>
@@ -1506,6 +1565,11 @@
             <string name="ifl_story_video">Download video</string>
             <string name="ifl_t1_01">An error occurred while opening the apk-installer.</string>
             <string name="ifl_t1_03">Instafel update failed.</string>
+            <string name="ifl_tab_camera">Camera</string>
+            <string name="ifl_tab_create">Create</string>
+            <string name="ifl_tab_messages">Messages</string>
+            <string name="ifl_tab_reels">Reels</string>
+            <string name="ifl_tab_search">Search</string>
             <string name="ifl_taps_off">Trace taps: OFF (tap to name every view you touch; restart Instagram)</string>
             <string name="ifl_taps_on">Trace taps: ON (records the id names of touched views; restart Instagram)</string>
             <string name="ifl_text_copied">Copied</string>
@@ -1529,6 +1593,7 @@
             <string name="ifl_trash_all">Whole saved chat</string>
             <string name="ifl_trash_empty">No deleted or edited messages saved in this chat</string>
             <string name="ifl_trash_gone">Deleted / noticed:</string>
+            <string name="ifl_trash_media_saved">media kept (gallery: Instafel/Deleted)</string>
             <string name="ifl_trash_sender">Sender:</string>
             <string name="ifl_trash_sent">Sent:</string>
             <string name="ifl_trash_title">Trash</string>
@@ -1542,10 +1607,14 @@
             <string name="ifl_ui_call">Call recording</string>
             <string name="ifl_ui_call_d">Both sides. Tell the other person</string>
             <string name="ifl_ui_chat">Community chat</string>
+            <string name="ifl_ui_counts">Hide numbers</string>
+            <string name="ifl_ui_counts_d">Followers, following, posts and like counts</string>
             <string name="ifl_ui_crashes">Crash reports</string>
             <string name="ifl_ui_credit">Instafel by mamiiblt</string>
             <string name="ifl_ui_dates">Full dates in chats</string>
             <string name="ifl_ui_dates_d">Message times show the date: 2010/11/11 8:30</string>
+            <string name="ifl_ui_dm_media">Keep media of deleted messages</string>
+            <string name="ifl_ui_dm_media_d">Keeps a copy of recent chat pictures, videos and voice notes; when one is unsent or vanishes it goes to the gallery (Instafel/Deleted)</string>
             <string name="ifl_ui_dmalerts">Deleted/edited message alerts</string>
             <string name="ifl_ui_dmalerts_d">A notification with the message when someone deletes or edits it; tap it to open the message</string>
             <string name="ifl_ui_dmsave">Keep deleted messages</string>
@@ -1561,6 +1630,8 @@
             <string name="ifl_ui_ghost">Ghost mode</string>
             <string name="ifl_ui_ghost_d">View stories without being listed</string>
             <string name="ifl_ui_guide">Guide</string>
+            <string name="ifl_ui_h264">Convert videos to H.264</string>
+            <string name="ifl_ui_h264_d">Saved reels and stories in AV1/VP9 are converted so every gallery, player and WhatsApp plays them</string>
             <string name="ifl_ui_hide_meta">Hide Also from Meta</string>
             <string name="ifl_ui_hide_meta_d">Threads, Edits and More from Meta in Settings and activity</string>
             <string name="ifl_ui_hide_subs">Hide subscriptions</string>
@@ -1583,6 +1654,10 @@
             <string name="ifl_ui_source">Source code</string>
             <string name="ifl_ui_story_mentions">Story mentions mark</string>
             <string name="ifl_ui_story_mentions_d">An @ mark with the number of mentioned accounts between the name and the time, also hidden ones; tap it for the list</string>
+            <string name="ifl_ui_sugg_posts">Hide suggested posts</string>
+            <string name="ifl_ui_sugg_posts_d">Only posts of accounts you follow in the home feed</string>
+            <string name="ifl_ui_tabs">Bottom tabs</string>
+            <string name="ifl_ui_tabs_d">Choose which tabs to hide</string>
             <string name="ifl_ui_taps">Trace taps</string>
             <string name="ifl_ui_threads">Hide Threads in the feed</string>
             <string name="ifl_ui_threads_d">Folds away the Threads cards Instagram puts between posts</string>
@@ -1598,6 +1673,19 @@
             <string name="ifl_ui_viewonce_d">Photos and voice messages received after this stay replayable and savable. Restart Instagram</string>
             <string name="ifl_ui_visits">Visits and searches log</string>
             <string name="ifl_ui_visits_d">Keeps the profiles you open and what you type in search, with all details, in the archive</string>
+            <string name="ifl_usage_avg">Daily average %1$s</string>
+            <string name="ifl_usage_d">Time spent in Instagram per day and per part</string>
+            <string name="ifl_usage_home">Home</string>
+            <string name="ifl_usage_messages">Messages</string>
+            <string name="ifl_usage_opens">Opened %1$s times</string>
+            <string name="ifl_usage_other">Other</string>
+            <string name="ifl_usage_profiles">Profiles</string>
+            <string name="ifl_usage_reels">Reels</string>
+            <string name="ifl_usage_search">Search &amp; explore</string>
+            <string name="ifl_usage_stories">Stories</string>
+            <string name="ifl_usage_title">Usage statistics</string>
+            <string name="ifl_usage_today">Today</string>
+            <string name="ifl_usage_week">Last 7 days</string>
             <string name="ifl_viewonce_on">View-once media stays: ON (tap to turn off)</string>
             <string name="ifl_visit_stayed">stayed %1$s</string>
             <string name="ifl_voice_another">Another file</string>
@@ -1844,6 +1932,12 @@
             <string name="ifl_autoplay_off">التشغيل التلقائي للفيديو: عادي (اضغط لمنع بدء الفيديو تلقائياً)</string>
             <string name="ifl_autoplay_on">التشغيل التلقائي للفيديو: متوقف (اضغط على الفيديو لتشغيله، وأعد تشغيل إنستغرام)</string>
             <string name="ifl_bio_text">البايو: نسخ وتحديد وترجمة</string>
+            <string name="ifl_bulk_all_pages">تحميل كل الصور</string>
+            <string name="ifl_bulk_all_stories">تحميل كل الستوريات</string>
+            <string name="ifl_bulk_carousel">جارِ تحميل كل صفحات المنشور</string>
+            <string name="ifl_bulk_done">تم التحميل %1$s</string>
+            <string name="ifl_bulk_none">لم يُعثر على شيء للتحميل بعد: افتحه أولاً ثم حاول مجدداً</string>
+            <string name="ifl_bulk_stories">جارِ تحميل ستوريات @%1$s</string>
             <string name="ifl_c1_01">لم يتم العثور على متصفح ويب على جهازك</string>
             <string name="ifl_call_save_failed">تعذّر حفظ تسجيل المكالمة: %1$s</string>
             <string name="ifl_call_saved">تم حفظ تسجيل المكالمة في %1$s</string>
@@ -1976,6 +2070,12 @@
             <string name="ifl_hidden_unhide">إلغاء الإخفاء</string>
             <string name="ifl_hidden_unhide_all">إلغاء إخفاء الكل (%1$d)</string>
             <string name="ifl_home_button">إعدادات Instafel</string>
+            <string name="ifl_lock_cover">محادثة مقفلة — اضغط لفتحها</string>
+            <string name="ifl_lock_done_off">تمت إزالة القفل</string>
+            <string name="ifl_lock_done_on">تم قفل المحادثة</string>
+            <string name="ifl_lock_off">إزالة قفل المحادثة</string>
+            <string name="ifl_lock_on">قفل المحادثة بالبصمة</string>
+            <string name="ifl_lock_title">محادثة مقفلة</string>
             <string name="ifl_look_change">تغيير</string>
             <string name="ifl_look_chosen">المختارة لإنستجرام</string>
             <string name="ifl_look_count">الخطوط المضافة</string>
@@ -2032,12 +2132,14 @@
             <string name="ifl_media_video">فيديو</string>
             <string name="ifl_menu_save">حفظ / تحميل</string>
             <string name="ifl_mic_record">تسجيل بصمة عادية</string>
+            <string name="ifl_msg_copy_part">نسخ جزء من النص</string>
             <string name="ifl_msg_info">معلومات الرسالة</string>
             <string name="ifl_msg_info_pick">أي رسالة؟</string>
             <string name="ifl_msg_info_sender">معرّف المرسل</string>
             <string name="ifl_msg_info_text">النص</string>
             <string name="ifl_msg_info_time">وقت الإرسال</string>
             <string name="ifl_msg_info_type">النوع</string>
+            <string name="ifl_msg_translate">ترجمة</string>
             <string name="ifl_not_follows_you">لا يتابعك</string>
             <string name="ifl_notes_off">شريط الملاحظات: ظاهر (اضغط لإيقاف تحميل الملاحظات)</string>
             <string name="ifl_notes_on">شريط الملاحظات: مخفي (أعد تشغيل إنستغرام للتطبيق)</string>
@@ -2058,6 +2160,7 @@
             <string name="ifl_postbtn_on">أزرار التنزيل على المنشورات: مفعّلة (اضغط للإيقاف)</string>
             <string name="ifl_profile_save">تحميل الصورة</string>
             <string name="ifl_rec_clear">مسح والبدء من جديد</string>
+            <string name="ifl_rec_note_send">حفظ وإرسال</string>
             <string name="ifl_rec_problem">اكتب المشكلة التي هنا</string>
             <string name="ifl_rec_share">مشاركة التقرير</string>
             <string name="ifl_rec_stop">إيقاف المسجل</string>
@@ -2108,6 +2211,11 @@
             <string name="ifl_story_video">تحميل الفيديو</string>
             <string name="ifl_t1_01">حدث خطأ أثناء فتح برنامج تثبيت Apk.</string>
             <string name="ifl_t1_03">فشل تحديث إنستافل.</string>
+            <string name="ifl_tab_camera">الكاميرا</string>
+            <string name="ifl_tab_create">إنشاء</string>
+            <string name="ifl_tab_messages">الرسائل</string>
+            <string name="ifl_tab_reels">ريلز</string>
+            <string name="ifl_tab_search">البحث</string>
             <string name="ifl_taps_off">تتبع اللمسات: متوقف (اضغط لتسمية كل عنصر تلمسه، أعد تشغيل إنستغرام)</string>
             <string name="ifl_taps_on">تتبع اللمسات: مفعّل (يسجل أسماء العناصر التي تلمسها، أعد تشغيل إنستغرام)</string>
             <string name="ifl_text_copied">تم النسخ</string>
@@ -2131,6 +2239,7 @@
             <string name="ifl_trash_all">المحادثة المحفوظة كاملة</string>
             <string name="ifl_trash_empty">لا توجد رسائل محذوفة أو معدلة محفوظة في هذه المحادثة</string>
             <string name="ifl_trash_gone">حُذفت / رُصدت:</string>
+            <string name="ifl_trash_media_saved">الوسائط محفوظة (المعرض: Instafel/Deleted)</string>
             <string name="ifl_trash_sender">المرسل:</string>
             <string name="ifl_trash_sent">أُرسلت:</string>
             <string name="ifl_trash_title">سلة المهملات</string>
@@ -2144,10 +2253,14 @@
             <string name="ifl_ui_call">تسجيل المكالمات</string>
             <string name="ifl_ui_call_d">الطرفان. أخبر الطرف الآخر</string>
             <string name="ifl_ui_chat">مجموعة المجتمع</string>
+            <string name="ifl_ui_counts">إخفاء الأرقام</string>
+            <string name="ifl_ui_counts_d">المتابعون والمتابَعون والمنشورات وعدد الإعجابات</string>
             <string name="ifl_ui_crashes">تقارير الأعطال</string>
             <string name="ifl_ui_credit">Instafel من تطوير mamiiblt</string>
             <string name="ifl_ui_dates">التاريخ الكامل في المحادثات</string>
             <string name="ifl_ui_dates_d">أوقات الرسائل تظهر مع التاريخ: 2010/11/11 8:30</string>
+            <string name="ifl_ui_dm_media">حفظ وسائط الرسائل المحذوفة</string>
+            <string name="ifl_ui_dm_media_d">يحفظ نسخة من صور وفيديوهات وبصمات الرسائل الحديثة، وإذا انحذفت أو اختفت تنحفظ بالمعرض (Instafel/Deleted)</string>
             <string name="ifl_ui_dmalerts">إشعار الرسائل المحذوفة والمعدّلة</string>
             <string name="ifl_ui_dmalerts_d">إشعار يحتوي على الرسالة عند حذفها أو تعديلها، والضغط عليه يفتح الرسالة بتفاصيلها</string>
             <string name="ifl_ui_dmsave">الاحتفاظ بالرسائل المحذوفة</string>
@@ -2163,6 +2276,8 @@
             <string name="ifl_ui_ghost">وضع الشبح</string>
             <string name="ifl_ui_ghost_d">شاهد القصص دون أن يظهر اسمك</string>
             <string name="ifl_ui_guide">الدليل</string>
+            <string name="ifl_ui_h264">تحويل الفيديو إلى H.264</string>
+            <string name="ifl_ui_h264_d">تحويل الريلز والستوريات المحفوظة بصيغة AV1/VP9 حتى تشتغل بكل معرض ومشغل وواتساب</string>
             <string name="ifl_ui_hide_meta">إخفاء «أيضًا من Meta»</string>
             <string name="ifl_ui_hide_meta_d">Threads وEdits والمزيد من Meta في الإعدادات والنشاط</string>
             <string name="ifl_ui_hide_subs">إخفاء الاشتراكات</string>
@@ -2185,6 +2300,10 @@
             <string name="ifl_ui_source">الكود المصدري</string>
             <string name="ifl_ui_story_mentions">علامة منشنات الستوري</string>
             <string name="ifl_ui_story_mentions_d">علامة @ بعدد الحسابات المذكورة بين الاسم والوقت حتى المخفية، اضغطها لعرض القائمة</string>
+            <string name="ifl_ui_sugg_posts">إخفاء المنشورات المقترحة</string>
+            <string name="ifl_ui_sugg_posts_d">فقط منشورات الحسابات التي تتابعها في الصفحة الرئيسية</string>
+            <string name="ifl_ui_tabs">أزرار الشريط السفلي</string>
+            <string name="ifl_ui_tabs_d">اختر الأزرار التي تريد إخفاءها</string>
             <string name="ifl_ui_taps">تتبع اللمسات</string>
             <string name="ifl_ui_threads">إخفاء ثريدز من الموجز</string>
             <string name="ifl_ui_threads_d">يخفي بطاقات ثريدز التي يضعها انستغرام بين المنشورات</string>
@@ -2200,6 +2319,19 @@
             <string name="ifl_ui_viewonce_d">ما يصلك بعد التفعيل يبقى قابلاً لإعادة الفتح والحفظ. أعد تشغيل انستجرام</string>
             <string name="ifl_ui_visits">سجل الزيارات والبحث</string>
             <string name="ifl_ui_visits_d">يحفظ الحسابات التي تفتحها وما تكتبه في البحث بكل التفاصيل داخل الأرشيف</string>
+            <string name="ifl_usage_avg">المعدل اليومي %1$s</string>
+            <string name="ifl_usage_d">الوقت المقضي بإنستجرام يومياً ولكل قسم</string>
+            <string name="ifl_usage_home">الرئيسية</string>
+            <string name="ifl_usage_messages">الرسائل</string>
+            <string name="ifl_usage_opens">فُتح %1$s مرة</string>
+            <string name="ifl_usage_other">أخرى</string>
+            <string name="ifl_usage_profiles">الملفات الشخصية</string>
+            <string name="ifl_usage_reels">ريلز</string>
+            <string name="ifl_usage_search">البحث والاستكشاف</string>
+            <string name="ifl_usage_stories">الستوري</string>
+            <string name="ifl_usage_title">إحصائيات الاستخدام</string>
+            <string name="ifl_usage_today">اليوم</string>
+            <string name="ifl_usage_week">آخر 7 أيام</string>
             <string name="ifl_viewonce_on">إبقاء الوسائط ذاتية الاختفاء: مفعّل (اضغط للإيقاف)</string>
             <string name="ifl_visit_stayed">البقاء %1$s</string>
             <string name="ifl_voice_another">ملف آخر</string>
