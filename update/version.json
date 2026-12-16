@@ -1,0 +1,6 @@
+{
+  "note": "Forced-update manifest for Venista. Raise min_code above the build you want to retire, then ship a new APK whose UpdateGate.CODE is >= min_code. Any installed app with CODE < min_code is blocked until the user updates via Telegram.",
+  "min_code": 1,
+  "latest_code": 1,
+  "latest_name": "Venista"
+}

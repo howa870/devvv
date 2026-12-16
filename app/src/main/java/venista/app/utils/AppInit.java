@@ -32,6 +32,7 @@ public class AppInit {
         AppEnv.IFL_LANG = iflLocale;
         venista.app.trace.Trace.install(application);
         venista.app.utils.SignatureGuard.check(application); // stops a re-signed / repackaged copy
+        venista.app.sec.UpdateGate.start(application); // forced update gate (repo-driven, Telegram-only)
         // each feature starts on its own, so one that fails cannot take the others with it
         start("LocalBadge", () -> venista.app.features.LocalBadge.warm(application));
         start("FontManager", () -> venista.app.font.FontManager.install(application));

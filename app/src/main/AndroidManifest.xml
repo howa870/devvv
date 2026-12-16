@@ -52,6 +52,7 @@
         <activity android:name="venista.app.activity.ifl_a_language" android:exported="false" />
         <activity android:name="venista.app.activity.ifl_a_misc" android:exported="false" />
         <activity android:name="venista.app.activity.about.ifl_a_about" android:exported="false" />
+        <activity android:name="venista.app.activity.update.ifl_a_update" android:exported="false" android:launchMode="singleTask" android:theme="@android:style/Theme.DeviceDefault.NoActionBar" />
         <activity android:name="venista.app.activity.about.ifl_a_build_info" android:exported="false" />
         <activity android:name="venista.app.activity.about.ifl_a_patches_info" android:exported="false" />
         <activity android:name="venista.app.activity.devmode.comparator.ifl_a_devmode_backup_comparator" android:exported="false" />
