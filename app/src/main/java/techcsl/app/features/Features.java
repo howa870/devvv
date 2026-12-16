@@ -23,6 +23,18 @@ public final class Features {
     public static final String DM_MEDIA_SAVE = "dm_media_save";
     public static final String HIDE_SUGGESTED_POSTS = "hide_suggested_posts";
     public static final String HIDE_COUNTS = "hide_counts";
+    public static final String HIDE_FOLLOW_FEED = "hide_follow_feed";
+    public static final String HIDE_COMMENT_BTN = "hide_comment_btn";
+    public static final String HIDE_LIKE_BTN = "hide_like_btn";
+    public static final String HIDE_SHARE_BTN = "hide_share_btn";
+    public static final String HIDE_REEL_SHARE = "hide_reel_share";
+    public static final String HIDE_REEL_LIKE = "hide_reel_like";
+    public static final String HIDE_LINE_UNDER_NAMES = "hide_line_under_names";
+    public static final String HIDE_STORY_REPLY = "hide_story_reply";
+    public static final String HIDE_REELS_SUGGESTED = "hide_reels_suggested";
+    public static final String HIDE_AUDIO_ICON = "hide_audio_icon";
+    public static final String HIDE_GIFS_COMMENTS = "hide_gifs_comments";
+
     public static final String HIDE_META_APPS = "hide_meta_apps";
     public static final String HIDE_PEOPLE_SUGGESTIONS = "hide_people_suggestions";
     public static final String TRACE = "trace";

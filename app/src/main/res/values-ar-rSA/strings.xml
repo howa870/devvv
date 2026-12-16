@@ -691,4 +691,26 @@
     <string name="ifl_fonts_repo_downloading">جارٍ التحميل…</string>
     <string name="ifl_fonts_repo_applied">مطبّق ✓</string>
     <string name="ifl_trace_unlocked">تم فتح تسجيل النشاط</string>
+    <string name="ifl_ui_h_follow">إخفاء زر المتابعة على منشورات الصفحة</string>
+    <string name="ifl_ui_h_follow_d">يشيل زر المتابعة/الاشتراك من المنشورات</string>
+    <string name="ifl_ui_h_comment">إخفاء زر التعليق</string>
+    <string name="ifl_ui_h_comment_d">يشيل زر التعليق من المنشورات</string>
+    <string name="ifl_ui_h_like">إخفاء زر الإعجاب (الصفحة)</string>
+    <string name="ifl_ui_h_like_d">يشيل زر الإعجاب من المنشورات</string>
+    <string name="ifl_ui_h_share">إخفاء زر المشاركة (الصفحة)</string>
+    <string name="ifl_ui_h_share_d">يشيل زر المشاركة من المنشورات</string>
+    <string name="ifl_ui_h_reel_share">إخفاء زر المشاركة على الريلز</string>
+    <string name="ifl_ui_h_reel_share_d">يشيل زر المشاركة من الريلز</string>
+    <string name="ifl_ui_h_reel_like">إخفاء زر الإعجاب على الريلز</string>
+    <string name="ifl_ui_h_reel_like_d">يشيل زر الإعجاب من الريلز</string>
+    <string name="ifl_ui_h_line">إخفاء السطر تحت الأسماء</string>
+    <string name="ifl_ui_h_line_d">يشيل الأغنية والمكان والاقتراحات من السطر تحت الاسم</string>
+    <string name="ifl_ui_h_story_reply">إخفاء صندوق الرد على الستوري</string>
+    <string name="ifl_ui_h_story_reply_d">يشيل صندوق الرسالة من أسفل الستوري والريلز</string>
+    <string name="ifl_ui_h_reel_sugg">إخفاء الحسابات المقترحة في الريلز</string>
+    <string name="ifl_ui_h_reel_sugg_d">يشيل بطاقات الحسابات المقترحة بين الريلز</string>
+    <string name="ifl_ui_h_audio">إخفاء أيقونة الصوت على المنشورات</string>
+    <string name="ifl_ui_h_audio_d">يشيل أيقونة السماعة من فيديوهات الصفحة</string>
+    <string name="ifl_ui_h_gifs">إخفاء الصور المتحركة في التعليقات</string>
+    <string name="ifl_ui_h_gifs_d">يشيل الصور المتحركة وزرها من التعليقات</string>
 </resources>

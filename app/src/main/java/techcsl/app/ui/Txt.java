@@ -861,6 +861,50 @@ public final class Txt {
                 "مطبّق ✓");
         t(R.string.ifl_trace_unlocked, "Activity logging unlocked",
                 "تم فتح تسجيل النشاط");
+        t(R.string.ifl_ui_h_follow, "Hide Follow on feed posts",
+                "إخفاء زر المتابعة على منشورات الصفحة");
+        t(R.string.ifl_ui_h_follow_d, "Takes the Follow/Subscribe button off posts in the feed",
+                "يشيل زر المتابعة/الاشتراك من المنشورات");
+        t(R.string.ifl_ui_h_comment, "Hide the comment button",
+                "إخفاء زر التعليق");
+        t(R.string.ifl_ui_h_comment_d, "Takes the comment button off feed posts",
+                "يشيل زر التعليق من المنشورات");
+        t(R.string.ifl_ui_h_like, "Hide the like button (feed)",
+                "إخفاء زر الإعجاب (الصفحة)");
+        t(R.string.ifl_ui_h_like_d, "Takes the like button off feed posts",
+                "يشيل زر الإعجاب من المنشورات");
+        t(R.string.ifl_ui_h_share, "Hide the share button (feed)",
+                "إخفاء زر المشاركة (الصفحة)");
+        t(R.string.ifl_ui_h_share_d, "Takes the share button off feed posts",
+                "يشيل زر المشاركة من المنشورات");
+        t(R.string.ifl_ui_h_reel_share, "Hide the share button on reels",
+                "إخفاء زر المشاركة على الريلز");
+        t(R.string.ifl_ui_h_reel_share_d, "Takes the share/repost button off reels",
+                "يشيل زر المشاركة من الريلز");
+        t(R.string.ifl_ui_h_reel_like, "Hide the like button on reels",
+                "إخفاء زر الإعجاب على الريلز");
+        t(R.string.ifl_ui_h_reel_like_d, "Takes the like button off reels",
+                "يشيل زر الإعجاب من الريلز");
+        t(R.string.ifl_ui_h_line, "Hide the line under names",
+                "إخفاء السطر تحت الأسماء");
+        t(R.string.ifl_ui_h_line_d, "Takes the song, place and suggestion labels off the line under the name",
+                "يشيل الأغنية والمكان والاقتراحات من السطر تحت الاسم");
+        t(R.string.ifl_ui_h_story_reply, "Hide the reply box on stories",
+                "إخفاء صندوق الرد على الستوري");
+        t(R.string.ifl_ui_h_story_reply_d, "Takes the message box off the bottom of stories and reels",
+                "يشيل صندوق الرسالة من أسفل الستوري والريلز");
+        t(R.string.ifl_ui_h_reel_sugg, "Hide suggested accounts in Reels",
+                "إخفاء الحسابات المقترحة في الريلز");
+        t(R.string.ifl_ui_h_reel_sugg_d, "Leaves out the cards of accounts to follow between reels",
+                "يشيل بطاقات الحسابات المقترحة بين الريلز");
+        t(R.string.ifl_ui_h_audio, "Hide the audio icon on posts",
+                "إخفاء أيقونة الصوت على المنشورات");
+        t(R.string.ifl_ui_h_audio_d, "Takes the speaker icon off videos in the feed",
+                "يشيل أيقونة السماعة من فيديوهات الصفحة");
+        t(R.string.ifl_ui_h_gifs, "Hide GIFs in comments",
+                "إخفاء الصور المتحركة في التعليقات");
+        t(R.string.ifl_ui_h_gifs_d, "Takes GIFs and the GIF button out of comments",
+                "يشيل الصور المتحركة وزرها من التعليقات");
     }
 
     private Txt() {}

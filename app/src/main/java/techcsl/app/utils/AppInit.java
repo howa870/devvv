@@ -52,6 +52,7 @@ public class AppInit {
         start("VerifiedMark", () -> techcsl.app.ui.VerifiedMark.start(application));
         start("VisitLog", () -> techcsl.app.archive.VisitLog.start(application));
         start("FeedHider", () -> techcsl.app.ui.FeedHider.start(application));
+        start("UiHider", () -> techcsl.app.ui.UiHider.start(application));
         start("BadgePainter", () -> techcsl.app.ui.BadgePainter.start(application));
         start("Usage", () -> techcsl.app.features.Usage.start(application));
         start("ReelDownloadButton", () -> techcsl.app.media.ReelDownloadButton.start(application));
