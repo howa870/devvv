@@ -81,6 +81,30 @@ public final class Trace {
         return d;
     }
 
+    private static final Map<String, Long> FAILS = new java.util.HashMap<>();
+
+    /** An error inside Instafel, with the lines of code it went through (always on the timeline). */
+    public static void fail(String area, Throwable t) {
+        if (t == null) return;
+        String key = area + "|" + t.getClass().getName() + "|" + t.getMessage();
+        long now = System.currentTimeMillis();
+        synchronized (FAILS) {
+            Long last = FAILS.get(key);
+            if (last != null && now - last < 10_000) return; // the same error again: once per 10 s
+            FAILS.put(key, now);
+        }
+        StringBuilder sb = new StringBuilder(area).append(": ").append(t);
+        int n = 0;
+        for (Throwable c = t; c != null && n < 14; c = c.getCause()) {
+            if (c != t) sb.append("\n      caused by ").append(c);
+            for (StackTraceElement e : c.getStackTrace()) {
+                if (n++ >= 14) break;
+                sb.append("\n      at ").append(e.getClassName()).append('.').append(e.getMethodName()).append(':').append(e.getLineNumber());
+            }
+        }
+        event("FAIL", sb.toString());
+    }
+
     /** An Instafel step: what was done or decided and why. Shown in the timeline in deep mode. */
     public static void step(String area, String message) {
         if (!deepFast()) return;

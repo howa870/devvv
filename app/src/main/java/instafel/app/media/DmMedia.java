@@ -167,7 +167,7 @@ public final class DmMedia {
                 UrlDownloader.savePng(a.getApplicationContext(), out);
                 MediaGrab.toast(a, R.string.ifl_comment_saved);
             } catch (Throwable t) {
-                Diag.note("png.error", String.valueOf(t));
+                Diag.fail("png.error", t);
                 MediaGrab.toast(a, R.string.ifl_story_failed);
             }
         }, "IflPngPhoto").start();

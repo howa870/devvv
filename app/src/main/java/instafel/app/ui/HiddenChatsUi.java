@@ -30,6 +30,7 @@ import java.util.WeakHashMap;
 
 import instafel.app.R;
 import instafel.app.diag.Diag;
+import instafel.app.trace.Trace;
 import instafel.app.features.HiddenChats;
 
 /**
@@ -232,8 +233,12 @@ public final class HiddenChatsUi {
                 boolean lost = false;
                 if (layer != null) layer.getLocationOnScreen(origin);
                 for (Cover c : covers) {
-                    if (c.host.isShown() && ComposeNodes.boundsOf(c.host, c.id, r) && fits(c.host, r)) place(c.view, r);
+                    // the row must still be the hidden chat: Compose hands a scrolled-away row's id
+                    // to the next row, which then got the cut for a moment (the "flicker" on another chat)
+                    boolean same = c.inList ? HiddenChats.match(ComposeNodes.wordsOf(c.host, c.id)) != null : true;
+                    if (same && c.host.isShown() && ComposeNodes.boundsOf(c.host, c.id, r) && fits(c.host, r)) place(c.view, r);
                     else {
+                        if (!same) Trace.step("hidden", "row id now shows another chat: dropped until the next scan");
                         c.view.setVisibility(View.GONE);
                         lost = true;
                     }
@@ -245,7 +250,7 @@ public final class HiddenChatsUi {
                     scan(decor);
                 }
             } catch (Throwable t) {
-                Diag.note("hidden.error", String.valueOf(t));
+                Diag.fail("hidden.error", t);
             }
             return true;
         }
@@ -578,7 +583,7 @@ public final class HiddenChatsUi {
                 }
             });
         } catch (Throwable t) {
-            Diag.note("hidden.lock", String.valueOf(t));
+            Diag.fail("hidden.lock", t);
             Toast.makeText(a, Txt.s(R.string.ifl_hidden_lock_failed), Toast.LENGTH_LONG).show();
         }
     }

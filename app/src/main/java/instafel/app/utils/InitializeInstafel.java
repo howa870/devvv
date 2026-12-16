@@ -32,6 +32,7 @@ public class InitializeInstafel {
         InstafelEnv.IFL_LANG = iflLocale;
         instafel.app.trace.Trace.install(application);
         // each feature starts on its own, so one that fails cannot take the others with it
+        start("LocalBadge", () -> instafel.app.features.LocalBadge.warm(application));
         start("FontManager", () -> instafel.app.font.FontManager.install(application));
         start("DmHistory", () -> instafel.app.dm.DmHistory.start(application));
         start("PostButtons", () -> instafel.app.media.PostButtons.start(application));

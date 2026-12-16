@@ -69,7 +69,7 @@ public final class WelcomeDialog {
             show(activity);
             Diag.note("welcome.shown", "ok");
         } catch (Throwable t) {
-            Diag.note("welcome.error", String.valueOf(t));
+            Diag.fail("welcome.error", t);
         }
     }
 

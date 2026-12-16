@@ -119,7 +119,7 @@ public final class CallRecorder {
             if (!isEnabled() || track == null || buffer == null || sizeInBytes <= 0) return;
             feed(false, true, toMono(buffer, sizeInBytes, track.getChannelCount()), track.getSampleRate());
         } catch (Throwable t) {
-            Diag.note("call.error", String.valueOf(t));
+            Diag.fail("call.error", t);
         }
     }
 
@@ -130,7 +130,7 @@ public final class CallRecorder {
             if (!isEnabled() || track == null || buffer == null || sizeInBytes <= 0) return;
             feed(false, true, toMono(buffer, sizeInBytes, track.getChannelCount()), track.getSampleRate());
         } catch (Throwable t) {
-            Diag.note("call.error", String.valueOf(t));
+            Diag.fail("call.error", t);
         }
     }
 
@@ -142,7 +142,7 @@ public final class CallRecorder {
             Diag.hit("call.other_used");
             feed(false, false, toMono(buffer, sizeInBytes, track.getChannelCount()), track.getSampleRate());
         } catch (Throwable t) {
-            Diag.note("call.error", String.valueOf(t));
+            Diag.fail("call.error", t);
         }
     }
 
@@ -156,7 +156,7 @@ public final class CallRecorder {
             ByteBuffer bb = ByteBuffer.wrap(data, offset, length).slice();
             feed(false, false, toMono(bb, length, track.getChannelCount()), track.getSampleRate());
         } catch (Throwable t) {
-            Diag.note("call.error", String.valueOf(t));
+            Diag.fail("call.error", t);
         }
     }
 
@@ -172,7 +172,7 @@ public final class CallRecorder {
             int ch = track.getChannelCount();
             feed(false, false, ch <= 1 ? part : downmix(part, ch), track.getSampleRate());
         } catch (Throwable t) {
-            Diag.note("call.error", String.valueOf(t));
+            Diag.fail("call.error", t);
         }
     }
 
@@ -191,7 +191,7 @@ public final class CallRecorder {
             int ch = track.getChannelCount();
             feed(false, false, ch <= 1 ? part : downmix(part, ch), track.getSampleRate());
         } catch (Throwable t) {
-            Diag.note("call.error", String.valueOf(t));
+            Diag.fail("call.error", t);
         }
     }
 
@@ -202,7 +202,7 @@ public final class CallRecorder {
             if (!isEnabled() || record == null || buffer == null || bytesRead <= 0) return;
             feed(true, true, toMono(buffer, bytesRead, record.getChannelCount()), record.getSampleRate());
         } catch (Throwable t) {
-            Diag.note("call.error", String.valueOf(t));
+            Diag.fail("call.error", t);
         }
     }
 
@@ -623,7 +623,7 @@ public final class CallRecorder {
                 Diag.note("call.saved", where);
                 toast(R.string.ifl_call_saved, where);
             } catch (Throwable t) {
-                Diag.note("call.save_failed", String.valueOf(t));
+                Diag.fail("call.save_failed", t);
                 toast(R.string.ifl_call_save_failed, String.valueOf(t.getMessage()));
             }
         }

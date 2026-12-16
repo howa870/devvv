@@ -84,7 +84,7 @@ public final class ThreadsHider {
                 if (profilePass()) changed = true;
                 return !changed; // skip this frame; the next one is laid out without the card
             } catch (Throwable t) {
-                Diag.note("threads.error", String.valueOf(t));
+                Diag.fail("threads.error", t);
                 return true;
             }
         }

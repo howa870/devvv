@@ -105,7 +105,7 @@ public final class Cleaner {
                 }
                 cut();
             } catch (Throwable t) {
-                instafel.app.diag.Diag.note("cleaner.error", String.valueOf(t));
+                instafel.app.diag.Diag.fail("cleaner.error", t);
             }
             return true;
         }
@@ -113,6 +113,11 @@ public final class Cleaner {
         /** Finds the sections to take out in the big Compose lists on screen. */
         private void scanCompose(View decor) {
             sections.clear();
+            // Taking sections out of a Compose page is not done any more: Compose lays out only what
+            // is on screen, so the space under a cut stayed empty (a black block over the settings).
+            ComposeCollapser.clearOwner("cleaner");
+            cutHosts.clear();
+            if (true) return;
             if (!subs && !meta && !people) { ComposeCollapser.clearOwner("cleaner"); cutHosts.clear(); return; }
             List<View> hosts = new ArrayList<>();
             composeHosts(decor, hosts, 0);

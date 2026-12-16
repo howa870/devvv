@@ -34,6 +34,11 @@ public final class UrlCatalog {
          *  fetched piece by piece as it plays, while one Instagram preloads ahead is asked for once. */
         public int hits = 1;
 
+        /** A link known from elsewhere (an account's picture), to save it like a seen one. */
+        public static Entry of(Kind kind, String url, String ext) {
+            return new Entry(kind, url, System.currentTimeMillis(), false, ext);
+        }
+
         Entry(Kind kind, String url, long time, boolean chunked, String ext) {
             this.kind = kind;
             this.url = url;

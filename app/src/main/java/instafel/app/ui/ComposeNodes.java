@@ -44,6 +44,29 @@ public final class ComposeNodes {
         }
     }
 
+    /**
+     * The words of one item and of what it holds (a chat row: name, last message, time), read
+     * fresh: Compose gives a scrolled-away row's id to the row that comes in its place.
+     */
+    public static String wordsOf(View host, int id) {
+        try {
+            AccessibilityNodeProvider provider = host == null ? null : host.getAccessibilityNodeProvider();
+            if (provider == null) return "";
+            List<Node> out = new java.util.ArrayList<>();
+            walk(provider, id, out, 37, true); // only a few levels down (depth limit 40)
+            StringBuilder sb = new StringBuilder();
+            AccessibilityNodeInfo self = provider.createAccessibilityNodeInfo(id);
+            if (self != null) {
+                if (self.getText() != null) sb.append(self.getText()).append('\n');
+                if (self.getContentDescription() != null) sb.append(self.getContentDescription()).append('\n');
+            }
+            for (Node n : out) sb.append(n.text).append('\n').append(n.desc).append('\n');
+            return sb.toString();
+        } catch (Throwable t) {
+            return "";
+        }
+    }
+
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
     private static final int HOST = AccessibilityNodeProvider.HOST_VIEW_ID; // -1: the provider's root
     private static final int MAX_NODES = 600;
@@ -89,7 +112,7 @@ public final class ComposeNodes {
             AccessibilityNodeProvider provider = host == null ? null : host.getAccessibilityNodeProvider();
             if (provider != null) walk(provider, HOST, out, 0, any);
         } catch (Throwable t) {
-            instafel.app.diag.Diag.note("compose.error", String.valueOf(t));
+            instafel.app.diag.Diag.fail("compose.error", t);
         }
         instafel.app.diag.Perf.end("compose.read", t0);
         return out;

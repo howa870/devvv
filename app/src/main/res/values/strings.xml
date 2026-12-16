@@ -600,4 +600,7 @@
     <string name="ifl_theme_light">Light</string>
     <string name="ifl_theme_system">As the phone</string>
     <string name="ifl_theme_done">Applied: if a screen keeps the old look, close Instagram and open it again</string>
+    <string name="ifl_account_save_pic">Save profile picture</string>
+    <string name="ifl_ui_story_mentions">Story mentions mark</string>
+    <string name="ifl_ui_story_mentions_d">An @ mark with the number of mentioned accounts between the name and the time, also hidden ones; tap it for the list</string>
 </resources>

@@ -98,7 +98,7 @@ public final class StoryFonts {
                     });
                 }
             } catch (Throwable t) {
-                Diag.note("storyfont.list", String.valueOf(t));
+                Diag.fail("storyfont.list", t);
             }
             fonts = Collections.unmodifiableList(out);
             version++;
@@ -350,7 +350,7 @@ public final class StoryFonts {
                     }
                 }
             } catch (Throwable t) {
-                Diag.note("storyfont.import", String.valueOf(t));
+                Diag.fail("storyfont.import", t);
             }
             final int a = added, e = existing, r = rejected;
             Diag.note("storyfont.import", "added=" + a + " existing=" + e + " rejected=" + r);
@@ -381,7 +381,7 @@ public final class StoryFonts {
                     }
                 }
             } catch (Throwable t) {
-                Diag.note("storyfont.scan", String.valueOf(t));
+                Diag.fail("storyfont.scan", t);
             }
             long now = android.os.SystemClock.uptimeMillis();
             if (now - lastPost > 200) {

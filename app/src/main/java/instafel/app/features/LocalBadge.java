@@ -50,6 +50,21 @@ public final class LocalBadge {
     private static Field usernameField, blueField;
 
     /** Accounts that get the badge: listed usernames (from the repository file). */
+    /**
+     * Runs first when Instafel starts: the listed accounts and the own username (kept from the
+     * last run) are ready before Instagram shows anything, so badges are right from the first screen.
+     */
+    public static void warm(android.content.Context c) {
+        try {
+            String s = c.getSharedPreferences("ifl_badge", 0).getString("self", null);
+            if (s != null && selfName == null) selfName = s;
+            listed("-");
+            Diag.note("badge.warm", "ready at start: own name " + (selfName != null) + ", listed " + (listed == null ? 0 : listed.size()));
+        } catch (Throwable t) {
+            Diag.fail("badge.warm", t);
+        }
+    }
+
     /** The signed-in account's username, once one of its user objects was seen. */
     public static volatile String selfName;
 
@@ -158,7 +173,7 @@ public final class LocalBadge {
                 }
             }
         } catch (Throwable t) {
-            Diag.note("badge.pando_error", String.valueOf(t));
+            Diag.fail("badge.pando_error", t);
         }
         return value;
     }
@@ -240,7 +255,14 @@ public final class LocalBadge {
             if (!mine && !onList) return;
             if (mine && selfName == null && usernameField != null) {
                 Object n = usernameField.get(user);
-                if (n instanceof String) { selfName = (String) n; Diag.note("badge.self_name", "known"); }
+                if (n instanceof String) {
+                    selfName = (String) n;
+                    Diag.note("badge.self_name", "known");
+                    try {
+                        android.app.Application app = (android.app.Application) Class.forName("android.app.ActivityThread").getMethod("currentApplication").invoke(null);
+                        app.getSharedPreferences("ifl_badge", 0).edit().putString("self", selfName).apply();
+                    } catch (Throwable ignored) { }
+                }
             }
             if (!Boolean.TRUE.equals(verifiedField.get(user))) {
                 verifiedField.set(user, Boolean.TRUE);
@@ -250,7 +272,7 @@ public final class LocalBadge {
             if (blueField != null && !Boolean.TRUE.equals(blueField.get(user))) blueField.set(user, Boolean.TRUE);
         } catch (Throwable t) {
             broken = true;
-            Diag.note("badge.error", String.valueOf(t));
+            Diag.fail("badge.error", t);
         }
     }
 }

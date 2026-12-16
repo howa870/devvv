@@ -134,7 +134,7 @@ public final class HiddenChats {
                 }
             }
         } catch (Throwable t) {
-            Diag.note("hidden.error", String.valueOf(t));
+            Diag.fail("hidden.error", t);
             out = n;
         }
         nm.notify(tag, id, out);

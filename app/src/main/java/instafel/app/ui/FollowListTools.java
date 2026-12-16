@@ -97,7 +97,7 @@ public final class FollowListTools {
                 }
                 pill.setVisibility(View.VISIBLE);
             } catch (Throwable t) {
-                instafel.app.diag.Diag.note("follow.tools", "error: " + t);
+                instafel.app.diag.Diag.fail("follow.tools", t);
             }
             return true;
         }

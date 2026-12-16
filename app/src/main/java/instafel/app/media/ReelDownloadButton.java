@@ -96,7 +96,7 @@ public final class ReelDownloadButton {
                 button.setAlpha(column == null ? 1f : column.getAlpha() * target.getAlpha());
                 button.setVisibility(View.VISIBLE);
             } catch (Throwable t) {
-                instafel.app.diag.Diag.note("reel.button", "error: " + t);
+                instafel.app.diag.Diag.fail("reel.button", t);
             }
             return true;
         }

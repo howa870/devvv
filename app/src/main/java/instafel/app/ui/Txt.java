@@ -627,6 +627,12 @@ public final class Txt {
                 "حسب الهاتف");
         t(R.string.ifl_theme_done, "Applied: if a screen keeps the old look, close Instagram and open it again",
                 "تم التطبيق: إذا بقيت شاشة بالمظهر القديم أغلق انستغرام وافتحه من جديد");
+        t(R.string.ifl_account_save_pic, "Save profile picture",
+                "تحميل صورة الملف الشخصي");
+        t(R.string.ifl_ui_story_mentions, "Story mentions mark",
+                "علامة منشنات الستوري");
+        t(R.string.ifl_ui_story_mentions_d, "An @ mark with the number of mentioned accounts between the name and the time, also hidden ones; tap it for the list",
+                "علامة @ بعدد الحسابات المذكورة بين الاسم والوقت حتى المخفية، اضغطها لعرض القائمة");
     }
 
     private Txt() {}

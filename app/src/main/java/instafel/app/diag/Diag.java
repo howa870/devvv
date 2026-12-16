@@ -23,6 +23,12 @@ public final class Diag {
         } catch (Throwable ignored) { }
     }
 
+    /** An Instafel error: kept as a note and written to the timeline with where it happened. */
+    public static void fail(String key, Throwable t) {
+        note(key, String.valueOf(t));
+        try { instafel.app.trace.Trace.fail(key, t); } catch (Throwable ignored) { }
+    }
+
     public static void note(String key, String value) {
         try {
             String v = value == null ? "" : value;

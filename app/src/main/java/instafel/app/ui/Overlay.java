@@ -226,7 +226,7 @@ public abstract class Overlay {
                     }
                     return host;
                 } catch (Throwable t) {
-                    Diag.note("overlay.host", String.valueOf(t));
+                    Diag.fail("overlay.host", t);
                 }
             }
             layer.addView(button, new FrameLayout.LayoutParams(size, size));

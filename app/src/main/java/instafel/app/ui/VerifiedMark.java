@@ -154,11 +154,11 @@ public final class VerifiedMark {
                     // the badge rides on the title itself, right after the name: it can never be
                     // placed over or under it, and it stays put while the bar redraws
                     Badge b = new Badge();
-                    int size = Math.round(tv.getTextSize() * 0.9f);
+                    int size = Math.round(tv.getTextSize() * 0.72f); // the size of Instagram's own badge next to a name
                     b.setBounds(0, 0, size, size);
                     tv.setTag(0x7f0f1f09, cur[2]);
                     tv.setCompoundDrawablesRelative(cur[0], cur[1], b, cur[3]);
-                    tv.setCompoundDrawablePadding(Math.round(5 * a.getResources().getDisplayMetrics().density));
+                    tv.setCompoundDrawablePadding(Math.round(4 * a.getResources().getDisplayMetrics().density));
                     Diag.note("badge.mark", "on the title of @" + name);
                 } else if (!want && has) {
                     Object old = tv.getTag(0x7f0f1f09);
@@ -166,7 +166,7 @@ public final class VerifiedMark {
                 }
                 followsMe(decor, tv, name);
             } catch (Throwable e) {
-                Diag.note("badge.mark", "error: " + e);
+                Diag.fail("badge.mark", e);
             }
             return true;
         }

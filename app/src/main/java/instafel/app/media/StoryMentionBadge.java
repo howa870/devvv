@@ -61,7 +61,8 @@ public final class StoryMentionBadge {
         final Activity a;
         final int titleId, rowId, stickersId;
         String owner, lastSeen;
-        final Rect nameRect = new Rect();
+        final Rect nameRect = new Rect(), timeRect = new Rect();
+        android.widget.ImageView save;
         java.util.List<String> names = new java.util.ArrayList<>();
         TextView badge;
         long last;
@@ -90,6 +91,7 @@ public final class StoryMentionBadge {
                 long now = SystemClock.uptimeMillis();
                 if (now - last < 450) {
                     if (badge != null && badge.getVisibility() == View.VISIBLE) position(r);
+                    if (save != null && save.getVisibility() == View.VISIBLE) placeSave(r);
                     return true;
                 }
                 last = now;
@@ -101,7 +103,7 @@ public final class StoryMentionBadge {
                 else for (instafel.app.ui.ComposeNodes.Node n : instafel.app.ui.ComposeNodes.read(title)) {
                     String t = n.text.trim();
                     if (user == null && t.matches("[A-Za-z0-9._]{2,30}")) { user = t; nameRect.set(n.bounds); }
-                    else if (age < 0) age = ageOf(t);
+                    else if (age < 0) { age = ageOf(t); if (age >= 0) timeRect.set(n.bounds); }
                 }
                 UrlCatalog.Entry playing = UrlCatalog.playingNow("", 4000);
                 StoryMentions.Story st = StoryMentions.find(user, playing == null ? null : playing.url, age);
@@ -115,11 +117,12 @@ public final class StoryMentionBadge {
                 owner = user;
                 names = new java.util.ArrayList<>(found);
                 CURRENT = names;
-                if (found.isEmpty()) { hide(); return true; }
-                show(decor, found.size());
-                position(r);
+                // the mark stays on every story (also "@0"): mentions Instagram hides show here
+                if (!instafel.app.features.Features.get(a, instafel.app.features.Features.STORY_MENTIONS)) { hide(); }
+                else { show(decor, found.size()); position(r); }
+                saveButton(decor, r);
             } catch (Throwable t) {
-                Diag.note("story.badge", "error: " + t);
+                Diag.fail("story.badge", t);
             }
             return true;
         }
@@ -162,32 +165,81 @@ public final class StoryMentionBadge {
                 bg.setCornerRadius(dp(10));
                 bg.setStroke(dp(1), 0xFFFFFFFF);
                 badge.setBackground(bg);
-                badge.setOnClickListener(v -> StoryTools.showNames(a, names));
+                badge.setOnClickListener(v -> {
+                    instafel.app.trace.Trace.event("ACT", "Instafel button: story mentions (" + names.size() + ")");
+                    if (names.isEmpty()) MediaGrab.toast(a, instafel.app.R.string.ifl_story_no_mentions);
+                    else StoryTools.showNames(a, names);
+                });
                 ((ViewGroup) decor).addView(badge, new FrameLayout.LayoutParams(
                         ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
             }
             if (count != shownCount) {
-                badge.setText(count > 1 ? "@" + count : "@");
+                badge.setText("@" + count);
                 shownCount = count;
                 Diag.note("story.badge", "story mentions " + count);
             }
             badge.setVisibility(View.VISIBLE);
         }
 
-        /** Right next to the username at the top, on the side away from the profile picture. */
+        /** Between the username and the time at the top (next to the name when no time shows). */
         private void position(Rect title) {
             if (badge == null) return;
             View decor = a.getWindow().getDecorView();
             decor.getLocationOnScreen(at);
             boolean rtl = decor.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL;
             Rect name = nameRect.isEmpty() ? title : nameRect;
-            int w = badge.getWidth() == 0 ? dp(20) : badge.getWidth(), h = badge.getHeight() == 0 ? dp(20) : badge.getHeight();
-            float x = rtl ? name.left - w - dp(5) : name.right + dp(5);
+            int w = badge.getWidth() == 0 ? dp(24) : badge.getWidth(), h = badge.getHeight() == 0 ? dp(20) : badge.getHeight();
+            float x;
+            if (!timeRect.isEmpty() && Math.abs(timeRect.centerY() - name.centerY()) < name.height()) {
+                // the gap between the two, made a little wider by moving the time aside is not ours to do:
+                // sit centred in the gap, or right after the name when the gap is too small
+                float gapStart = rtl ? timeRect.right : name.right, gapEnd = rtl ? name.left : timeRect.left;
+                x = gapEnd - gapStart >= w + dp(4) ? (gapStart + gapEnd - w) / 2f : (rtl ? name.left - w - dp(4) : name.right + dp(4));
+            } else x = rtl ? name.left - w - dp(5) : name.right + dp(5);
             badge.setTranslationX(x - at[0]);
             badge.setTranslationY(name.centerY() - h / 2f - at[1]);
         }
 
+        /** A download button on every story and highlight, under the top bar, at its far end. */
+        private void saveButton(View decor, Rect title) {
+            if (save == null || save.getParent() == null) {
+                save = new android.widget.ImageView(a);
+                save.setImageDrawable(new ReelDownloadButton.Icon());
+                save.setLayerType(View.LAYER_TYPE_SOFTWARE, null);
+                int p = dp(8);
+                save.setPadding(p, p, p, p);
+                android.graphics.drawable.GradientDrawable bg = new android.graphics.drawable.GradientDrawable();
+                bg.setShape(android.graphics.drawable.GradientDrawable.OVAL);
+                bg.setColor(0x55000000);
+                save.setBackground(bg);
+                save.setContentDescription(instafel.app.ui.Txt.s(instafel.app.R.string.ifl_story_save));
+                save.setOnClickListener(v -> {
+                    instafel.app.trace.Trace.event("ACT", "Instafel button: story/highlight download");
+                    View dv = a.getWindow().getDecorView();
+                    int mc = a.getResources().getIdentifier("reel_viewer_media_container", "id", a.getPackageName());
+                    int ml = a.getResources().getIdentifier("reel_viewer_media_layout", "id", a.getPackageName());
+                    View media = mc == 0 ? null : dv.findViewById(mc);
+                    if (media == null && ml != 0) media = dv.findViewById(ml);
+                    StoryTools.save(a, media);
+                });
+                ((ViewGroup) decor).addView(save, new FrameLayout.LayoutParams(dp(40), dp(40)));
+            }
+            save.setVisibility(View.VISIBLE);
+            placeSave(title);
+        }
+
+        private void placeSave(Rect title) {
+            View decor = a.getWindow().getDecorView();
+            decor.getLocationOnScreen(at);
+            boolean rtl = decor.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL;
+            int w = dp(40);
+            float x = rtl ? dp(12) : decor.getWidth() - w - dp(12);
+            save.setTranslationX(x);
+            save.setTranslationY(title.bottom - at[1] + dp(10));
+        }
+
         private void hide() {
+            if (save != null) save.setVisibility(View.GONE);
             CURRENT = new java.util.ArrayList<>();
             if (badge != null) badge.setVisibility(View.GONE);
         }

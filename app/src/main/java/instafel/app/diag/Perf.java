@@ -113,7 +113,7 @@ public final class Perf {
             listener = l;
             window.addOnFrameMetricsAvailableListener(l, handler);
         } catch (Throwable t) {
-            Diag.note("perf.attach", String.valueOf(t));
+            Diag.fail("perf.attach", t);
         }
     }
 

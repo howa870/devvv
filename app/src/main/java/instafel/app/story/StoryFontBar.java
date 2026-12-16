@@ -257,6 +257,13 @@ public final class StoryFontBar {
         if (spans.length == 1 && spans[0] == want && t.getSpanStart(want) == 0 && t.getSpanEnd(want) == t.length()) return;
         for (StoryFonts.Span s : spans) t.removeSpan(s);
         t.setSpan(want, 0, t.length(), Spanned.SPAN_INCLUSIVE_INCLUSIVE);
+        if (instafel.app.trace.Trace.deepFast()) {
+            boolean emoji = false;
+            for (int i = 0; i < t.length(); ) { int cp = Character.codePointAt(t, i); if (cp >= 0x1F000 || (cp >= 0x2600 && cp <= 0x27BF)) { emoji = true; break; } i += Character.charCount(cp); }
+            java.util.Set<String> other = new java.util.TreeSet<>();
+            for (Object o : t.getSpans(0, t.length(), Object.class)) if (!(o instanceof StoryFonts.Span)) other.add(o.getClass().getSimpleName());
+            instafel.app.trace.Trace.step("storyfont.cover", "font span over " + t.length() + " chars" + (emoji ? " with emoji" : "") + ", other spans " + other);
+        }
     }
 
     /** Keeps the font on all of the text as the user types, pastes or deletes. */
@@ -270,7 +277,7 @@ public final class StoryFontBar {
                 try {
                     if (active != null && editRef.get() == edit) cover(s);
                 } catch (Throwable t) {
-                    Diag.note("storyfont.watch", String.valueOf(t));
+                    Diag.fail("storyfont.watch", t);
                 }
             }
         });
@@ -318,7 +325,7 @@ public final class StoryFontBar {
                     });
             w.setCallback(proxy);
         } catch (Throwable t) {
-            Diag.note("storyfont.wrap", String.valueOf(t));
+            Diag.fail("storyfont.wrap", t);
         }
     }
 }

@@ -66,7 +66,7 @@ public final class EmojiImages {
                 // reaction pills under messages live in the chat screen only
                 if (image != 0 && a.getClass().getName().endsWith("ModalActivity")) walk(decor, false, 0);
             } catch (Throwable t) {
-                Diag.note("emoji.images", "error: " + t);
+                Diag.fail("emoji.images", t);
             }
             return true;
         }

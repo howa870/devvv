@@ -106,7 +106,49 @@ public final class BioTools extends Overlay {
         if (iv != null) pic = iv.getDrawable();
         StringBuilder full = new StringBuilder(all);
         if (json != null) full.append("\n\n").append(json);
-        instafel.app.ui.InfoSheet.show(a, pic, ViewText.of(name).trim(), user, rows, full.toString());
+        String picUrl = profilePicture(json);
+        instafel.app.trace.Trace.step("account.info", "profile picture link " + (picUrl != null ? "found" : "not found"));
+        instafel.app.ui.InfoSheet.show(a, pic, ViewText.of(name).trim(), user, rows, full.toString(),
+                Txt.s(R.string.ifl_account_save_pic), () -> {
+                    if (picUrl != null) MediaGrab.saveEntry(a, UrlCatalog.Entry.of(UrlCatalog.Kind.IMAGE, picUrl, "jpg"));
+                    else savePictureFromScreen(a, screen);
+                });
+    }
+
+    /** The biggest profile picture Instagram lists for the account (HD first). */
+    private static String profilePicture(String json) {
+        if (json == null) return null;
+        try {
+            org.json.JSONObject o = new org.json.JSONObject(json);
+            org.json.JSONObject hd = o.optJSONObject("hd_profile_pic_url_info");
+            if (hd != null && hd.optString("url", "").startsWith("http")) return hd.optString("url");
+            org.json.JSONArray versions = o.optJSONArray("hd_profile_pic_versions");
+            if (versions != null && versions.length() > 0) {
+                org.json.JSONObject last = versions.optJSONObject(versions.length() - 1);
+                if (last != null && last.optString("url", "").startsWith("http")) return last.optString("url");
+            }
+            for (String k : new String[]{"profile_pic_url_hd", "profile_pic_url"}) {
+                String u = o.optString(k, "");
+                if (u.startsWith("http")) return u;
+            }
+        } catch (Throwable ignored) { }
+        return null;
+    }
+
+    /** Without a link: the picture as the profile shows it. */
+    private static void savePictureFromScreen(Activity a, Screen screen) {
+        View p = screen.first("avatar_on_profile_header_view", "profile_header_avatar_container_top_left_stub", "row_profile_header_imageview");
+        ImageView iv = firstImage(p, 0);
+        if (iv == null || !(iv.getDrawable() instanceof android.graphics.drawable.BitmapDrawable)) { MediaGrab.toast(a, R.string.ifl_story_none); return; }
+        android.graphics.Bitmap b = ((android.graphics.drawable.BitmapDrawable) iv.getDrawable()).getBitmap();
+        new Thread(() -> {
+            try {
+                UrlDownloader.saveBitmap(a.getApplicationContext(), b);
+                a.runOnUiThread(() -> MediaGrab.toast(a, R.string.ifl_dl_done));
+            } catch (Throwable t) {
+                instafel.app.diag.Diag.fail("account.pic", t);
+            }
+        }, "IflPic").start();
     }
 
     private static ImageView firstImage(View v, int depth) {

@@ -45,6 +45,12 @@ public final class InfoSheet {
     private InfoSheet() {}
 
     public static void show(Activity a, Drawable avatar, String name, String username, List<Row> rows, String copyAll) {
+        show(a, avatar, name, username, rows, copyAll, null, null);
+    }
+
+    /** With one more full-width button under the others (e.g. save the profile picture). */
+    public static void show(Activity a, Drawable avatar, String name, String username, List<Row> rows, String copyAll,
+                            String extraLabel, Runnable extra) {
         Dialog d = new Dialog(a);
         d.requestWindowFeature(Window.FEATURE_NO_TITLE);
         LinearLayout root = new LinearLayout(a);
@@ -134,6 +140,12 @@ public final class InfoSheet {
             }), weight(a, false));
         }
 
+        if (extraLabel != null && extra != null) {
+            TextView x = button(a, extraLabel, CARD, TEXT, v -> { d.dismiss(); extra.run(); });
+            LinearLayout.LayoutParams xl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            xl.topMargin = dp(a, 8);
+            root.addView(x, xl);
+        }
         d.setContentView(root);
         Window w = d.getWindow();
         if (w != null) {

@@ -83,12 +83,12 @@ public final class MediaGrab {
                     UrlDownloader.saveBitmap(a.getApplicationContext(), bitmap);
                     toast(a, R.string.ifl_comment_saved);
                 } catch (Throwable t) {
-                    Diag.note("grab.error", String.valueOf(t));
+                    Diag.fail("grab.error", t);
                     toast(a, R.string.ifl_story_failed);
                 }
             }, "IflGrab").start();
         } catch (Throwable t) {
-            Diag.note("grab.error", String.valueOf(t));
+            Diag.fail("grab.error", t);
             toast(a, R.string.ifl_story_failed);
         }
     }
@@ -109,12 +109,12 @@ public final class MediaGrab {
                     UrlDownloader.saveBitmap(a.getApplicationContext(), bitmap);
                     toast(a, R.string.ifl_comment_saved);
                 } catch (Throwable t) {
-                    Diag.note("grab.error", String.valueOf(t));
+                    Diag.fail("grab.error", t);
                     toast(a, R.string.ifl_story_failed);
                 }
             }, "IflGrab").start();
         } catch (Throwable t) {
-            Diag.note("grab.error", String.valueOf(t));
+            Diag.fail("grab.error", t);
             toast(a, R.string.ifl_story_failed);
         }
     }
@@ -183,12 +183,12 @@ public final class MediaGrab {
                     UrlDownloader.savePng(a.getApplicationContext(), bitmap);
                     toast(a, R.string.ifl_comment_saved);
                 } catch (Throwable t) {
-                    Diag.note("grab.error", String.valueOf(t));
+                    Diag.fail("grab.error", t);
                     toast(a, R.string.ifl_comment_failed);
                 }
             }, "IflCard").start();
         } catch (Throwable t) {
-            Diag.note("grab.error", String.valueOf(t));
+            Diag.fail("grab.error", t);
             toast(a, R.string.ifl_comment_failed);
         }
     }
@@ -274,7 +274,7 @@ public final class MediaGrab {
                     ImageView target = pictures.get(i);
                     a.runOnUiThread(() -> target.setImageBitmap(frame));
                 } catch (Throwable t) {
-                    Diag.note("grab.frame", String.valueOf(t));
+                    Diag.fail("grab.frame", t);
                 } finally {
                     try {
                         reader.release();
@@ -335,7 +335,7 @@ public final class MediaGrab {
                 UrlDownloader.save(a.getApplicationContext(), e);
                 toast(a, R.string.ifl_comment_saved);
             } catch (Throwable t) {
-                Diag.note("grab.error", String.valueOf(t));
+                Diag.fail("grab.error", t);
                 toast(a, R.string.ifl_story_failed);
             }
         }, "IflGrab").start();

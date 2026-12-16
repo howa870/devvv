@@ -126,7 +126,7 @@ public final class CommentTools extends Overlay {
                 }, handler);
             } catch (Throwable t) {
                 screen.layer.setVisibility(View.VISIBLE);
-                Diag.note("comment.error", String.valueOf(t));
+                Diag.fail("comment.error", t);
                 toast(screen, R.string.ifl_comment_failed);
             }
         }, 350);
@@ -148,7 +148,7 @@ public final class CommentTools extends Overlay {
             try {
                 UrlDownloader.savePng(app, image);
             } catch (Throwable t) {
-                Diag.note("comment.error", String.valueOf(t));
+                Diag.fail("comment.error", t);
                 message = R.string.ifl_comment_failed;
             }
             final int shown = message;

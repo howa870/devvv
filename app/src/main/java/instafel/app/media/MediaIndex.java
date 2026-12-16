@@ -66,7 +66,7 @@ public final class MediaIndex {
                         + (v.sound != null) + ", ready-made " + (v.full != null));
                 return v;
             } catch (Throwable t) {
-                Diag.note("media.index_error", String.valueOf(t));
+                Diag.fail("media.index_error", t);
             }
         }
         Trace.step("media.index", "video not found among " + list.size() + " media (" + manifests + " with manifests)");

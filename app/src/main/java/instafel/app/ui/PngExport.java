@@ -45,14 +45,14 @@ public final class PngExport {
                 try {
                     UrlDownloader.savePng(app, image);
                 } catch (Throwable t) {
-                    Diag.note("png.error", String.valueOf(t));
+                    Diag.fail("png.error", t);
                     message = R.string.ifl_comment_failed;
                 }
                 int shown = message;
                 a.runOnUiThread(() -> Toast.makeText(app, Txt.s(shown), Toast.LENGTH_SHORT).show());
             }, "IflPng").start();
         } catch (Throwable t) {
-            Diag.note("png.error", String.valueOf(t));
+            Diag.fail("png.error", t);
             Toast.makeText(a, Txt.s(R.string.ifl_comment_failed), Toast.LENGTH_SHORT).show();
         }
     }

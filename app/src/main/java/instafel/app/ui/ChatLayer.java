@@ -94,7 +94,7 @@ public final class ChatLayer {
                     ACTIVE.put(a, c);
                     c.tick.run();
                 } catch (Throwable t) {
-                    Diag.note("chat.start", String.valueOf(t));
+                    Diag.fail("chat.start", t);
                 }
             }
             @Override public void onActivityPaused(Activity a) { stop(a); }

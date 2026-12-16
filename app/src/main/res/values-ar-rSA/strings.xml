@@ -574,4 +574,7 @@
     <string name="ifl_theme_light">فاتح</string>
     <string name="ifl_theme_system">حسب الهاتف</string>
     <string name="ifl_theme_done">تم التطبيق: إذا بقيت شاشة بالمظهر القديم أغلق انستغرام وافتحه من جديد</string>
+    <string name="ifl_account_save_pic">تحميل صورة الملف الشخصي</string>
+    <string name="ifl_ui_story_mentions">علامة منشنات الستوري</string>
+    <string name="ifl_ui_story_mentions_d">علامة @ بعدد الحسابات المذكورة بين الاسم والوقت حتى المخفية، اضغطها لعرض القائمة</string>
 </resources>

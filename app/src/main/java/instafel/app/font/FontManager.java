@@ -153,12 +153,58 @@ public final class FontManager {
                 if (mine.contains(original)) return original;
                 Typeface d = derive(original);
                 Diag.hit(d != null && d != original ? "font.mapped" : "font.map_unchanged");
+                traceMap("source", original, d, null);
                 return d != null ? d : original;
             }
         } catch (Throwable t) {
-            Diag.note("font.error", String.valueOf(t));
+            Diag.fail("font.error", t);
             return original;
         }
+    }
+
+    private static final java.util.Set<String> TRACED = java.util.Collections.synchronizedSet(new java.util.HashSet<>());
+
+    /**
+     * Deep trace of the font path: each different kind of change once (where it came from, the
+     * style asked for, whether the user's font and emoji font were put in, and for a view its
+     * id, size and words), so a screen that keeps the old font or the phone's emoji shows why.
+     */
+    private static void traceMap(String path, Typeface in, Typeface out, TextView tv) {
+        if (!instafel.app.trace.Trace.deepFast() || TRACED.size() > 400) return;
+        String inName = in == null ? "null" : in == Typeface.DEFAULT ? "DEFAULT" : in == Typeface.DEFAULT_BOLD ? "DEFAULT_BOLD"
+                : in == Typeface.SANS_SERIF ? "SANS_SERIF" : in == Typeface.MONOSPACE ? "MONOSPACE" : in == Typeface.SERIF ? "SERIF"
+                : isMine(in) ? "mine" : "other#" + Integer.toHexString(System.identityHashCode(in));
+        String style = in == null ? "-" : (in.isBold() ? "bold" : "regular") + (in.isItalic() ? "+italic" : "")
+                + (android.os.Build.VERSION.SDK_INT >= 28 ? " w" + in.getWeight() : "");
+        String where = "";
+        if (tv != null) {
+            String id = "-";
+            try { if (tv.getId() != android.view.View.NO_ID) id = tv.getResources().getResourceEntryName(tv.getId()); } catch (Throwable ignored) { }
+            where = " " + tv.getClass().getSimpleName() + "#" + id + " " + Math.round(tv.getTextSize()) + "px";
+        }
+        String key = path + "|" + inName.replaceAll("#.*", "") + "|" + style + "|" + (out != null) + "|" + where.replaceAll(" \\d+px", "");
+        if (!TRACED.add(key)) return;
+        String words = "";
+        if (tv != null && tv.getText() != null) {
+            CharSequence c = tv.getText();
+            boolean emoji = false;
+            for (int i = 0; i < c.length(); ) {
+                int cp = Character.codePointAt(c, i);
+                if (cp >= 0x1F000 || (cp >= 0x2600 && cp <= 0x27BF)) { emoji = true; break; }
+                i += Character.charCount(cp);
+            }
+            String t = c.toString().replace('\n', ' ');
+            words = " \"" + (t.length() > 40 ? t.substring(0, 40) + "…" : t) + "\"" + (emoji ? " (has emoji)" : "")
+                    + (c instanceof android.text.Spanned ? " spans=" + spanKinds((android.text.Spanned) c) : "");
+        }
+        instafel.app.trace.Trace.step("font." + path, inName + " " + style + " -> " + (out == null ? "kept" : isMine(out) ? "user font" + (emojiFile != null ? " + emoji font" : "") : "other")
+                + where + words);
+    }
+
+    private static String spanKinds(android.text.Spanned s) {
+        java.util.Set<String> k = new java.util.TreeSet<>();
+        for (Object o : s.getSpans(0, s.length(), Object.class)) k.add(o.getClass().getSimpleName());
+        return k.toString();
     }
 
     public static boolean isBroken() { return broken; }
@@ -177,6 +223,7 @@ public final class FontManager {
         if (c != null) return c;
         boolean r = emojiReplacedNow();
         emojiReplacedCache = r;
+        Diag.note("font.emojicompat", r ? "kept off: the user's emoji font draws emoji" : "left on: no emoji font of the user");
         return r;
     }
 
@@ -282,7 +329,7 @@ public final class FontManager {
                         if (root != null) walk(root);
                     }
                 } catch (Throwable t) {
-                    Diag.note("font.error", String.valueOf(t));
+                    Diag.fail("font.error", t);
                 }
             }
         });
@@ -503,6 +550,7 @@ public final class FontManager {
         }
         Typeface d = derive(current);
         if (d != null) { tv.setTypeface(d); Diag.hit("font.textview_changed"); }
+        traceMap("view", current, d, tv);
     }
 
     /** After a reset, give each of our TextViews back a default typeface so Instagram can restyle it. */
