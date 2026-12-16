@@ -19,7 +19,7 @@
     <application
         android:name="techcsl.app.ExampleAppClass"
         android:icon="@mipmap/ifl_ic_launcher"
-        android:label="TechCsl Base"
+        android:label="Venista Base"
         android:roundIcon="@mipmap/ifl_ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/ifl_theme_dark"

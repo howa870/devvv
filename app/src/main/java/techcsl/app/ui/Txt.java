@@ -205,7 +205,7 @@ public final class Txt {
                 "مسجل النشاط");
         t(R.string.ifl_section_look, "APPEARANCE",
                 "المظهر");
-        t(R.string.ifl_section_media, "MEDIA AND CALLS",
+        t(R.string.ifl_section_media, "DOWNLOADS & MEDIA",
                 "الوسائط والمكالمات");
         t(R.string.ifl_section_privacy, "PRIVACY",
                 "الخصوصية");
@@ -945,6 +945,12 @@ public final class Txt {
                 "إخفاء عدد مشاهدي الستوري");
         t(R.string.ifl_ui_h_seenlist_d, "Takes the viewer count/list button off your own stories",
                 "يشيل زر عدد/قائمة المشاهدين من ستورياتك");
+        t(R.string.ifl_section_messages, "MESSAGES",
+                "الرسائل");
+        t(R.string.ifl_section_hiding, "HIDE ELEMENTS",
+                "إخفاء العناصر");
+        t(R.string.ifl_section_reels, "REELS & STORIES",
+                "الريلز والستوري");
     }
 
     private Txt() {}

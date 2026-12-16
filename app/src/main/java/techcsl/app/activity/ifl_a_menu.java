@@ -57,8 +57,11 @@ public class ifl_a_menu extends AppCompatActivity {
         boolean dark = AppEnv.IFL_THEME != 2;
         MenuView menu = new MenuView(this, dark, "v" + AppEnv.IFL_VERSION + "  •  Instagram " + AppEnv.IG_VERSION);
         addPrivacy(menu);
-        addMedia(menu);
-        addLook(menu);
+        addMessages(menu);
+        addDownloads(menu);
+        addReelsStories(menu);
+        addHiding(menu);
+        addAppearance(menu);
         addTools(menu);
         addGeneral(menu, preferenceManager);
         setContentView(menu);
@@ -76,18 +79,29 @@ public class ifl_a_menu extends AppCompatActivity {
         feature(s, Features.HIDE_SEEN, R.string.ifl_seen_on, R.string.ifl_ui_seen, R.string.ifl_ui_seen_d);
         feature(s, Features.HIDE_TYPING, R.string.ifl_typing_on, R.string.ifl_ui_typing, R.string.ifl_ui_typing_d);
         feature(s, Features.SCREENSHOT_SHIELD, R.string.ifl_shield_on, R.string.ifl_ui_shield, R.string.ifl_ui_shield_d);
-        feature(s, Features.DM_SAVE, R.string.ifl_dmsave_on, R.string.ifl_ui_dmsave, R.string.ifl_ui_dmsave_d);
-        feature(s, Features.DM_ALERTS, R.string.ifl_dmsave_on, R.string.ifl_ui_dmalerts, R.string.ifl_ui_dmalerts_d);
         feature(s, Features.KEEP_VIEW_ONCE, R.string.ifl_viewonce_on, R.string.ifl_ui_viewonce, R.string.ifl_ui_viewonce_d);
-        screen(s, R.string.ifl_dmh_tile, R.string.ifl_dmh_tile, 0, ifl_a_dm_history.class);
+        feature(s, Features.LOCAL_BADGE, R.string.ifl_employee_on, R.string.ifl_ui_badge, R.string.ifl_ui_badge_d);
     }
 
-    private void addMedia(MenuView menu) {
+    private void addMessages(MenuView menu) {
+        MenuView.Section s = menu.section(R.string.ifl_section_messages);
+        s.action(Icons.of(this, R.string.ifl_hidden_title), R.string.ifl_hidden_title, R.string.ifl_hidden_settings_d,
+                () -> techcsl.app.ui.HiddenChatsUi.settings(ifl_a_menu.this));
+        s.action(Icons.of(this, R.string.ifl_archive_title), R.string.ifl_archive_title, R.string.ifl_archive_d,
+                () -> startActivity(new android.content.Intent(ifl_a_menu.this, ifl_a_archive.class)));
+        screen(s, R.string.ifl_dmh_tile, R.string.ifl_dmh_tile, 0, ifl_a_dm_history.class);
+        feature(s, Features.DM_SAVE, R.string.ifl_dmsave_on, R.string.ifl_ui_dmsave, R.string.ifl_ui_dmsave_d);
+        feature(s, Features.DM_ALERTS, R.string.ifl_dmsave_on, R.string.ifl_ui_dmalerts, R.string.ifl_ui_dmalerts_d);
+        feature(s, Features.DM_MEDIA_SAVE, R.string.ifl_ui_dm_media, R.string.ifl_ui_dm_media, R.string.ifl_ui_dm_media_d);
+        feature(s, Features.DM_FULL_DATES, R.string.ifl_seen_on, R.string.ifl_ui_dates, R.string.ifl_ui_dates_d);
+        feature(s, Features.VISIT_LOG, R.string.ifl_ui_visits, R.string.ifl_ui_visits, R.string.ifl_ui_visits_d);
+    }
+
+    private void addDownloads(MenuView menu) {
         MenuView.Section s = menu.section(R.string.ifl_section_media);
         screen(s, R.string.ifl_media_tile, R.string.ifl_media_title, R.string.ifl_ui_media_d, ifl_a_media_saver.class);
         feature(s, Features.POST_BUTTONS, R.string.ifl_postbtn_on, R.string.ifl_ui_postbtn, R.string.ifl_ui_postbtn_d);
         feature(s, Features.CONVERT_H264, R.string.ifl_ui_h264, R.string.ifl_ui_h264, R.string.ifl_ui_h264_d);
-        feature(s, Features.DM_MEDIA_SAVE, R.string.ifl_ui_dm_media, R.string.ifl_ui_dm_media, R.string.ifl_ui_dm_media_d);
         s.action(Icons.of(this, R.string.ifl_voice_tile_title), R.string.ifl_voice_tile_title, 0,
                 () -> startActivity(new Intent(ifl_a_menu.this, ifl_a_voice_picker.class)));
         s.toggle(Icons.of(this, R.string.ifl_call_tile_on), R.string.ifl_ui_call, R.string.ifl_ui_call_d, new MenuView.Toggle() {
@@ -96,7 +110,53 @@ public class ifl_a_menu extends AppCompatActivity {
         });
     }
 
-    private void addLook(MenuView menu) {
+    private void addReelsStories(MenuView menu) {
+        MenuView.Section s = menu.section(R.string.ifl_section_reels);
+        feature(s, Features.STORY_MENTIONS, R.string.ifl_notes_on, R.string.ifl_ui_story_mentions, R.string.ifl_ui_story_mentions_d);
+        feature(s, Features.MAX_VIDEO_QUALITY, R.string.ifl_autoplay_on, R.string.ifl_ui_quality, R.string.ifl_ui_quality_d);
+        feature(s, Features.NO_AUTOPLAY, R.string.ifl_autoplay_on, R.string.ifl_ui_autoplay, R.string.ifl_ui_restart_d);
+    }
+
+    private void addHiding(MenuView menu) {
+        MenuView.Section s = menu.section(R.string.ifl_section_hiding);
+        // feed / general
+        feature(s, Features.HIDE_SUGGESTED_POSTS, R.string.ifl_ui_sugg_posts, R.string.ifl_ui_sugg_posts, R.string.ifl_ui_sugg_posts_d);
+        feature(s, Features.HIDE_COUNTS, R.string.ifl_ui_counts, R.string.ifl_ui_counts, R.string.ifl_ui_counts_d);
+        feature(s, Features.HIDE_FOLLOW_FEED, R.string.ifl_ui_h_follow, R.string.ifl_ui_h_follow, R.string.ifl_ui_h_follow_d);
+        feature(s, Features.HIDE_COMMENT_BTN, R.string.ifl_ui_h_comment, R.string.ifl_ui_h_comment, R.string.ifl_ui_h_comment_d);
+        feature(s, Features.HIDE_LIKE_BTN, R.string.ifl_ui_h_like, R.string.ifl_ui_h_like, R.string.ifl_ui_h_like_d);
+        feature(s, Features.HIDE_SHARE_BTN, R.string.ifl_ui_h_share, R.string.ifl_ui_h_share, R.string.ifl_ui_h_share_d);
+        feature(s, Features.HIDE_LINE_UNDER_NAMES, R.string.ifl_ui_h_line, R.string.ifl_ui_h_line, R.string.ifl_ui_h_line_d);
+        feature(s, Features.HIDE_AUDIO_ICON, R.string.ifl_ui_h_audio, R.string.ifl_ui_h_audio, R.string.ifl_ui_h_audio_d);
+        feature(s, Features.HIDE_FACEPILE, R.string.ifl_ui_h_facepile, R.string.ifl_ui_h_facepile, R.string.ifl_ui_h_facepile_d);
+        feature(s, Features.HIDE_MADE_WITH_EDITS, R.string.ifl_ui_h_edits, R.string.ifl_ui_h_edits, R.string.ifl_ui_h_edits_d);
+        feature(s, Features.HIDE_CAPTION, R.string.ifl_ui_h_caption, R.string.ifl_ui_h_caption, R.string.ifl_ui_h_caption_d);
+        feature(s, Features.HIDE_META_AI, R.string.ifl_ui_h_metaai, R.string.ifl_ui_h_metaai, R.string.ifl_ui_h_metaai_d);
+        // reels
+        feature(s, Features.HIDE_REEL_LIKE, R.string.ifl_ui_h_reel_like, R.string.ifl_ui_h_reel_like, R.string.ifl_ui_h_reel_like_d);
+        feature(s, Features.HIDE_REEL_SHARE, R.string.ifl_ui_h_reel_share, R.string.ifl_ui_h_reel_share, R.string.ifl_ui_h_reel_share_d);
+        feature(s, Features.HIDE_REELS_SUGGESTED, R.string.ifl_ui_h_reel_sugg, R.string.ifl_ui_h_reel_sugg, R.string.ifl_ui_h_reel_sugg_d);
+        feature(s, Features.HIDE_LIVE_IN_REELS, R.string.ifl_ui_h_live, R.string.ifl_ui_h_live, R.string.ifl_ui_h_live_d);
+        // stories
+        feature(s, Features.HIDE_STORY_REPLY, R.string.ifl_ui_h_story_reply, R.string.ifl_ui_h_story_reply, R.string.ifl_ui_h_story_reply_d);
+        feature(s, Features.HIDE_STORY_SEEN_LIST, R.string.ifl_ui_h_seenlist, R.string.ifl_ui_h_seenlist, R.string.ifl_ui_h_seenlist_d);
+        // comments
+        feature(s, Features.HIDE_GIFS_COMMENTS, R.string.ifl_ui_h_gifs, R.string.ifl_ui_h_gifs, R.string.ifl_ui_h_gifs_d);
+        feature(s, Features.HIDE_COMMENT_EMOJI_ROW, R.string.ifl_ui_h_cemoji, R.string.ifl_ui_h_cemoji, R.string.ifl_ui_h_cemoji_d);
+        // profiles
+        feature(s, Features.HIDE_HIGHLIGHTS, R.string.ifl_ui_h_highlights, R.string.ifl_ui_h_highlights, R.string.ifl_ui_h_highlights_d);
+        feature(s, Features.HIDE_PEOPLE_SUGGESTIONS, R.string.ifl_notes_on, R.string.ifl_ui_people_sugg, R.string.ifl_ui_people_sugg_d);
+        feature(s, Features.HIDE_THREADS, R.string.ifl_notes_on, R.string.ifl_ui_threads, R.string.ifl_ui_threads_d);
+        feature(s, Features.HIDE_THREADS_PROFILE, R.string.ifl_notes_on, R.string.ifl_ui_threads_profile, R.string.ifl_ui_threads_profile_d);
+        feature(s, Features.HIDE_NOTES, R.string.ifl_notes_on, R.string.ifl_ui_notes, R.string.ifl_ui_restart_d);
+        // messages area
+        feature(s, Features.HIDE_NOTES_ROW, R.string.ifl_ui_h_notes, R.string.ifl_ui_h_notes, R.string.ifl_ui_h_notes_d);
+        feature(s, Features.HIDE_DM_SEARCH, R.string.ifl_ui_h_dmsearch, R.string.ifl_ui_h_dmsearch, R.string.ifl_ui_h_dmsearch_d);
+        // tab bar
+        s.action(Icons.of(this, R.string.ifl_ui_tabs), R.string.ifl_ui_tabs, R.string.ifl_ui_tabs_d, this::chooseTabs);
+    }
+
+    private void addAppearance(MenuView menu) {
         MenuView.Section s = menu.section(R.string.ifl_section_look);
         fontRow = s.action(Icons.of(this, R.string.ifl_font_tile), R.string.ifl_ui_font, R.string.ifl_ui_font_d,
                 () -> pickFont(REQ_FONT));
@@ -106,6 +166,8 @@ public class ifl_a_menu extends AppCompatActivity {
                 () -> startActivity(new Intent(ifl_a_menu.this, ifl_a_story_fonts.class)));
         s.action(Icons.of(this, R.string.ifl_fonts_repo_title), R.string.ifl_fonts_repo_title, R.string.ifl_fonts_repo_short,
                 () -> startActivity(new Intent(ifl_a_menu.this, ifl_a_fonts_repo.class)));
+        s.action(Icons.of(this, R.string.ifl_look_title), R.string.ifl_look_title, R.string.ifl_look_d,
+                () -> startActivity(new Intent(ifl_a_menu.this, ifl_a_look.class)));
         s.action(Icons.of(this, R.string.ifl_font_reset), R.string.ifl_font_reset, 0, () -> {
             FontManager.reset(ifl_a_menu.this);
             refreshFontRows();
@@ -121,46 +183,6 @@ public class ifl_a_menu extends AppCompatActivity {
                         })
                         .show());
         lang[0].setDescription(Translator.NAMES[Translator.selected(this)]);
-        s.action(Icons.of(this, R.string.ifl_hidden_title), R.string.ifl_hidden_title, R.string.ifl_hidden_settings_d,
-                () -> techcsl.app.ui.HiddenChatsUi.settings(ifl_a_menu.this));
-        s.action(Icons.of(this, R.string.ifl_archive_title), R.string.ifl_archive_title, R.string.ifl_archive_d,
-                () -> startActivity(new android.content.Intent(ifl_a_menu.this, ifl_a_archive.class)));
-        s.action(Icons.of(this, R.string.ifl_look_title), R.string.ifl_look_title, R.string.ifl_look_d,
-                () -> startActivity(new Intent(ifl_a_menu.this, ifl_a_look.class)));
-        feature(s, Features.DM_FULL_DATES, R.string.ifl_seen_on, R.string.ifl_ui_dates, R.string.ifl_ui_dates_d);
-        feature(s, Features.HIDE_THREADS, R.string.ifl_notes_on, R.string.ifl_ui_threads, R.string.ifl_ui_threads_d);
-        feature(s, Features.HIDE_THREADS_PROFILE, R.string.ifl_notes_on, R.string.ifl_ui_threads_profile, R.string.ifl_ui_threads_profile_d);
-        feature(s, Features.HIDE_PEOPLE_SUGGESTIONS, R.string.ifl_notes_on, R.string.ifl_ui_people_sugg, R.string.ifl_ui_people_sugg_d);
-        feature(s, Features.STORY_MENTIONS, R.string.ifl_notes_on, R.string.ifl_ui_story_mentions, R.string.ifl_ui_story_mentions_d);
-        feature(s, Features.VISIT_LOG, R.string.ifl_ui_visits, R.string.ifl_ui_visits, R.string.ifl_ui_visits_d);
-        feature(s, Features.HIDE_SUGGESTED_POSTS, R.string.ifl_ui_sugg_posts, R.string.ifl_ui_sugg_posts, R.string.ifl_ui_sugg_posts_d);
-        feature(s, Features.HIDE_COUNTS, R.string.ifl_ui_counts, R.string.ifl_ui_counts, R.string.ifl_ui_counts_d);
-        feature(s, Features.HIDE_FOLLOW_FEED, R.string.ifl_ui_h_follow, R.string.ifl_ui_h_follow, R.string.ifl_ui_h_follow_d);
-        feature(s, Features.HIDE_COMMENT_BTN, R.string.ifl_ui_h_comment, R.string.ifl_ui_h_comment, R.string.ifl_ui_h_comment_d);
-        feature(s, Features.HIDE_LIKE_BTN, R.string.ifl_ui_h_like, R.string.ifl_ui_h_like, R.string.ifl_ui_h_like_d);
-        feature(s, Features.HIDE_SHARE_BTN, R.string.ifl_ui_h_share, R.string.ifl_ui_h_share, R.string.ifl_ui_h_share_d);
-        feature(s, Features.HIDE_REEL_SHARE, R.string.ifl_ui_h_reel_share, R.string.ifl_ui_h_reel_share, R.string.ifl_ui_h_reel_share_d);
-        feature(s, Features.HIDE_REEL_LIKE, R.string.ifl_ui_h_reel_like, R.string.ifl_ui_h_reel_like, R.string.ifl_ui_h_reel_like_d);
-        feature(s, Features.HIDE_LINE_UNDER_NAMES, R.string.ifl_ui_h_line, R.string.ifl_ui_h_line, R.string.ifl_ui_h_line_d);
-        feature(s, Features.HIDE_STORY_REPLY, R.string.ifl_ui_h_story_reply, R.string.ifl_ui_h_story_reply, R.string.ifl_ui_h_story_reply_d);
-        feature(s, Features.HIDE_REELS_SUGGESTED, R.string.ifl_ui_h_reel_sugg, R.string.ifl_ui_h_reel_sugg, R.string.ifl_ui_h_reel_sugg_d);
-        feature(s, Features.HIDE_AUDIO_ICON, R.string.ifl_ui_h_audio, R.string.ifl_ui_h_audio, R.string.ifl_ui_h_audio_d);
-        feature(s, Features.HIDE_GIFS_COMMENTS, R.string.ifl_ui_h_gifs, R.string.ifl_ui_h_gifs, R.string.ifl_ui_h_gifs_d);
-        feature(s, Features.HIDE_HIGHLIGHTS, R.string.ifl_ui_h_highlights, R.string.ifl_ui_h_highlights, R.string.ifl_ui_h_highlights_d);
-        feature(s, Features.HIDE_COMMENT_EMOJI_ROW, R.string.ifl_ui_h_cemoji, R.string.ifl_ui_h_cemoji, R.string.ifl_ui_h_cemoji_d);
-        feature(s, Features.HIDE_NOTES_ROW, R.string.ifl_ui_h_notes, R.string.ifl_ui_h_notes, R.string.ifl_ui_h_notes_d);
-        feature(s, Features.HIDE_DM_SEARCH, R.string.ifl_ui_h_dmsearch, R.string.ifl_ui_h_dmsearch, R.string.ifl_ui_h_dmsearch_d);
-        feature(s, Features.HIDE_META_AI, R.string.ifl_ui_h_metaai, R.string.ifl_ui_h_metaai, R.string.ifl_ui_h_metaai_d);
-        feature(s, Features.HIDE_FACEPILE, R.string.ifl_ui_h_facepile, R.string.ifl_ui_h_facepile, R.string.ifl_ui_h_facepile_d);
-        feature(s, Features.HIDE_MADE_WITH_EDITS, R.string.ifl_ui_h_edits, R.string.ifl_ui_h_edits, R.string.ifl_ui_h_edits_d);
-        feature(s, Features.HIDE_CAPTION, R.string.ifl_ui_h_caption, R.string.ifl_ui_h_caption, R.string.ifl_ui_h_caption_d);
-        feature(s, Features.HIDE_LIVE_IN_REELS, R.string.ifl_ui_h_live, R.string.ifl_ui_h_live, R.string.ifl_ui_h_live_d);
-        feature(s, Features.HIDE_STORY_SEEN_LIST, R.string.ifl_ui_h_seenlist, R.string.ifl_ui_h_seenlist, R.string.ifl_ui_h_seenlist_d);
-        s.action(Icons.of(this, R.string.ifl_ui_tabs), R.string.ifl_ui_tabs, R.string.ifl_ui_tabs_d, this::chooseTabs);
-        feature(s, Features.LOCAL_BADGE, R.string.ifl_employee_on, R.string.ifl_ui_badge, R.string.ifl_ui_badge_d);
-        feature(s, Features.MAX_VIDEO_QUALITY, R.string.ifl_autoplay_on, R.string.ifl_ui_quality, R.string.ifl_ui_quality_d);
-        feature(s, Features.NO_AUTOPLAY, R.string.ifl_autoplay_on, R.string.ifl_ui_autoplay, R.string.ifl_ui_restart_d);
-        feature(s, Features.HIDE_NOTES, R.string.ifl_notes_on, R.string.ifl_ui_notes, R.string.ifl_ui_restart_d);
         refreshFontRows();
     }
 

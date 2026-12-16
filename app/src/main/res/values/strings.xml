@@ -759,4 +759,7 @@
     <string name="ifl_ui_h_live_d">Leaves out live broadcasts between reels</string>
     <string name="ifl_ui_h_seenlist">Hide the story viewer count</string>
     <string name="ifl_ui_h_seenlist_d">Takes the viewer count/list button off your own stories</string>
+    <string name="ifl_section_messages">MESSAGES</string>
+    <string name="ifl_section_hiding">HIDE ELEMENTS</string>
+    <string name="ifl_section_reels">REELS &amp; STORIES</string>
 </resources>

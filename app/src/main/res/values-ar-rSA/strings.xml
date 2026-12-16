@@ -733,4 +733,7 @@
     <string name="ifl_ui_h_live_d">يشيل البث المباشر بين الريلز</string>
     <string name="ifl_ui_h_seenlist">إخفاء عدد مشاهدي الستوري</string>
     <string name="ifl_ui_h_seenlist_d">يشيل زر عدد/قائمة المشاهدين من ستورياتك</string>
+    <string name="ifl_section_messages">الرسائل</string>
+    <string name="ifl_section_hiding">إخفاء العناصر</string>
+    <string name="ifl_section_reels">الريلز والستوري</string>
 </resources>
