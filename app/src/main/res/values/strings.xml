@@ -231,8 +231,8 @@
     <string name="ifl_a11_77">Error while comparing backups</string>
 
     <!-- me.mamiiblt.venista.ifl_a_admin_login -->
-    <string name="ifl_a12_05" translatable="false">Username or password is cannot be empty</string>
-    <string name="ifl_a12_06" translatable="false">Please wait server response..</string>
+    <string name="ifl_a12_05">Username or password is cannot be empty</string>
+    <string name="ifl_a12_06">Please wait server response..</string>
 
 
     <!-- OTA FOUND DIALOG -->
@@ -369,7 +369,7 @@
     <string name="ifl_section_tools">TOOLS</string>
     <string name="ifl_media_downloading">Downloading…</string>
     <!-- CRASH TOAST -->
-    <string name="ifl_crash_toast" translatable="false">Venista crashed, visit Crash Reports for more details.</string>
+    <string name="ifl_crash_toast">Venista crashed, visit Crash Reports for more details.</string>
     <!-- NEW SETTINGS SCREEN -->
     <string name="ifl_home_button">Venista settings</string>
     <string name="ifl_ui_search">Search settings…</string>
