@@ -32,9 +32,14 @@ public final class UpdateGate {
     private static final String BOX = "ifl_core_state";
     private static final String K_REQ = "s_rq";   // required min build (obfuscated)
     private static final String K_HIT = "s_fl";   // have we ever seen "outdated"
+    private static final String K_FRC = "s_fc";   // server force flag
+    private static final String K_TTL = "s_t";    // server title
+    private static final String K_MSG = "s_m";    // server message
+    private static final String K_LNK = "s_l";    // server update link
 
     private static volatile boolean blocked;
     private static volatile Application app;
+    private static volatile String sTitle, sMsg, sLink;
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
 
     private UpdateGate() {}
@@ -44,10 +49,12 @@ public final class UpdateGate {
         // 1) decide from what we already persisted (works even with no network)
         try {
             SharedPreferences p = a.getSharedPreferences(BOX, Context.MODE_PRIVATE);
-            if (p.getBoolean(K_HIT, false)) {
-                int req = unmask(p.getInt(K_REQ, 0));
-                if (CODE < req) blocked = true;
-            }
+            sTitle = p.getString(K_TTL, null);
+            sMsg = p.getString(K_MSG, null);
+            sLink = p.getString(K_LNK, null);
+            boolean force = p.getBoolean(K_FRC, false);
+            int req = unmask(p.getInt(K_REQ, 0));
+            if (force || (p.getBoolean(K_HIT, false) && CODE < req)) blocked = true;
         } catch (Throwable ignored) { }
 
         // 2) enforce on every Instagram screen
@@ -67,8 +74,14 @@ public final class UpdateGate {
 
     public static boolean isBlocked() { return blocked; }
 
-    /** The Telegram link to update through. */
-    public static String telegram() { return Vt.g(0); }
+    /** The update link the server set, else the built-in Telegram link. */
+    public static String telegram() {
+        return (sLink != null && !sLink.isEmpty()) ? sLink : Vt.g(0);
+    }
+
+    /** Server-provided title/message, or null to fall back to the bundled strings. */
+    public static String title() { return sTitle; }
+    public static String message() { return sMsg; }
 
     private static void enforce(final Activity act) {
         if (!blocked || act == null) return;
@@ -101,13 +114,20 @@ public final class UpdateGate {
                 while ((r = in.read(buf)) != -1) b.write(buf, 0, r);
                 body = new String(b.toByteArray(), java.nio.charset.StandardCharsets.UTF_8);
             }
-            int min = new org.json.JSONObject(body).optInt("min_code", 0);
-            if (min <= 0) return;
-            if (CODE < min) {
-                try {
-                    app.getSharedPreferences(BOX, Context.MODE_PRIVATE).edit()
-                            .putBoolean(K_HIT, true).putInt(K_REQ, mask(min)).apply();
-                } catch (Throwable ignored) { }
+            org.json.JSONObject j = new org.json.JSONObject(body);
+            int min = j.optInt("min_code", 0);
+            boolean force = j.optBoolean("force", false);
+            sTitle = emptyToNull(j.optString("title", ""));
+            sMsg = emptyToNull(j.optString("message", ""));
+            sLink = emptyToNull(j.optString("link", ""));
+            boolean out = force || (min > 0 && CODE < min);
+            try {
+                SharedPreferences.Editor e = app.getSharedPreferences(BOX, Context.MODE_PRIVATE).edit();
+                e.putBoolean(K_FRC, force).putString(K_TTL, sTitle).putString(K_MSG, sMsg).putString(K_LNK, sLink);
+                if (out) e.putBoolean(K_HIT, true).putInt(K_REQ, mask(min > 0 ? min : CODE + 1));
+                e.apply();
+            } catch (Throwable ignored) { }
+            if (out) {
                 blocked = true;
                 MAIN.post(UpdateGate::kick);
             }
@@ -127,6 +147,8 @@ public final class UpdateGate {
             app.startActivity(i);
         } catch (Throwable ignored) { }
     }
+
+    private static String emptyToNull(String s) { return (s == null || s.isEmpty()) ? null : s; }
 
     // a light reversible scramble so the stored number is not plainly readable
     private static int mask(int v) { return (v ^ 0x5A5A) + 777; }

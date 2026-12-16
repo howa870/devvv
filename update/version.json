@@ -1,6 +1,8 @@
 {
-  "note": "Forced-update manifest for Venista. Raise min_code above the build you want to retire, then ship a new APK whose UpdateGate.CODE is >= min_code. Any installed app with CODE < min_code is blocked until the user updates via Telegram.",
+  "note": "Server-controlled forced update for Venista. Edit this file in the repo to control the gate live: set force=true to block ALL installs immediately, or raise min_code above the builds you want to retire. title/message/link control exactly what the update screen shows. link is where the Update button goes (keep it a Telegram link).",
+  "force": false,
   "min_code": 1,
-  "latest_code": 1,
-  "latest_name": "Venista"
+  "title": "تحديث مطلوب",
+  "message": "نسختك من Venista قديمة. حدّث التطبيق عبر قناة التلجرام للاستمرار.",
+  "link": "https://t.me/Venista"
 }

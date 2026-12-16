@@ -6,9 +6,10 @@ import android.content.res.Resources;
 import java.util.Locale;
 
 /**
- * Thin helper around the app's string resources. The words of the added features live in the
- * resource tables (the res/values string files), NOT hardcoded here in the dex. This class only
- * reads them, so the resource table is the single source of truth.
+ * Looks up the app's own feature text. The words live in an encrypted in-app table (TxtTable),
+ * NOT read through the host resource table — inside Instagram a plain resource lookup can answer
+ * with Instagram's own string, which is what garbled the added texts. Here each value is decrypted
+ * on demand, correct in every language, and never present as readable text in a dump.
  */
 public final class Txt {
     private static Context app;
@@ -19,7 +20,22 @@ public final class Txt {
         app = context.getApplicationContext();
     }
 
+    private static boolean arabic() {
+        try {
+            return "ar".equals(Locale.getDefault().getLanguage());
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
     public static String s(int id) {
+        try {
+            if (TxtTable.has(id)) {
+                String v = TxtTable.get(id, arabic());
+                if (v != null && !v.isEmpty()) return v;
+            }
+        } catch (Throwable ignored) { }
+        // fallback for ids not in the table (e.g. android.R.string.*)
         try {
             if ((id >>> 24) == 1) return Resources.getSystem().getString(id);
             return app == null ? "" : app.getString(id);
