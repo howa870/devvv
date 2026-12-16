@@ -53,37 +53,40 @@ jobs:
           cd .output
           patcher=$(ls ifl-patcher-*.jar | grep -v 'ifl-patcher-core' | head -n 1)
           java -jar "$patcher" init instagram.apk
-          echo "SMALI_DIRS:"; ls -d instagram/smali* || true
+          echo "=== layout of .output ==="; ls -la
+          echo "=== smali roots anywhere under .output ==="
+          find . -type d -name 'smali*' -maxdepth 4 | head
+          root=$(find . -type d -name 'smali' -maxdepth 4 | head -1)
+          echo "SMALI_ROOT=$(dirname "$root")" >> "$GITHUB_ENV"
+          echo "resolved smali parent: $(dirname "$root")"
 
       - name: Dump font repository (custom_fonts)
         run: |
-          cd .output/instagram
-          echo "===== files containing 'Failed to load font' ====="
-          grep -rl "Failed to load font" smali* 2>/dev/null || echo "NONE"
-          echo "===== files containing 'TypefaceRepository' ====="
-          grep -rl "TypefaceRepository" smali* 2>/dev/null || echo "NONE"
-          echo "===== each candidate: methods returning Typeface + the two strings ====="
-          for f in $(grep -rl "Failed to load font" smali* 2>/dev/null); do
-            echo "----- $f -----"
-            grep -nE '"(TypefaceRepository|Failed to load font[^"]*)"' "$f" || true
-            grep -nE '^\.method .*\)Landroid/graphics/Typeface;' "$f" || true
-          done
+          cd "$SMALI_ROOT"
+          echo "PWD=$(pwd)"; ls -d smali*
+          echo "===== 'Failed to load font' ====="; grep -rl "Failed to load font" smali* 2>/dev/null || echo NONE
+          echo "===== 'TypefaceRepository' ====="; grep -rl "TypefaceRepository" smali* 2>/dev/null || echo NONE
+          echo "===== 'Typeface' + 'font' strings (broad) ====="
+          grep -rlE '"[^"]*[Ff]ont[^"]*"' smali* 2>/dev/null | xargs -r grep -lE 'Landroid/graphics/Typeface;' 2>/dev/null | head -20
+          echo "===== classes with a public final method returning Typeface ====="
+          grep -rlE '^\.method\s+public\s+final\s+\w+\(L[^;]+;\)Landroid/graphics/Typeface;' smali* 2>/dev/null | head -20
 
       - name: Dump voice recording class (send_audio_as_voice)
         run: |
-          cd .output/instagram
-          echo "===== files containing 'empty waveForm' ====="
-          for f in $(grep -rl "empty waveForm" smali* 2>/dev/null); do
-            echo "----- $f -----"
-            grep -nE '^\.method|^\.field|empty waveForm|Send recording failed|chronometer reported' "$f" | head -60
+          cd "$SMALI_ROOT"
+          echo "===== 'empty waveForm' / 'Send recording failed' / 'chronometer reported' ====="
+          for s in "empty waveForm" "Send recording failed" "chronometer reported"; do
+            echo "--- \"$s\" ---"; grep -rl "$s" smali* 2>/dev/null || echo NONE
           done
-          echo "(if NONE above, searching 'Send recording failed')"
-          grep -rl "Send recording failed" smali* 2>/dev/null || echo "NONE"
+          for f in $(grep -rlE 'empty waveForm|Send recording failed|chronometer reported' smali* 2>/dev/null | sort -u); do
+            echo "========== $f =========="
+            grep -nE '^\.method|^\.field|empty waveForm|Send recording failed|chronometer reported' "$f" | head -80
+          done
 
-      - name: Dump call recording (AudioTrack.write sites)
+      - name: Dump call recording (AudioTrack / AudioRecord sites)
         run: |
-          cd .output/instagram
-          echo "===== AudioTrack;->write signatures present ====="
-          grep -rhoE 'Landroid/media/AudioTrack;->write\([^)]*\)I' smali* 2>/dev/null | sort | uniq -c || echo "NONE"
-          echo "===== AudioRecord;->read signatures ====="
-          grep -rhoE 'Landroid/media/AudioRecord;->read\([^)]*\)I' smali* 2>/dev/null | sort | uniq -c || echo "NONE"
+          cd "$SMALI_ROOT"
+          echo "===== AudioTrack;->write ====="; grep -rhoE 'Landroid/media/AudioTrack;->write\([^)]*\)I' smali* 2>/dev/null | sort | uniq -c || echo NONE
+          echo "===== AudioRecord;->read ====="; grep -rhoE 'Landroid/media/AudioRecord;->read\([^)]*\)I' smali* 2>/dev/null | sort | uniq -c || echo NONE
+          echo "===== AudioTrack write call sites (with regs), first 12 ====="
+          grep -rhnE 'invoke-virtual\s+\{[^}]*\},\s*Landroid/media/AudioTrack;->write\(' smali* 2>/dev/null | head -12 || echo NONE
