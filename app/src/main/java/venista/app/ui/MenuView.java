@@ -86,10 +86,10 @@ public final class MenuView extends ScrollView {
         content.setClipToOutline(true);
 
         ImageView logo = new ImageView(getContext());
-        try { logo.setImageDrawable(getContext().getDrawable(R.drawable.ifl_venista)); } catch (Throwable ignored) { }
-        logo.setColorFilter(Color.WHITE);
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(dp(52), dp(52));
-        lp.bottomMargin = dp(6);
+        // the real app icon, not the plain "V" monogram
+        try { logo.setImageDrawable(getContext().getDrawable(R.mipmap.ifl_ic_launcher_round)); } catch (Throwable ignored) { }
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(dp(60), dp(60));
+        lp.bottomMargin = dp(8);
         content.addView(logo, lp);
 
         TextView title = text("Venista", 30, Color.WHITE);
@@ -213,6 +213,19 @@ public final class MenuView extends ScrollView {
         row.setLayoutParams(lp);
         row.setOnClickListener(v -> { search.setText(""); showLanding(); });
         return row;
+    }
+
+    /**
+     * Handles the device back button: if a category (or a search) is open, go back to the main
+     * list instead of leaving the settings. Returns true when it consumed the press.
+     */
+    public boolean onBack() {
+        if (paginated && backRow != null && backRow.getVisibility() == VISIBLE) {
+            search.setText("");
+            showLanding();
+            return true;
+        }
+        return false;
     }
 
     private void showLanding() {

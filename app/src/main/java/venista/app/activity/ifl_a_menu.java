@@ -46,6 +46,14 @@ public class ifl_a_menu extends AppCompatActivity {
     private static final int REQ_EMOJI = 4102;
     private MenuView.Row fontRow;
     private MenuView.Row emojiRow;
+    private MenuView menu;
+
+    @Override
+    public void onBackPressed() {
+        // inside a category, the back button returns to the main settings list first
+        if (menu != null && menu.onBack()) return;
+        super.onBackPressed();
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -55,7 +63,7 @@ public class ifl_a_menu extends AppCompatActivity {
 
         PreferenceManager preferenceManager = new PreferenceManager(this);
         boolean dark = AppEnv.IFL_THEME != 2;
-        MenuView menu = new MenuView(this, dark, "v" + AppEnv.IFL_VERSION + "  •  Instagram " + AppEnv.IG_VERSION);
+        menu = new MenuView(this, dark, "v" + AppEnv.IFL_VERSION + "  •  Instagram " + AppEnv.IG_VERSION);
         addPrivacy(menu);
         addMessages(menu);
         addDownloads(menu);
