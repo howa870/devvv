@@ -77,7 +77,7 @@ public class ifl_a_look extends Activity {
         LinearLayout tb = buttons(theme);
         for (int i = 0; i < 3; i++) {
             final int w = i;
-            tb.addView(button(names[i], i == (chosen < 0 ? 2 : chosen), v -> setTheme(w)));
+            tb.addView(button(names[i], i == (chosen < 0 ? 2 : chosen), v -> applyNight(w)));
         }
 
         // ---- text font ----
@@ -113,7 +113,7 @@ public class ifl_a_look extends Activity {
         }));
     }
 
-    private void setTheme(int which) {
+    private void applyNight(int which) {
         try {
             getSharedPreferences(PREFS, MODE_PRIVATE).edit().putInt(THEME, which).apply();
             UiModeManager ui = (UiModeManager) getSystemService(UI_MODE_SERVICE);
