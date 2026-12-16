@@ -959,22 +959,42 @@
             <public name="ifl_ui_h264_d" type="string"/>
             <public name="ifl_ui_h_audio" type="string"/>
             <public name="ifl_ui_h_audio_d" type="string"/>
+            <public name="ifl_ui_h_caption" type="string"/>
+            <public name="ifl_ui_h_caption_d" type="string"/>
+            <public name="ifl_ui_h_cemoji" type="string"/>
+            <public name="ifl_ui_h_cemoji_d" type="string"/>
             <public name="ifl_ui_h_comment" type="string"/>
             <public name="ifl_ui_h_comment_d" type="string"/>
+            <public name="ifl_ui_h_dmsearch" type="string"/>
+            <public name="ifl_ui_h_dmsearch_d" type="string"/>
+            <public name="ifl_ui_h_edits" type="string"/>
+            <public name="ifl_ui_h_edits_d" type="string"/>
+            <public name="ifl_ui_h_facepile" type="string"/>
+            <public name="ifl_ui_h_facepile_d" type="string"/>
             <public name="ifl_ui_h_follow" type="string"/>
             <public name="ifl_ui_h_follow_d" type="string"/>
             <public name="ifl_ui_h_gifs" type="string"/>
             <public name="ifl_ui_h_gifs_d" type="string"/>
+            <public name="ifl_ui_h_highlights" type="string"/>
+            <public name="ifl_ui_h_highlights_d" type="string"/>
             <public name="ifl_ui_h_like" type="string"/>
             <public name="ifl_ui_h_like_d" type="string"/>
             <public name="ifl_ui_h_line" type="string"/>
             <public name="ifl_ui_h_line_d" type="string"/>
+            <public name="ifl_ui_h_live" type="string"/>
+            <public name="ifl_ui_h_live_d" type="string"/>
+            <public name="ifl_ui_h_metaai" type="string"/>
+            <public name="ifl_ui_h_metaai_d" type="string"/>
+            <public name="ifl_ui_h_notes" type="string"/>
+            <public name="ifl_ui_h_notes_d" type="string"/>
             <public name="ifl_ui_h_reel_like" type="string"/>
             <public name="ifl_ui_h_reel_like_d" type="string"/>
             <public name="ifl_ui_h_reel_share" type="string"/>
             <public name="ifl_ui_h_reel_share_d" type="string"/>
             <public name="ifl_ui_h_reel_sugg" type="string"/>
             <public name="ifl_ui_h_reel_sugg_d" type="string"/>
+            <public name="ifl_ui_h_seenlist" type="string"/>
+            <public name="ifl_ui_h_seenlist_d" type="string"/>
             <public name="ifl_ui_h_share" type="string"/>
             <public name="ifl_ui_h_share_d" type="string"/>
             <public name="ifl_ui_h_story_reply" type="string"/>
@@ -1677,22 +1697,42 @@
             <string name="ifl_ui_h264_d">Saved reels and stories in AV1/VP9 are converted so every gallery, player and WhatsApp plays them</string>
             <string name="ifl_ui_h_audio">Hide the audio icon on posts</string>
             <string name="ifl_ui_h_audio_d">Takes the speaker icon off videos in the feed</string>
+            <string name="ifl_ui_h_caption">Hide captions</string>
+            <string name="ifl_ui_h_caption_d">Takes the caption text off feed posts and reels</string>
+            <string name="ifl_ui_h_cemoji">Hide the comment emoji row</string>
+            <string name="ifl_ui_h_cemoji_d">Takes the quick emoji row off above the comment box</string>
             <string name="ifl_ui_h_comment">Hide the comment button</string>
             <string name="ifl_ui_h_comment_d">Takes the comment button off feed posts</string>
+            <string name="ifl_ui_h_dmsearch">Hide the search bar in Messages</string>
+            <string name="ifl_ui_h_dmsearch_d">Takes the search bar off the top of Messages</string>
+            <string name="ifl_ui_h_edits">"Hide 'Made with Edits'"</string>
+            <string name="ifl_ui_h_edits_d">Takes the Made with Edits label off posts and reels</string>
+            <string name="ifl_ui_h_facepile">Hide activity bubbles</string>
+            <string name="ifl_ui_h_facepile_d">Takes the little faces showing who liked/commented off posts</string>
             <string name="ifl_ui_h_follow">Hide Follow on feed posts</string>
             <string name="ifl_ui_h_follow_d">Takes the Follow/Subscribe button off posts in the feed</string>
             <string name="ifl_ui_h_gifs">Hide GIFs in comments</string>
             <string name="ifl_ui_h_gifs_d">Takes GIFs and the GIF button out of comments</string>
+            <string name="ifl_ui_h_highlights">Hide highlights on profiles</string>
+            <string name="ifl_ui_h_highlights_d">Takes the highlights row off profiles</string>
             <string name="ifl_ui_h_like">Hide the like button (feed)</string>
             <string name="ifl_ui_h_like_d">Takes the like button off feed posts</string>
             <string name="ifl_ui_h_line">Hide the line under names</string>
             <string name="ifl_ui_h_line_d">Takes the song, place and suggestion labels off the line under the name</string>
+            <string name="ifl_ui_h_live">Hide lives in Reels</string>
+            <string name="ifl_ui_h_live_d">Leaves out live broadcasts between reels</string>
+            <string name="ifl_ui_h_metaai">Hide Meta AI</string>
+            <string name="ifl_ui_h_metaai_d">Removes Meta AI from search bars, messages and menus</string>
+            <string name="ifl_ui_h_notes">Hide the notes row in Messages</string>
+            <string name="ifl_ui_h_notes_d">Takes the notes row off the top of Messages</string>
             <string name="ifl_ui_h_reel_like">Hide the like button on reels</string>
             <string name="ifl_ui_h_reel_like_d">Takes the like button off reels</string>
             <string name="ifl_ui_h_reel_share">Hide the share button on reels</string>
             <string name="ifl_ui_h_reel_share_d">Takes the share/repost button off reels</string>
             <string name="ifl_ui_h_reel_sugg">Hide suggested accounts in Reels</string>
             <string name="ifl_ui_h_reel_sugg_d">Leaves out the cards of accounts to follow between reels</string>
+            <string name="ifl_ui_h_seenlist">Hide the story viewer count</string>
+            <string name="ifl_ui_h_seenlist_d">Takes the viewer count/list button off your own stories</string>
             <string name="ifl_ui_h_share">Hide the share button (feed)</string>
             <string name="ifl_ui_h_share_d">Takes the share button off feed posts</string>
             <string name="ifl_ui_h_story_reply">Hide the reply box on stories</string>
@@ -2355,22 +2395,42 @@
             <string name="ifl_ui_h264_d">تحويل الريلز والستوريات المحفوظة بصيغة AV1/VP9 حتى تشتغل بكل معرض ومشغل وواتساب</string>
             <string name="ifl_ui_h_audio">إخفاء أيقونة الصوت على المنشورات</string>
             <string name="ifl_ui_h_audio_d">يشيل أيقونة السماعة من فيديوهات الصفحة</string>
+            <string name="ifl_ui_h_caption">إخفاء التعليقات التوضيحية</string>
+            <string name="ifl_ui_h_caption_d">يشيل نص الوصف من المنشورات والريلز</string>
+            <string name="ifl_ui_h_cemoji">إخفاء صف الإيموجي فوق التعليق</string>
+            <string name="ifl_ui_h_cemoji_d">يشيل صف الإيموجي السريع فوق صندوق التعليق</string>
             <string name="ifl_ui_h_comment">إخفاء زر التعليق</string>
             <string name="ifl_ui_h_comment_d">يشيل زر التعليق من المنشورات</string>
+            <string name="ifl_ui_h_dmsearch">إخفاء شريط البحث بالرسائل</string>
+            <string name="ifl_ui_h_dmsearch_d">يشيل شريط البحث من أعلى الرسائل</string>
+            <string name="ifl_ui_h_edits">"إخفاء 'صُنع بـ Edits'"</string>
+            <string name="ifl_ui_h_edits_d">يشيل ملصق Made with Edits من المنشورات والريلز</string>
+            <string name="ifl_ui_h_facepile">إخفاء فقاعات النشاط</string>
+            <string name="ifl_ui_h_facepile_d">يشيل الصور الصغيرة اللي تبيّن من أعجب/علّق</string>
             <string name="ifl_ui_h_follow">إخفاء زر المتابعة على منشورات الصفحة</string>
             <string name="ifl_ui_h_follow_d">يشيل زر المتابعة/الاشتراك من المنشورات</string>
             <string name="ifl_ui_h_gifs">إخفاء الصور المتحركة في التعليقات</string>
             <string name="ifl_ui_h_gifs_d">يشيل الصور المتحركة وزرها من التعليقات</string>
+            <string name="ifl_ui_h_highlights">إخفاء القصص المميزة بالملفات</string>
+            <string name="ifl_ui_h_highlights_d">يشيل صف القصص المميزة من الملفات الشخصية</string>
             <string name="ifl_ui_h_like">إخفاء زر الإعجاب (الصفحة)</string>
             <string name="ifl_ui_h_like_d">يشيل زر الإعجاب من المنشورات</string>
             <string name="ifl_ui_h_line">إخفاء السطر تحت الأسماء</string>
             <string name="ifl_ui_h_line_d">يشيل الأغنية والمكان والاقتراحات من السطر تحت الاسم</string>
+            <string name="ifl_ui_h_live">إخفاء البث المباشر بالريلز</string>
+            <string name="ifl_ui_h_live_d">يشيل البث المباشر بين الريلز</string>
+            <string name="ifl_ui_h_metaai">إخفاء Meta AI</string>
+            <string name="ifl_ui_h_metaai_d">يشيل Meta AI من البحث والرسائل والقوائم</string>
+            <string name="ifl_ui_h_notes">إخفاء صف الملاحظات بالرسائل</string>
+            <string name="ifl_ui_h_notes_d">يشيل صف الملاحظات من أعلى الرسائل</string>
             <string name="ifl_ui_h_reel_like">إخفاء زر الإعجاب على الريلز</string>
             <string name="ifl_ui_h_reel_like_d">يشيل زر الإعجاب من الريلز</string>
             <string name="ifl_ui_h_reel_share">إخفاء زر المشاركة على الريلز</string>
             <string name="ifl_ui_h_reel_share_d">يشيل زر المشاركة من الريلز</string>
             <string name="ifl_ui_h_reel_sugg">إخفاء الحسابات المقترحة في الريلز</string>
             <string name="ifl_ui_h_reel_sugg_d">يشيل بطاقات الحسابات المقترحة بين الريلز</string>
+            <string name="ifl_ui_h_seenlist">إخفاء عدد مشاهدي الستوري</string>
+            <string name="ifl_ui_h_seenlist_d">يشيل زر عدد/قائمة المشاهدين من ستورياتك</string>
             <string name="ifl_ui_h_share">إخفاء زر المشاركة (الصفحة)</string>
             <string name="ifl_ui_h_share_d">يشيل زر المشاركة من المنشورات</string>
             <string name="ifl_ui_h_story_reply">إخفاء صندوق الرد على الستوري</string>
