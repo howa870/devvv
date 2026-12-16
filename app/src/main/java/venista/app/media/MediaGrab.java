@@ -147,6 +147,16 @@ public final class MediaGrab {
         return best;
     }
 
+    /** Keeps the saved image's extension aligned with the original CDN resource. */
+    private static String imageExtension(String url) {
+        int query = url.indexOf('?');
+        String path = query < 0 ? url : url.substring(0, query);
+        int dot = path.lastIndexOf('.');
+        if (dot < 0) return "jpg";
+        String ext = path.substring(dot + 1).toLowerCase(java.util.Locale.US);
+        return java.util.Arrays.asList("jpg", "jpeg", "png", "webp", "heic", "gif").contains(ext) ? ext : "jpg";
+    }
+
     private static void walk(View v, List<View> out) {
         out.add(v);
         if (v instanceof ViewGroup) {
@@ -159,7 +169,7 @@ public final class MediaGrab {
     public static void savePhoto(Activity a, View view) {
         String url = addressOf(view);
         Diag.note("grab.photo", url == null ? "drawn from the view" : "from its address");
-        if (url != null) saveEntry(a, new UrlCatalog.Entry(UrlCatalog.Kind.IMAGE, url, System.currentTimeMillis(), false, "jpg"));
+        if (url != null) saveEntry(a, new UrlCatalog.Entry(UrlCatalog.Kind.IMAGE, url, System.currentTimeMillis(), false, imageExtension(url)));
         else savePicture(a, largestImage(view));
     }
 
@@ -219,20 +229,12 @@ public final class MediaGrab {
         for (UrlCatalog.Entry e : all) {
             if (found.size() < 4 && now - e.time < 45_000 && PostButtons.tag(e.url).contains(kind)) found.add(e);
         }
-        if (found.isEmpty()) for (UrlCatalog.Entry e : all) if (found.size() < 4 && now - e.time < 45_000) found.add(e);
-        if (found.isEmpty()) for (UrlCatalog.Entry e : all) if (found.size() < 4) found.add(e);
         if (found.isEmpty()) {
+            Diag.note("grab.video", "no recent URL matched type " + kind + "; refusing an unrelated fallback");
             toast(a, R.string.ifl_story_none);
             return;
         }
-        if ("CLIPS".equals(kind)) {
-            // reels: never ask, the newest reel video fetched is the one on screen
-            UrlCatalog.Entry best = found.get(0);
-            for (UrlCatalog.Entry e : found) if (e.hits > best.hits && best.time - e.time < 4000) best = e;
-            Diag.note("grab.video", "reel picked without asking from " + found.size() + ", hits=" + best.hits);
-            saveEntry(a, best);
-            return;
-        }
+        // Playback evidence was inconclusive; preview matched-type candidates instead of guessing.
         Diag.note("grab.video", "ambiguous, asking: " + found.size() + " candidates");
         LinearLayout box = new LinearLayout(a);
         box.setOrientation(LinearLayout.VERTICAL);

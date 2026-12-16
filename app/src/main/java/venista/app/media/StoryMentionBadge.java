@@ -82,7 +82,6 @@ public final class StoryMentionBadge {
 
         @Override public boolean onPreDraw() {
             try {
-                if (stickersId == 0) return true;
                 View decor = a.getWindow().getDecorView();
                 // Instagram 459 draws the story header (name and age) with Compose
                 View title = rowId == 0 ? null : decor.findViewById(rowId);
@@ -98,7 +97,8 @@ public final class StoryMentionBadge {
                     return true;
                 }
                 last = now;
-                LinkedHashSet<String> found = new LinkedHashSet<>(StoryTools.mentionNames(decor.findViewById(stickersId)));
+                View stickers = stickersId == 0 ? null : decor.findViewById(stickersId);
+                LinkedHashSet<String> found = new LinkedHashSet<>(StoryTools.mentionNames(stickers));
                 // Instagram's own data: the story's mentions as it was loaded
                 String user = null;
                 long age = -1;
@@ -281,6 +281,7 @@ public final class StoryMentionBadge {
         private void hide() {
             if (save != null) save.setVisibility(View.GONE);
             CURRENT = new java.util.ArrayList<>();
+            CURRENT_OWNER = null; // Do not let bulk-save actions reuse the previous story's owner.
             if (badge != null) badge.setVisibility(View.GONE);
         }
 

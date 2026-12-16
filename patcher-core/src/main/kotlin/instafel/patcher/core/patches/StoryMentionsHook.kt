@@ -83,7 +83,6 @@ class StoryMentionsHook : InstafelPatch() {
                     j++
                 }
                 if (parsed == 0) { failure("No parseFromJsonParser in $mentionClass"); return }
-                smaliUtils.writeContentIntoFile(mf.absolutePath, mc)
 
                 // 2) every finished media object (end of its constructors)
                 val df = smaliUtils.getSmaliFilesByName(mediaClass.removePrefix("L").removeSuffix(";") + ".smali").firstOrNull()
@@ -106,6 +105,8 @@ class StoryMentionsHook : InstafelPatch() {
                     j++
                 }
                 if (built == 0) { failure("No constructor in $mediaClass"); return }
+                // Commit both validated edits only after discovery and transformation succeeded.
+                smaliUtils.writeContentIntoFile(mf.absolutePath, mc)
                 smaliUtils.writeContentIntoFile(df.absolutePath, dc)
                 success("Mentions: $parsed parse return(s) in $mentionClass, $built constructor(s) of $mediaClass")
             }

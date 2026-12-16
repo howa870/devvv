@@ -27,6 +27,7 @@ import java.nio.ByteBuffer;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Locale;
+import java.util.UUID;
 
 /** Downloads one catalog entry and files it in the gallery, music or movies folder. Call off the main thread. */
 public final class UrlDownloader {
@@ -55,7 +56,7 @@ public final class UrlDownloader {
         Context app = context.getApplicationContext();
         File cache = new File(app.getCacheDir(), "ifl_dl");
         if (!cache.isDirectory() && !cache.mkdirs()) throw new IOException("No cache folder");
-        String stamp = new SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US).format(new Date());
+        String stamp = uniqueStamp(); // Keep cache files and gallery names distinct across concurrent downloads.
         File main = new File(cache, "m_" + stamp + "." + entry.ext);
         File audio = null;
         File muxed = null;
@@ -185,7 +186,7 @@ public final class UrlDownloader {
         Context app = context.getApplicationContext();
         File cache = new File(app.getCacheDir(), "ifl_dl");
         if (!cache.isDirectory() && !cache.mkdirs()) throw new IOException("No cache folder");
-        String stamp = new SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US).format(new Date());
+        String stamp = uniqueStamp(); // Avoid overwriting screenshots saved at the same time.
         File f = new File(cache, "s_" + stamp + ".jpg");
         try {
             try (FileOutputStream out = new FileOutputStream(f)) {
@@ -201,7 +202,7 @@ public final class UrlDownloader {
         Context app = context.getApplicationContext();
         File cache = new File(app.getCacheDir(), "ifl_dl");
         if (!cache.isDirectory() && !cache.mkdirs()) throw new IOException("No cache folder");
-        String stamp = new SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US).format(new Date());
+        String stamp = uniqueStamp(); // Avoid overwriting PNG exports saved at the same time.
         File f = new File(cache, "s_" + stamp + ".png");
         try {
             try (FileOutputStream out = new FileOutputStream(f)) {
@@ -238,6 +239,12 @@ public final class UrlDownloader {
     private static String mime(String ext, String group) {
         if (ext.equals("jpg")) return "image/jpeg";
         return group + "/" + ext;
+    }
+
+    /** Creates readable, collision-resistant identifiers for cache and gallery files. */
+    private static String uniqueStamp() {
+        String time = new SimpleDateFormat("yyyyMMdd_HHmmss_SSS", Locale.US).format(new Date());
+        return time + "_" + UUID.randomUUID().toString().substring(0, 8);
     }
 
     private static void fetch(String address, File dest) throws IOException {
@@ -688,8 +695,7 @@ public final class UrlDownloader {
     }
 
     private static String publish(Context app, File file, String name, String mime, String root, Uri collection) throws IOException {
-        DownloadProgress.saved(root + "/" + FOLDER + "/" + name, file.length());
-        DownloadProgress.note("saved as " + root + "/" + FOLDER + "/" + name + " (" + file.length() + " bytes, " + mime + ")");
+        DownloadProgress.note("publishing as " + root + "/" + FOLDER + "/" + name + " (" + file.length() + " bytes, " + mime + ")");
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             ContentResolver r = app.getContentResolver();
             String rel = root + "/" + FOLDER;
@@ -700,15 +706,23 @@ public final class UrlDownloader {
             v.put(MediaStore.MediaColumns.IS_PENDING, 1);
             Uri uri = r.insert(collection, v);
             if (uri == null) throw new IOException("The gallery refused the file");
-            try (InputStream in = new FileInputStream(file); OutputStream out = r.openOutputStream(uri)) {
-                if (out == null) throw new IOException("Cannot open the destination");
-                byte[] buf = new byte[64 * 1024];
-                int n;
-                while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
+            try {
+                // Make the item visible only after every byte has been copied successfully.
+                try (InputStream in = new FileInputStream(file); OutputStream out = r.openOutputStream(uri)) {
+                    if (out == null) throw new IOException("Cannot open the destination");
+                    byte[] buf = new byte[64 * 1024];
+                    int n;
+                    while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
+                }
+                ContentValues ready = new ContentValues();
+                ready.put(MediaStore.MediaColumns.IS_PENDING, 0);
+                if (r.update(uri, ready, null, null) != 1) throw new IOException("Could not publish the saved file");
+            } catch (IOException | RuntimeException e) {
+                // Remove failed pending rows instead of leaving invisible files in the media database.
+                try { r.delete(uri, null, null); } catch (Throwable ignored) { }
+                throw e;
             }
-            v.clear();
-            v.put(MediaStore.MediaColumns.IS_PENDING, 0);
-            r.update(uri, v, null, null);
+            DownloadProgress.saved(rel + "/" + name, file.length());
             return rel + "/" + name;
         }
         File dir = app.getExternalFilesDir(root.equals("Pictures") ? Environment.DIRECTORY_PICTURES
@@ -720,6 +734,7 @@ public final class UrlDownloader {
             int n;
             while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
         }
+        DownloadProgress.saved(dest.getAbsolutePath(), file.length());
         return dest.getAbsolutePath();
     }
 }
