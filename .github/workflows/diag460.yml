@@ -70,6 +70,9 @@ jobs:
           grep -rlE '"[^"]*[Ff]ont[^"]*"' smali* 2>/dev/null | xargs -r grep -lE 'Landroid/graphics/Typeface;' 2>/dev/null | head -20
           echo "===== classes with a public final method returning Typeface ====="
           grep -rlE '^\.method\s+public\s+final\s+\w+\(L[^;]+;\)Landroid/graphics/Typeface;' smali* 2>/dev/null | head -20
+          echo "===== FULL dump: TypefaceRepository.smali methods + strings + Typeface returns ====="
+          tr=smali/com/instagram/common/util/typeface/TypefaceRepository.smali
+          grep -nE '^\.method|const-string|Landroid/graphics/Typeface;|return-object|^\.field' "$tr" 2>/dev/null | head -120 || echo "MISSING $tr"
 
       - name: Dump voice recording class (send_audio_as_voice)
         run: |
