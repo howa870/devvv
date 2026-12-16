@@ -700,6 +700,15 @@
             <public name="ifl_font_tile_set" type="string"/>
             <public name="ifl_font_too_big" type="string"/>
             <public name="ifl_font_was_reset" type="string"/>
+            <public name="ifl_fonts_repo_applied" type="string"/>
+            <public name="ifl_fonts_repo_desc" type="string"/>
+            <public name="ifl_fonts_repo_download" type="string"/>
+            <public name="ifl_fonts_repo_downloading" type="string"/>
+            <public name="ifl_fonts_repo_empty" type="string"/>
+            <public name="ifl_fonts_repo_failed" type="string"/>
+            <public name="ifl_fonts_repo_loading" type="string"/>
+            <public name="ifl_fonts_repo_short" type="string"/>
+            <public name="ifl_fonts_repo_title" type="string"/>
             <public name="ifl_fx_3d" type="string"/>
             <public name="ifl_fx_dark_box" type="string"/>
             <public name="ifl_fx_glow" type="string"/>
@@ -1386,6 +1395,15 @@
             <string name="ifl_font_tile_set">App font: custom font in use (tap to change)</string>
             <string name="ifl_font_too_big">This font file is too large (limit 40 MB).</string>
             <string name="ifl_font_was_reset">Font and emoji reset.</string>
+            <string name="ifl_fonts_repo_applied">Applied ✓</string>
+            <string name="ifl_fonts_repo_desc">Previews load without downloading the whole font; tapping download fetches it in the background with a progress bar, then sets it.</string>
+            <string name="ifl_fonts_repo_download">Download</string>
+            <string name="ifl_fonts_repo_downloading">Downloading…</string>
+            <string name="ifl_fonts_repo_empty">No items in the store yet</string>
+            <string name="ifl_fonts_repo_failed">"Couldn't reach the store — check your connection"</string>
+            <string name="ifl_fonts_repo_loading">Loading…</string>
+            <string name="ifl_fonts_repo_short">Browse fonts and emoji sets with a preview, download and apply</string>
+            <string name="ifl_fonts_repo_title">Fonts &amp; emoji store</string>
             <string name="ifl_fx_3d">3D</string>
             <string name="ifl_fx_dark_box">Dark box</string>
             <string name="ifl_fx_glow">Glow</string>
@@ -2032,6 +2050,15 @@
             <string name="ifl_font_tile_set">خط التطبيق: خط مخصص مفعّل (اضغط للتغيير)</string>
             <string name="ifl_font_too_big">ملف الخط كبير جداً (الحد 40 ميغابايت).</string>
             <string name="ifl_font_was_reset">تمت إعادة الخط والإيموجي.</string>
+            <string name="ifl_fonts_repo_applied">مطبّق ✓</string>
+            <string name="ifl_fonts_repo_desc">المعاينة تظهر دون تحميل الخط كاملاً؛ الضغط على تحميل يجلبه في الخلفية مع شريط تقدم ثم يطبّقه.</string>
+            <string name="ifl_fonts_repo_download">تحميل</string>
+            <string name="ifl_fonts_repo_downloading">جارٍ التحميل…</string>
+            <string name="ifl_fonts_repo_empty">لا توجد عناصر في المتجر بعد</string>
+            <string name="ifl_fonts_repo_failed">تعذّر الوصول للمتجر — تحقق من اتصالك</string>
+            <string name="ifl_fonts_repo_loading">جارٍ التحميل…</string>
+            <string name="ifl_fonts_repo_short">تصفح الخطوط ومجموعات الإيموجي مع معاينة وحمّلها وطبّقها</string>
+            <string name="ifl_fonts_repo_title">متجر الخطوط والإيموجي</string>
             <string name="ifl_fx_3d">ثلاثي الأبعاد</string>
             <string name="ifl_fx_dark_box">خلفية داكنة</string>
             <string name="ifl_fx_glow">توهج</string>
