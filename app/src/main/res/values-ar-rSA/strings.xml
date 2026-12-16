@@ -737,4 +737,13 @@
     <string name="ifl_section_hiding">إخفاء العناصر</string>
     <string name="ifl_section_reels">الريلز والستوري</string>
     <string name="ifl_clone_name">Venista</string>
+    <string name="ifl_back">رجوع</string>
+    <string name="ifl_about_title">حول Venista</string>
+    <string name="ifl_about_find">تابعنا</string>
+    <string name="ifl_about_updates">التحديثات</string>
+    <string name="ifl_about_what">عن التطبيق</string>
+    <string name="ifl_about_body">Venista تجربة انستغرام محسّنة: تحكم بالخصوصية، حفظ الوسائط، تخصيص عميق، وواجهة أنيقة — مصنوعة بعناية.</string>
+    <string name="ifl_about_credit">صنع بواسطة</string>
+    <string name="ifl_about_built">صُمّم وبُني بكل حب.</string>
+    <string name="ifl_about_tagline">شيء مرتب، من الإبداع.</string>
 </resources>

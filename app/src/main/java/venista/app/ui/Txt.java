@@ -951,6 +951,8 @@ public final class Txt {
                 "إخفاء العناصر");
         t(R.string.ifl_section_reels, "REELS & STORIES",
                 "الريلز والستوري");
+        t(R.string.ifl_back, "Back",
+                "رجوع");
     }
 
     private Txt() {}

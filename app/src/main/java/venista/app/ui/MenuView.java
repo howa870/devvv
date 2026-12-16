@@ -1,18 +1,23 @@
 package venista.app.ui;
 
 import android.content.Context;
+import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.graphics.Color;
+import android.graphics.Outline;
 import android.graphics.Typeface;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.RippleDrawable;
+import android.net.Uri;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.Gravity;
 import android.view.View;
+import android.view.ViewOutlineProvider;
 import android.widget.EditText;
+import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
@@ -25,7 +30,10 @@ import java.util.Locale;
 
 import venista.app.R;
 
-/** The settings screen: a header, a search box and one rounded card per section. */
+/**
+ * The settings screen: an animated header, a search box, and rounded cards. When paginated, it
+ * shows a list of categories first; tapping one opens just that category, with a back row.
+ */
 public final class MenuView extends ScrollView {
     public interface Toggle {
         boolean get();
@@ -37,6 +45,10 @@ public final class MenuView extends ScrollView {
     private final LinearLayout column;
     private final List<Section> sections = new ArrayList<>();
     private final TextView empty;
+    private EditText search;
+    private LinearLayout landing;
+    private View backRow;
+    private boolean paginated;
 
     public MenuView(Context c, boolean dark, String version) {
         super(c);
@@ -53,7 +65,7 @@ public final class MenuView extends ScrollView {
         column.setPadding(dp(14), dp(14), dp(14), dp(28));
         addView(column, new LayoutParams(-1, -2));
 
-        column.addView(header(version));
+        column.addView(header());
         column.addView(searchBox());
 
         empty = text(Txt.s(R.string.ifl_ui_no_results), 14, subColor);
@@ -63,27 +75,35 @@ public final class MenuView extends ScrollView {
         column.addView(empty);
     }
 
-    private View header(String version) {
-        LinearLayout box = new LinearLayout(getContext());
-        box.setOrientation(LinearLayout.VERTICAL);
-        box.setPadding(dp(22), dp(24), dp(22), dp(22));
-        box.setGravity(Gravity.CENTER_HORIZONTAL);
-        GradientDrawable bg = new GradientDrawable(GradientDrawable.Orientation.TL_BR,
-                new int[]{Color.parseColor("#6D28D9"), Color.parseColor("#DB2777"), Color.parseColor("#F59E0B")});
-        bg.setCornerRadius(dp(26));
-        box.setBackground(bg);
-        // tapping the name opens the Telegram channel
+    private View header() {
+        FrameLayout frame = new FrameLayout(getContext());
+        frame.setClipToOutline(true);
+        final int radius = dp(26);
+        frame.setOutlineProvider(new ViewOutlineProvider() {
+            @Override public void getOutline(View v, Outline o) { o.setRoundRect(0, 0, v.getWidth(), v.getHeight(), radius); }
+        });
+
+        GradientHeaderView bg = new GradientHeaderView(getContext());
+        frame.addView(bg, new FrameLayout.LayoutParams(-1, -1));
+
+        LinearLayout content = new LinearLayout(getContext());
+        content.setOrientation(LinearLayout.VERTICAL);
+        content.setGravity(Gravity.CENTER_HORIZONTAL);
+        content.setPadding(dp(22), dp(24), dp(22), dp(22));
+
+        ImageView logo = new ImageView(getContext());
+        try { logo.setImageDrawable(getContext().getDrawable(R.drawable.ifl_venista)); } catch (Throwable ignored) { }
+        logo.setColorFilter(Color.WHITE);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(dp(52), dp(52));
+        lp.bottomMargin = dp(6);
+        content.addView(logo, lp);
+
         TextView title = text("Venista", 30, Color.WHITE);
         title.setTypeface(Typeface.DEFAULT_BOLD);
         title.setGravity(Gravity.CENTER);
-        title.setOnClickListener(v -> {
-            try {
-                getContext().startActivity(new android.content.Intent(android.content.Intent.ACTION_VIEW,
-                        android.net.Uri.parse("https://t.me/Venista")).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK));
-            } catch (Throwable ignored) { }
-        });
-        box.addView(title);
-        // the salawat, centred, drawn with the app's own font (FontManager swaps it at the source)
+        title.setOnClickListener(v -> openUrl("https://t.me/Venista"));
+        content.addView(title);
+
         TextView salawat = text("اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَآلِ مُحَمَّد", 15, Color.WHITE);
         salawat.setGravity(Gravity.CENTER);
         salawat.setTextDirection(View.TEXT_DIRECTION_RTL);
@@ -92,12 +112,20 @@ public final class MenuView extends ScrollView {
             Typeface mapped = venista.app.font.FontManager.map(salawat.getTypeface());
             if (mapped != null) salawat.setTypeface(mapped);
         } catch (Throwable ignored) { }
-        box.addView(salawat);
-        return box;
+        content.addView(salawat);
+
+        frame.addView(content, new FrameLayout.LayoutParams(-1, -2, Gravity.CENTER));
+        return frame;
+    }
+
+    private void openUrl(String url) {
+        try {
+            getContext().startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+        } catch (Throwable ignored) { }
     }
 
     private View searchBox() {
-        EditText search = new EditText(getContext());
+        search = new EditText(getContext());
         search.setSingleLine(true);
         search.setHint(Txt.s(R.string.ifl_ui_search));
         search.setHintTextColor(subColor);
@@ -107,7 +135,7 @@ public final class MenuView extends ScrollView {
         search.setBackground(rounded(cardColor, 18));
         search.addTextChangedListener(new TextWatcher() {
             @Override public void beforeTextChanged(CharSequence s, int a, int b, int c) { }
-            @Override public void onTextChanged(CharSequence s, int a, int b, int c) { filter(s.toString()); }
+            @Override public void onTextChanged(CharSequence s, int a, int b, int c) { onSearch(s.toString()); }
             @Override public void afterTextChanged(Editable s) { }
         });
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
@@ -117,24 +145,120 @@ public final class MenuView extends ScrollView {
     }
 
     public Section section(int titleRes) {
-        Section s = new Section(Txt.s(titleRes));
+        return section(titleRes, null);
+    }
+
+    public Section section(int titleRes, Drawable icon) {
+        Section s = new Section(Txt.s(titleRes), icon);
         sections.add(s);
         return s;
     }
 
-    private void filter(String query) {
+    /**
+     * Turns the screen into a category list: each section becomes an entry that opens on its own,
+     * with a back row to return. Call once, after every section has been added.
+     */
+    public void paginate() {
+        if (paginated) return;
+        paginated = true;
+
+        backRow = buildBackRow();
+        backRow.setVisibility(GONE);
+        column.addView(backRow, column.indexOfChild(search) + 1);
+
+        landing = new LinearLayout(getContext());
+        landing.setOrientation(LinearLayout.VERTICAL);
+        landing.setBackground(rounded(cardColor, 20));
+        landing.setClipToOutline(true);
+        LinearLayout.LayoutParams llp = new LinearLayout.LayoutParams(-1, -2);
+        llp.topMargin = dp(16);
+        column.addView(landing, column.indexOfChild(backRow) + 1, llp);
+
+        for (final Section s : sections) {
+            landing.addView(buildLandingEntry(s));
+            s.show(false);
+        }
+        showLanding();
+    }
+
+    private View buildLandingEntry(final Section s) {
+        LinearLayout row = new LinearLayout(getContext());
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setPadding(dp(14), dp(14), dp(14), dp(14));
+        row.setMinimumHeight(dp(60));
+        row.setBackground(new RippleDrawable(ColorStateList.valueOf(Color.parseColor("#338B5CF6")), null, new ColorDrawable(Color.WHITE)));
+        ImageView icon = new ImageView(getContext());
+        icon.setImageDrawable(s.icon != null ? s.icon : Icons.of(getContext(), R.string.ifl_ui_general));
+        row.addView(icon, new LinearLayout.LayoutParams(dp(34), dp(34)));
+        TextView t = text(s.title, 16, textColor);
+        t.setTypeface(Typeface.DEFAULT_BOLD);
+        LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(0, -2, 1f);
+        tlp.leftMargin = dp(14); tlp.rightMargin = dp(10);
+        row.addView(t, tlp);
+        TextView count = text(String.valueOf(s.rows.size()), 13, subColor);
+        row.addView(count);
+        TextView arrow = text(" ›", 22, subColor);
+        if (getResources().getConfiguration().getLayoutDirection() == View.LAYOUT_DIRECTION_RTL) arrow.setText(" ‹");
+        row.addView(arrow);
+        row.setOnClickListener(v -> { Icons.pop(icon); showSection(s); });
+        return row;
+    }
+
+    private View buildBackRow() {
+        LinearLayout row = new LinearLayout(getContext());
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setPadding(dp(8), dp(10), dp(8), dp(10));
+        row.setBackground(new RippleDrawable(ColorStateList.valueOf(Color.parseColor("#338B5CF6")), null, null));
+        boolean rtl = getResources().getConfiguration().getLayoutDirection() == View.LAYOUT_DIRECTION_RTL;
+        TextView t = text((rtl ? "›  " : "‹  ") + Txt.s(R.string.ifl_back), 16, Color.parseColor("#8B5CF6"));
+        t.setTypeface(Typeface.DEFAULT_BOLD);
+        row.addView(t);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
+        lp.topMargin = dp(10);
+        row.setLayoutParams(lp);
+        row.setOnClickListener(v -> { search.setText(""); showLanding(); });
+        return row;
+    }
+
+    private void showLanding() {
+        if (!paginated) return;
+        landing.setVisibility(VISIBLE);
+        backRow.setVisibility(GONE);
+        empty.setVisibility(GONE);
+        for (Section s : sections) s.show(false);
+        scrollTo(0, 0);
+    }
+
+    private void showSection(Section target) {
+        if (!paginated) return;
+        landing.setVisibility(GONE);
+        backRow.setVisibility(VISIBLE);
+        empty.setVisibility(GONE);
+        for (Section s : sections) s.show(s == target);
+        scrollTo(0, 0);
+    }
+
+    private void onSearch(String query) {
         String q = query.trim().toLowerCase(Locale.getDefault());
+        if (paginated && q.isEmpty()) { showLanding(); return; }
+        if (paginated) { landing.setVisibility(GONE); backRow.setVisibility(VISIBLE); }
         int shown = 0;
         for (Section s : sections) shown += s.filter(q);
         empty.setVisibility(shown == 0 ? VISIBLE : GONE);
     }
 
     public final class Section {
+        private final String title;
+        private final Drawable icon;
         private final TextView label;
         private final LinearLayout card;
         private final List<Row> rows = new ArrayList<>();
 
-        private Section(String title) {
+        private Section(String title, Drawable icon) {
+            this.title = title;
+            this.icon = icon;
             label = text(title, 13, subColor);
             label.setTypeface(Typeface.DEFAULT_BOLD);
             label.setPadding(dp(10), dp(22), dp(10), dp(8));
@@ -146,20 +270,23 @@ public final class MenuView extends ScrollView {
             column.addView(card);
         }
 
-        /** A row that opens a screen or runs an action. */
+        private void show(boolean visible) {
+            label.setVisibility(visible ? VISIBLE : GONE);
+            card.setVisibility(visible ? VISIBLE : GONE);
+        }
+
         public Row action(Drawable icon, int titleRes, int descRes, Runnable run) {
             Row row = new Row(icon, titleRes, descRes);
             row.view.setOnClickListener(v -> {
                 Icons.pop(row.icon);
                 run.run();
             });
-            TextView arrow = text("\u203A", 22, subColor);
-            if (getResources().getConfiguration().getLayoutDirection() == View.LAYOUT_DIRECTION_RTL) arrow.setText("\u2039");
+            TextView arrow = text("›", 22, subColor);
+            if (getResources().getConfiguration().getLayoutDirection() == View.LAYOUT_DIRECTION_RTL) arrow.setText("‹");
             row.view.addView(arrow);
             return add(row);
         }
 
-        /** A row with an on/off switch. */
         public Row toggle(Drawable icon, int titleRes, int descRes, Toggle toggle) {
             Row row = new Row(icon, titleRes, descRes);
             Switch sw = new Switch(getContext());
@@ -213,7 +340,8 @@ public final class MenuView extends ScrollView {
                     null, new ColorDrawable(Color.WHITE)));
 
             icon = new ImageView(getContext());
-            icon.setImageDrawable(drawable);
+            // every row gets an icon: fall back to a neutral tile glyph when none was supplied
+            icon.setImageDrawable(drawable != null ? drawable : Icons.defaultTile());
             view.addView(icon, new LinearLayout.LayoutParams(dp(38), dp(38)));
 
             LinearLayout texts = new LinearLayout(getContext());
@@ -228,7 +356,7 @@ public final class MenuView extends ScrollView {
         }
 
         public void setDescription(String value) {
-            desc.setText(Txt.s(value));
+            desc.setText(value);
             desc.setVisibility(View.VISIBLE);
         }
 
@@ -241,7 +369,6 @@ public final class MenuView extends ScrollView {
         }
     }
 
-    /** Tints a monochrome drawable so it fits the current theme. */
     public Drawable plain(int res) {
         Drawable d = getContext().getDrawable(res).mutate();
         d.setTint(Color.parseColor(dark ? "#C4B5FD" : "#6D28D9"));
@@ -250,7 +377,7 @@ public final class MenuView extends ScrollView {
 
     private TextView text(String value, int sp, int color) {
         TextView t = new TextView(getContext());
-        t.setText(Txt.s(value));
+        t.setText(value);
         t.setTextSize(sp);
         t.setTextColor(color);
         t.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START);

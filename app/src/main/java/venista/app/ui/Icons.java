@@ -54,6 +54,7 @@ public final class Icons {
     private static final String PALETTE = "M12,3c-4.97,0 -9,4.03 -9,9s4.03,9 9,9c0.83,0 1.5,-0.67 1.5,-1.5 0,-0.39 -0.15,-0.74 -0.39,-1.01 -0.23,-0.26 -0.38,-0.61 -0.38,-0.99 0,-0.83 0.67,-1.5 1.5,-1.5H16c2.76,0 5,-2.24 5,-5 0,-4.42 -4.03,-8 -9,-8zM6.5,12a1.5,1.5 0 1,1 0,-3 1.5,1.5 0 0,1 0,3zM9.5,8a1.5,1.5 0 1,1 0,-3 1.5,1.5 0 0,1 0,3zM14.5,8a1.5,1.5 0 1,1 0,-3 1.5,1.5 0 0,1 0,3zM17.5,12a1.5,1.5 0 1,1 0,-3 1.5,1.5 0 0,1 0,3z";
     private static final String FILM = "M18,4l2,4h-3l-2,-4h-2l2,4h-3l-2,-4H8l2,4H7L5,4H4C2.9,4 2,4.9 2,6v12c0,1.1 0.9,2 2,2h16c1.1,0 2,-0.9 2,-2V4h-4z";
     private static final String MAP = "M20.5,3l-0.16,0.03L15,5.1 9,3 3.36,4.9c-0.21,0.07 -0.36,0.25 -0.36,0.48V20.5c0,0.28 0.22,0.5 0.5,0.5l0.16,-0.03L9,18.9l6,2.1 5.64,-1.9c0.21,-0.07 0.36,-0.25 0.36,-0.48V3.5c0,-0.28 -0.22,-0.5 -0.5,-0.5zM15,19l-6,-2.11V5l6,2.11V19z";
+    private static final String TUNE = "M3,17v2h6v-2H3zM3,5v2h10V5H3zM13,21v-2h8v-2h-8v-2h-2v6h2zM7,9v2H3v2h4v2h2V9H7zM21,13v-2H11v2h10zM15,9h2V7h4V5h-4V3h-2v6z";
     private static final String TRASH = "M6,19c0,1.1 0.9,2 2,2h8c1.1,0 2,-0.9 2,-2V7H6v12zM19,4h-3.5l-1,-1h-5l-1,1H5v2h14V4z";
 
     private static final String GEAR = "M12,8a4,4 0 1,0 0.01,0zM10.5,2h3l0.5,2.6 1.7,0.7 2.2,-1.5 2.1,2.1 -1.5,2.2 0.7,1.7 2.8,0.7v3l-2.8,0.5 -0.7,1.7 1.5,2.2 -2.1,2.1 -2.2,-1.5 -1.7,0.7 -0.5,2.8h-3l-0.5,-2.8 -1.7,-0.7 -2.2,1.5 -2.1,-2.1 1.5,-2.2 -0.7,-1.7 -2.8,-0.5v-3l2.8,-0.5 0.7,-1.7 -1.5,-2.2 2.1,-2.1 2.2,1.5 1.7,-0.7z";
@@ -106,6 +107,15 @@ public final class Icons {
         put(m, c, spec(CHART, "#00ACC1", "#80DEEA"), R.string.ifl_usage_title, 0);
         put(m, c, spec(GEAR, "#455A64", "#B0BEC5"), R.string.ifl_mc_title, 0);
         put(m, c, spec(DOWNLOAD, "#0091EA", "#80D8FF"), R.string.ifl_fonts_repo_title, 0);
+        put(m, c, spec(GHOST, "#7C4DFF", "#B388FF"), R.string.ifl_section_privacy, 0);
+        put(m, c, spec(CHAT, "#00B8D4", "#84FFFF"), R.string.ifl_section_messages, 0);
+        put(m, c, spec(DOWNLOAD, "#0091EA", "#80D8FF"), R.string.ifl_section_media, 0);
+        put(m, c, spec(PLAY, "#FF1744", "#FF8A80"), R.string.ifl_section_reels, 0);
+        put(m, c, spec(EYE_OFF, "#651FFF", "#B388FF"), R.string.ifl_section_hiding, 0);
+        put(m, c, spec(PALETTE, "#8E24AA", "#CE93D8"), R.string.ifl_section_look, 0);
+        put(m, c, spec(BUG, "#D50000", "#FF8A80"), R.string.ifl_section_tools, 0);
+        put(m, c, spec(GEAR, "#455A64", "#B0BEC5"), R.string.ifl_ui_general, 0);
+        put(m, c, spec(TRACE, "#6200EA", "#B388FF"), R.string.ifl_about_title, 0);
         return m;
     }
 
@@ -158,6 +168,11 @@ public final class Icons {
     /** Copy / translate a caption or bio. */
     public static Drawable text() {
         return new Glyph(spec(TRANSLATE, "#0D9488", "#22C55E"));
+    }
+
+    /** A neutral tile icon for rows that have no icon of their own. */
+    public static Drawable defaultTile() {
+        return new Glyph(spec(TUNE, "#8B5CF6", "#C4B5FD"));
     }
 
     /** The round download glyph used by the buttons drawn over posts. */
