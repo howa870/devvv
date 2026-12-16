@@ -183,6 +183,28 @@ public final class ChatLayer {
         return v != null && v.isShown() && v.getGlobalVisibleRect(visible) ? v : null;
     }
 
+    /** For diagnosis: the resource-entry-names of shown views that look like a composer/footer. */
+    private String composerCandidates() {
+        java.util.LinkedHashSet<String> names = new java.util.LinkedHashSet<>();
+        try { collectNames(activity.getWindow().getDecorView(), names, 0); } catch (Throwable ignored) { }
+        return names.isEmpty() ? "(none)" : android.text.TextUtils.join(", ", names);
+    }
+
+    private void collectNames(View v, java.util.Set<String> out, int depth) {
+        if (v == null || depth > 60 || out.size() > 40) return;
+        try {
+            if (v.getId() != View.NO_ID && v.isShown()) {
+                String n = v.getResources().getResourceEntryName(v.getId());
+                if (n != null && (n.contains("composer") || n.contains("footer") || n.contains("message_bar")
+                        || n.contains("edit_text") || n.contains("send"))) out.add(n);
+            }
+        } catch (Throwable ignored) { }
+        if (v instanceof android.view.ViewGroup) {
+            android.view.ViewGroup g = (android.view.ViewGroup) v;
+            for (int i = 0; i < g.getChildCount(); i++) collectNames(g.getChildAt(i), out, depth + 1);
+        }
+    }
+
     /** Position of a screen point inside our layer. */
     private void put(View v, int screenX, int screenY) {
         int[] origin = new int[2];
@@ -215,6 +237,9 @@ public final class ChatLayer {
     private void update() {
         addBackgroundRow();
         View composer = byName("message_composer_bar");
+        if (composer == null) {
+            venista.app.trace.Trace.step("chatlayer.nocomposer", "message_composer_bar not found; candidates: " + composerCandidates());
+        }
         // a sheet, a story, a message menu or nothing of a chat
         if (composer == null || byName("bottom_sheet_container_view") != null || byName("reel_viewer_root") != null
                 || byName("message_actions_container") != null) {
@@ -223,6 +248,8 @@ public final class ChatLayer {
         }
         int[] at = new int[2];
         composer.getLocationOnScreen(at);
+        venista.app.trace.Trace.step("chatlayer.composer", "at=" + at[0] + "," + at[1]
+                + " size=" + composer.getWidth() + "x" + composer.getHeight() + " chat=\"" + venista.app.trace.Trace.cut(chat) + "\"");
         int screenWidth = activity.getWindow().getDecorView().getWidth();
 
         composer.getGlobalVisibleRect(composerNow);

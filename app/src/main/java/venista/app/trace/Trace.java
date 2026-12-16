@@ -528,6 +528,13 @@ public final class Trace {
         event("NOTE", text);
     }
 
+    /** A short, safe snippet of text for log lines (never throws, caps length). */
+    public static String cut(CharSequence s) {
+        if (s == null) return "null";
+        String t = s.toString().replace('\n', ' ');
+        return t.length() > 80 ? t.substring(0, 80) + "…" : t;
+    }
+
     /** Every Venista feature flag and its on/off state, read by reflection over Features. */
     public static String featuresSnapshot(Context context) {
         StringBuilder sb = new StringBuilder();

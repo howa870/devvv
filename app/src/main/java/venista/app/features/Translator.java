@@ -41,11 +41,17 @@ public final class Translator {
     public static void translate(Context c, String text, Result result) {
         final String to = CODES[selected(c)];
         final Handler main = new Handler(Looper.getMainLooper());
+        venista.app.trace.Trace.step("translate.start", "to=" + to + " chars=" + (text == null ? -1 : text.length())
+                + " text=\"" + venista.app.trace.Trace.cut(text) + "\"");
         new Thread(() -> {
             String out = null;
             try {
                 out = request(text, to);
-            } catch (Throwable ignored) { }
+                venista.app.trace.Trace.step("translate.ok", "result chars=" + (out == null ? -1 : out.length())
+                        + " \"" + venista.app.trace.Trace.cut(out) + "\"");
+            } catch (Throwable t) {
+                venista.app.trace.Trace.step("translate.FAIL", t.getClass().getSimpleName() + ": " + t.getMessage());
+            }
             final String shown = out;
             main.post(() -> result.done(shown));
         }, "IflTranslate").start();

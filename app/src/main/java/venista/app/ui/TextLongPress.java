@@ -39,19 +39,29 @@ public final class TextLongPress {
     /** Called from the touch pipeline when a long press is detected at screen point (x,y). */
     public static void onLongPress(Activity activity, float x, float y) {
         try {
-            if (activity == null || !enabled(activity)) return;
+            if (activity == null) return;
+            if (!enabled(activity)) { venista.app.trace.Trace.step("longpress.off", "text long-press disabled"); return; }
             long now = System.currentTimeMillis();
             if (now - lastShownAt < 700) return; // debounce repeats
             View hit = deepest(roots(activity), (int) x, (int) y);
-            if (hit == null) return;
+            if (hit == null) { venista.app.trace.Trace.step("longpress.none", "no view at " + (int) x + "," + (int) y); return; }
 
             String text = textFromView(hit);
-            if (isEmpty(text)) text = textFromCompose(hit, (int) x, (int) y);
-            if (isEmpty(text)) return;
+            String how = "view";
+            if (isEmpty(text)) { text = textFromCompose(hit, (int) x, (int) y); how = "compose"; }
+            if (isEmpty(text)) {
+                venista.app.trace.Trace.step("longpress.notext", "hit=" + hit.getClass().getSimpleName()
+                        + " composeHost=" + (ComposeNodes.host(hit) != null) + " at " + (int) x + "," + (int) y);
+                return;
+            }
 
             lastShownAt = now;
+            venista.app.trace.Trace.step("longpress.show", "via " + how + " on " + hit.getClass().getSimpleName()
+                    + " text=\"" + venista.app.trace.Trace.cut(text) + "\"");
             TextActions.show(activity, text.trim());
-        } catch (Throwable ignored) { }
+        } catch (Throwable t) {
+            venista.app.trace.Trace.step("longpress.err", t.getClass().getSimpleName() + ": " + t.getMessage());
+        }
     }
 
     // ---- hit testing ----
