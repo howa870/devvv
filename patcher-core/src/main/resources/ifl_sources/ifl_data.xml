@@ -197,10 +197,10 @@
             <public name="ifl_social_medium" type="drawable"/>
             <public name="ifl_social_x" type="drawable"/>
             <public name="ifl_tag" type="drawable"/>
-            <public name="ifl_venista" type="drawable"/>
             <public name="ifl_telegram" type="drawable"/>
             <public name="ifl_tick" type="drawable"/>
             <public name="ifl_translate" type="drawable"/>
+            <public name="ifl_venista" type="drawable"/>
             <public name="ifl_version" type="drawable"/>
             <public name="ifl_website" type="drawable"/>
             <public name="ifl_about_title" type="id"/>
@@ -853,9 +853,12 @@
             <public name="ifl_reel_link_audio" type="string"/>
             <public name="ifl_reel_link_video" type="string"/>
             <public name="ifl_reel_save" type="string"/>
+            <public name="ifl_section_hiding" type="string"/>
             <public name="ifl_section_look" type="string"/>
             <public name="ifl_section_media" type="string"/>
+            <public name="ifl_section_messages" type="string"/>
             <public name="ifl_section_privacy" type="string"/>
+            <public name="ifl_section_reels" type="string"/>
             <public name="ifl_section_tools" type="string"/>
             <public name="ifl_seen_off" type="string"/>
             <public name="ifl_seen_on" type="string"/>
@@ -1591,9 +1594,12 @@
             <string name="ifl_reel_link_audio">Sound link</string>
             <string name="ifl_reel_link_video">Video link</string>
             <string name="ifl_reel_save">Save reel</string>
+            <string name="ifl_section_hiding">HIDE ELEMENTS</string>
             <string name="ifl_section_look">APPEARANCE</string>
             <string name="ifl_section_media">MEDIA AND CALLS</string>
+            <string name="ifl_section_messages">MESSAGES</string>
             <string name="ifl_section_privacy">PRIVACY</string>
+            <string name="ifl_section_reels">REELS &amp; STORIES</string>
             <string name="ifl_section_tools">TOOLS</string>
             <string name="ifl_seen_off">Hide Seen in chats: OFF (tap to turn on)</string>
             <string name="ifl_seen_on">Hide Seen in chats: ON (tap to turn off)</string>
@@ -2289,9 +2295,12 @@
             <string name="ifl_reel_link_audio">رابط الصوت</string>
             <string name="ifl_reel_link_video">رابط الفيديو</string>
             <string name="ifl_reel_save">تحميل الريلز</string>
+            <string name="ifl_section_hiding">إخفاء العناصر</string>
             <string name="ifl_section_look">المظهر</string>
             <string name="ifl_section_media">الوسائط والمكالمات</string>
+            <string name="ifl_section_messages">الرسائل</string>
             <string name="ifl_section_privacy">الخصوصية</string>
+            <string name="ifl_section_reels">الريلز والستوري</string>
             <string name="ifl_section_tools">الأدوات</string>
             <string name="ifl_seen_off">إخفاء تمت المشاهدة في المحادثات: متوقف (اضغط للتشغيل)</string>
             <string name="ifl_seen_on">إخفاء تمت المشاهدة في المحادثات: مفعّل (اضغط للإيقاف)</string>
