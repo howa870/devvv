@@ -736,4 +736,5 @@
     <string name="ifl_section_messages">الرسائل</string>
     <string name="ifl_section_hiding">إخفاء العناصر</string>
     <string name="ifl_section_reels">الريلز والستوري</string>
+    <string name="ifl_clone_name">Venista</string>
 </resources>

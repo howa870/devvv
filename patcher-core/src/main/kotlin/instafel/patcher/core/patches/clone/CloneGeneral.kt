@@ -65,9 +65,20 @@ class CloneGeneral: InstafelPatch() {
                 allDirs
                     .filter { it.isDirectory && it.name.startsWith("mipmap") }
                     .forEach { dir ->
+                        // pick the icon asset sized for this density (official per-density sizes),
+                        // falling back to the xxxhdpi asset when a density has no dedicated file
+                        val dpi = dir.name.removePrefix("mipmap-").substringBefore("-")
+                        val suffix = when (dpi) {
+                            "mdpi", "hdpi", "xhdpi", "xxhdpi", "xxxhdpi" -> "_$dpi"
+                            else -> ""
+                        }
+                        fun asset(base: String): String {
+                            val sized = "/clone_assets/${base}$suffix.png"
+                            return if (CloneGeneral::class.java.getResource(sized) != null) sized else "/clone_assets/$base.png"
+                        }
                         listOf(
-                            "ig_launcher_background.png" to "/clone_assets/ifl_clone_background.png",
-                            "ig_launcher_foreground.png" to "/clone_assets/ifl_clone_foreground.png"
+                            "ig_launcher_background.png" to asset("ifl_clone_background"),
+                            "ig_launcher_foreground.png" to asset("ifl_clone_foreground")
                         ).forEach { (fileName, assetPath) ->
                             val targetFile = File(Utils.mergePaths(dir.absolutePath, fileName))
                             if (targetFile.exists()) {
@@ -75,7 +86,7 @@ class CloneGeneral: InstafelPatch() {
                                     assetPath,
                                     File(targetFile.absolutePath.replace("sources", "clone_ref"))
                                 )
-                                Log.info("${fileName.substringBeforeLast('.').replace('_', ' ').capitalize()} copied to clone_ref in ${dir.name}")
+                                Log.info("${fileName.substringBeforeLast('.').replace('_', ' ').capitalize()} ($assetPath) copied to clone_ref in ${dir.name}")
                             }
                         }
                     }
@@ -104,12 +115,14 @@ class CloneGeneral: InstafelPatch() {
                 val stringsFile = File(Utils.mergePaths(Env.PROJECT_DIR, "sources", "res", "values", "strings.xml"))
                 val appStrings: Resources<RTypes.TString> = ResourceParser.parseResString(stringsFile)
 
-                // Set the label directly on the manifest (which clone already overlays) as a literal,
-                // so the clone does NOT overlay strings.xml at all. Overlaying a re-serialized/partial
-                // strings.xml dropped symbols declared in public.xml and broke the aapt2 link.
-                appTag.setAttribute(TN_ANDROID_LABEL, NEW_APP_NAME)
+                // Point the label at a dedicated Instafel string resource bundled into the app
+                // (ifl_clone_name = the app name). It MUST stay a string resource, not a literal:
+                // WaitingForStringsActivity reads ApplicationInfo.labelRes and a literal label makes
+                // labelRes 0, which crashes it with "String resource ID #0x0". No strings.xml overlay
+                // is needed (so nothing gets dropped), since the string already lives in sources.
+                appTag.setAttribute(TN_ANDROID_LABEL, "@string/ifl_clone_name")
                 updateRefManifest(manifest)
-                Log.info("App label set to literal '$NEW_APP_NAME' in the clone manifest (was @string/$appLabelResource)")
+                Log.info("App label set to @string/ifl_clone_name ('$NEW_APP_NAME') in the clone manifest (was @string/$appLabelResource)")
                 success("App name successfully changed within clone ref.")
             }
         },
