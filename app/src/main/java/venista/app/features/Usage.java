@@ -36,34 +36,7 @@ public final class Usage {
         return new SimpleDateFormat("yyyyMMdd", Locale.US).format(new Date(ms));
     }
 
-    public static void start(Application a) {
-        if (installed) return;
-        installed = true;
-        app = a;
-        a.registerActivityLifecycleCallbacks(new Application.ActivityLifecycleCallbacks() {
-            int started;
-            @Override public void onActivityStarted(Activity act) {
-                if (act.getClass().getName().startsWith("venista.")) return;
-                if (started++ == 0) add(day(System.currentTimeMillis()) + "|opens", 1);
-            }
-            @Override public void onActivityStopped(Activity act) {
-                if (act.getClass().getName().startsWith("venista.")) return;
-                if (--started <= 0) { started = 0; flush(); }
-            }
-            @Override public void onActivityResumed(Activity act) {
-                if (act.getClass().getName().startsWith("venista.")) return;
-                current = act;
-                MAIN.removeCallbacks(TICK);
-                MAIN.postDelayed(TICK, 1000);
-            }
-            @Override public void onActivityPaused(Activity act) {
-                if (current == act) { current = null; MAIN.removeCallbacks(TICK); }
-            }
-            @Override public void onActivityCreated(Activity act, Bundle b) { }
-            @Override public void onActivitySaveInstanceState(Activity act, Bundle b) { }
-            @Override public void onActivityDestroyed(Activity act) { }
-        });
-    }
+    public static void start(Application a) { /* tracking removed: screen-time logging disabled */ }
 
     private static final Runnable TICK = new Runnable() {
         @Override public void run() {

@@ -50,12 +50,9 @@ public class AppInit {
         start("StoryMentionBadge", () -> venista.app.media.StoryMentionBadge.start(application));
         start("CallWatch", () -> venista.app.call.CallRecorder.watch(application));
         start("VerifiedMark", () -> venista.app.ui.VerifiedMark.start(application));
-        start("VisitLog", () -> venista.app.archive.VisitLog.start(application));
         start("FeedHider", () -> venista.app.ui.FeedHider.start(application));
         start("UiHider", () -> venista.app.ui.UiHider.start(application));
-        start("FullReport", () -> venista.app.trace.Trace.snapshotOnOpen(application));
         start("BadgePainter", () -> venista.app.ui.BadgePainter.start(application));
-        start("Usage", () -> venista.app.features.Usage.start(application));
         start("ReelDownloadButton", () -> venista.app.media.ReelDownloadButton.start(application));
         start("Cleaner", () -> venista.app.ui.Cleaner.start(application));
         start("FollowListTools", () -> venista.app.ui.FollowListTools.start(application));

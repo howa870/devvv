@@ -76,20 +76,14 @@ public final class MenuView extends ScrollView {
     }
 
     private View header() {
-        FrameLayout frame = new FrameLayout(getContext());
-        frame.setClipToOutline(true);
-        final int radius = dp(26);
-        frame.setOutlineProvider(new ViewOutlineProvider() {
-            @Override public void getOutline(View v, Outline o) { o.setRoundRect(0, 0, v.getWidth(), v.getHeight(), radius); }
-        });
-
-        GradientHeaderView bg = new GradientHeaderView(getContext());
-        frame.addView(bg, new FrameLayout.LayoutParams(-1, -1));
-
+        // The animated gradient is the background of the content itself, so the header is exactly
+        // as tall as the logo + title + salawat — it never stretches to fill the screen.
         LinearLayout content = new LinearLayout(getContext());
         content.setOrientation(LinearLayout.VERTICAL);
         content.setGravity(Gravity.CENTER_HORIZONTAL);
-        content.setPadding(dp(22), dp(24), dp(22), dp(22));
+        content.setPadding(dp(22), dp(26), dp(22), dp(24));
+        content.setBackground(new GradientHeaderDrawable(dp(26)));
+        content.setClipToOutline(true);
 
         ImageView logo = new ImageView(getContext());
         try { logo.setImageDrawable(getContext().getDrawable(R.drawable.ifl_venista)); } catch (Throwable ignored) { }
@@ -114,8 +108,7 @@ public final class MenuView extends ScrollView {
         } catch (Throwable ignored) { }
         content.addView(salawat);
 
-        frame.addView(content, new FrameLayout.LayoutParams(-1, -2, Gravity.CENTER));
-        return frame;
+        return content;
     }
 
     private void openUrl(String url) {

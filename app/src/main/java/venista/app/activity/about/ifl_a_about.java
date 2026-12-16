@@ -24,7 +24,6 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 
 import venista.app.R;
-import venista.app.ui.GradientHeaderView;
 import venista.app.ui.Txt;
 
 /** Venista's About page: who made it, where to find it, and a thank-you — built to look good. */
@@ -77,18 +76,12 @@ public class ifl_a_about extends Activity {
 
     /** Animated-gradient banner with the logo and the name. */
     private View hero() {
-        FrameLayout frame = new FrameLayout(this);
-        frame.setClipToOutline(true);
-        final int radius = dp(28);
-        frame.setOutlineProvider(new ViewOutlineProvider() {
-            @Override public void getOutline(View v, Outline o) { o.setRoundRect(0, 0, v.getWidth(), v.getHeight(), radius); }
-        });
-        frame.addView(new GradientHeaderView(this), new FrameLayout.LayoutParams(-1, -1));
-
         LinearLayout content = new LinearLayout(this);
         content.setOrientation(LinearLayout.VERTICAL);
         content.setGravity(Gravity.CENTER);
         content.setPadding(dp(22), dp(34), dp(22), dp(30));
+        content.setBackground(new venista.app.ui.GradientHeaderDrawable(dp(28)));
+        content.setClipToOutline(true);
         ImageView logo = new ImageView(this);
         try { logo.setImageDrawable(getDrawable(R.drawable.ifl_venista)); } catch (Throwable ignored) { }
         logo.setColorFilter(Color.WHITE);
@@ -103,8 +96,7 @@ public class ifl_a_about extends Activity {
         tag.setPadding(0, dp(4), 0, 0);
         content.addView(tag);
 
-        frame.addView(content, new FrameLayout.LayoutParams(-1, -2, Gravity.CENTER));
-        return frame;
+        return content;
     }
 
     private View linkRow(Drawable icon, String title, String sub, String url) {

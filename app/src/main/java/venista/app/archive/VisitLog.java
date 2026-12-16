@@ -43,27 +43,7 @@ public final class VisitLog {
 
     private VisitLog() {}
 
-    public static void start(Application a) {
-        if (installed) return;
-        installed = true;
-        I.app = a;
-        a.registerActivityLifecycleCallbacks(new Application.ActivityLifecycleCallbacks() {
-            @Override public void onActivityResumed(Activity act) {
-                if (!act.getClass().getName().startsWith("com.instagram")) return;
-                View decor = act.getWindow().getDecorView();
-                if (decor.getTag(0x7f0f1f0b) != null) return;
-                Watcher w = new Watcher(act);
-                decor.setTag(0x7f0f1f0b, w);
-                decor.getViewTreeObserver().addOnPreDrawListener(w);
-            }
-            @Override public void onActivityPaused(Activity act) { }
-            @Override public void onActivityCreated(Activity act, Bundle b) { }
-            @Override public void onActivityStarted(Activity act) { }
-            @Override public void onActivityStopped(Activity act) { }
-            @Override public void onActivitySaveInstanceState(Activity act, Bundle b) { }
-            @Override public void onActivityDestroyed(Activity act) { }
-        });
-    }
+    public static void start(Application a) { /* tracking removed: visited-accounts logging disabled */ }
 
     private static final class Watcher implements ViewTreeObserver.OnPreDrawListener {
         final Activity a;
