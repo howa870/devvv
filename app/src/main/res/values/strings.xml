@@ -694,7 +694,7 @@
     <string name="ifl_usage_stories">Stories</string>
     <string name="ifl_usage_messages">Messages</string>
     <string name="ifl_usage_home">Home</string>
-    <string name="ifl_usage_search">Search & explore</string>
+    <string name="ifl_usage_search">Search &amp; explore</string>
     <string name="ifl_usage_profiles">Profiles</string>
     <string name="ifl_usage_other">Other</string>
     <string name="ifl_lock_title">Locked chat</string>
