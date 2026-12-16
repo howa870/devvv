@@ -56,7 +56,7 @@ jobs:
           echo "=== layout of .output ==="; ls -la
           echo "=== smali roots anywhere under .output ==="
           find . -type d -name 'smali*' -maxdepth 4 | head
-          root=$(find . -type d -name 'smali' -maxdepth 4 | head -1)
+          root=$(find "$(pwd)" -type d -name 'smali' -maxdepth 4 | head -1)
           echo "SMALI_ROOT=$(dirname "$root")" >> "$GITHUB_ENV"
           echo "resolved smali parent: $(dirname "$root")"
 
