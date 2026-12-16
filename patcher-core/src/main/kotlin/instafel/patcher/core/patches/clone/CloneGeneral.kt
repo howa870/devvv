@@ -107,12 +107,22 @@ class CloneGeneral: InstafelPatch() {
                 val targetString = appStrings.firstOrNull { it.name == appLabelResource }
 
                 targetString?.let { tString ->
-                    tString.element.textContent = NEW_APP_NAME
-                    Log.info("Name changed in resource ${tString.name}")
-
-                    val cloneStringsFile = File(appStrings.sourceFile?.absolutePath?.replace("sources", "clone_ref"))
+                    // Faithful copy + targeted text edit of only the label string. Re-serializing the
+                    // whole document (buildXmlFile) silently dropped some <string> entries, leaving
+                    // symbols declared in public.xml with no definition and breaking the aapt2 link.
+                    val cloneStringsFile = File(appStrings.sourceFile!!.absolutePath.replace("sources", "clone_ref"))
                     FileUtils.copyFile(appStrings.sourceFile, cloneStringsFile)
-                    ResourceParser.buildXmlFile(appStrings.document!!, cloneStringsFile)
+
+                    val text = cloneStringsFile.readText(Charsets.UTF_8)
+                    val safeName = Regex.escape(appLabelResource)
+                    // <string name="LABEL" ...>old</string>  ->  keep attributes, replace inner text
+                    val pattern = Regex("(<string[^>]*\\bname=\"$safeName\"[^>]*>)(.*?)(</string>)", RegexOption.DOT_MATCHES_ALL)
+                    val replaced = pattern.replace(text) { m -> m.groupValues[1] + NEW_APP_NAME + m.groupValues[3] }
+                    if (replaced == text) {
+                        Log.severe("Label string '$appLabelResource' not found in strings.xml for text replace")
+                    }
+                    cloneStringsFile.writeText(replaced, Charsets.UTF_8)
+                    Log.info("Name changed in resource ${tString.name} (faithful copy, no re-serialize)")
                     success("App name successfully changed within clone ref.")
                 } ?: run {
                     failure("String resource cannot be found.")
