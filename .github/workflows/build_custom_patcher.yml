@@ -18,7 +18,7 @@ on:
       cache_key:
         description: "Name for the cached Instagram APK (change it to cache a different version)"
         required: false
-        default: "459.0.0.0.41"
+        default: "460.0.0.0.55"
       patches:
         description: "Patch shortnames to run, in order, separated by spaces"
         required: false

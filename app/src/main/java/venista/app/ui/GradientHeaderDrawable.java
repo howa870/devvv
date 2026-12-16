@@ -19,9 +19,9 @@ import android.os.SystemClock;
  * view it backs and animates through the Drawable callback while that view is attached.
  */
 public final class GradientHeaderDrawable extends Drawable implements Runnable {
-    // soft, blended brand colours (repeat first at the end so the sweep closes seamlessly)
+    // the original vivid brand colours (purple -> pink -> gold), repeated so the sweep closes
     private static final int[] SWEEP = {
-        0xFF7C3AED, 0xFFA855F7, 0xFFEC4899, 0xFFF59E0B, 0xFFEC4899, 0xFF8B5CF6, 0xFF7C3AED
+        0xFF6D28D9, 0xFFDB2777, 0xFFF59E0B, 0xFFDB2777, 0xFF6D28D9
     };
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint glow = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -57,10 +57,10 @@ public final class GradientHeaderDrawable extends Drawable implements Runnable {
         paint.setShader(sweep);
         canvas.drawRoundRect(b, radius, radius, paint);
 
-        // a soft light bloom that breathes, to melt the colours together
+        // a faint breathing bloom — kept subtle so the colours stay vivid
         float bloom = 0.5f + 0.5f * (float) Math.sin(a);
         glow.setShader(new RadialGradient(cx, cy, Math.max(w, h) * (0.45f + 0.15f * bloom),
-                new int[]{0x33FFFFFF, 0x00FFFFFF}, null, Shader.TileMode.CLAMP));
+                new int[]{0x1AFFFFFF, 0x00FFFFFF}, null, Shader.TileMode.CLAMP));
         canvas.drawRoundRect(b, radius, radius, glow);
 
         if (!scheduled) { scheduled = true; scheduleSelf(this, now + 16); }
