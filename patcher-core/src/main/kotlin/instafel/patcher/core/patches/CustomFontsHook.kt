@@ -40,20 +40,30 @@ class CustomFontsHook : InstafelPatch() {
         @PInfos.TaskInfo("Route Instagram's font repository through FontManager")
         object : InstafelTask() {
             override fun execute() {
-                val result = runBlocking {
-                    SearchUtils.getFileContainsAllCords(
-                        smaliUtils,
-                        listOf(
-                            listOf("TypefaceRepository"),
-                            listOf("Failed to load font from file: ")
+                // The font repository keeps a stable, un-obfuscated class name across Instagram
+                // versions, so find it directly by path first (robust); fall back to the old string
+                // search only if that ever stops matching.
+                val byName = smaliUtils
+                    .getSmaliFilesByName("com/instagram/common/util/typeface/TypefaceRepository.smali")
+                    .filter { it.absolutePath.endsWith("com/instagram/common/util/typeface/TypefaceRepository.smali") }
+                val file = if (byName.size == 1) {
+                    byName.first()
+                } else {
+                    val result = runBlocking {
+                        SearchUtils.getFileContainsAllCords(
+                            smaliUtils,
+                            listOf(
+                                listOf("TypefaceRepository"),
+                                listOf("Failed to load font from file: ")
+                            )
                         )
-                    )
-                }
-                val file = when (result) {
-                    is FileSearchResult.Success -> result.file
-                    is FileSearchResult.NotFound ->
-                        if (result.matchedFiles.size == 1) result.matchedFiles.first()
-                        else { failure("Font repository not found or ambiguous (${result.matchedFiles.size})."); return }
+                    }
+                    when (result) {
+                        is FileSearchResult.Success -> result.file
+                        is FileSearchResult.NotFound ->
+                            if (result.matchedFiles.size == 1) result.matchedFiles.first()
+                            else { failure("Font repository not found or ambiguous (byName=${byName.size}, search=${result.matchedFiles.size})."); return }
+                    }
                 }
                 val content = smaliUtils.getSmaliFileContent(file.absolutePath).toMutableList()
                 if (content.any { it.contains("FontManager;->map") }) { success("Already patched, skipping."); return }
