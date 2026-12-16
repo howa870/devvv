@@ -255,23 +255,24 @@ public final class StoryMentionBadge {
             }
             int w = dp(44);
             float x, y;
-            boolean rtl;
-            if (m != null && m.isShown() && m.getGlobalVisibleRect(more) && more.width() > 0) {
-                // which side the "⋯" is on tells the direction Instagram lays the header out
-                rtl = more.centerX() < decor.getWidth() / 2;
+            // the app's own language decides the side; Instagram's "⋯" only gives the height, and
+            // only while it really sits at the screen's edge (mid-animation it reported odd places)
+            boolean rtl = a.getResources().getConfiguration().getLayoutDirection() == View.LAYOUT_DIRECTION_RTL;
+            int sw = decor.getWidth();
+            boolean good = m != null && m.isShown() && m.getGlobalVisibleRect(more) && more.width() >= dp(30)
+                    && more.height() >= dp(30) && (rtl ? more.left <= dp(12) : more.right >= sw - dp(12));
+            if (good) {
                 x = rtl ? more.right : more.left - w;
                 y = more.centerY() - w / 2f;
             } else {
-                rtl = a.getResources().getConfiguration().getLayoutDirection() == View.LAYOUT_DIRECTION_RTL
-                        || decor.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL;
-                x = rtl ? dp(8) : decor.getWidth() - w - dp(8);
+                x = rtl ? dp(48) : sw - w - dp(48);
                 y = title.centerY() - w / 2f;
             }
             if (rtl != lastRtl || save.getTag() == null) {
                 lastRtl = rtl;
                 save.setTag(Boolean.TRUE);
                 instafel.app.trace.Trace.step("story.save", "download button beside the menu, " + (rtl ? "right-to-left" : "left-to-right")
-                        + (m != null ? " at " + more.toShortString() : " (no menu found)"));
+                        + (good ? " at " + more.toShortString() : " (menu not usable: placed by language)"));
             }
             save.setTranslationX(x - at[0]);
             save.setTranslationY(y - at[1]);
