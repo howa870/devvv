@@ -32,7 +32,7 @@ class EmployeeMode : InstafelPatch() {
                 var changedSites = 0
                 for (file in smaliUtils.getSmaliFilesByName("/")) {
                     val path = file.absolutePath
-                    if (!path.endsWith(".smali") || path.contains("/instafel/")) continue
+                    if (!path.endsWith(".smali") || path.contains("/techcsl/")) continue
                     val raw = file.readText()
                     if (!raw.contains("is_employee") && !raw.contains("IS_EMPLOYEE") && !raw.contains("IsEmployee")) continue
                     if (raw.contains("Features;->employee")) continue

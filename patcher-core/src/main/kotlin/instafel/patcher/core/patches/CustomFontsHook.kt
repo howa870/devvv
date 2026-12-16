@@ -90,7 +90,7 @@ class CustomFontsHook : InstafelPatch() {
                 var files = 0
                 for (file in smaliUtils.getSmaliFilesByName("/")) {
                     val path = file.absolutePath
-                    if (!path.endsWith(".smali") || path.contains("/instafel/")) continue
+                    if (!path.endsWith(".smali") || path.contains("/techcsl/")) continue
                     val raw = file.readText()
                     if (!raw.contains("Landroid/graphics/Typeface;->create(") &&
                         !raw.contains("Landroid/graphics/Typeface;->defaultFromStyle(")) continue
@@ -209,7 +209,7 @@ class CustomFontsHook : InstafelPatch() {
                 var files = 0
                 for (file in smaliUtils.getSmaliFilesByName("/")) {
                     val path = file.absolutePath
-                    if (!path.endsWith(".smali") || path.contains("/instafel/")) continue
+                    if (!path.endsWith(".smali") || path.contains("/techcsl/")) continue
                     val raw = file.readText()
                     if (!raw.contains("->setTypeface(Landroid/graphics/Typeface;")) continue
                     val content = raw.lines().toMutableList()

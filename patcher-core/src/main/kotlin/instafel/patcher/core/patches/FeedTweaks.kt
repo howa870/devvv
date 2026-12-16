@@ -65,7 +65,7 @@ class FeedTweaks : InstafelPatch() {
                 var done = 0
                 for (file in smaliUtils.getSmaliFilesByName("/")) {
                     val path = file.absolutePath
-                    if (!path.endsWith(".smali") || path.contains("/instafel/")) continue
+                    if (!path.endsWith(".smali") || path.contains("/techcsl/")) continue
                     val raw = file.readText()
                     if (!raw.contains("ig_disable_video_autoplay") || !raw.contains("ig_olympus_disable_video_autoplay")) continue
                     if (raw.contains("Features;->noAutoplay")) continue
@@ -92,7 +92,7 @@ class FeedTweaks : InstafelPatch() {
                 var done = 0
                 for (file in smaliUtils.getSmaliFilesByName("NotesTrayApiFetcher")) {
                     val path = file.absolutePath
-                    if (!path.endsWith("NotesTrayApiFetcher.smali") || path.contains("/instafel/")) continue
+                    if (!path.endsWith("NotesTrayApiFetcher.smali") || path.contains("/techcsl/")) continue
                     val content = smaliUtils.getSmaliFileContent(path).toMutableList()
                     if (content.any { it.contains("Features;->hideNotes") }) continue
                     val range = methodRange(

@@ -182,7 +182,7 @@ class SendAudioAsVoice : InstafelPatch() {
                     return
                 }
                 val voiceDir = File(
-                    Utils.mergePaths(Env.PROJECT_DIR, "sources", iflFolder, "instafel", "app", "voice")
+                    Utils.mergePaths(Env.PROJECT_DIR, "sources", iflFolder, "techcsl", "app", "voice")
                 )
                 if (!File(voiceDir, "VoiceBridge.smali").exists()) {
                     failure(

@@ -84,7 +84,7 @@ override fun runJob(vararg args: Any) {
 
 fun copyInstafelSmaliSources() {  
     Log.info("Copying Instafel smali sources")  
-    val sourceFolder = File(Utils.mergePaths(Env.PROJECT_DIR, "sources", "smali", "instafel", "app"))  
+    val sourceFolder = File(Utils.mergePaths(Env.PROJECT_DIR, "sources", "smali", "techcsl", "app"))  
     val destFolder = File(Utils.mergePaths(Env.PROJECT_DIR, "smali_sources"))  
     FileUtils.copyDirectoryToDirectory(sourceFolder, destFolder)  
     Log.info("Smali sources successfully copied")  

@@ -275,7 +275,7 @@ object BuildProject: CLIJob {
                     Env.PROJECT_DIR,
                     "sources",
                     iflSourceFolder,
-                    "instafel",
+                    "techcsl",
                     "app",
                     "AppEnv.smali"
                 )

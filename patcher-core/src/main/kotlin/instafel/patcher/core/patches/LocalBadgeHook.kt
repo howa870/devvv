@@ -156,7 +156,7 @@ class LocalBadgeHook : InstafelPatch() {
                 val read = Regex("""^(\s*)iget-object\s+([vp]\d+),\s*([vp]\d+),\s*(?:${Regex.escape(target)}|${Regex.escape(blue)})\s*$""")
                 var hooked = 0
                 for (file in allSmali()) {
-                    if (file.path.contains("/instafel/")) continue
+                    if (file.path.contains("/techcsl/")) continue
                     val text = file.readText()
                     if (!text.contains(target) && !text.contains(blue)) continue
                     val content = text.lines().toMutableList()
@@ -186,7 +186,7 @@ class LocalBadgeHook : InstafelPatch() {
             override fun execute() {
                 var hooked = 0
                 for (file in allSmali()) {
-                    if (file.path.contains("/instafel/")) continue
+                    if (file.path.contains("/techcsl/")) continue
                     val text = file.readText()
                     if (!text.contains("0x5d50723d") || !text.contains("getOptionalBooleanValueByHashCode")) continue
                     val content = text.lines().toMutableList()

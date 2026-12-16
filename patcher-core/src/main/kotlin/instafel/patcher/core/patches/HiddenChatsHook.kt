@@ -27,7 +27,7 @@ class HiddenChatsHook : InstafelPatch() {
             override fun execute() {
                 var hooked = 0
                 for (file in smaliUtils.getSmaliFilesByName("/")) {
-                    if (file.path.contains("/instafel/")) continue
+                    if (file.path.contains("/techcsl/")) continue
                     val text = file.readText()
                     if (!text.contains("Landroid/app/NotificationManager;->notify(")) continue
                     var changed = false

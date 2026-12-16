@@ -33,7 +33,7 @@ class StoryMentionsHook : InstafelPatch() {
                 var mentionClass = ""
                 val key = Regex("""^\s*const-string(?:/jumbo)?\s+[vp]\d+,\s*"reel_mentions"\s*$""")
                 for (file in smaliUtils.getSmaliFilesByName("/")) {
-                    if (file.path.contains("/instafel/")) continue
+                    if (file.path.contains("/techcsl/")) continue
                     val text = file.readText()
                     if (!text.contains("\"reel_mentions\"")) continue
                     val content = text.lines()

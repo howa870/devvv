@@ -30,7 +30,7 @@ class ViewOncePatch : InstafelPatch() {
                 var done = 0
                 for (file in smaliUtils.getSmaliFilesByName("/")) {
                     val path = file.absolutePath
-                    if (!path.endsWith(".smali") || path.contains("/instafel/")) continue
+                    if (!path.endsWith(".smali") || path.contains("/techcsl/")) continue
                     val raw = file.readText()
                     if (!raw.contains("\"view_mode\"") || !raw.contains("\"seen_count\"")) continue
                     if (raw.contains("features/ViewOnce;->keep")) { done++; continue }

@@ -27,7 +27,7 @@ class DmFullDates : InstafelPatch() {
         object : InstafelTask() {
             override fun execute() {
                 for (file in smaliUtils.getSmaliFilesByName("/")) {
-                    if (file.path.contains("/instafel/")) continue
+                    if (file.path.contains("/techcsl/")) continue
                     val text = file.readText()
                     if (!text.contains("\"EEE HH:mm\"") || !text.contains("\"EEE h:mm a\"")) continue
                     if (!text.contains("(Landroid/content/Context;J)Ljava/lang/String;")) continue
