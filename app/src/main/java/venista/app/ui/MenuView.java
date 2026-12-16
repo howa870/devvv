@@ -101,7 +101,7 @@ public final class MenuView extends ScrollView {
         TextView title = text("Venista", 30, Color.WHITE);
         title.setTypeface(Typeface.DEFAULT_BOLD);
         title.setGravity(Gravity.CENTER);
-        title.setOnClickListener(v -> openUrl("https://t.me/Venista"));
+        title.setOnClickListener(v -> openUrl(venista.app.sec.Vt.g(0)));
         content.addView(title);
 
         TextView salawat = text("اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَآلِ مُحَمَّد", 15, Color.WHITE);

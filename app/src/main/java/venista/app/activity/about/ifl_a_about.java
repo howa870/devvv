@@ -30,9 +30,6 @@ import venista.app.ui.Txt;
 /** Venista's About page: who made it, where to find it, and a thank-you — built to look good. */
 public class ifl_a_about extends Activity {
     private static final int BG = 0xFF0C1014, CARD = 0xFF1A1F24, LABEL = 0xFFA8B0B8;
-    private static final String TELEGRAM = "https://t.me/Venista";
-    private static final String INSTAGRAM = "https://instagram.com/ni_7u";
-    private static final String UPDATES = "https://venista.mamii.dev/about_updater";
 
     @Override protected void onCreate(Bundle b) {
         setTheme(android.R.style.Theme_DeviceDefault_NoActionBar);
@@ -49,11 +46,9 @@ public class ifl_a_about extends Activity {
 
         // links card
         LinearLayout links = card(col, Txt.s(R.string.ifl_about_find));
-        links.addView(linkRow(brandIcon(0xFF29A9EA, 'T'), "Telegram", "@Venista", TELEGRAM));
+        links.addView(linkRow(brandIcon(0xFF29A9EA, 'T'), "Telegram", "@Venista", venista.app.sec.Vt.g(0)));
         links.addView(divider());
-        links.addView(linkRow(instaIcon(), "Instagram", "@ni_7u", INSTAGRAM));
-        links.addView(divider());
-        links.addView(linkRow(brandIcon(0xFF8B5CF6, '↑'), Txt.s(R.string.ifl_about_updates), "venista.mamii.dev", UPDATES));
+        links.addView(linkRow(instaIcon(), "Instagram", "@ni_7u", venista.app.sec.Vt.g(1)));
 
         // about card
         LinearLayout about = card(col, Txt.s(R.string.ifl_about_what));
