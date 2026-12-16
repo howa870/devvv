@@ -94,6 +94,7 @@ final class SheetExtras {
                 }));
                 row.addView(pill(a, R.string.ifl_story_link, () -> StoryTools.link(a)));
                 row.addView(pill(a, R.string.ifl_story_mentions, () -> StoryTools.mentions(a, find(a, roots, "reel_sticker_accessibility_container"))));
+                row.addView(pill(a, R.string.ifl_bulk_all_stories, () -> instafel.app.media.BulkDownload.stories(a, instafel.app.media.StoryMentionBadge.CURRENT_OWNER)));
                 break;
             case REEL:
                 row.addView(pill(a, R.string.ifl_reel_save, () -> MediaGrab.chooseVideo(a, "CLIPS")));
@@ -106,10 +107,16 @@ final class SheetExtras {
             case POST: {
                 final float tapY = instafel.app.trace.Trace.lastDownY();
                 row.addView(pill(a, R.string.ifl_post_info, () -> instafel.app.media.PostInfo.show(a, tapY)));
+                row.addView(pill(a, R.string.ifl_bulk_all_pages, () -> instafel.app.media.BulkDownload.carousel(a, instafel.app.media.PostInfo.author(a, tapY))));
                 break;
             }
         }
-        popup = new PopupWindow(row, -1, height, false);
+        // more buttons than fit: the row scrolls sideways
+        android.widget.HorizontalScrollView wrap = new android.widget.HorizontalScrollView(a);
+        wrap.setHorizontalScrollBarEnabled(false);
+        wrap.setFillViewport(true);
+        wrap.addView(row, new android.widget.FrameLayout.LayoutParams(-2, -1));
+        popup = new PopupWindow(wrap, -1, height, false);
         popup.setClippingEnabled(false);
         shownFor = kind;
         shownY = y;

@@ -42,7 +42,7 @@ public final class TextActions {
         Toast.makeText(c, Txt.s(R.string.ifl_text_copied), Toast.LENGTH_SHORT).show();
     }
 
-    private static void translate(Activity activity, String text) {
+    public static void translate(Activity activity, String text) {
         Toast.makeText(activity, Txt.s(R.string.ifl_text_translating), Toast.LENGTH_SHORT).show();
         Translator.translate(activity, text, out -> {
             if (activity.isFinishing() || activity.isDestroyed()) return;

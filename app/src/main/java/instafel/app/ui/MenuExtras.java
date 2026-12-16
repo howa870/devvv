@@ -301,6 +301,11 @@ public final class MenuExtras {
             }
             final int mb = mediaBelow;
             addRow(menu, options, R.string.ifl_msg_info, v -> instafel.app.dm.MessageInfo.show(a, w, l, nb, mb));
+            if (w != null && !w.trim().isEmpty()) {
+                // quick text tools for the pressed message: pick any part to copy, or translate it
+                addRow(menu, options, R.string.ifl_msg_copy_part, v -> TextActions.show(a, w));
+                addRow(menu, options, R.string.ifl_msg_translate, v -> TextActions.translate(a, w));
+            }
         }
         if (length != null) {
             final String label = length;

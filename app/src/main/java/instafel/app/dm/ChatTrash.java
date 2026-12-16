@@ -121,7 +121,8 @@ public final class ChatTrash {
         String meta = Txt.s(R.string.ifl_trash_sent) + " " + f.format(new Date(ts))
                 + "\n" + Txt.s(R.string.ifl_trash_gone) + " " + f.format(new Date(x.at))
                 + (x.sender != null ? "\n" + Txt.s(R.string.ifl_trash_sender) + " " + x.sender : "")
-                + (x.type != null ? "\n" + x.type : "");
+                + (x.type != null ? "\n" + x.type : "")
+                + (DmMedia.cached(a, x.id) != null ? "\n📎 " + Txt.s(R.string.ifl_trash_media_saved) : "");
         return new InfoSheet.Row(mark + " " + what, meta, true);
     }
 

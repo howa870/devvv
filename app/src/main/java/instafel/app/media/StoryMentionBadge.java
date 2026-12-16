@@ -32,6 +32,9 @@ public final class StoryMentionBadge {
     private StoryMentionBadge() {}
 
     /** The accounts mentioned in the story open now (empty when none or no story). */
+    /** The account whose story is open now (read from the story header). */
+    public static volatile String CURRENT_OWNER;
+
     public static java.util.List<String> current() {
         return CURRENT;
     }
@@ -115,6 +118,7 @@ public final class StoryMentionBadge {
                             + ", names " + found.size() + ", stored stories " + StoryMentions.count());
                 }
                 owner = user;
+                CURRENT_OWNER = user;
                 names = new java.util.ArrayList<>(found);
                 CURRENT = names;
                 // the mark stays on every story (also "@0"): mentions Instagram hides show here

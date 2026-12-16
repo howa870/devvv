@@ -63,6 +63,22 @@ public final class DmHistory {
         }, 6_000);
     }
 
+    private static long pokedAt;
+
+    /**
+     * Called every few seconds while a chat is open: a quick extra scan, so messages that vanish
+     * soon after being seen (vanish mode, unsent at once) are kept before they go.
+     */
+    public static void poke() {
+        Handler h = handler;
+        long now = android.os.SystemClock.uptimeMillis();
+        if (h == null || now - pokedAt < 3000 || app == null) return;
+        pokedAt = now;
+        h.post(() -> {
+            try { if (Features.get(app, Features.DM_SAVE)) scan(app); } catch (Throwable ignored) { }
+        });
+    }
+
     // ---- scanning ---------------------------------------------------------------------------------
 
     private static synchronized void scan(Context context) {
@@ -89,7 +105,7 @@ public final class DmHistory {
                     r.ts = c.getLong(3);
                     r.type = c.getString(4);
                     r.text = c.getString(5);
-                    if (c.getType(6) == Cursor.FIELD_TYPE_STRING) r.sender = senderOf(c.getString(6));
+                    if (c.getType(6) == Cursor.FIELD_TYPE_STRING) { r.json = c.getString(6); r.sender = senderOf(r.json); }
                     now.put(id, r);
                     Long old = oldestPerThread.get(r.thread);
                     if (old == null || r.ts < old) oldestPerThread.put(r.thread, r.ts);
@@ -125,6 +141,7 @@ public final class DmHistory {
                         v.put("text", r.text); v.put("sender", r.sender); v.put("first_seen", t); v.put("status", OK);
                         db.insertWithOnConflict("msg", null, v, SQLiteDatabase.CONFLICT_IGNORE);
                         added++;
+                        DmMedia.remember(context, r.id, r.json, r.ts);
                     } else if (goneInPlace(old, r)) {
                         // Instagram keeps the row but empties it ("placeholder"): the message was unsent
                         ContentValues v = new ContentValues();
@@ -162,6 +179,8 @@ public final class DmHistory {
                 db.endTransaction();
             }
             prune(db);
+            // the media of messages just found deleted goes to the gallery
+            for (String[] al : alerts) if ("d".equals(al[0])) DmMedia.publishDeleted(context, al[4]);
             Diag.note("dm.history", "scan ok: stored=" + now.size() + " new=" + added + " edited=" + edited + " deleted=" + deleted);
             if (deleted > 0) Diag.hit("dm.deleted_found");
             if (!alerts.isEmpty() && Features.get(context, Features.DM_ALERTS)) alert(context, igdb, alerts);
@@ -358,6 +377,7 @@ public final class DmHistory {
     // ---- storage ----------------------------------------------------------------------------------
 
     private static final class Row {
+        String json;
         String id, thread, type, text, sender;
         long ts;
         int status;

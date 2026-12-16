@@ -155,6 +155,22 @@ public final class UrlDownloader {
                 }
             }
             File out = muxed != null ? muxed : main;
+            // AV1 / VP9 pictures: galleries and WhatsApp on many phones cannot play them
+            if (instafel.app.features.Features.get(app, instafel.app.features.Features.CONVERT_H264) && needsH264(out)) {
+                File h = new File(cache, "h_" + stamp + ".mp4");
+                long t0 = android.os.SystemClock.uptimeMillis();
+                DownloadProgress.note("converting the picture to H.264…");
+                try {
+                    toH264(out, h);
+                    grab("picture converted to H.264 in " + (android.os.SystemClock.uptimeMillis() - t0) + " ms: " + describe(h));
+                    if (muxed != null && muxed != main) muxed.delete();
+                    muxed = h;
+                    out = h;
+                } catch (Throwable t) {
+                    h.delete();
+                    grab("H.264 conversion failed, original kept: " + t);
+                }
+            }
             grab("saving " + (out == main ? "picture only" : "with sound") + ": " + describe(out));
             return publish(app, out, "Instafel_" + stamp + ".mp4", "video/mp4", "Movies", MediaStore.Video.Media.EXTERNAL_CONTENT_URI);
         } finally {
@@ -199,6 +215,22 @@ public final class UrlDownloader {
 
     private static String publishAudio(Context app, File file, String stamp, String ext) throws IOException {
         String e = ext.equals("mp4") ? "m4a" : ext;
+        if (e.equals("m4a")) {
+            // xHE-AAC from Instagram plays nowhere else: made plain AAC-LC first
+            File plain = new File(file.getParentFile(), "p_" + stamp + ".m4a");
+            try {
+                toAacLc(file, plain);
+                grab("sound saved as plain AAC-LC: " + describe(plain));
+                try {
+                    return publish(app, plain, "Instafel_" + stamp + ".m4a", "audio/mp4", "Music", MediaStore.Audio.Media.EXTERNAL_CONTENT_URI);
+                } finally {
+                    plain.delete();
+                }
+            } catch (Throwable t) {
+                plain.delete();
+                grab("sound kept as it was: " + t);
+            }
+        }
         return publish(app, file, "Instafel_" + stamp + "." + e, e.equals("ogg") || e.equals("opus") ? "audio/ogg" : "audio/mp4", "Music",
                 MediaStore.Audio.Media.EXTERNAL_CONTENT_URI);
     }
@@ -365,6 +397,110 @@ public final class UrlDownloader {
             try { if (dec != null) { dec.stop(); dec.release(); } } catch (Throwable ignored) { }
             try { if (enc != null) { enc.stop(); enc.release(); } } catch (Throwable ignored) { }
             x.release();
+        }
+    }
+
+    private static boolean needsH264(File f) {
+        MediaExtractor x = new MediaExtractor();
+        try {
+            x.setDataSource(f.getAbsolutePath());
+            int t = firstTrack(x, "video/");
+            if (t < 0) return false;
+            String m = x.getTrackFormat(t).getString(MediaFormat.KEY_MIME);
+            return m != null && !m.equals(MediaFormat.MIMETYPE_VIDEO_AVC);
+        } catch (Throwable e) {
+            return false;
+        } finally {
+            x.release();
+        }
+    }
+
+    /**
+     * Re-encodes the picture of a video as H.264 (the decoder draws straight into the encoder's
+     * surface, so it runs on the phone's video hardware) and copies the sound track over as it is.
+     */
+    static void toH264(File in, File out) throws IOException {
+        MediaExtractor vx = new MediaExtractor(), ax = new MediaExtractor();
+        MediaCodec dec = null, enc = null;
+        MediaMuxer mm = null;
+        android.view.Surface surface = null;
+        boolean started = false;
+        try {
+            vx.setDataSource(in.getAbsolutePath());
+            ax.setDataSource(in.getAbsolutePath());
+            int vt = firstTrack(vx, "video/"), at = firstTrack(ax, "audio/");
+            if (vt < 0) throw new IOException("no picture");
+            MediaFormat vf = vx.getTrackFormat(vt);
+            vx.selectTrack(vt);
+            int w = vf.getInteger(MediaFormat.KEY_WIDTH), h = vf.getInteger(MediaFormat.KEY_HEIGHT);
+            int fps = vf.containsKey(MediaFormat.KEY_FRAME_RATE) ? vf.getInteger(MediaFormat.KEY_FRAME_RATE) : 30;
+            MediaFormat ef = MediaFormat.createVideoFormat(MediaFormat.MIMETYPE_VIDEO_AVC, w, h);
+            ef.setInteger(MediaFormat.KEY_COLOR_FORMAT, android.media.MediaCodecInfo.CodecCapabilities.COLOR_FormatSurface);
+            ef.setInteger(MediaFormat.KEY_BIT_RATE, Math.max(2_000_000, w * h * 5));
+            ef.setInteger(MediaFormat.KEY_FRAME_RATE, fps);
+            ef.setInteger(MediaFormat.KEY_I_FRAME_INTERVAL, 2);
+            enc = MediaCodec.createEncoderByType(MediaFormat.MIMETYPE_VIDEO_AVC);
+            enc.configure(ef, null, null, MediaCodec.CONFIGURE_FLAG_ENCODE);
+            surface = enc.createInputSurface();
+            enc.start();
+            dec = MediaCodec.createDecoderByType(vf.getString(MediaFormat.KEY_MIME));
+            dec.configure(vf, surface, null, 0);
+            dec.start();
+            mm = new MediaMuxer(out.getAbsolutePath(), MediaMuxer.OutputFormat.MUXER_OUTPUT_MPEG_4);
+            if (vf.containsKey(MediaFormat.KEY_ROTATION)) mm.setOrientationHint(vf.getInteger(MediaFormat.KEY_ROTATION));
+            int audioOut = -1;
+            MediaFormat af = null;
+            if (at >= 0) { ax.selectTrack(at); af = ax.getTrackFormat(at); }
+            MediaCodec.BufferInfo di = new MediaCodec.BufferInfo(), ei = new MediaCodec.BufferInfo();
+            boolean inDone = false, decDone = false, encDone = false;
+            int videoOut = -1;
+            long guard = 0;
+            java.util.ArrayList<Object[]> early = new java.util.ArrayList<>();
+            while (!encDone && guard++ < 5_000_000) {
+                if (!inDone) {
+                    int ib = dec.dequeueInputBuffer(2000);
+                    if (ib >= 0) {
+                        ByteBuffer b = dec.getInputBuffer(ib);
+                        int n = b == null ? -1 : vx.readSampleData(b, 0);
+                        if (n < 0) { dec.queueInputBuffer(ib, 0, 0, 0, MediaCodec.BUFFER_FLAG_END_OF_STREAM); inDone = true; }
+                        else { dec.queueInputBuffer(ib, 0, n, vx.getSampleTime(), 0); vx.advance(); }
+                    }
+                }
+                if (!decDone) {
+                    int ob = dec.dequeueOutputBuffer(di, 2000);
+                    if (ob >= 0) {
+                        boolean eos = (di.flags & MediaCodec.BUFFER_FLAG_END_OF_STREAM) != 0;
+                        dec.releaseOutputBuffer(ob, di.size > 0); // drawn into the encoder
+                        if (eos) { enc.signalEndOfInputStream(); decDone = true; }
+                    }
+                }
+                int ob = enc.dequeueOutputBuffer(ei, 2000);
+                if (ob == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED) {
+                    videoOut = mm.addTrack(enc.getOutputFormat());
+                    if (af != null) audioOut = mm.addTrack(af);
+                    mm.start();
+                    started = true;
+                } else if (ob >= 0) {
+                    ByteBuffer o = enc.getOutputBuffer(ob);
+                    if ((ei.flags & MediaCodec.BUFFER_FLAG_CODEC_CONFIG) == 0 && ei.size > 0 && o != null && started) {
+                        o.position(ei.offset);
+                        o.limit(ei.offset + ei.size);
+                        mm.writeSampleData(videoOut, o, ei);
+                    }
+                    if ((ei.flags & MediaCodec.BUFFER_FLAG_END_OF_STREAM) != 0) encDone = true;
+                    enc.releaseOutputBuffer(ob, false);
+                }
+            }
+            if (!started) throw new IOException("encoder gave nothing");
+            if (audioOut >= 0) copy(ax, mm, audioOut);
+        } finally {
+            try { if (mm != null && started) mm.stop(); } catch (Throwable ignored) { }
+            try { if (mm != null) mm.release(); } catch (Throwable ignored) { }
+            try { if (dec != null) { dec.stop(); dec.release(); } } catch (Throwable ignored) { }
+            try { if (enc != null) { enc.stop(); enc.release(); } } catch (Throwable ignored) { }
+            if (surface != null) surface.release();
+            vx.release();
+            ax.release();
         }
     }
 

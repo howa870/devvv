@@ -47,7 +47,7 @@ public final class MediaIndex {
         if (!indexerOn) startIndexer();
     }
 
-    private static List<Object> live() {
+    static List<Object> live() {
         List<Object> out = new ArrayList<>();
         synchronized (RECENT) {
             Iterator<java.lang.ref.WeakReference<Object>> it = RECENT.iterator();
@@ -177,7 +177,7 @@ public final class MediaIndex {
     }
 
     /** The first ready-made MP4 (picture and sound) among the media's lists. */
-    private static String fullOf(Object media) throws IllegalAccessException {
+    static String fullOf(Object media) throws IllegalAccessException {
         for (Object v : values(media)) {
             if (!(v instanceof Collection) || ((Collection<?>) v).isEmpty()) continue;
             Iterator<?> it = ((Collection<?>) v).iterator();

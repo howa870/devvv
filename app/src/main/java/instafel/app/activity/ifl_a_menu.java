@@ -87,6 +87,8 @@ public class ifl_a_menu extends AppCompatActivity {
         MenuView.Section s = menu.section(R.string.ifl_section_media);
         screen(s, R.string.ifl_media_tile, R.string.ifl_media_title, R.string.ifl_ui_media_d, ifl_a_media_saver.class);
         feature(s, Features.POST_BUTTONS, R.string.ifl_postbtn_on, R.string.ifl_ui_postbtn, R.string.ifl_ui_postbtn_d);
+        feature(s, Features.CONVERT_H264, R.string.ifl_postbtn_on, R.string.ifl_ui_h264, R.string.ifl_ui_h264_d);
+        feature(s, Features.DM_MEDIA_SAVE, R.string.ifl_postbtn_on, R.string.ifl_ui_dm_media, R.string.ifl_ui_dm_media_d);
         s.action(Icons.of(this, R.string.ifl_voice_tile_title), R.string.ifl_voice_tile_title, 0,
                 () -> startActivity(new Intent(ifl_a_menu.this, ifl_a_voice_picker.class)));
         s.toggle(Icons.of(this, R.string.ifl_call_tile_on), R.string.ifl_ui_call, R.string.ifl_ui_call_d, new MenuView.Toggle() {
@@ -130,6 +132,9 @@ public class ifl_a_menu extends AppCompatActivity {
         feature(s, Features.HIDE_PEOPLE_SUGGESTIONS, R.string.ifl_notes_on, R.string.ifl_ui_people_sugg, R.string.ifl_ui_people_sugg_d);
         feature(s, Features.STORY_MENTIONS, R.string.ifl_notes_on, R.string.ifl_ui_story_mentions, R.string.ifl_ui_story_mentions_d);
         feature(s, Features.VISIT_LOG, R.string.ifl_notes_on, R.string.ifl_ui_visits, R.string.ifl_ui_visits_d);
+        feature(s, Features.HIDE_SUGGESTED_POSTS, R.string.ifl_notes_on, R.string.ifl_ui_sugg_posts, R.string.ifl_ui_sugg_posts_d);
+        feature(s, Features.HIDE_COUNTS, R.string.ifl_notes_on, R.string.ifl_ui_counts, R.string.ifl_ui_counts_d);
+        s.action(Icons.of(this, R.string.ifl_notes_on), R.string.ifl_ui_tabs, R.string.ifl_ui_tabs_d, this::chooseTabs);
         feature(s, Features.LOCAL_BADGE, R.string.ifl_employee_on, R.string.ifl_ui_badge, R.string.ifl_ui_badge_d);
         feature(s, Features.MAX_VIDEO_QUALITY, R.string.ifl_autoplay_on, R.string.ifl_ui_quality, R.string.ifl_ui_quality_d);
         feature(s, Features.NO_AUTOPLAY, R.string.ifl_autoplay_on, R.string.ifl_ui_autoplay, R.string.ifl_ui_restart_d);
@@ -146,6 +151,8 @@ public class ifl_a_menu extends AppCompatActivity {
         feature(s, Features.TRACE_DEEP, R.string.ifl_taps_on, R.string.ifl_ui_trace_deep, R.string.ifl_ui_trace_deep_d);
         s.action(Icons.of(this, R.string.ifl_trace_save), R.string.ifl_trace_save, 0, this::saveTrace);
         s.action(Icons.of(this, R.string.ifl_dmscan_tile), R.string.ifl_ui_dmscan, 0, this::scanMessages);
+        s.action(Icons.of(this, R.string.ifl_diag_tile), R.string.ifl_usage_title, R.string.ifl_usage_d,
+                () -> startActivity(new Intent(ifl_a_menu.this, ifl_a_usage.class)));
         s.action(Icons.of(this, R.string.ifl_diag_tile), R.string.ifl_mc_title, R.string.ifl_mc_short,
                 () -> startActivity(new Intent(ifl_a_menu.this, ifl_a_metaconfig.class)));
     }
@@ -300,6 +307,27 @@ public class ifl_a_menu extends AppCompatActivity {
      * Instagram's look for this app only (Android 12+): dark, light or as the phone. Android
      * applies it to every screen, so no colour fights another; the app restarts its screens.
      */
+    /** Which bottom tabs to hide (home and profile always stay). */
+    private void chooseTabs() {
+        String[] ids = instafel.app.ui.FeedHider.TABS;
+        int[] names = {R.string.ifl_tab_reels, R.string.ifl_tab_messages, R.string.ifl_tab_search, R.string.ifl_tab_create, R.string.ifl_tab_camera};
+        String[] items = new String[ids.length];
+        boolean[] on = new boolean[ids.length];
+        java.util.Set<String> hidden = instafel.app.ui.FeedHider.hiddenTabs(this);
+        for (int i = 0; i < ids.length; i++) { items[i] = Txt.s(names[i]); on[i] = hidden.contains(ids[i]); }
+        new android.app.AlertDialog.Builder(this)
+                .setTitle(Txt.s(R.string.ifl_ui_tabs))
+                .setMultiChoiceItems(items, on, (d, w, checked) -> on[w] = checked)
+                .setPositiveButton(android.R.string.ok, (d, w) -> {
+                    java.util.Set<String> out = new java.util.HashSet<>();
+                    for (int i = 0; i < ids.length; i++) if (on[i]) out.add(ids[i]);
+                    instafel.app.ui.FeedHider.setHiddenTabs(this, out);
+                    Toast.makeText(this, Txt.s(R.string.ifl_mc_done), Toast.LENGTH_SHORT).show();
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
+    }
+
     private void chooseTheme() {
         String[] items = {Txt.s(R.string.ifl_theme_dark), Txt.s(R.string.ifl_theme_light), Txt.s(R.string.ifl_theme_system)};
         new android.app.AlertDialog.Builder(this)

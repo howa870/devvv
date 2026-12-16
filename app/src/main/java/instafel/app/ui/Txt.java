@@ -753,6 +753,94 @@ public final class Txt {
                 "الملف ليس JSON صالحاً");
         t(R.string.ifl_mc_done, "Done",
                 "تم");
+        t(R.string.ifl_bulk_all_stories, "Save all stories",
+                "تحميل كل الستوريات");
+        t(R.string.ifl_bulk_all_pages, "Save all pages",
+                "تحميل كل الصور");
+        t(R.string.ifl_bulk_stories, "Saving the stories of @%1$s",
+                "جارِ تحميل ستوريات @%1$s");
+        t(R.string.ifl_bulk_carousel, "Saving every page of the post",
+                "جارِ تحميل كل صفحات المنشور");
+        t(R.string.ifl_bulk_none, "Nothing found to save yet: open it first and try again",
+                "لم يُعثر على شيء للتحميل بعد: افتحه أولاً ثم حاول مجدداً");
+        t(R.string.ifl_bulk_done, "Saved %1$s",
+                "تم التحميل %1$s");
+        t(R.string.ifl_ui_h264, "Convert videos to H.264",
+                "تحويل الفيديو إلى H.264");
+        t(R.string.ifl_ui_h264_d, "Saved reels and stories in AV1/VP9 are converted so every gallery, player and WhatsApp plays them",
+                "تحويل الريلز والستوريات المحفوظة بصيغة AV1/VP9 حتى تشتغل بكل معرض ومشغل وواتساب");
+        t(R.string.ifl_ui_dm_media, "Keep media of deleted messages",
+                "حفظ وسائط الرسائل المحذوفة");
+        t(R.string.ifl_ui_dm_media_d, "Keeps a copy of recent chat pictures, videos and voice notes; when one is unsent or vanishes it goes to the gallery (Instafel/Deleted)",
+                "يحفظ نسخة من صور وفيديوهات وبصمات الرسائل الحديثة، وإذا انحذفت أو اختفت تنحفظ بالمعرض (Instafel/Deleted)");
+        t(R.string.ifl_ui_sugg_posts, "Hide suggested posts",
+                "إخفاء المنشورات المقترحة");
+        t(R.string.ifl_ui_sugg_posts_d, "Only posts of accounts you follow in the home feed",
+                "فقط منشورات الحسابات التي تتابعها في الصفحة الرئيسية");
+        t(R.string.ifl_ui_counts, "Hide numbers",
+                "إخفاء الأرقام");
+        t(R.string.ifl_ui_counts_d, "Followers, following, posts and like counts",
+                "المتابعون والمتابَعون والمنشورات وعدد الإعجابات");
+        t(R.string.ifl_ui_tabs, "Bottom tabs",
+                "أزرار الشريط السفلي");
+        t(R.string.ifl_ui_tabs_d, "Choose which tabs to hide",
+                "اختر الأزرار التي تريد إخفاءها");
+        t(R.string.ifl_tab_reels, "Reels",
+                "ريلز");
+        t(R.string.ifl_tab_messages, "Messages",
+                "الرسائل");
+        t(R.string.ifl_tab_search, "Search",
+                "البحث");
+        t(R.string.ifl_tab_create, "Create",
+                "إنشاء");
+        t(R.string.ifl_tab_camera, "Camera",
+                "الكاميرا");
+        t(R.string.ifl_usage_title, "Usage statistics",
+                "إحصائيات الاستخدام");
+        t(R.string.ifl_usage_d, "Time spent in Instagram per day and per part",
+                "الوقت المقضي بإنستجرام يومياً ولكل قسم");
+        t(R.string.ifl_usage_today, "Today",
+                "اليوم");
+        t(R.string.ifl_usage_opens, "Opened %1$s times",
+                "فُتح %1$s مرة");
+        t(R.string.ifl_usage_week, "Last 7 days",
+                "آخر 7 أيام");
+        t(R.string.ifl_usage_avg, "Daily average %1$s",
+                "المعدل اليومي %1$s");
+        t(R.string.ifl_usage_reels, "Reels",
+                "ريلز");
+        t(R.string.ifl_usage_stories, "Stories",
+                "الستوري");
+        t(R.string.ifl_usage_messages, "Messages",
+                "الرسائل");
+        t(R.string.ifl_usage_home, "Home",
+                "الرئيسية");
+        t(R.string.ifl_usage_search, "Search & explore",
+                "البحث والاستكشاف");
+        t(R.string.ifl_usage_profiles, "Profiles",
+                "الملفات الشخصية");
+        t(R.string.ifl_usage_other, "Other",
+                "أخرى");
+        t(R.string.ifl_lock_title, "Locked chat",
+                "محادثة مقفلة");
+        t(R.string.ifl_lock_cover, "Locked chat — tap to unlock",
+                "محادثة مقفلة — اضغط لفتحها");
+        t(R.string.ifl_lock_on, "Lock this chat with fingerprint",
+                "قفل المحادثة بالبصمة");
+        t(R.string.ifl_lock_off, "Remove the chat lock",
+                "إزالة قفل المحادثة");
+        t(R.string.ifl_lock_done_on, "Chat locked",
+                "تم قفل المحادثة");
+        t(R.string.ifl_lock_done_off, "Chat lock removed",
+                "تمت إزالة القفل");
+        t(R.string.ifl_msg_copy_part, "Copy part of the text",
+                "نسخ جزء من النص");
+        t(R.string.ifl_msg_translate, "Translate",
+                "ترجمة");
+        t(R.string.ifl_trash_media_saved, "media kept (gallery: Instafel/Deleted)",
+                "الوسائط محفوظة (المعرض: Instafel/Deleted)");
+        t(R.string.ifl_rec_note_send, "Save and send",
+                "حفظ وإرسال");
     }
 
     private Txt() {}

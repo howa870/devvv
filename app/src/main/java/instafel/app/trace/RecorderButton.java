@@ -66,12 +66,14 @@ final class RecorderButton {
             b.setOnTouchListener(new View.OnTouchListener() {
                 private float x, y, startX, startY;
                 private boolean moved;
+                private long downAt;
 
                 @Override public boolean onTouch(View v, MotionEvent e) {
                     if (e.getActionMasked() == MotionEvent.ACTION_DOWN) {
                         x = e.getRawX(); y = e.getRawY();
                         startX = v.getTranslationX(); startY = v.getTranslationY();
                         moved = false;
+                        downAt = android.os.SystemClock.uptimeMillis();
                     } else if (e.getActionMasked() == MotionEvent.ACTION_MOVE) {
                         if (Math.hypot(e.getRawX() - x, e.getRawY() - y) > 12 * d) moved = true;
                         if (moved) {
@@ -79,7 +81,12 @@ final class RecorderButton {
                             v.setTranslationX(savedX); v.setTranslationY(savedY);
                         }
                     } else if (e.getActionMasked() == MotionEvent.ACTION_UP && !moved) {
-                        menu(a);
+                        // a long hold sends the report straight away (saved in Download/Instafel too)
+                        if (android.os.SystemClock.uptimeMillis() - downAt > 600) {
+                            v.performHapticFeedback(android.view.HapticFeedbackConstants.LONG_PRESS);
+                            Screens.snapshot(a, true);
+                            share(a);
+                        } else menu(a);
                     }
                     return true;
                 }
@@ -113,6 +120,7 @@ final class RecorderButton {
                 .setTitle(Txt.s(R.string.ifl_rec_problem))
                 .setView(input)
                 .setPositiveButton(Txt.s(android.R.string.ok), (d, w) -> Trace.note(input.getText().toString()))
+                .setNeutralButton(Txt.s(R.string.ifl_rec_note_send), (d, w) -> { Trace.note(input.getText().toString()); share(a); })
                 .setNegativeButton(Txt.s(android.R.string.cancel), null)
                 .show();
     }

@@ -114,6 +114,7 @@ public final class ChatLayer {
             // a name from a chat that is no longer on screen must not be used for the next one
             if (c.chat.equals(currentChat) && a.isFinishing()) currentChat = "";
             c.handler.removeCallbacks(c.tick);
+            if (a.isFinishing()) ChatLock.left();
             VoiceJob.leaving(a);
             ((ViewGroup) a.getWindow().getDecorView()).removeView(c.layer);
         }
@@ -234,6 +235,8 @@ public final class ChatLayer {
         // the chat on screen right now, even when its name could not be read
         currentChat = chat;
         VoiceJob.tick(activity, chat);
+        instafel.app.dm.DmHistory.poke(); // vanish-mode messages are kept before they go
+        if (ChatLock.guard(activity, layer, chat)) { file.setVisibility(View.GONE); trash.setVisibility(View.GONE); return; }
         // the chat's trash bin, on the typing bar at the side away from Instafel's file button
         int gone = instafel.app.dm.ChatTrash.count(activity, chat);
         if (chat.isEmpty()) trash.setVisibility(View.GONE);
@@ -328,6 +331,23 @@ public final class ChatLayer {
         deleted.setGravity(Gravity.CENTER_VERTICAL | Gravity.START);
         deleted.setPadding(dp(16), dp(16), dp(16), dp(16));
         deleted.setOnClickListener(v -> activity.startActivity(new Intent(activity, ifl_a_dm_history.class)));
+        TextView lock = new TextView(activity);
+        lock.setTextSize(16);
+        lock.setTextColor(row.getTextColors());
+        lock.setGravity(Gravity.CENTER_VERTICAL | Gravity.START);
+        lock.setPadding(dp(16), dp(16), dp(16), dp(16));
+        final String lockChat = currentChat;
+        lock.setText(Txt.s(ChatLock.isLocked(activity, lockChat) ? R.string.ifl_lock_off : R.string.ifl_lock_on));
+        lock.setOnClickListener(v -> {
+            String n = currentChat;
+            if (n == null || n.isEmpty()) { Toast.makeText(activity, Txt.s(R.string.ifl_voice_not_ready), Toast.LENGTH_LONG).show(); return; }
+            boolean on = !ChatLock.isLocked(activity, n);
+            ChatLock.set(activity, n, on);
+            lock.setText(Txt.s(on ? R.string.ifl_lock_off : R.string.ifl_lock_on));
+            Toast.makeText(activity, Txt.s(on ? R.string.ifl_lock_done_on : R.string.ifl_lock_done_off), Toast.LENGTH_SHORT).show();
+        });
+        parent.addView(lock, parent.indexOfChild(theme) + 1,
+                new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         parent.addView(deleted, parent.indexOfChild(theme) + 1,
                 new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         parent.addView(row, parent.indexOfChild(theme) + 1,

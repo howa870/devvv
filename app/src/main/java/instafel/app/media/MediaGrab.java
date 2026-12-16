@@ -296,6 +296,11 @@ public final class MediaGrab {
             }
         }
         UrlCatalog.Entry audio = video == null ? null : UrlCatalog.audioFor(video);
+        if (audio == null && video != null) {
+            // the sound was never played: its address from Instagram's own description of the reel
+            MediaIndex.Video known = MediaIndex.forStream(video.url);
+            if (known != null && known.sound != null) audio = UrlCatalog.Entry.of(UrlCatalog.Kind.AUDIO, known.sound, "m4a");
+        }
         Diag.note("grab.audio", "reel video=" + (video != null) + " audio=" + (audio != null));
         if (audio == null) audio = newestAudio(60_000);
         saveEntry(a, audio);

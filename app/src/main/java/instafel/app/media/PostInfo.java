@@ -26,6 +26,25 @@ import instafel.app.ui.Txt;
 public final class PostInfo {
     private PostInfo() {}
 
+    /** The author of the post whose ⋯ was tapped, or null. */
+    public static String author(Activity a, float tapY) {
+        View decor = a.getWindow().getDecorView();
+        int menuId = a.getResources().getIdentifier("media_option_button", "id", a.getPackageName());
+        List<Rect> heads = new ArrayList<>();
+        collectHeads(decor, menuId, heads, 0);
+        Rect head = null;
+        for (Rect r : heads) if (r.top <= tapY + 20 && (head == null || r.top > head.top)) head = r;
+        if (head == null && !heads.isEmpty()) head = heads.get(0);
+        if (head == null) return null;
+        int from = head.top - 40, to = Integer.MAX_VALUE;
+        for (Rect r : heads) if (r.top > head.top + 40 && r.top < to) to = r.top - 10;
+        List<String[]> found = new ArrayList<>();
+        collect(decor, from, to, found, new LinkedHashSet<>(), 0);
+        Matcher m = Pattern.compile("(?:صورة ملف|profile picture of|Profile picture of)\\s+(\\S+)").matcher("");
+        for (String[] f : found) if ((m = m.reset(f[1])).find()) return m.group(1);
+        return null;
+    }
+
     public static void show(Activity a, float tapY) {
         View decor = a.getWindow().getDecorView();
         int menuId = a.getResources().getIdentifier("media_option_button", "id", a.getPackageName());
