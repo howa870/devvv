@@ -617,6 +617,7 @@
             <public name="ifl_chatbg_pick" type="string"/>
             <public name="ifl_chatbg_remove" type="string"/>
             <public name="ifl_chatbg_title" type="string"/>
+            <public name="ifl_clone_name" type="string"/>
             <public name="ifl_comment_copied" type="string"/>
             <public name="ifl_comment_copy" type="string"/>
             <public name="ifl_comment_failed" type="string"/>
@@ -1358,6 +1359,7 @@
             <string name="ifl_chatbg_pick">Choose a picture</string>
             <string name="ifl_chatbg_remove">Remove background</string>
             <string name="ifl_chatbg_title">Chat background</string>
+            <string name="ifl_clone_name">Venista</string>
             <string name="ifl_comment_copied">Comment copied</string>
             <string name="ifl_comment_copy">Copy / select text</string>
             <string name="ifl_comment_failed">Could not save the image</string>
@@ -2060,6 +2062,7 @@
             <string name="ifl_chatbg_pick">اختيار صورة</string>
             <string name="ifl_chatbg_remove">إزالة الخلفية</string>
             <string name="ifl_chatbg_title">خلفية المحادثة</string>
+            <string name="ifl_clone_name">Venista</string>
             <string name="ifl_comment_copied">تم نسخ التعليق</string>
             <string name="ifl_comment_copy">نسخ وتحديد النص</string>
             <string name="ifl_comment_failed">تعذّر حفظ الصورة</string>
