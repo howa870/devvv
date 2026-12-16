@@ -580,7 +580,6 @@
             <public name="ifl_about_find" type="string"/>
             <public name="ifl_about_tagline" type="string"/>
             <public name="ifl_about_title" type="string"/>
-            <public name="ifl_about_updates" type="string"/>
             <public name="ifl_about_what" type="string"/>
             <public name="ifl_account_bio" type="string"/>
             <public name="ifl_account_copy_id" type="string"/>
@@ -1331,7 +1330,6 @@
             <string name="ifl_about_find">Find us</string>
             <string name="ifl_about_tagline">Something tidy, from creativity.</string>
             <string name="ifl_about_title">About Venista</string>
-            <string name="ifl_about_updates">Updates</string>
             <string name="ifl_about_what">About the app</string>
             <string name="ifl_account_bio">Bio</string>
             <string name="ifl_account_copy_id">Copy ID</string>
@@ -2043,7 +2041,6 @@
             <string name="ifl_about_find">تابعنا</string>
             <string name="ifl_about_tagline">شيء مرتب، من الإبداع.</string>
             <string name="ifl_about_title">حول Venista</string>
-            <string name="ifl_about_updates">التحديثات</string>
             <string name="ifl_about_what">عن التطبيق</string>
             <string name="ifl_account_bio">النبذة</string>
             <string name="ifl_account_copy_id">نسخ الـ ID</string>
