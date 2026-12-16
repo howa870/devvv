@@ -66,8 +66,6 @@ class CustomFontsHook : InstafelPatch() {
                     }
                 }
                 val content = smaliUtils.getSmaliFileContent(file.absolutePath).toMutableList()
-                if (content.any { it.contains("FontManager;->map") }) { success("Already patched, skipping."); return }
-
                 // The lookup is the public final method that takes the font descriptor and returns a Typeface.
                 val header = Regex("""^\.method\s+public\s+final\s+\w+\(L[^;]+;\)Landroid/graphics/Typeface;\s*$""")
                 var patchedReturns = 0
@@ -79,6 +77,7 @@ class CustomFontsHook : InstafelPatch() {
                     if (header.matches(t)) { inLookup = true; lookups++ }
                     else if (t == ".end method") inLookup = false
                     if (inLookup && t.startsWith("return-object ")) {
+                        if (i > 0 && content[i - 1].contains("FontManager;->map")) { i++; continue }
                         val reg = t.removePrefix("return-object ").trim()
                         content.add(i, "    " + mapCall.format(reg, reg) + "\n\n    move-result-object $reg\n")
                         i += 1
@@ -104,7 +103,6 @@ class CustomFontsHook : InstafelPatch() {
                     val raw = file.readText()
                     if (!raw.contains("Landroid/graphics/Typeface;->create(") &&
                         !raw.contains("Landroid/graphics/Typeface;->defaultFromStyle(")) continue
-                    if (raw.contains("FontManager;->map")) continue
                     val content = raw.lines().toMutableList()
                     var changed = false
                     var i = 0
@@ -113,6 +111,7 @@ class CustomFontsHook : InstafelPatch() {
                             val next = (i + 1 until minOf(i + 4, content.size)).firstOrNull { content[it].isNotBlank() }
                             val reg = next?.let { moveResult.matchEntire(content[it])?.groupValues?.get(1) }
                             if (next != null && reg != null) {
+                                if (next + 1 < content.size && content[next + 1].contains("FontManager;->map")) { i = next + 1; continue }
                                 content.add(next + 1, "\n    " + mapCall.format(reg, reg) + "\n\n    move-result-object $reg")
                                 changed = true
                                 sites++
@@ -228,6 +227,7 @@ class CustomFontsHook : InstafelPatch() {
                     while (i < content.size) {
                         val m = setCall.matchEntire(content[i])
                         if (m != null) {
+                            if (i > 0 && content[i - 1].contains("FontManager;->map")) { i++; continue }
                             val regs = m.groupValues[1].split(",").map { it.trim() }
                             // {receiver, typeface[, style]}: the typeface is the second register.
                             if (regs.size >= 2 && !regs[1].contains("..") && regs[1].isNotEmpty()) {

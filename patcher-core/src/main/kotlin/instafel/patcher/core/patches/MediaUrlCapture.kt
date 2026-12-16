@@ -34,12 +34,17 @@ class MediaUrlCapture : InstafelPatch() {
                 }
                 val file = files.first()
                 val content = smaliUtils.getSmaliFileContent(file.absolutePath).toMutableList()
-                if (content.any { it.contains("UrlCatalog;->record") }) { success("Already patched, skipping."); return }
 
                 val ctor = content.indexOfFirst {
                     it.trim() == ".method public constructor <init>(Ljava/lang/String;Ljava/lang/String;)V"
                 }
                 if (ctor < 0) { failure("Request constructor (method, url) not found."); return }
+                val end = (ctor until content.size).firstOrNull { content[it].trim() == ".end method" }
+                    ?: run { failure("Request constructor is unterminated."); return }
+                val ctorBody = content.subList(ctor, end)
+                val hasRecord = ctorBody.any { it.contains("UrlCatalog;->record") }
+                val hasTrace = ctorBody.any { it.contains("Trace;->http") }
+                if (hasRecord && hasTrace) { success("Already patched, skipping."); return }
 
                 // first real instruction of the constructor; p0 = this, p1 = method, p2 = url
                 val first = (ctor + 1 until content.size).firstOrNull {
@@ -47,11 +52,11 @@ class MediaUrlCapture : InstafelPatch() {
                     t.isNotEmpty() && !t.startsWith(".") && !t.startsWith("#") && !t.startsWith(":")
                 } ?: run { failure("Request constructor has no code."); return }
 
-                content.add(
-                    first,
-                    "    invoke-static {p2}, Lvenista/app/media/UrlCatalog;->record(Ljava/lang/String;)V\n\n" +
-                        "    invoke-static {p1, p2}, Lvenista/app/trace/Trace;->http(Ljava/lang/String;Ljava/lang/String;)V\n"
-                )
+                val calls = buildList {
+                    if (!hasRecord) add("    invoke-static {p2}, Lvenista/app/media/UrlCatalog;->record(Ljava/lang/String;)V")
+                    if (!hasTrace) add("    invoke-static {p1, p2}, Lvenista/app/trace/Trace;->http(Ljava/lang/String;Ljava/lang/String;)V")
+                }.joinToString("\n\n") + "\n"
+                content.add(first, calls)
                 smaliUtils.writeContentIntoFile(file.absolutePath, content)
                 Log.info("URL capture added in ${file.name} before line ${first + 1}")
                 success("Every request address now reaches the media catalog.")

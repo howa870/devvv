@@ -165,6 +165,7 @@ class LocalBadgeHook : InstafelPatch() {
                     while (i < content.size) {
                         val m = read.matchEntire(content[i])
                         if (m != null) {
+                            if (i > 0 && content[i - 1].contains("LocalBadge;->forObject")) { i++; continue }
                             val obj = m.groupValues[3]
                             content.add(i, "${m.groupValues[1]}invoke-static/range {$obj .. $obj}, Lvenista/app/features/LocalBadge;->forObject(Ljava/lang/Object;)V\n")
                             i += 2
@@ -206,6 +207,7 @@ class LocalBadgeHook : InstafelPatch() {
                                 while (j > i) {
                                     val m = Regex("""^(\s*)return-object\s+([vp]\d+)\s*$""").matchEntire(content[j])
                                     if (m != null) {
+                                        if (j > 0 && content[j - 1].contains("LocalBadge;->pando")) { j--; continue }
                                         val (indent, r) = m.destructured
                                         content.add(j, "${indent}invoke-static {p0, $r}, Lvenista/app/features/LocalBadge;->pando(Ljava/lang/Object;Ljava/lang/Boolean;)Ljava/lang/Boolean;\n\n${indent}move-result-object $r\n")
                                         hooked++
@@ -250,6 +252,7 @@ class LocalBadgeHook : InstafelPatch() {
                             if (boxed) {
                                 val m = Regex("""^(\s*)return-object\s+(v\d+)\s*$""").matchEntire(content[j])
                                 if (m != null) {
+                                    if (j > 0 && content[j - 1].contains("LocalBadge;->tree(")) { j--; continue }
                                     val (indent, r) = m.destructured
                                     content.add(j, "${indent}invoke-static {p0, p1, $r}, Lvenista/app/features/LocalBadge;->tree(Ljava/lang/Object;ILjava/lang/Boolean;)Ljava/lang/Boolean;\n\n${indent}move-result-object $r\n")
                                     n++
@@ -257,6 +260,7 @@ class LocalBadgeHook : InstafelPatch() {
                             } else {
                                 val m = Regex("""^(\s*)return\s+(v\d+)\s*$""").matchEntire(content[j])
                                 if (m != null) {
+                                    if (j > 0 && content[j - 1].contains("LocalBadge;->treeZ")) { j--; continue }
                                     val (indent, r) = m.destructured
                                     content.add(j, "${indent}invoke-static {p0, p1, $r}, Lvenista/app/features/LocalBadge;->treeZ(Ljava/lang/Object;IZ)Z\n\n${indent}move-result $r\n")
                                     n++
@@ -291,6 +295,7 @@ class LocalBadgeHook : InstafelPatch() {
                         while (i < content.size) {
                             val m = put.matchEntire(content[i])
                             if (m != null) {
+                                if (i + 1 < content.size && content[i + 1].contains("LocalBadge;->self")) { i += 2; continue }
                                 val r = m.groupValues[2]
                                 content.add(i + 1, "${m.groupValues[1]}invoke-static/range {$r .. $r}, Lvenista/app/features/LocalBadge;->self(Ljava/lang/String;)V\n")
                                 n++

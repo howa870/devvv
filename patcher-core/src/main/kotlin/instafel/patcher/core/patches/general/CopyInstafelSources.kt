@@ -83,26 +83,36 @@ class CopyInstafelSources: InstafelPatch() {
                 val manifestElement = manifestDoc.documentElement
 
                 val iflActivities = resDataParser.activities
+                val existingActivityNames = (0 until manifestDoc.getElementsByTagName("activity").length).map {
+                    (manifestDoc.getElementsByTagName("activity").item(it) as org.w3c.dom.Element).getAttribute("android:name")
+                }.toSet()
                 iflActivities.forEach { activity ->
-                    applicationElement?.appendChild(manifestDoc.importNode(activity, true))
+                    if (activity.getAttribute("android:name") !in existingActivityNames) {
+                        applicationElement?.appendChild(manifestDoc.importNode(activity, true))
+                    }
                 }
                 Log.info("Totally ${iflActivities.size} activity added")
 
                 val iflProviders = resDataParser.providers
+                val existingProviderNames = (0 until manifestDoc.getElementsByTagName("provider").length).map {
+                    (manifestDoc.getElementsByTagName("provider").item(it) as org.w3c.dom.Element).getAttribute("android:name")
+                }.toSet()
                 iflProviders.forEach { provider ->
-                    applicationElement?.appendChild(manifestDoc.importNode(provider, true))
+                    if (provider.getAttribute("android:name") !in existingProviderNames) {
+                        applicationElement?.appendChild(manifestDoc.importNode(provider, true))
+                    }
                 }
                 Log.info("Totally ${iflProviders.size} provider added")
 
                 val requestPermEl = manifestDoc.createElement("uses-permission").apply {
                     setAttribute("android:name", "android.permission.REQUEST_INSTALL_PACKAGES")
                 }
-                manifestElement.appendChild(requestPermEl)
-
-                // fingerprint / screen lock before the hidden chats open
                 val declared = (0 until manifestDoc.getElementsByTagName("uses-permission").length).map {
                     (manifestDoc.getElementsByTagName("uses-permission").item(it) as org.w3c.dom.Element).getAttribute("android:name")
-                }
+                }.toSet()
+                if ("android.permission.REQUEST_INSTALL_PACKAGES" !in declared) manifestElement.appendChild(requestPermEl)
+
+                // fingerprint / screen lock before the hidden chats open
                 if ("android.permission.USE_BIOMETRIC" !in declared) {
                     manifestElement.appendChild(manifestDoc.createElement("uses-permission").apply {
                         setAttribute("android:name", "android.permission.USE_BIOMETRIC")

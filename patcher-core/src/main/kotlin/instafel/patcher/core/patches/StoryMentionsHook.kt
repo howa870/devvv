@@ -56,16 +56,10 @@ class StoryMentionsHook : InstafelPatch() {
                     ?: run { failure("Mention class file not found."); return }
                 val mc = smaliUtils.getSmaliFileContent(mf.absolutePath).toMutableList()
                 var parsed = 0
-                var i = mc.size - 1
-                var inParse = false
-                while (i >= 0) {
-                    val t = mc[i].trim()
-                    if (t == ".end method") inParse = false
-                    if (t.startsWith(".method")) inParse = false
-                    i--
-                }
-                // walk forward, marking parse methods
+                var parsedExisting = 0
+                // walk forward, marking parse methods; skip methods already hooked
                 var j = 0
+                var inParse = false
                 while (j < mc.size) {
                     val t = mc[j].trim()
                     if (t.startsWith(".method")) inParse = t.contains("parseFromJsonParser(") && !t.contains(" abstract ")
@@ -73,6 +67,7 @@ class StoryMentionsHook : InstafelPatch() {
                     if (inParse) {
                         val m = Regex("""^(\s*)return-object\s+([vp]\d+)\s*$""").matchEntire(mc[j])
                         if (m != null) {
+                            if (j > 0 && mc[j - 1].contains("StoryMentions;->mention")) { parsedExisting++; j++; continue }
                             val (ind, reg) = m.destructured
                             mc.add(j, "${ind}invoke-static/range {$reg .. $reg}, Lvenista/app/media/StoryMentions;->mention(Ljava/lang/Object;)V\n")
                             parsed++
@@ -82,13 +77,14 @@ class StoryMentionsHook : InstafelPatch() {
                     }
                     j++
                 }
-                if (parsed == 0) { failure("No parseFromJsonParser in $mentionClass"); return }
+                if (parsed == 0 && parsedExisting == 0) { failure("No parseFromJsonParser in $mentionClass"); return }
 
                 // 2) every finished media object (end of its constructors)
                 val df = smaliUtils.getSmaliFilesByName(mediaClass.removePrefix("L").removeSuffix(";") + ".smali").firstOrNull()
                     ?: run { failure("Media class file not found."); return }
                 val dc = smaliUtils.getSmaliFileContent(df.absolutePath).toMutableList()
                 var built = 0
+                var builtExisting = 0
                 var inInit = false
                 j = 0
                 while (j < dc.size) {
@@ -96,6 +92,7 @@ class StoryMentionsHook : InstafelPatch() {
                     if (t.startsWith(".method")) inInit = t.contains(" constructor <init>(")
                     if (t == ".end method") inInit = false
                     if (inInit && Regex("""^\s*return-void\s*$""").matches(dc[j])) {
+                        if (j > 0 && dc[j - 1].contains("StoryMentions;->media")) { builtExisting++; j++; continue }
                         val ind = dc[j].takeWhile { it == ' ' }
                         dc.add(j, "${ind}invoke-static/range {p0 .. p0}, Lvenista/app/media/StoryMentions;->media(Ljava/lang/Object;)V\n")
                         built++
@@ -104,11 +101,11 @@ class StoryMentionsHook : InstafelPatch() {
                     }
                     j++
                 }
-                if (built == 0) { failure("No constructor in $mediaClass"); return }
+                if (built == 0 && builtExisting == 0) { failure("No constructor in $mediaClass"); return }
                 // Commit both validated edits only after discovery and transformation succeeded.
                 smaliUtils.writeContentIntoFile(mf.absolutePath, mc)
                 smaliUtils.writeContentIntoFile(df.absolutePath, dc)
-                success("Mentions: $parsed parse return(s) in $mentionClass, $built constructor(s) of $mediaClass")
+                success("Mentions: $parsed new / $parsedExisting existing parse hook(s) in $mentionClass, $built new / $builtExisting existing constructor hook(s) of $mediaClass")
             }
         },
     )

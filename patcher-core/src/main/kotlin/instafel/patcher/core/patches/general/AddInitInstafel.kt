@@ -38,23 +38,30 @@ class AddInitInstafel: InstafelPatch() {
 
                 val fContent = smaliUtils.getSmaliFileContent(appShellFile.absolutePath).toMutableList()
 
-                var onCreateMethodLine = 0
+                var onCreateMethodLine = -1
                 var lock = false
+                var inOnCreate = false
 
                 for (i in fContent.indices) {
                     val line = fContent[i]
 
-                    if (line.contains("onCreate()V") && line.contains(".method")) {
+                    if (line.trim().startsWith(".method") && line.contains("onCreate()V")) {
                         onCreateMethodLine = i
+                        inOnCreate = true
+                    } else if (line.trim() == ".end method") {
+                        inOnCreate = false
                     }
 
-                    if (line.contains("Landroid/app/Application;->onCreate()V")) {
-                        if (onCreateMethodLine == 0) {
-                            Log.severe("onCreateMethod cannot found before caller.")
+                    if (inOnCreate && line.contains("Landroid/app/Application;->onCreate()V")) {
+                        if (i + 1 < fContent.size && fContent.subList(i + 1, minOf(i + 5, fContent.size))
+                                .any { it.contains("Lvenista/app/utils/AppInit;->setContext") }) {
+                            failure("This patch is applied already.")
+                            return
                         }
 
                         val callerInstruction = SmaliParser.parseInstruction(line, i)
-                        val onCreateVariableName = callerInstruction.registers[0]
+                        val onCreateVariableName = callerInstruction.registers.firstOrNull()
+                            ?: run { failure("Application.onCreate receiver register not found."); return }
 
                         val unusedRegister = smaliUtils.getUnusedRegistersOfMethod(fContent, onCreateMethodLine, i)
                         Log.info("Unused register is v$unusedRegister before line $i in onCreate method")
@@ -66,11 +73,12 @@ class AddInitInstafel: InstafelPatch() {
                             "    invoke-static {v$unusedRegister}, Ljava/lang/Thread;->setDefaultUncaughtExceptionHandler(Ljava/lang/Thread\$UncaughtExceptionHandler;)V"
                         )
 
-                        if (fContent[i + 2].contains("Lapp/instafel")) {
-                            failure("This patch is applied already.")
-                        }
-
-                        fContent.add(i + 2, content.joinToString("\n\n") + "\n")
+                        val insertAt = (i + 1 until fContent.size).firstOrNull {
+                            val t = fContent[it].trim()
+                            t.isNotEmpty() && !t.startsWith("#")
+                        } ?: (i + 1)
+                        fContent.add(insertAt, content.joinToString("\n\n") + "\n")
+                        inOnCreate = false
                         lock = true
                     }
                 }

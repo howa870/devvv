@@ -33,28 +33,29 @@ class ViewOncePatch : InstafelPatch() {
                     if (!path.endsWith(".smali") || path.contains("/venista/")) continue
                     val raw = file.readText()
                     if (!raw.contains("\"view_mode\"") || !raw.contains("\"seen_count\"")) continue
-                    if (raw.contains("features/ViewOnce;->keep")) { done++; continue }
-
                     val content = raw.lines().toMutableList()
-                    val start = content.indexOfFirst {
-                        it.startsWith(".method") && it.contains(" unsafeParseFromJson(")
+                    var found = false
+                    var changed = false
+                    var i = 0
+                    while (i < content.size) {
+                        if (!content[i].trim().startsWith(".method") || !content[i].contains(" unsafeParseFromJson(")) { i++; continue }
+                        val start = i
+                        val end = (start until content.size).firstOrNull { content[it].trim() == ".end method" } ?: break
+                        val body = content.subList(start, end)
+                        if (body.any { it.contains("\"view_mode\"") } && body.any { it.contains("\"seen_count\"") }) {
+                            found = true
+                            for (at in end - 1 downTo start + 1) {
+                                val register = returnObject.find(content[at].trim())?.groupValues?.get(1) ?: continue
+                                if (at > start && content[at - 1].contains("ViewOnce;->keep")) continue
+                                content.add(at, "    invoke-static/range {$register .. $register}, Lvenista/app/features/ViewOnce;->keep(Ljava/lang/Object;)V\n")
+                                changed = true
+                            }
+                        }
+                        i = end + 1
                     }
-                    if (start < 0) continue
-                    val end = (start until content.size).firstOrNull { content[it].trim() == ".end method" } ?: continue
-                    val body = content.subList(start, end)
-                    if (body.none { it.contains("\"view_mode\"") } || body.none { it.contains("\"seen_count\"") }) continue
-
-                    // bottom-up, so earlier line numbers stay valid; /range works for any register
-                    for (i in end downTo start) {
-                        val register = returnObject.find(content[i].trim())?.groupValues?.get(1) ?: continue
-                        content.add(
-                            i,
-                            "    invoke-static/range {$register .. $register}, " +
-                                "Lvenista/app/features/ViewOnce;->keep(Ljava/lang/Object;)V\n"
-                        )
-                    }
-                    smaliUtils.writeContentIntoFile(path, content)
-                    Log.info("View-once switch added in ${file.name}")
+                    if (!found) continue
+                    if (changed) smaliUtils.writeContentIntoFile(path, content)
+                    Log.info("View-once switch ${if (changed) "updated" else "already present"} in ${file.name}")
                     done++
                 }
                 if (done == 0) { failure("View-once media parsers not found."); return }
