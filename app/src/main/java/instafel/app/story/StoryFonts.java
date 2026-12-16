@@ -254,16 +254,37 @@ public final class StoryFonts {
      * typed text into the sticker on the story, so the font goes with it.
      */
     public static final class Span extends MetricAffectingSpan {
-        public final Typeface typeface;
+        public final Typeface typeface; // null: Instagram's own font, only an effect
         public final String path;
+        /** 0 none, 1 shadow, 2 outline, 3 glow, 4 neon, 5 dark box, 6 light box, 7 gradient, 8 3D */
+        public final int effect;
 
         public Span(Typeface typeface, String path) {
+            this(typeface, path, 0);
+        }
+
+        public Span(Typeface typeface, String path, int effect) {
             this.typeface = typeface;
-            this.path = path;
+            this.path = path == null ? "" : path;
+            this.effect = effect;
         }
 
         @Override public void updateDrawState(TextPaint p) {
             apply(p);
+            float s = p.getTextSize();
+            int c = p.getColor();
+            switch (effect) {
+                case 1: p.setShadowLayer(s * 0.08f, s * 0.05f, s * 0.05f, 0xAA000000); break;
+                case 2: p.setStyle(android.graphics.Paint.Style.STROKE); p.setStrokeWidth(Math.max(2f, s * 0.06f)); break;
+                case 3: p.setShadowLayer(s * 0.35f, 0, 0, 0xEEFFFFFF); break;
+                case 4: p.setShadowLayer(s * 0.45f, 0, 0, c | 0xFF000000); p.setColor(lighter(c)); break;
+                case 5: p.bgColor = 0xCC000000; break;
+                case 6: p.bgColor = 0xE6FFFFFF; if (isLight(c)) p.setColor(0xFF111111); break;
+                case 7: p.setShader(new android.graphics.LinearGradient(0, 0, s * 6, s, new int[]{0xFFFF3CAC, 0xFF784BA0, 0xFF2B86C5},
+                        null, android.graphics.Shader.TileMode.MIRROR)); break;
+                case 8: p.setShadowLayer(0.01f, s * 0.07f, s * 0.07f, darker(c)); break;
+                default: break;
+            }
         }
 
         @Override public void updateMeasureState(TextPaint p) {
@@ -271,10 +292,25 @@ public final class StoryFonts {
         }
 
         private void apply(TextPaint p) {
+            if (typeface == null) return;
             Typeface old = p.getTypeface();
             boolean bold = old != null && old.isBold();
             p.setTypeface(typeface);
             if (bold && !typeface.isBold()) p.setFakeBoldText(true);
+        }
+
+        private static boolean isLight(int c) {
+            return (0.299 * ((c >> 16) & 255) + 0.587 * ((c >> 8) & 255) + 0.114 * (c & 255)) > 160;
+        }
+
+        private static int lighter(int c) {
+            int r = (c >> 16) & 255, g = (c >> 8) & 255, b = c & 255;
+            return 0xFF000000 | ((r + (255 - r) / 2) << 16) | ((g + (255 - g) / 2) << 8) | (b + (255 - b) / 2);
+        }
+
+        private static int darker(int c) {
+            int r = (c >> 16) & 255, g = (c >> 8) & 255, b = c & 255;
+            return 0xFF000000 | ((r / 3) << 16) | ((g / 3) << 8) | (b / 3);
         }
     }
 

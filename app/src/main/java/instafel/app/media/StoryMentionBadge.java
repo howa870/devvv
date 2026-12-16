@@ -206,12 +206,16 @@ public final class StoryMentionBadge {
                 save = new android.widget.ImageView(a);
                 save.setImageDrawable(new ReelDownloadButton.Icon());
                 save.setLayerType(View.LAYER_TYPE_SOFTWARE, null);
-                int p = dp(8);
+                int p = dp(10);
                 save.setPadding(p, p, p, p);
+                // like Instagram's own header icons: plain white with a soft shadow so it shows on light stories
                 android.graphics.drawable.GradientDrawable bg = new android.graphics.drawable.GradientDrawable();
                 bg.setShape(android.graphics.drawable.GradientDrawable.OVAL);
-                bg.setColor(0x55000000);
+                bg.setGradientType(android.graphics.drawable.GradientDrawable.RADIAL_GRADIENT);
+                bg.setGradientRadius(dp(22));
+                bg.setColors(new int[]{0x40000000, 0x00000000});
                 save.setBackground(bg);
+                save.setElevation(dp(3));
                 save.setContentDescription(instafel.app.ui.Txt.s(instafel.app.R.string.ifl_story_save));
                 save.setOnClickListener(v -> {
                     instafel.app.trace.Trace.event("ACT", "Instafel button: story/highlight download");
@@ -222,20 +226,51 @@ public final class StoryMentionBadge {
                     if (media == null && ml != 0) media = dv.findViewById(ml);
                     StoryTools.save(a, media);
                 });
-                ((ViewGroup) decor).addView(save, new FrameLayout.LayoutParams(dp(40), dp(40)));
+                ((ViewGroup) decor).addView(save, new FrameLayout.LayoutParams(dp(44), dp(44)));
             }
             save.setVisibility(View.VISIBLE);
             placeSave(title);
         }
 
+        private final Rect more = new Rect();
+        private boolean lastRtl;
+        private int moreId = -1;
+
+        /**
+         * Instagram's own place for header buttons: right beside its "⋯" button, on the inner side.
+         * The "⋯" sits at the end Instagram's language puts it, so ours follows the app's language too.
+         */
         private void placeSave(Rect title) {
             View decor = a.getWindow().getDecorView();
             decor.getLocationOnScreen(at);
-            boolean rtl = decor.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL;
-            int w = dp(40);
-            float x = rtl ? dp(12) : decor.getWidth() - w - dp(12);
-            save.setTranslationX(x);
-            save.setTranslationY(title.bottom - at[1] + dp(10));
+            if (moreId == -1) moreId = a.getResources().getIdentifier("mimicry_top_right_hamburger_container", "id", a.getPackageName());
+            View m = moreId == 0 ? null : decor.findViewById(moreId);
+            if (m == null || !m.isShown()) {
+                int ex = a.getResources().getIdentifier("reel_header_extras_container", "id", a.getPackageName());
+                m = ex == 0 ? null : decor.findViewById(ex);
+            }
+            int w = dp(44);
+            float x, y;
+            boolean rtl;
+            if (m != null && m.isShown() && m.getGlobalVisibleRect(more) && more.width() > 0) {
+                // which side the "⋯" is on tells the direction Instagram lays the header out
+                rtl = more.centerX() < decor.getWidth() / 2;
+                x = rtl ? more.right : more.left - w;
+                y = more.centerY() - w / 2f;
+            } else {
+                rtl = a.getResources().getConfiguration().getLayoutDirection() == View.LAYOUT_DIRECTION_RTL
+                        || decor.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL;
+                x = rtl ? dp(8) : decor.getWidth() - w - dp(8);
+                y = title.centerY() - w / 2f;
+            }
+            if (rtl != lastRtl || save.getTag() == null) {
+                lastRtl = rtl;
+                save.setTag(Boolean.TRUE);
+                instafel.app.trace.Trace.step("story.save", "download button beside the menu, " + (rtl ? "right-to-left" : "left-to-right")
+                        + (m != null ? " at " + more.toShortString() : " (no menu found)"));
+            }
+            save.setTranslationX(x - at[0]);
+            save.setTranslationY(y - at[1]);
         }
 
         private void hide() {

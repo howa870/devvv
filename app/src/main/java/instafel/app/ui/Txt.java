@@ -633,6 +633,72 @@ public final class Txt {
                 "علامة منشنات الستوري");
         t(R.string.ifl_ui_story_mentions_d, "An @ mark with the number of mentioned accounts between the name and the time, also hidden ones; tap it for the list",
                 "علامة @ بعدد الحسابات المذكورة بين الاسم والوقت حتى المخفية، اضغطها لعرض القائمة");
+        t(R.string.ifl_fx_none, "✕",
+                "✕");
+        t(R.string.ifl_fx_shadow, "Shadow",
+                "ظل");
+        t(R.string.ifl_fx_outline, "Outline",
+                "حدود");
+        t(R.string.ifl_fx_glow, "Glow",
+                "توهج");
+        t(R.string.ifl_fx_neon, "Neon",
+                "نيون");
+        t(R.string.ifl_fx_dark_box, "Dark box",
+                "خلفية داكنة");
+        t(R.string.ifl_fx_light_box, "Light box",
+                "خلفية فاتحة");
+        t(R.string.ifl_fx_gradient, "Gradient",
+                "تدرج");
+        t(R.string.ifl_fx_3d, "3D",
+                "ثلاثي الأبعاد");
+        t(R.string.ifl_archive_visits, "Visits & searches",
+                "الزيارات والبحث");
+        t(R.string.ifl_visit_stayed, "stayed %1$s",
+                "البقاء %1$s");
+        t(R.string.ifl_ui_visits, "Visits and searches log",
+                "سجل الزيارات والبحث");
+        t(R.string.ifl_ui_visits_d, "Keeps the profiles you open and what you type in search, with all details, in the archive",
+                "يحفظ الحسابات التي تفتحها وما تكتبه في البحث بكل التفاصيل داخل الأرشيف");
+        t(R.string.ifl_look_title, "Theme & fonts",
+                "السمات والخطوط");
+        t(R.string.ifl_look_d, "Theme, text font, emoji font and story fonts with all their details",
+                "السمة وخط النص وخط الإيموجي وخطوط الستوري مع كل التفاصيل");
+        t(R.string.ifl_look_chosen, "Chosen for Instagram",
+                "المختارة لإنستجرام");
+        t(R.string.ifl_look_now, "In use now",
+                "المستخدمة الآن");
+        t(R.string.ifl_look_phone, "Phone theme",
+                "سمة الهاتف");
+        t(R.string.ifl_look_how, "Applied by",
+                "تُطبق عبر");
+        t(R.string.ifl_look_old_android, "Needs Android 12 or newer",
+                "تحتاج أندرويد 12 أو أحدث");
+        t(R.string.ifl_look_change, "Change",
+                "تغيير");
+        t(R.string.ifl_look_emoji_mode, "Emoji drawn by",
+                "الإيموجي يُرسم بواسطة");
+        t(R.string.ifl_look_emoji_user, "Your emoji font (everywhere, also pictures of emoji)",
+                "خط الإيموجي الخاص بك (في كل مكان حتى صور الإيموجي)");
+        t(R.string.ifl_look_emoji_phone, "The phone's emoji",
+                "إيموجي الهاتف");
+        t(R.string.ifl_look_count, "Fonts added",
+                "الخطوط المضافة");
+        t(R.string.ifl_look_effects, "Text effects in stories",
+                "تأثيرات النص في الستوري");
+        t(R.string.ifl_look_effects_d, "Shadow, outline, glow, neon, dark and light backgrounds, gradient, 3D — above the font bar",
+                "ظل، حدود، توهج، نيون، خلفية داكنة وفاتحة، تدرج، ثلاثي الأبعاد — فوق شريط الخطوط");
+        t(R.string.ifl_look_open, "Open",
+                "فتح");
+        t(R.string.ifl_look_file, "File",
+                "الملف");
+        t(R.string.ifl_look_none, "Not chosen (Instagram's font)",
+                "غير محدد (خط إنستجرام)");
+        t(R.string.ifl_look_size, "Size",
+                "الحجم");
+        t(R.string.ifl_look_kind, "Type",
+                "النوع");
+        t(R.string.ifl_look_draws, "Can draw",
+                "يدعم رسم");
     }
 
     private Txt() {}

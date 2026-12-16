@@ -28,8 +28,14 @@ public final class Archive extends SQLiteOpenHelper {
         public long first, last;
     }
 
+    /** A profile that was opened, or a search that was typed. */
+    public static final class Visit {
+        public long id, at, left;
+        public String kind, username, query, source, json;
+    }
+
     private Archive(Context c) {
-        super(c.getApplicationContext(), "ifl_archive.db", null, 1);
+        super(c.getApplicationContext(), "ifl_archive.db", null, 2);
     }
 
     public static synchronized Archive get(Context c) {
@@ -40,9 +46,67 @@ public final class Archive extends SQLiteOpenHelper {
     @Override public void onCreate(SQLiteDatabase db) {
         db.execSQL("CREATE TABLE downloads (id INTEGER PRIMARY KEY AUTOINCREMENT, at INTEGER, title TEXT, kind TEXT, url TEXT, saved TEXT, size INTEGER, details TEXT, result TEXT)");
         db.execSQL("CREATE TABLE people (username TEXT PRIMARY KEY, first_seen INTEGER, last_seen INTEGER, json TEXT)");
+        visitsTable(db);
     }
 
-    @Override public void onUpgrade(SQLiteDatabase db, int o, int n) { }
+    private static void visitsTable(SQLiteDatabase db) {
+        db.execSQL("CREATE TABLE IF NOT EXISTS visits (id INTEGER PRIMARY KEY AUTOINCREMENT, at INTEGER, left_at INTEGER, kind TEXT, username TEXT, query TEXT, source TEXT, json TEXT)");
+    }
+
+    @Override public void onUpgrade(SQLiteDatabase db, int o, int n) {
+        if (o < 2) visitsTable(db);
+    }
+
+    /** Adds a visit or search; returns its row id (-1 on failure). */
+    public long addVisit(Visit v) {
+        try {
+            ContentValues c = new ContentValues();
+            c.put("at", v.at);
+            c.put("left_at", v.left);
+            c.put("kind", v.kind);
+            c.put("username", v.username);
+            c.put("query", v.query);
+            c.put("source", v.source);
+            c.put("json", v.json);
+            return getWritableDatabase().insert("visits", null, c);
+        } catch (Throwable t) {
+            return -1;
+        }
+    }
+
+    /** Changes some fields of a visit (null values are left as they are). */
+    public void updateVisit(long id, Long left, String query, String json) {
+        if (id < 0) return;
+        try {
+            ContentValues c = new ContentValues();
+            if (left != null) c.put("left_at", left);
+            if (query != null) c.put("query", query);
+            if (json != null) c.put("json", json);
+            if (c.size() > 0) getWritableDatabase().update("visits", c, "id=?", new String[]{String.valueOf(id)});
+        } catch (Throwable ignored) { }
+    }
+
+    public List<Visit> visits() {
+        List<Visit> out = new ArrayList<>();
+        try (Cursor c = getReadableDatabase().rawQuery("SELECT id, at, left_at, kind, username, query, source, json FROM visits ORDER BY at DESC LIMIT 3000", null)) {
+            while (c.moveToNext()) {
+                Visit v = new Visit();
+                v.id = c.getLong(0); v.at = c.getLong(1); v.left = c.getLong(2); v.kind = c.getString(3);
+                v.username = c.getString(4); v.query = c.getString(5); v.source = c.getString(6); v.json = c.getString(7);
+                out.add(v);
+            }
+        } catch (Throwable ignored) { }
+        return out;
+    }
+
+    /** How many times this account's profile was opened. */
+    public int visitCount(String username) {
+        try (Cursor c = getReadableDatabase().rawQuery("SELECT COUNT(*) FROM visits WHERE kind='profile' AND username=?", new String[]{username})) {
+            return c.moveToFirst() ? c.getInt(0) : 0;
+        } catch (Throwable t) {
+            return 0;
+        }
+    }
 
     public void addDownload(Download d) {
         try {

@@ -230,30 +230,46 @@ public final class HiddenChatsUi {
                     return true;
                 }
                 View decor = a.getWindow().getDecorView();
+                long now = SystemClock.uptimeMillis();
+                // read the list before anything is drawn, every frame while that is cheap: a hidden
+                // chat coming into view (opening the inbox, scrolling, a refresh) is cut out in the
+                // very frame it first shows, never one frame later (that frame was the "flicker")
                 boolean lost = false;
                 if (layer != null) layer.getLocationOnScreen(origin);
                 for (Cover c : covers) {
-                    // the row must still be the hidden chat: Compose hands a scrolled-away row's id
-                    // to the next row, which then got the cut for a moment (the "flicker" on another chat)
+                    boolean same = c.inList ? HiddenChats.match(ComposeNodes.wordsOf(c.host, c.id)) != null : true;
+                    if (!same || !c.host.isShown() || !ComposeNodes.boundsOf(c.host, c.id, r) || !fits(c.host, r)) { lost = true; break; }
+                }
+                boolean folds = false;
+                if (lost || now - lastScan > (scanCost < 6 ? 0 : 120)) {
+                    long t0 = SystemClock.uptimeMillis();
+                    lastScan = t0;
+                    folds = scan(decor);
+                    scanCost = SystemClock.uptimeMillis() - t0;
+                    if (scanCost > slowest) { slowest = scanCost; Trace.step("hidden.scan", "slowest list read so far: " + scanCost + " ms"); }
+                }
+                if (layer != null) layer.getLocationOnScreen(origin);
+                for (Cover c : covers) {
                     boolean same = c.inList ? HiddenChats.match(ComposeNodes.wordsOf(c.host, c.id)) != null : true;
                     if (same && c.host.isShown() && ComposeNodes.boundsOf(c.host, c.id, r) && fits(c.host, r)) place(c.view, r);
                     else {
-                        if (!same) Trace.step("hidden", "row id now shows another chat: dropped until the next scan");
+                        if (!same) Trace.step("hidden", "row id now shows another chat: dropped");
                         c.view.setVisibility(View.GONE);
-                        lost = true;
                     }
                 }
                 collapse();
-                long now = SystemClock.uptimeMillis();
-                if (lost || now - lastScan > 250) {
-                    lastScan = now;
-                    scan(decor);
-                }
+                // a row was just folded: this frame would still show it at full height, so it is
+                // skipped and drawn again once the list has laid itself out without it
+                if (folds && skipped++ < 3) return false;
+                skipped = 0;
             } catch (Throwable t) {
                 Diag.fail("hidden.error", t);
             }
             return true;
         }
+
+        private long scanCost, slowest;
+        private int skipped;
 
         private final Rect hostRect = new Rect();
 
@@ -353,6 +369,7 @@ public final class HiddenChatsUi {
                 m.topMargin = 0; m.bottomMargin = 0;
             }
             folded.put(row, old);
+            row.setAlpha(0f); // gone in this very frame, before the list lays out again
             lp.height = 0;
             row.setLayoutParams(lp);
             Diag.note("hidden.fold", "folded rows: " + folded.size());
@@ -360,6 +377,7 @@ public final class HiddenChatsUi {
 
         private void unfold(View row) {
             int[] old = folded.remove(row);
+            row.setAlpha(1f);
             ViewGroup.LayoutParams lp = row.getLayoutParams();
             if (old == null || lp == null) return;
             lp.height = old[0];
@@ -370,9 +388,10 @@ public final class HiddenChatsUi {
             row.setLayoutParams(lp);
         }
 
-        private void scan(View decor) {
+        /** Returns true when a row was folded or unfolded (the list must lay out again). */
+        private boolean scan(View decor) {
             List<View> hosts = hosts(a, decor);
-            foldRows(hosts);
+            boolean folds = foldRows(hosts);
             List<Cover> want = new ArrayList<>();
             for (View host : hosts) {
                 if (recyclerRow(host) != null) continue; // folded instead of covered
@@ -384,7 +403,7 @@ public final class HiddenChatsUi {
                     want.add(new Cover(host, row.id, null));
                 }
             }
-            if (want.isEmpty() && covers.isEmpty()) return;
+            if (want.isEmpty() && covers.isEmpty()) return folds;
             // reuse cover views
             ensureLayer(decor);
             layer.getLocationOnScreen(origin);
@@ -409,6 +428,7 @@ public final class HiddenChatsUi {
             for (int i = want.size(); i < covers.size(); i++) layer.removeView(covers.get(i).view);
             covers.clear();
             covers.addAll(next);
+            return folds;
         }
 
         /** Inside the inbox's list_container (not the search results). */

@@ -194,7 +194,18 @@ public final class FontManager {
                 i += Character.charCount(cp);
             }
             String t = c.toString().replace('\n', ' ');
-            words = " \"" + (t.length() > 40 ? t.substring(0, 40) + "…" : t) + "\"" + (emoji ? " (has emoji)" : "")
+            String missing = "";
+            if (emoji) {
+                // which emoji this view's font cannot draw (they show as boxes or the phone's emoji)
+                StringBuilder ms = new StringBuilder();
+                java.util.regex.Matcher em = java.util.regex.Pattern.compile(
+                        "[\\x{1F000}-\\x{1FAFF}\\x{2600}-\\x{27BF}][\\x{FE0F}\\x{200D}\\x{1F3FB}-\\x{1F3FF}\\x{1F000}-\\x{1FAFF}\\x{2600}-\\x{27BF}]*").matcher(c);
+                while (em.find() && ms.length() < 120) {
+                    if (!tv.getPaint().hasGlyph(em.group())) ms.append("U+").append(Integer.toHexString(em.group().codePointAt(0)).toUpperCase()).append(' ');
+                }
+                missing = ms.length() == 0 ? " (has emoji, all drawable)" : " (has emoji, NOT drawable: " + ms.toString().trim() + ")";
+            }
+            words = " \"" + (t.length() > 40 ? t.substring(0, 40) + "…" : t) + "\"" + missing
                     + (c instanceof android.text.Spanned ? " spans=" + spanKinds((android.text.Spanned) c) : "");
         }
         instafel.app.trace.Trace.step("font." + path, inName + " " + style + " -> " + (out == null ? "kept" : isMine(out) ? "user font" + (emojiFile != null ? " + emoji font" : "") : "other")
@@ -209,6 +220,8 @@ public final class FontManager {
 
     public static boolean isBroken() { return broken; }
     public static boolean isInstalled() { return app != null; }
+    public static java.io.File textFileNow() { return textFile; }
+    public static java.io.File emojiFileNow() { return emojiFile; }
     public static String textName() { return textFile == null ? "-" : textFile.getName(); }
     /**
      * True when the user's own emoji font is installed. Asked by the patched EmojiCompat

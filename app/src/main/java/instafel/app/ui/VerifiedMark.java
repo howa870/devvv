@@ -147,7 +147,22 @@ public final class VerifiedMark {
                 }
                 TextView tv = (TextView) t;
                 String name = tv.getText().toString();
-                boolean want = LocalBadge.shows(name) && !hasOwnBadge(tv);
+                boolean want = LocalBadge.shows(name);
+                if (want) {
+                    // Instagram's own badge view can come up empty (its picture is never drawn): it is
+                    // put away and ours, always drawn, takes its place
+                    View own = ownBadge(tv);
+                    if (own != null) {
+                        own.setVisibility(View.GONE);
+                        if (!name.equals(hiddenOwnFor)) {
+                            hiddenOwnFor = name;
+                            Diag.note("badge.mark", "Instagram's own badge view for @" + name + " put away, ours drawn instead ("
+                                    + (own instanceof ImageView && ((ImageView) own).getDrawable() != null
+                                    ? ((ImageView) own).getDrawable().getClass().getSimpleName() + " " + ((ImageView) own).getDrawable().getIntrinsicWidth() + "px"
+                                    : "no picture") + ")");
+                        }
+                    }
+                }
                 android.graphics.drawable.Drawable[] cur = tv.getCompoundDrawablesRelative();
                 boolean has = cur[2] instanceof Badge;
                 if (want && !has) {
@@ -193,28 +208,34 @@ public final class VerifiedMark {
         Diag.note("notes.limit", "lifted from " + was + " to 10000");
     }
 
-    /** Instagram drew its own badge next to this title (a visible picture beside it, not ours). */
-    private static boolean hasOwnBadge(TextView title) {
+    private static String hiddenOwnFor;
+
+    /** Instagram's own badge view next to this title, while it is shown; null when there is none. */
+    private static View ownBadge(TextView title) {
         View p = (View) title.getParent();
         for (int up = 0; up < 3 && p instanceof ViewGroup; up++, p = p.getParent() instanceof View ? (View) p.getParent() : null) {
-            if (ownBadgeIn((ViewGroup) p, 0)) return true;
+            View v = ownBadgeIn((ViewGroup) p, 0);
+            if (v != null) return v;
         }
-        return false;
+        return null;
     }
 
-    private static boolean ownBadgeIn(ViewGroup g, int depth) {
+    private static View ownBadgeIn(ViewGroup g, int depth) {
         for (int i = 0; i < g.getChildCount(); i++) {
             View c = g.getChildAt(i);
             if (c.getVisibility() != View.VISIBLE || c.getTag() == TAG) continue;
             if (c instanceof ImageView) {
                 try {
                     String n = c.getId() == View.NO_ID ? "" : c.getResources().getResourceEntryName(c.getId());
-                    if (n.contains("verified")) return true;
+                    if (n.contains("verified")) return c;
                 } catch (Throwable ignored) { }
             }
-            if (depth < 2 && c instanceof ViewGroup && ownBadgeIn((ViewGroup) c, depth + 1)) return true;
+            if (depth < 2 && c instanceof ViewGroup) {
+                View v = ownBadgeIn((ViewGroup) c, depth + 1);
+                if (v != null) return v;
+            }
         }
-        return false;
+        return null;
     }
 
     /** Instagram's blue scalloped badge with a white check. */

@@ -64,6 +64,8 @@ public class ifl_a_menu extends AppCompatActivity {
         addAbout(menu);
         setContentView(menu);
         warnAboutDebugMode(preferenceManager);
+        String pf = getIntent() == null ? null : getIntent().getStringExtra("pick_font");
+        if (pf != null) pickFont("emoji".equals(pf) ? REQ_EMOJI : REQ_FONT);
     }
 
     private void addPrivacy(MenuView menu) {
@@ -120,12 +122,14 @@ public class ifl_a_menu extends AppCompatActivity {
                 () -> instafel.app.ui.HiddenChatsUi.settings(ifl_a_menu.this));
         s.action(Icons.of(this, R.string.ifl_ui_seen), R.string.ifl_archive_title, R.string.ifl_archive_d,
                 () -> startActivity(new android.content.Intent(ifl_a_menu.this, ifl_a_archive.class)));
-        s.action(Icons.of(this, R.string.ifl_ui_seen), R.string.ifl_theme_title, R.string.ifl_theme_d, this::chooseTheme);
+        s.action(Icons.of(this, R.string.ifl_ui_seen), R.string.ifl_look_title, R.string.ifl_look_d,
+                () -> startActivity(new Intent(ifl_a_menu.this, ifl_a_look.class)));
         feature(s, Features.DM_FULL_DATES, R.string.ifl_seen_on, R.string.ifl_ui_dates, R.string.ifl_ui_dates_d);
         feature(s, Features.HIDE_THREADS, R.string.ifl_notes_on, R.string.ifl_ui_threads, R.string.ifl_ui_threads_d);
         feature(s, Features.HIDE_THREADS_PROFILE, R.string.ifl_notes_on, R.string.ifl_ui_threads_profile, R.string.ifl_ui_threads_profile_d);
         feature(s, Features.HIDE_PEOPLE_SUGGESTIONS, R.string.ifl_notes_on, R.string.ifl_ui_people_sugg, R.string.ifl_ui_people_sugg_d);
         feature(s, Features.STORY_MENTIONS, R.string.ifl_notes_on, R.string.ifl_ui_story_mentions, R.string.ifl_ui_story_mentions_d);
+        feature(s, Features.VISIT_LOG, R.string.ifl_notes_on, R.string.ifl_ui_visits, R.string.ifl_ui_visits_d);
         feature(s, Features.LOCAL_BADGE, R.string.ifl_employee_on, R.string.ifl_ui_badge, R.string.ifl_ui_badge_d);
         feature(s, Features.MAX_VIDEO_QUALITY, R.string.ifl_autoplay_on, R.string.ifl_ui_quality, R.string.ifl_ui_quality_d);
         feature(s, Features.NO_AUTOPLAY, R.string.ifl_autoplay_on, R.string.ifl_ui_autoplay, R.string.ifl_ui_restart_d);
@@ -304,6 +308,7 @@ public class ifl_a_menu extends AppCompatActivity {
                         int mode = which == 0 ? android.app.UiModeManager.MODE_NIGHT_YES
                                 : which == 1 ? android.app.UiModeManager.MODE_NIGHT_NO : android.app.UiModeManager.MODE_NIGHT_AUTO;
                         if (android.os.Build.VERSION.SDK_INT >= 31) ui.setApplicationNightMode(mode);
+                        getSharedPreferences(ifl_a_look.PREFS, MODE_PRIVATE).edit().putInt(ifl_a_look.THEME, which).apply();
                         instafel.app.trace.Trace.event("ACT", "theme set to " + items[which]);
                         android.widget.Toast.makeText(this, Txt.s(R.string.ifl_theme_done), android.widget.Toast.LENGTH_LONG).show();
                     } catch (Throwable t) {

@@ -77,13 +77,21 @@ public final class ComposeCollapser extends View {
 
     private long coverCheckAt;
     private boolean coveredNow;
+    private int coveredStreak;
 
     private void update(ViewGroup root) {
         if (!host.isAttachedToWindow() || !host.isShown()) { release(); return; }
         // Instagram keeps a list "shown" under other pages (settings over the chats): then the
         // twin must not sit over those pages, nor take their touches
         long now = android.os.SystemClock.uptimeMillis();
-        if (now - coverCheckAt > 150) { coverCheckAt = now; coveredNow = covered(root); }
+        if (now - coverCheckAt > 60) {
+            coverCheckAt = now;
+            // twice in a row before the twin steps aside: one odd frame (a ripple, a toast, a
+            // pull-to-refresh spinner) must not show the cut parts for a moment
+            boolean c = covered(root);
+            coveredStreak = c ? coveredStreak + 1 : 0;
+            coveredNow = coveredStreak >= 2;
+        }
         if (coveredNow) {
             if (getVisibility() != GONE) {
                 setVisibility(GONE);

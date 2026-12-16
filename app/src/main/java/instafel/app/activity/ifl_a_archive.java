@@ -54,7 +54,7 @@ public class ifl_a_archive extends Activity {
 
         HorizontalScrollView hs = new HorizontalScrollView(this);
         LinearLayout tabs = new LinearLayout(this);
-        int[] names = {R.string.ifl_archive_downloads, R.string.ifl_archive_messages, R.string.ifl_archive_people};
+        int[] names = {R.string.ifl_archive_downloads, R.string.ifl_archive_messages, R.string.ifl_archive_people, R.string.ifl_archive_visits};
         for (int i = 0; i < names.length; i++) {
             final int t = i;
             TextView chip = chip(Txt.s(names[i]), v -> { tab = t; render(); });
@@ -103,6 +103,25 @@ public class ifl_a_archive extends Activity {
                         + "\nmessage id: " + e.id + "\ntext: " + e.text + (e.oldText != null ? "\nbefore: " + e.oldText : "");
                 out.add(i);
             }
+        } else if (tab == 3) {
+            for (Archive.Visit v : Archive.get(this).visits()) {
+                Item i = new Item();
+                boolean search = "search".equals(v.kind);
+                i.title = search ? "🔍 " + v.query : "👤 @" + v.username;
+                long secs = Math.max(0, (v.left - v.at) / 1000);
+                i.sub = when(v.at) + (search ? "" : "  ·  " + Txt.s(R.string.ifl_visit_stayed, secs >= 60 ? (secs / 60) + "m " + (secs % 60) + "s" : secs + "s"))
+                        + (v.source != null ? "\n" + v.source : "");
+                StringBuilder d = new StringBuilder();
+                d.append("{\"kind\":").append(org.json.JSONObject.quote(search ? "search" : "profile visit"))
+                        .append(",\"opened\":").append(org.json.JSONObject.quote(when(v.at)));
+                if (!search) d.append(",\"closed\":").append(org.json.JSONObject.quote(when(v.left))).append(",\"stayed_seconds\":").append(secs);
+                if (v.query != null) d.append(",\"search\":").append(org.json.JSONObject.quote(v.query));
+                if (v.source != null) d.append(",\"opened_from\":").append(org.json.JSONObject.quote(v.source));
+                if (v.json != null && v.json.startsWith("{")) d.append(",\"details\":").append(v.json);
+                d.append('}');
+                i.details = d.toString();
+                out.add(i);
+            }
         } else {
             for (Archive.Person p : Archive.get(this).people()) {
                 Item i = new Item();
@@ -143,7 +162,7 @@ public class ifl_a_archive extends Activity {
 
     private void details(Item i) {
         List<InfoSheet.Row> rows = new ArrayList<>();
-        if (tab == 2) InfoSheet.addJson(i.details, rows);
+        if (tab == 2 || tab == 3) InfoSheet.addJson(i.details, rows);
         else for (String line : i.details.split("\n")) {
             int c = line.indexOf(": ");
             if (c > 0 && c < 20) rows.add(new InfoSheet.Row(line.substring(0, c), line.substring(c + 2), line.length() > 60));
@@ -155,7 +174,7 @@ public class ifl_a_archive extends Activity {
     /** The open list as a styled HTML page in Downloads/Instafel, then the share sheet. */
     private void export() {
         List<Item> all = items();
-        String[] names = {"downloads", "messages", "people"};
+        String[] names = {"downloads", "messages", "people", "visits"};
         StringBuilder h = new StringBuilder();
         h.append("<!DOCTYPE html><html dir='auto'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>")
                 .append("<title>Instafel ").append(names[tab]).append("</title><style>")
@@ -164,7 +183,7 @@ public class ifl_a_archive extends Activity {
                 .append(".card{background:#1a1f24;border-radius:14px;padding:14px 16px;margin:10px 0}")
                 .append(".t{font-weight:700;font-size:15px;word-break:break-word}.s{color:#a8b0b8;font-size:12.5px;margin-top:4px;white-space:pre-wrap}")
                 .append("details{margin-top:8px}summary{color:#0095f6;cursor:pointer;font-size:13px}pre{white-space:pre-wrap;word-break:break-all;font-size:12px;color:#d7dde3}")
-                .append("</style></head><body><h1>Instafel · ").append(esc(Txt.s(new int[]{R.string.ifl_archive_downloads, R.string.ifl_archive_messages, R.string.ifl_archive_people}[tab])))
+                .append("</style></head><body><h1>Instafel · ").append(esc(Txt.s(new int[]{R.string.ifl_archive_downloads, R.string.ifl_archive_messages, R.string.ifl_archive_people, R.string.ifl_archive_visits}[tab])))
                 .append("</h1><div class='meta'>").append(when(System.currentTimeMillis())).append(" · ").append(all.size()).append("</div>");
         for (Item i : all) {
             h.append("<div class='card'><div class='t'>").append(esc(i.title)).append("</div><div class='s'>").append(esc(i.sub))

@@ -15,7 +15,11 @@ import android.view.ViewGroup;
 import android.view.Window;
 import android.widget.EditText;
 import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import android.widget.Toast;
+
+import instafel.app.R;
 
 import java.io.File;
 import java.lang.ref.WeakReference;
@@ -50,6 +54,8 @@ public final class StoryFontBar {
     private static WeakReference<EditText> editRef = new WeakReference<>(null);
     private static boolean editShown;
     private static StoryFonts.Span active;
+    private static int effect;
+    private static LinearLayout effects;
     private static final WeakHashMap<EditText, Boolean> WATCHED = new WeakHashMap<>();
     private static final WeakHashMap<Window, Boolean> WRAPPED = new WeakHashMap<>();
     private static final Rect pickerRect = new Rect();
@@ -134,6 +140,12 @@ public final class StoryFontBar {
         int h = strip.preferredHeight();
         strip.setTranslationY(pickerRect.top - origin[1] - h - dp(a, 2));
         strip.setVisibility(View.VISIBLE);
+        View hs = layer.findViewWithTag("ifl_effects");
+        if (hs != null) {
+            hs.setTranslationY(pickerRect.top - origin[1] - h - dp(a, 46));
+            effects.setVisibility(View.VISIBLE);
+            hs.setVisibility(View.VISIBLE);
+        }
     }
 
     /** Notices when the text box opens and closes, and whether the text already carries our font. */
@@ -144,6 +156,8 @@ public final class StoryFontBar {
             watch(edit);
             StoryFonts.Span[] spans = edit.getText().getSpans(0, edit.getText().length(), StoryFonts.Span.class);
             active = spans.length > 0 ? spans[0] : null;
+            effect = active == null ? 0 : active.effect;
+            markEffect();
             if (active != null) Diag.note("storyfont.reopened", "text came back with our font: " + new File(active.path).getName());
             if (strip != null) strip.setSelected(indexOf(StoryFonts.cached(), active));
         } else if (!shown && editShown) {
@@ -179,12 +193,22 @@ public final class StoryFontBar {
         strip.setListener(StoryFontBar::picked);
         strip.setVisibility(View.GONE);
         layer.addView(strip, new FrameLayout.LayoutParams(-1, strip.preferredHeight()));
+        effects = effectRow(a);
+        effects.setVisibility(View.GONE);
+        android.widget.HorizontalScrollView hs = new android.widget.HorizontalScrollView(a);
+        hs.setHorizontalScrollBarEnabled(false);
+        hs.addView(effects);
+        hs.setTag("ifl_effects");
+        hs.setVisibility(View.GONE);
+        layer.addView(hs, new FrameLayout.LayoutParams(-1, dp(a, 40)));
         decor.addView(layer, new FrameLayout.LayoutParams(-1, -1));
         shownVersion = -1;
     }
 
     private static void hideStrip() {
         if (strip != null && strip.getVisibility() != View.GONE) strip.setVisibility(View.GONE);
+        View hs = layer == null ? null : layer.findViewWithTag("ifl_effects");
+        if (hs != null) hs.setVisibility(View.GONE);
     }
 
     private static void removeLayer() {
@@ -216,12 +240,66 @@ public final class StoryFontBar {
             });
             return;
         }
-        active = new StoryFonts.Span(l.typeface, font.getAbsolutePath());
+        active = new StoryFonts.Span(l.typeface, font.getAbsolutePath(), effect);
         cover(edit.getText());
         edit.requestLayout();
         edit.invalidate();
         if (strip != null) strip.setSelected(index);
         Diag.note("storyfont.picked", font.getName());
+        MAIN.postDelayed(() -> check(edit), 1200);
+    }
+
+    private static final int[] EFFECT_NAMES = {R.string.ifl_fx_none, R.string.ifl_fx_shadow, R.string.ifl_fx_outline, R.string.ifl_fx_glow,
+            R.string.ifl_fx_neon, R.string.ifl_fx_dark_box, R.string.ifl_fx_light_box, R.string.ifl_fx_gradient, R.string.ifl_fx_3d};
+
+    /** Text effects Instagram does not have: shadow, outline, glow, neon, boxes, gradient, 3D. */
+    private static LinearLayout effectRow(Activity a) {
+        LinearLayout row = new LinearLayout(a);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setPadding(dp(a, 8), 0, dp(a, 8), 0);
+        for (int i = 0; i < EFFECT_NAMES.length; i++) {
+            final int fx = i;
+            TextView chip = new TextView(a);
+            chip.setText(instafel.app.ui.Txt.s(EFFECT_NAMES[i]));
+            chip.setTextColor(0xFFFFFFFF);
+            chip.setTextSize(13);
+            chip.setGravity(android.view.Gravity.CENTER);
+            chip.setPadding(dp(a, 12), 0, dp(a, 12), 0);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-2, dp(a, 32));
+            lp.setMarginEnd(dp(a, 6));
+            lp.gravity = android.view.Gravity.CENTER_VERTICAL;
+            chip.setOnClickListener(v -> pickEffect(fx));
+            row.addView(chip, lp);
+        }
+        effects = row;
+        markEffect();
+        return row;
+    }
+
+    private static void markEffect() {
+        LinearLayout row = effects;
+        if (row == null) return;
+        for (int i = 0; i < row.getChildCount(); i++) {
+            android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable();
+            g.setCornerRadius(row.getChildAt(i).getResources().getDisplayMetrics().density * 16);
+            g.setColor(i == effect ? 0xFF0095F6 : 0x99000000);
+            row.getChildAt(i).setBackground(g);
+        }
+    }
+
+    private static void pickEffect(int fx) {
+        final EditText edit = editRef.get();
+        if (edit == null) return;
+        effect = fx;
+        markEffect();
+        android.graphics.Typeface tf = active == null ? null : active.typeface;
+        String path = active == null ? "" : active.path;
+        if (tf == null && fx == 0) { clear(edit); return; }
+        active = new StoryFonts.Span(tf, path, fx);
+        cover(edit.getText());
+        edit.requestLayout();
+        edit.invalidate();
+        instafel.app.trace.Trace.step("storyfont.effect", "effect " + fx + (tf == null ? " on Instagram's font" : " with " + new File(path).getName()));
         MAIN.postDelayed(() -> check(edit), 1200);
     }
 

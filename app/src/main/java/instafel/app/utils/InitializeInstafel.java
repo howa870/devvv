@@ -49,6 +49,7 @@ public class InitializeInstafel {
         start("StoryMentionBadge", () -> instafel.app.media.StoryMentionBadge.start(application));
         start("CallWatch", () -> instafel.app.call.CallRecorder.watch(application));
         start("VerifiedMark", () -> instafel.app.ui.VerifiedMark.start(application));
+        start("VisitLog", () -> instafel.app.archive.VisitLog.start(application));
         start("ReelDownloadButton", () -> instafel.app.media.ReelDownloadButton.start(application));
         start("Cleaner", () -> instafel.app.ui.Cleaner.start(application));
         start("FollowListTools", () -> instafel.app.ui.FollowListTools.start(application));

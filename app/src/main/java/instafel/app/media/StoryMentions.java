@@ -29,6 +29,7 @@ public final class StoryMentions {
         public LinkedHashSet<String> files;
         final Object media;
         boolean resolved;
+        int tries;
         Story(Object media, List<String> names) {
             this.media = media; this.names = names; this.files = new LinkedHashSet<>();
         }
@@ -38,7 +39,9 @@ public final class StoryMentions {
          * read the first time the story is looked up, not when it is made.
          */
         void resolve() {
-            if (resolved) return;
+            // Instagram may fill the owner in after the time and files: read again until it is known
+            if (resolved || tries > 30) return;
+            tries++;
             try {
                 long now = System.currentTimeMillis() / 1000;
                 for (Object v : MediaIndex.values(media)) {
@@ -55,7 +58,7 @@ public final class StoryMentions {
                     }
                 }
                 collectFiles(media, files, 0, new IdentityHashMap<>());
-                resolved = owner != null || takenAt > 0 || !files.isEmpty();
+                resolved = owner != null && takenAt > 0 && !files.isEmpty();
             } catch (Throwable t) {
                 Diag.note("mentions.error", "resolve: " + t);
             }
@@ -65,6 +68,7 @@ public final class StoryMentions {
     private static final ThreadLocal<ArrayList<String>> PENDING = ThreadLocal.withInitial(ArrayList::new);
     private static final List<Story> STORIES = new ArrayList<>();
     private static final int KEEP = 400;
+    private static String lastMiss;
 
     private StoryMentions() {}
 
@@ -118,7 +122,17 @@ public final class StoryMentions {
             }
             // ages are rounded ("5h"): accept within the rounding of that unit
             long slack = ageSeconds < 3600 ? 120 : ageSeconds < 86400 ? 3600 : 86400;
-            return best != null && bestGap <= slack ? best : null;
+            if (best != null && bestGap <= slack) return best;
+            // for the report: what is stored, so a miss can be told apart from missing data
+            StringBuilder sb = new StringBuilder();
+            for (int i = STORIES.size() - 1, k = 0; i >= 0 && k < 10; i--, k++) {
+                Story s = STORIES.get(i);
+                sb.append('@').append(s.owner).append(' ').append(s.takenAt == 0 ? "?" : (now - s.takenAt) + "s")
+                        .append(' ').append(s.names.size()).append("m ").append(s.files.size()).append("f; ");
+            }
+            String line = "no stored story for @" + owner + " age " + ageSeconds + "s (playing " + file + "): " + sb;
+            if (!line.equals(lastMiss)) { lastMiss = line; Trace.step("mentions.miss", line); }
+            return null;
         }
     }
 

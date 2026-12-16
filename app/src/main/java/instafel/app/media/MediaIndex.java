@@ -24,17 +24,87 @@ import instafel.app.trace.Trace;
 public final class MediaIndex {
     private static final Map<Class<?>, Field[]> FIELDS = new ConcurrentHashMap<>();
     private static final Pattern BASE_URL = Pattern.compile("<BaseURL[^>]*>([^<]+)</BaseURL>");
-    private static final int KEEP = 400;
-    private static final ArrayDeque<Object> RECENT = new ArrayDeque<>();
+    private static final int KEEP = 4000;
+    /** Weak: Instagram keeps the media it still shows; we never keep anything alive. */
+    private static final ArrayDeque<java.lang.ref.WeakReference<Object>> RECENT = new ArrayDeque<>();
+    /** file name of every stream seen in a manifest -> what we learned (strings only). */
+    private static final Map<String, Video> BY_FILE = java.util.Collections.synchronizedMap(
+            new java.util.LinkedHashMap<String, Video>(512, 0.75f, true) {
+                @Override protected boolean removeEldestEntry(Map.Entry<String, Video> e) { return size() > 20000; }
+            });
+    private static final java.util.Set<Object> INDEXED = java.util.Collections.synchronizedSet(
+            java.util.Collections.newSetFromMap(new java.util.WeakHashMap<Object, Boolean>()));
+    private static volatile boolean indexerOn;
 
     private MediaIndex() {}
 
     /** Called for every new media object: only remembered. */
     static void onMedia(Object media) {
         synchronized (RECENT) {
-            RECENT.addFirst(media);
+            RECENT.addFirst(new java.lang.ref.WeakReference<>(media));
             while (RECENT.size() > KEEP) RECENT.removeLast();
         }
+        if (!indexerOn) startIndexer();
+    }
+
+    private static List<Object> live() {
+        List<Object> out = new ArrayList<>();
+        synchronized (RECENT) {
+            Iterator<java.lang.ref.WeakReference<Object>> it = RECENT.iterator();
+            while (it.hasNext()) {
+                Object o = it.next().get();
+                if (o == null) it.remove(); else out.add(o);
+            }
+        }
+        return out;
+    }
+
+    /**
+     * Every few seconds, reads the media Instagram has filled in since and notes the file names
+     * of all their streams, so a story or reel seen long ago is still matched to its sound.
+     */
+    private static synchronized void startIndexer() {
+        if (indexerOn) return;
+        indexerOn = true;
+        Thread t = new Thread(() -> {
+            while (true) {
+                try {
+                    Thread.sleep(4000);
+                    indexNew();
+                } catch (InterruptedException e) {
+                    return;
+                } catch (Throwable t2) {
+                    Diag.fail("media.indexer", t2);
+                }
+            }
+        }, "ifl-media-index");
+        t.setDaemon(true);
+        t.setPriority(Thread.MIN_PRIORITY);
+        t.start();
+    }
+
+    private static void indexNew() {
+        for (Object media : live()) {
+            if (INDEXED.contains(media)) continue;
+            try {
+                String manifest = manifestOf(media);
+                if (manifest == null) continue; // not filled in yet: looked at again next time
+                INDEXED.add(media);
+                Video v = new Video();
+                v.manifest = manifest;
+                v.sound = soundOf(manifest);
+                v.full = fullOf(media);
+                Matcher m = BASE_URL.matcher(manifest);
+                while (m.find()) {
+                    String f = StoryMentions.fileOf(m.group(1).replace("&amp;", "&"));
+                    if (f != null) BY_FILE.put(f, v);
+                }
+            } catch (Throwable ignored) { }
+        }
+    }
+
+    public static int indexed() {
+        return BY_FILE.size();
     }
 
     public static int count() {
@@ -49,8 +119,14 @@ public final class MediaIndex {
     public static Video forStream(String dashUrl) {
         String file = StoryMentions.fileOf(dashUrl);
         if (file == null) return null;
-        List<Object> list;
-        synchronized (RECENT) { list = new ArrayList<>(RECENT); }
+        try { indexNew(); } catch (Throwable ignored) { }
+        Video known = BY_FILE.get(file);
+        if (known != null) {
+            Trace.step("media.index", "found the video by its file name among " + BY_FILE.size() + " known streams: sound "
+                    + (known.sound != null) + ", ready-made " + (known.full != null));
+            return known;
+        }
+        List<Object> list = live();
         int manifests = 0;
         for (Object media : list) {
             try {
@@ -69,7 +145,8 @@ public final class MediaIndex {
                 Diag.fail("media.index_error", t);
             }
         }
-        Trace.step("media.index", "video not found among " + list.size() + " media (" + manifests + " with manifests)");
+        Trace.step("media.index", "video not found among " + list.size() + " media (" + manifests + " with manifests, "
+                + BY_FILE.size() + " stream names known), file " + file);
         return null;
     }
 

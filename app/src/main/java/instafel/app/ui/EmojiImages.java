@@ -50,6 +50,35 @@ public final class EmojiImages {
         final Activity a;
         final int row, image;
         boolean noted;
+        long lastAll;
+        final java.util.Set<String> seenIds = new java.util.HashSet<>();
+
+        /** Pictures labelled with one emoji only (no words), anywhere on screen. */
+        private void any(View v, int depth) {
+            if (depth > 70 || v.getVisibility() != View.VISIBLE) return;
+            if (v instanceof ImageView) {
+                CharSequence d = v.getContentDescription();
+                if (d == null && v.getParent() instanceof View && ((View) v.getParent()).getContentDescription() != null
+                        && ((ViewGroup) v.getParent()).getChildCount() == 1) d = ((View) v.getParent()).getContentDescription();
+                if (d != null && d.length() <= 16 && onlyEmoji(d)) {
+                    redraw((ImageView) v);
+                    String id = "-";
+                    try { if (v.getId() != View.NO_ID) id = v.getResources().getResourceEntryName(v.getId()); } catch (Throwable ignored) { }
+                    if (seenIds.add(id)) instafel.app.trace.Trace.step("emoji.images", "emoji picture redrawn with the user's font: " + id + " \"" + d + "\"");
+                }
+            }
+            if (v instanceof ViewGroup) {
+                ViewGroup g = (ViewGroup) v;
+                for (int i = 0, n = g.getChildCount(); i < n; i++) any(g.getChildAt(i), depth + 1);
+            }
+        }
+
+        private static boolean onlyEmoji(CharSequence d) {
+            String s = d.toString().trim();
+            if (s.isEmpty()) return false;
+            Matcher m = MenuExtras.EMOJI.matcher(s);
+            return m.matches();
+        }
 
         Watcher(Activity a) {
             this.a = a;
@@ -65,6 +94,10 @@ public final class EmojiImages {
                 if (r != null && r.isShown()) walk(r, true, 0);
                 // reaction pills under messages live in the chat screen only
                 if (image != 0 && a.getClass().getName().endsWith("ModalActivity")) walk(decor, false, 0);
+                // everywhere else (comment emoji bar, story quick reactions, pickers): any picture
+                // whose label is just an emoji is redrawn too, read a few times a second
+                long now = android.os.SystemClock.uptimeMillis();
+                if (now - lastAll > 180) { lastAll = now; any(decor, 0); }
             } catch (Throwable t) {
                 Diag.fail("emoji.images", t);
             }
