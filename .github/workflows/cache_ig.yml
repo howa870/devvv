@@ -9,8 +9,9 @@ on:
   workflow_dispatch:
     inputs:
       apk_url:
-        description: "Direct URL of an Instagram APK or .apkm/.xapk bundle"
-        required: true
+        description: "Direct URL of an Instagram APK or .apkm/.xapk bundle (leave empty to assemble from ig_base_parts/ in the repo)"
+        required: false
+        default: ""
       cache_key:
         description: "Cache key (the Instagram version)"
         required: false
@@ -21,6 +22,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
+      - uses: actions/checkout@v4
+
       - name: Restore existing cache
         id: igcache
         uses: actions/cache@v4
@@ -35,7 +38,15 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p work/dl work/splits
-          wget -q -O work/dl/input.bin "$APK_URL"
+          if [ -n "$APK_URL" ]; then
+            wget -q -O work/dl/input.bin "$APK_URL"
+          else
+            echo "No URL: assembling from ig_base_parts/"
+            cat ig_base_parts/part_* > work/dl/input.bin
+            if [ -f ig_base_parts/sha256.txt ]; then
+              echo "$(cat ig_base_parts/sha256.txt)  work/dl/input.bin" | sha256sum -c -
+            fi
+          fi
           ls -la work/dl/input.bin
           if unzip -l work/dl/input.bin | grep -Eq 'split_config|base\.apk'; then
             echo "Split bundle detected, extracting and merging"
