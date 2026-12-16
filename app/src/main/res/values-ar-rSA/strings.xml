@@ -617,4 +617,24 @@
     <string name="ifl_trash_sent">أُرسلت:</string>
     <string name="ifl_trash_gone">حُذفت / رُصدت:</string>
     <string name="ifl_trash_sender">المرسل:</string>
+    <string name="ifl_mc_title">إعدادات MetaConfig</string>
+    <string name="ifl_mc_short">استيراد وتصدير وعرض ملف mc_overrides.json</string>
+    <string name="ifl_mc_desc">يقرأ إنستجرام مفاتيح الميزات المخفية من الملف files/mobileconfig/mc_overrides.json عند التشغيل. استورد ملف الإعدادات هنا (تُحفظ نسخة احتياطية من القديم أولاً) ثم أعد تشغيل إنستجرام.</string>
+    <string name="ifl_mc_current">الملف الحالي</string>
+    <string name="ifl_mc_changed">آخر تعديل</string>
+    <string name="ifl_mc_entries">عدد القيم</string>
+    <string name="ifl_mc_none">لا يوجد</string>
+    <string name="ifl_mc_backup">نسخة احتياطية بتاريخ</string>
+    <string name="ifl_mc_actions">الإجراءات</string>
+    <string name="ifl_mc_import">استيراد ملف</string>
+    <string name="ifl_mc_view">عرض المحتوى</string>
+    <string name="ifl_mc_export">تصدير إلى التنزيلات</string>
+    <string name="ifl_mc_remove">حذف الملف</string>
+    <string name="ifl_mc_restore">استعادة النسخة الاحتياطية</string>
+    <string name="ifl_mc_restart">إعادة تشغيل إنستجرام</string>
+    <string name="ifl_mc_restart_q">إعادة تشغيل إنستجرام الآن حتى تُطبق الإعدادات؟</string>
+    <string name="ifl_mc_folder">مجلد files/mobileconfig</string>
+    <string name="ifl_mc_imported">تم الاستيراد: %1$s قيمة</string>
+    <string name="ifl_mc_bad">الملف ليس JSON صالحاً</string>
+    <string name="ifl_mc_done">تم</string>
 </resources>

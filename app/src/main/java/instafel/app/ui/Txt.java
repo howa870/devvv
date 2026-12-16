@@ -713,6 +713,46 @@ public final class Txt {
                 "حُذفت / رُصدت:");
         t(R.string.ifl_trash_sender, "Sender:",
                 "المرسل:");
+        t(R.string.ifl_mc_title, "MetaConfig settings",
+                "إعدادات MetaConfig");
+        t(R.string.ifl_mc_short, "Import, export and view mc_overrides.json",
+                "استيراد وتصدير وعرض ملف mc_overrides.json");
+        t(R.string.ifl_mc_desc, "Instagram reads its hidden feature switches from files/mobileconfig/mc_overrides.json when it starts. Import a preset here (the old file is backed up first), then restart Instagram.",
+                "يقرأ إنستجرام مفاتيح الميزات المخفية من الملف files/mobileconfig/mc_overrides.json عند التشغيل. استورد ملف الإعدادات هنا (تُحفظ نسخة احتياطية من القديم أولاً) ثم أعد تشغيل إنستجرام.");
+        t(R.string.ifl_mc_current, "Current file",
+                "الملف الحالي");
+        t(R.string.ifl_mc_changed, "Last changed",
+                "آخر تعديل");
+        t(R.string.ifl_mc_entries, "Values it sets",
+                "عدد القيم");
+        t(R.string.ifl_mc_none, "None",
+                "لا يوجد");
+        t(R.string.ifl_mc_backup, "Backup from",
+                "نسخة احتياطية بتاريخ");
+        t(R.string.ifl_mc_actions, "Actions",
+                "الإجراءات");
+        t(R.string.ifl_mc_import, "Import a file",
+                "استيراد ملف");
+        t(R.string.ifl_mc_view, "View contents",
+                "عرض المحتوى");
+        t(R.string.ifl_mc_export, "Export to Downloads",
+                "تصدير إلى التنزيلات");
+        t(R.string.ifl_mc_remove, "Remove the file",
+                "حذف الملف");
+        t(R.string.ifl_mc_restore, "Restore the backup",
+                "استعادة النسخة الاحتياطية");
+        t(R.string.ifl_mc_restart, "Restart Instagram",
+                "إعادة تشغيل إنستجرام");
+        t(R.string.ifl_mc_restart_q, "Restart Instagram now so the settings take effect?",
+                "إعادة تشغيل إنستجرام الآن حتى تُطبق الإعدادات؟");
+        t(R.string.ifl_mc_folder, "files/mobileconfig folder",
+                "مجلد files/mobileconfig");
+        t(R.string.ifl_mc_imported, "Imported: %1$s values",
+                "تم الاستيراد: %1$s قيمة");
+        t(R.string.ifl_mc_bad, "Not a valid JSON file",
+                "الملف ليس JSON صالحاً");
+        t(R.string.ifl_mc_done, "Done",
+                "تم");
     }
 
     private Txt() {}

@@ -146,6 +146,8 @@ public class ifl_a_menu extends AppCompatActivity {
         feature(s, Features.TRACE_DEEP, R.string.ifl_taps_on, R.string.ifl_ui_trace_deep, R.string.ifl_ui_trace_deep_d);
         s.action(Icons.of(this, R.string.ifl_trace_save), R.string.ifl_trace_save, 0, this::saveTrace);
         s.action(Icons.of(this, R.string.ifl_dmscan_tile), R.string.ifl_ui_dmscan, 0, this::scanMessages);
+        s.action(Icons.of(this, R.string.ifl_diag_tile), R.string.ifl_mc_title, R.string.ifl_mc_short,
+                () -> startActivity(new Intent(ifl_a_menu.this, ifl_a_metaconfig.class)));
     }
 
     private void addGeneral(MenuView menu, PreferenceManager preferenceManager) {
