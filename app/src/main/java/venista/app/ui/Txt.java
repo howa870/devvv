@@ -7,8 +7,8 @@ import java.util.Locale;
 
 /**
  * Thin helper around the app's string resources. The words of the added features live in the
- * resource tables (res/values*/strings.xml), NOT hardcoded here in the dex — this class only reads
- * them, so translators and the resource table are the single source of truth.
+ * resource tables (the res/values string files), NOT hardcoded here in the dex. This class only
+ * reads them, so the resource table is the single source of truth.
  */
 public final class Txt {
     private static Context app;
