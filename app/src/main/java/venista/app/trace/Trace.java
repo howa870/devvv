@@ -528,8 +528,13 @@ public final class Trace {
         StringBuilder sb = new StringBuilder();
         try {
             for (java.lang.reflect.Field f : venista.app.features.Features.class.getDeclaredFields()) {
-                if (f.getType() != String.class || !java.lang.reflect.Modifier.isStatic(f.getModifiers())) continue;
-                String key = (String) f.get(null);
+                int mod = f.getModifiers();
+                // only the public feature-key constants; skip private/internal fields like PREFS
+                if (f.getType() != String.class
+                        || !java.lang.reflect.Modifier.isStatic(mod)
+                        || !java.lang.reflect.Modifier.isPublic(mod)) continue;
+                String key;
+                try { key = (String) f.get(null); } catch (Throwable t) { continue; }
                 if (key == null || key.isEmpty()) continue;
                 boolean on;
                 try { on = venista.app.features.Features.get(context, key); } catch (Throwable t) { continue; }
