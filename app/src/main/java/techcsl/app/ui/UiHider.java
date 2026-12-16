@@ -38,6 +38,16 @@ public final class UiHider {
             {Features.HIDE_REELS_SUGGESTED, new String[]{"netego", "suggested_clips", "clips_netego"}},
             {Features.HIDE_AUDIO_ICON, new String[]{"video_sound", "feed_sound", "sound_toggle_button"}},
             {Features.HIDE_GIFS_COMMENTS, new String[]{"comment_gif", "giphy", "sticker_button_comment"}},
+            {Features.HIDE_HIGHLIGHTS, new String[]{"highlights_tray", "reel_tray_profile", "profile_highlights"}},
+            {Features.HIDE_COMMENT_EMOJI_ROW, new String[]{"comment_composer_emoji", "quick_reaction_emoji", "emoji_quick_react"}},
+            {Features.HIDE_NOTES_ROW, new String[]{"notes_tray", "direct_notes", "notes_inbox"}},
+            {Features.HIDE_DM_SEARCH, new String[]{"inbox_search", "direct_search_bar", "thread_list_search"}},
+            {Features.HIDE_META_AI, new String[]{"meta_ai", "metaai", "ai_agent", "ai_search"}},
+            {Features.HIDE_FACEPILE, new String[]{"facepile", "social_context_facepile", "activity_social_context"}},
+            {Features.HIDE_MADE_WITH_EDITS, new String[]{"made_with_edits", "edits_attribution", "clips_edits"}},
+            {Features.HIDE_CAPTION, new String[]{"row_feed_comment_textview_layout", "caption_text", "clips_caption"}},
+            {Features.HIDE_LIVE_IN_REELS, new String[]{"clips_live", "live_with", "iglive_in_clips"}},
+            {Features.HIDE_STORY_SEEN_LIST, new String[]{"reel_viewer_viewers", "story_viewer_list_button", "viewer_count"}},
     };
 
     private UiHider() {}

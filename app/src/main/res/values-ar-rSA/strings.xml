@@ -713,4 +713,24 @@
     <string name="ifl_ui_h_audio_d">يشيل أيقونة السماعة من فيديوهات الصفحة</string>
     <string name="ifl_ui_h_gifs">إخفاء الصور المتحركة في التعليقات</string>
     <string name="ifl_ui_h_gifs_d">يشيل الصور المتحركة وزرها من التعليقات</string>
+    <string name="ifl_ui_h_highlights">إخفاء القصص المميزة بالملفات</string>
+    <string name="ifl_ui_h_highlights_d">يشيل صف القصص المميزة من الملفات الشخصية</string>
+    <string name="ifl_ui_h_cemoji">إخفاء صف الإيموجي فوق التعليق</string>
+    <string name="ifl_ui_h_cemoji_d">يشيل صف الإيموجي السريع فوق صندوق التعليق</string>
+    <string name="ifl_ui_h_notes">إخفاء صف الملاحظات بالرسائل</string>
+    <string name="ifl_ui_h_notes_d">يشيل صف الملاحظات من أعلى الرسائل</string>
+    <string name="ifl_ui_h_dmsearch">إخفاء شريط البحث بالرسائل</string>
+    <string name="ifl_ui_h_dmsearch_d">يشيل شريط البحث من أعلى الرسائل</string>
+    <string name="ifl_ui_h_metaai">إخفاء Meta AI</string>
+    <string name="ifl_ui_h_metaai_d">يشيل Meta AI من البحث والرسائل والقوائم</string>
+    <string name="ifl_ui_h_facepile">إخفاء فقاعات النشاط</string>
+    <string name="ifl_ui_h_facepile_d">يشيل الصور الصغيرة اللي تبيّن من أعجب/علّق</string>
+    <string name="ifl_ui_h_edits">إخفاء \'صُنع بـ Edits\'</string>
+    <string name="ifl_ui_h_edits_d">يشيل ملصق Made with Edits من المنشورات والريلز</string>
+    <string name="ifl_ui_h_caption">إخفاء التعليقات التوضيحية</string>
+    <string name="ifl_ui_h_caption_d">يشيل نص الوصف من المنشورات والريلز</string>
+    <string name="ifl_ui_h_live">إخفاء البث المباشر بالريلز</string>
+    <string name="ifl_ui_h_live_d">يشيل البث المباشر بين الريلز</string>
+    <string name="ifl_ui_h_seenlist">إخفاء عدد مشاهدي الستوري</string>
+    <string name="ifl_ui_h_seenlist_d">يشيل زر عدد/قائمة المشاهدين من ستورياتك</string>
 </resources>

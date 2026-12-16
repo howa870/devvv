@@ -905,6 +905,46 @@ public final class Txt {
                 "إخفاء الصور المتحركة في التعليقات");
         t(R.string.ifl_ui_h_gifs_d, "Takes GIFs and the GIF button out of comments",
                 "يشيل الصور المتحركة وزرها من التعليقات");
+        t(R.string.ifl_ui_h_highlights, "Hide highlights on profiles",
+                "إخفاء القصص المميزة بالملفات");
+        t(R.string.ifl_ui_h_highlights_d, "Takes the highlights row off profiles",
+                "يشيل صف القصص المميزة من الملفات الشخصية");
+        t(R.string.ifl_ui_h_cemoji, "Hide the comment emoji row",
+                "إخفاء صف الإيموجي فوق التعليق");
+        t(R.string.ifl_ui_h_cemoji_d, "Takes the quick emoji row off above the comment box",
+                "يشيل صف الإيموجي السريع فوق صندوق التعليق");
+        t(R.string.ifl_ui_h_notes, "Hide the notes row in Messages",
+                "إخفاء صف الملاحظات بالرسائل");
+        t(R.string.ifl_ui_h_notes_d, "Takes the notes row off the top of Messages",
+                "يشيل صف الملاحظات من أعلى الرسائل");
+        t(R.string.ifl_ui_h_dmsearch, "Hide the search bar in Messages",
+                "إخفاء شريط البحث بالرسائل");
+        t(R.string.ifl_ui_h_dmsearch_d, "Takes the search bar off the top of Messages",
+                "يشيل شريط البحث من أعلى الرسائل");
+        t(R.string.ifl_ui_h_metaai, "Hide Meta AI",
+                "إخفاء Meta AI");
+        t(R.string.ifl_ui_h_metaai_d, "Removes Meta AI from search bars, messages and menus",
+                "يشيل Meta AI من البحث والرسائل والقوائم");
+        t(R.string.ifl_ui_h_facepile, "Hide activity bubbles",
+                "إخفاء فقاعات النشاط");
+        t(R.string.ifl_ui_h_facepile_d, "Takes the little faces showing who liked/commented off posts",
+                "يشيل الصور الصغيرة اللي تبيّن من أعجب/علّق");
+        t(R.string.ifl_ui_h_edits, "Hide 'Made with Edits'",
+                "إخفاء 'صُنع بـ Edits'");
+        t(R.string.ifl_ui_h_edits_d, "Takes the Made with Edits label off posts and reels",
+                "يشيل ملصق Made with Edits من المنشورات والريلز");
+        t(R.string.ifl_ui_h_caption, "Hide captions",
+                "إخفاء التعليقات التوضيحية");
+        t(R.string.ifl_ui_h_caption_d, "Takes the caption text off feed posts and reels",
+                "يشيل نص الوصف من المنشورات والريلز");
+        t(R.string.ifl_ui_h_live, "Hide lives in Reels",
+                "إخفاء البث المباشر بالريلز");
+        t(R.string.ifl_ui_h_live_d, "Leaves out live broadcasts between reels",
+                "يشيل البث المباشر بين الريلز");
+        t(R.string.ifl_ui_h_seenlist, "Hide the story viewer count",
+                "إخفاء عدد مشاهدي الستوري");
+        t(R.string.ifl_ui_h_seenlist_d, "Takes the viewer count/list button off your own stories",
+                "يشيل زر عدد/قائمة المشاهدين من ستورياتك");
     }
 
     private Txt() {}

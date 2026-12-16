@@ -739,4 +739,24 @@
     <string name="ifl_ui_h_audio_d">Takes the speaker icon off videos in the feed</string>
     <string name="ifl_ui_h_gifs">Hide GIFs in comments</string>
     <string name="ifl_ui_h_gifs_d">Takes GIFs and the GIF button out of comments</string>
+    <string name="ifl_ui_h_highlights">Hide highlights on profiles</string>
+    <string name="ifl_ui_h_highlights_d">Takes the highlights row off profiles</string>
+    <string name="ifl_ui_h_cemoji">Hide the comment emoji row</string>
+    <string name="ifl_ui_h_cemoji_d">Takes the quick emoji row off above the comment box</string>
+    <string name="ifl_ui_h_notes">Hide the notes row in Messages</string>
+    <string name="ifl_ui_h_notes_d">Takes the notes row off the top of Messages</string>
+    <string name="ifl_ui_h_dmsearch">Hide the search bar in Messages</string>
+    <string name="ifl_ui_h_dmsearch_d">Takes the search bar off the top of Messages</string>
+    <string name="ifl_ui_h_metaai">Hide Meta AI</string>
+    <string name="ifl_ui_h_metaai_d">Removes Meta AI from search bars, messages and menus</string>
+    <string name="ifl_ui_h_facepile">Hide activity bubbles</string>
+    <string name="ifl_ui_h_facepile_d">Takes the little faces showing who liked/commented off posts</string>
+    <string name="ifl_ui_h_edits">Hide \'Made with Edits\'</string>
+    <string name="ifl_ui_h_edits_d">Takes the Made with Edits label off posts and reels</string>
+    <string name="ifl_ui_h_caption">Hide captions</string>
+    <string name="ifl_ui_h_caption_d">Takes the caption text off feed posts and reels</string>
+    <string name="ifl_ui_h_live">Hide lives in Reels</string>
+    <string name="ifl_ui_h_live_d">Leaves out live broadcasts between reels</string>
+    <string name="ifl_ui_h_seenlist">Hide the story viewer count</string>
+    <string name="ifl_ui_h_seenlist_d">Takes the viewer count/list button off your own stories</string>
 </resources>

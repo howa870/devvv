@@ -34,6 +34,17 @@ public final class Features {
     public static final String HIDE_REELS_SUGGESTED = "hide_reels_suggested";
     public static final String HIDE_AUDIO_ICON = "hide_audio_icon";
     public static final String HIDE_GIFS_COMMENTS = "hide_gifs_comments";
+    public static final String HIDE_HIGHLIGHTS = "hide_highlights";
+    public static final String HIDE_COMMENT_EMOJI_ROW = "hide_comment_emoji_row";
+    public static final String HIDE_NOTES_ROW = "hide_notes_row";
+    public static final String HIDE_DM_SEARCH = "hide_dm_search";
+    public static final String HIDE_META_AI = "hide_meta_ai";
+    public static final String HIDE_FACEPILE = "hide_facepile";
+    public static final String HIDE_MADE_WITH_EDITS = "hide_made_with_edits";
+    public static final String HIDE_CAPTION = "hide_caption";
+    public static final String HIDE_LIVE_IN_REELS = "hide_live_in_reels";
+    public static final String HIDE_STORY_SEEN_LIST = "hide_story_seen_list";
+
 
     public static final String HIDE_META_APPS = "hide_meta_apps";
     public static final String HIDE_PEOPLE_SUGGESTIONS = "hide_people_suggestions";

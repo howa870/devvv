@@ -523,6 +523,34 @@ public final class Trace {
         event("NOTE", text);
     }
 
+    /** Every TechCsl feature flag and its on/off state, read by reflection over Features. */
+    public static String featuresSnapshot(Context context) {
+        StringBuilder sb = new StringBuilder();
+        try {
+            for (java.lang.reflect.Field f : techcsl.app.features.Features.class.getDeclaredFields()) {
+                if (f.getType() != String.class || !java.lang.reflect.Modifier.isStatic(f.getModifiers())) continue;
+                String key = (String) f.get(null);
+                if (key == null || key.isEmpty()) continue;
+                boolean on;
+                try { on = techcsl.app.features.Features.get(context, key); } catch (Throwable t) { continue; }
+                sb.append("  ").append(f.getName()).append(" (").append(key).append(") = ").append(on ? "ON" : "off").append('\n');
+            }
+        } catch (Throwable t) {
+            sb.append("  (features snapshot failed: ").append(t).append(")\n");
+        }
+        return sb.toString();
+    }
+
+    /** At app open (once logging is unlocked): record a full feature snapshot right away. */
+    public static void snapshotOnOpen(Context context) {
+        if (!enabled()) return;
+        try {
+            event("APP", "full report mode on: logging every activity from app open");
+            String snap = featuresSnapshot(context).replace('\n', ' ');
+            step("features.snapshot", snap.length() > 1800 ? snap.substring(0, 1800) : snap);
+        } catch (Throwable ignored) { }
+    }
+
     /** The whole report as text. */
     static String report(Context context) {
         StringBuilder sb = new StringBuilder();
@@ -550,6 +578,8 @@ public final class Trace {
             Map<String, ?> switches = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getAll();
             sb.append("switches: ").append(switches).append('\n');
         } catch (Throwable ignored) { }
+
+        sb.append("\n== ALL TECHCSL FEATURES ==\n").append(featuresSnapshot(context));
 
         sb.append("\n== DIAGNOSTICS ==\n");
         for (Map.Entry<String, Long> e : Diag.counters().entrySet()) sb.append(e.getKey()).append(" = ").append(e.getValue()).append('\n');
