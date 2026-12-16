@@ -93,3 +93,20 @@ jobs:
           echo "===== AudioRecord;->read ====="; grep -rhoE 'Landroid/media/AudioRecord;->read\([^)]*\)I' smali* 2>/dev/null | sort | uniq -c || echo NONE
           echo "===== AudioTrack write call sites (with regs), first 12 ====="
           grep -rhnE 'invoke-virtual\s+\{[^}]*\},\s*Landroid/media/AudioTrack;->write\(' smali* 2>/dev/null | head -12 || echo NONE
+
+      - name: Dump view names for text-action features (cluster A/C)
+        run: |
+          root=$(dirname "$SMALI_ROOT")   # the decompiled project dir
+          pub=$(find "$root" -name public.xml -path '*values*' | head -1)
+          echo "public.xml: $pub"
+          echo "===== which anchor view/layout names still exist in 460 ====="
+          for n in comment_list_view layout_comment_thread_edittext row_feed_comment_textview_layout \
+                   comment_composer_edit_text profile_header_full_name profile_user_info_compose_view \
+                   avatar_on_profile_header_view row_feed_button_save action_bar_title igds_action_bar_title \
+                   profile_header_pronouns row_profile_header_imageview caption_text_view \
+                   reel_viewer_text_container reel_viewer_caption story_viewer_root; do
+            c=$(grep -c "name=\"$n\"" "$pub" 2>/dev/null || echo 0)
+            echo "  $n = $c"
+          done
+          echo "===== candidate comment/caption/bio names in 460 (for re-mapping) ====="
+          grep -oE 'name="[a-z_]*(comment|caption|bio|profile_header|reel_viewer|composer)[a-z_]*"' "$pub" 2>/dev/null | sort -u | head -80
