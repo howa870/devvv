@@ -88,7 +88,11 @@ public final class ReelDownloadButton {
                 ViewGroup.LayoutParams lp = button.getLayoutParams();
                 if (lp.width != size) { lp.width = size; lp.height = size; button.setLayoutParams(lp); }
                 float gap = 6 * a.getResources().getDisplayMetrics().density;
-                button.setTranslationX(at[0] - origin[0] + (target.getWidth() - size) / 2f);
+                float centred = at[0] - origin[0] + (target.getWidth() - size) / 2f;
+                // in Arabic (RTL) the action column sits on the left: put the button on the other
+                // side, mirrored across the screen, so it does not crowd the edge
+                boolean rtl = a.getResources().getConfiguration().getLayoutDirection() == View.LAYOUT_DIRECTION_RTL;
+                button.setTranslationX(rtl ? decor.getWidth() - centred - size : centred);
                 button.setTranslationY(at[1] - origin[1] - size - gap);
                 // follow the column's own fading (e.g. while the caption is open)
                 View column = (View) target.getParent();

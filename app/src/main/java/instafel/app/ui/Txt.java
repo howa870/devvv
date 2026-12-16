@@ -841,6 +841,24 @@ public final class Txt {
                 "الوسائط محفوظة (المعرض: Instafel/Deleted)");
         t(R.string.ifl_rec_note_send, "Save and send",
                 "حفظ وإرسال");
+        t(R.string.ifl_fonts_repo_title, "Fonts & emoji store",
+                "متجر الخطوط والإيموجي");
+        t(R.string.ifl_fonts_repo_short, "Browse fonts and emoji sets with a preview, download and apply",
+                "تصفح الخطوط ومجموعات الإيموجي مع معاينة وحمّلها وطبّقها");
+        t(R.string.ifl_fonts_repo_desc, "Previews load without downloading the whole font; tapping download fetches it in the background with a progress bar, then sets it.",
+                "المعاينة تظهر دون تحميل الخط كاملاً؛ الضغط على تحميل يجلبه في الخلفية مع شريط تقدم ثم يطبّقه.");
+        t(R.string.ifl_fonts_repo_loading, "Loading…",
+                "جارٍ التحميل…");
+        t(R.string.ifl_fonts_repo_empty, "No items in the store yet",
+                "لا توجد عناصر في المتجر بعد");
+        t(R.string.ifl_fonts_repo_failed, "Couldn't reach the store — check your connection",
+                "تعذّر الوصول للمتجر — تحقق من اتصالك");
+        t(R.string.ifl_fonts_repo_download, "Download",
+                "تحميل");
+        t(R.string.ifl_fonts_repo_downloading, "Downloading…",
+                "جارٍ التحميل…");
+        t(R.string.ifl_fonts_repo_applied, "Applied ✓",
+                "مطبّق ✓");
     }
 
     private Txt() {}

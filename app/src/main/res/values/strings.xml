@@ -707,4 +707,13 @@
     <string name="ifl_msg_translate">Translate</string>
     <string name="ifl_trash_media_saved">media kept (gallery: Instafel/Deleted)</string>
     <string name="ifl_rec_note_send">Save and send</string>
+    <string name="ifl_fonts_repo_title">Fonts &amp; emoji store</string>
+    <string name="ifl_fonts_repo_short">Browse fonts and emoji sets with a preview, download and apply</string>
+    <string name="ifl_fonts_repo_desc">Previews load without downloading the whole font; tapping download fetches it in the background with a progress bar, then sets it.</string>
+    <string name="ifl_fonts_repo_loading">Loading…</string>
+    <string name="ifl_fonts_repo_empty">No items in the store yet</string>
+    <string name="ifl_fonts_repo_failed">Couldn\'t reach the store — check your connection</string>
+    <string name="ifl_fonts_repo_download">Download</string>
+    <string name="ifl_fonts_repo_downloading">Downloading…</string>
+    <string name="ifl_fonts_repo_applied">Applied ✓</string>
 </resources>

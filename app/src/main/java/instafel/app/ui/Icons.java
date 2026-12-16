@@ -49,6 +49,11 @@ public final class Icons {
     private static final String CALL = "M6.62,10.79c1.44,2.83 3.76,5.14 6.59,6.59l2.2,-2.2c0.27,-0.27 0.67,-0.36 1.02,-0.24 1.12,0.37 2.33,0.57 3.57,0.57 0.55,0 1,0.45 1,1V20c0,0.55 -0.45,1 -1,1 -9.39,0 -17,-7.61 -17,-17 0,-0.55 0.45,-1 1,-1h3.5c0.55,0 1,0.45 1,1 0,1.25 0.2,2.45 0.57,3.57 0.11,0.35 0.03,0.74 -0.25,1.02l-2.2,2.2z";
     private static final String DOWNLOAD = "M19,9h-4V3H9v6H5l7,7 7,-7zM5,18v2h14v-2H5z";
     private static final String EYE_OFF = "M12,7c2.76,0 5,2.24 5,5 0,0.65 -0.13,1.26 -0.36,1.83l2.92,2.92c1.51,-1.26 2.7,-2.89 3.43,-4.75 -1.73,-4.39 -6,-7.5 -11,-7.5 -1.4,0 -2.74,0.25 -3.98,0.7l2.16,2.16C10.74,7.13 11.35,7 12,7zM2,4.27l2.28,2.28 0.46,0.46C3.08,8.3 1.78,10.02 1,12c1.73,4.39 6,7.5 11,7.5 1.55,0 3.03,-0.3 4.38,-0.84l0.42,0.42L19.73,22 21,20.73 3.27,3 2,4.27zM7.53,9.8l1.55,1.55c-0.05,0.21 -0.08,0.43 -0.08,0.65 0,1.66 1.34,3 3,3 0.22,0 0.44,-0.03 0.65,-0.08l1.55,1.55c-0.67,0.33 -1.41,0.53 -2.2,0.53 -2.76,0 -5,-2.24 -5,-5 0,-0.79 0.2,-1.53 0.53,-2.2z";
+    private static final String GRID = "M3,3h8v8H3V3zM13,3h8v8h-8V3zM3,13h8v8H3v-8zM13,13h8v8h-8v-8z";
+    private static final String CHART = "M5,9.2h3V19H5V9.2zM10.6,5h2.8v14h-2.8V5zM16.2,13H19v6h-2.8v-6z";
+    private static final String PALETTE = "M12,3c-4.97,0 -9,4.03 -9,9s4.03,9 9,9c0.83,0 1.5,-0.67 1.5,-1.5 0,-0.39 -0.15,-0.74 -0.39,-1.01 -0.23,-0.26 -0.38,-0.61 -0.38,-0.99 0,-0.83 0.67,-1.5 1.5,-1.5H16c2.76,0 5,-2.24 5,-5 0,-4.42 -4.03,-8 -9,-8zM6.5,12a1.5,1.5 0 1,1 0,-3 1.5,1.5 0 0,1 0,3zM9.5,8a1.5,1.5 0 1,1 0,-3 1.5,1.5 0 0,1 0,3zM14.5,8a1.5,1.5 0 1,1 0,-3 1.5,1.5 0 0,1 0,3zM17.5,12a1.5,1.5 0 1,1 0,-3 1.5,1.5 0 0,1 0,3z";
+    private static final String FILM = "M18,4l2,4h-3l-2,-4h-2l2,4h-3l-2,-4H8l2,4H7L5,4H4C2.9,4 2,4.9 2,6v12c0,1.1 0.9,2 2,2h16c1.1,0 2,-0.9 2,-2V4h-4z";
+    private static final String MAP = "M20.5,3l-0.16,0.03L15,5.1 9,3 3.36,4.9c-0.21,0.07 -0.36,0.25 -0.36,0.48V20.5c0,0.28 0.22,0.5 0.5,0.5l0.16,-0.03L9,18.9l6,2.1 5.64,-1.9c0.21,-0.07 0.36,-0.25 0.36,-0.48V3.5c0,-0.28 -0.22,-0.5 -0.5,-0.5zM15,19l-6,-2.11V5l6,2.11V19z";
     private static final String TRASH = "M6,19c0,1.1 0.9,2 2,2h8c1.1,0 2,-0.9 2,-2V7H6v12zM19,4h-3.5l-1,-1h-5l-1,1H5v2h14V4z";
 
     private static final String GEAR = "M12,8a4,4 0 1,0 0.01,0zM10.5,2h3l0.5,2.6 1.7,0.7 2.2,-1.5 2.1,2.1 -1.5,2.2 0.7,1.7 2.8,0.7v3l-2.8,0.5 -0.7,1.7 1.5,2.2 -2.1,2.1 -2.2,-1.5 -1.7,0.7 -0.5,2.8h-3l-0.5,-2.8 -1.7,-0.7 -2.2,1.5 -2.1,-2.1 1.5,-2.2 -0.7,-1.7 -2.8,-0.5v-3l2.8,-0.5 0.7,-1.7 -1.5,-2.2 2.1,-2.1 2.2,1.5 1.7,-0.7z";
@@ -89,6 +94,18 @@ public final class Icons {
         put(m, c, spec(CHAT, "#FF4081", "#FF9E80"), R.string.ifl_typing_on, R.string.ifl_typing_off);
         put(m, c, spec(EYE_OFF, "#651FFF", "#B388FF"), R.string.ifl_seen_on, R.string.ifl_seen_off);
         put(m, c, spec(DOWNLOAD, "#00B0FF", "#18FFFF"), R.string.ifl_postbtn_on, R.string.ifl_postbtn_off);
+        put(m, c, spec(FILM, "#FF5252", "#FF8A80"), R.string.ifl_ui_h264, 0);
+        put(m, c, spec(CHAT, "#00B8D4", "#84FFFF"), R.string.ifl_ui_dm_media, 0);
+        put(m, c, spec(MAP, "#FF6D00", "#FFD180"), R.string.ifl_ui_visits, 0);
+        put(m, c, spec(EYE_OFF, "#651FFF", "#B388FF"), R.string.ifl_ui_sugg_posts, 0);
+        put(m, c, spec(EYE_OFF, "#00897B", "#80CBC4"), R.string.ifl_ui_counts, 0);
+        put(m, c, spec(GRID, "#5E35B1", "#B39DDB"), R.string.ifl_ui_tabs, 0);
+        put(m, c, spec(EYE_OFF, "#D81B60", "#F48FB1"), R.string.ifl_hidden_title, 0);
+        put(m, c, spec(SAVE, "#3949AB", "#9FA8DA"), R.string.ifl_archive_title, 0);
+        put(m, c, spec(PALETTE, "#8E24AA", "#CE93D8"), R.string.ifl_look_title, 0);
+        put(m, c, spec(CHART, "#00ACC1", "#80DEEA"), R.string.ifl_usage_title, 0);
+        put(m, c, spec(GEAR, "#455A64", "#B0BEC5"), R.string.ifl_mc_title, 0);
+        put(m, c, spec(DOWNLOAD, "#0091EA", "#80D8FF"), R.string.ifl_fonts_repo_title, 0);
         return m;
     }
 

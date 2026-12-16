@@ -681,4 +681,13 @@
     <string name="ifl_msg_translate">ترجمة</string>
     <string name="ifl_trash_media_saved">الوسائط محفوظة (المعرض: Instafel/Deleted)</string>
     <string name="ifl_rec_note_send">حفظ وإرسال</string>
+    <string name="ifl_fonts_repo_title">متجر الخطوط والإيموجي</string>
+    <string name="ifl_fonts_repo_short">تصفح الخطوط ومجموعات الإيموجي مع معاينة وحمّلها وطبّقها</string>
+    <string name="ifl_fonts_repo_desc">المعاينة تظهر دون تحميل الخط كاملاً؛ الضغط على تحميل يجلبه في الخلفية مع شريط تقدم ثم يطبّقه.</string>
+    <string name="ifl_fonts_repo_loading">جارٍ التحميل…</string>
+    <string name="ifl_fonts_repo_empty">لا توجد عناصر في المتجر بعد</string>
+    <string name="ifl_fonts_repo_failed">تعذّر الوصول للمتجر — تحقق من اتصالك</string>
+    <string name="ifl_fonts_repo_download">تحميل</string>
+    <string name="ifl_fonts_repo_downloading">جارٍ التحميل…</string>
+    <string name="ifl_fonts_repo_applied">مطبّق ✓</string>
 </resources>

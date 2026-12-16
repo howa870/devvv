@@ -1,0 +1,37 @@
+{
+  "note": "The fonts & emoji store reads this file. Each item: name, kind (font|emoji), size in bytes, url (the .ttf/.otf), preview (a small PNG shown in the list), by (credit/licence). Add your own items here. Apple's San Francisco and Apple Color Emoji are proprietary and are NOT redistributed here; add your own copy if you have the right to.",
+  "items": [
+    {
+      "name": "Noto Naskh Arabic",
+      "kind": "font",
+      "size": 580000,
+      "by": "Google — SIL OFL 1.1",
+      "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/notonaskharabic/NotoNaskhArabic%5Bwght%5D.ttf",
+      "preview": "https://raw.githubusercontent.com/wwgtr/WWGTR-Insta/main/fonts/previews/noto-naskh.png"
+    },
+    {
+      "name": "Cairo",
+      "kind": "font",
+      "size": 320000,
+      "by": "SIL OFL 1.1",
+      "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/cairo/Cairo%5Bslnt,wght%5D.ttf",
+      "preview": "https://raw.githubusercontent.com/wwgtr/WWGTR-Insta/main/fonts/previews/cairo.png"
+    },
+    {
+      "name": "Tajawal",
+      "kind": "font",
+      "size": 120000,
+      "by": "SIL OFL 1.1",
+      "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/tajawal/Tajawal-Regular.ttf",
+      "preview": "https://raw.githubusercontent.com/wwgtr/WWGTR-Insta/main/fonts/previews/tajawal.png"
+    },
+    {
+      "name": "Noto Emoji (open)",
+      "kind": "emoji",
+      "size": 9000000,
+      "by": "Google — SIL OFL 1.1",
+      "url": "https://raw.githubusercontent.com/googlefonts/noto-emoji/main/fonts/NotoColorEmoji.ttf",
+      "preview": "https://raw.githubusercontent.com/wwgtr/WWGTR-Insta/main/fonts/previews/noto-emoji.png"
+    }
+  ]
+}

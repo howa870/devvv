@@ -67,14 +67,32 @@ public final class MenuView extends ScrollView {
         LinearLayout box = new LinearLayout(getContext());
         box.setOrientation(LinearLayout.VERTICAL);
         box.setPadding(dp(22), dp(24), dp(22), dp(22));
+        box.setGravity(Gravity.CENTER_HORIZONTAL);
         GradientDrawable bg = new GradientDrawable(GradientDrawable.Orientation.TL_BR,
                 new int[]{Color.parseColor("#6D28D9"), Color.parseColor("#DB2777"), Color.parseColor("#F59E0B")});
         bg.setCornerRadius(dp(26));
         box.setBackground(bg);
-        TextView title = text("Instafel", 30, Color.WHITE);
+        // tapping the name opens the Telegram channel
+        TextView title = text("TechCsl", 30, Color.WHITE);
         title.setTypeface(Typeface.DEFAULT_BOLD);
+        title.setGravity(Gravity.CENTER);
+        title.setOnClickListener(v -> {
+            try {
+                getContext().startActivity(new android.content.Intent(android.content.Intent.ACTION_VIEW,
+                        android.net.Uri.parse("https://t.me/TechCsl")).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK));
+            } catch (Throwable ignored) { }
+        });
         box.addView(title);
-        box.addView(text(version, 13, Color.parseColor("#EEFFFFFF")));
+        // the salawat, centred, drawn with the app's own font (FontManager swaps it at the source)
+        TextView salawat = text("اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَآلِ مُحَمَّد", 15, Color.WHITE);
+        salawat.setGravity(Gravity.CENTER);
+        salawat.setTextDirection(View.TEXT_DIRECTION_RTL);
+        salawat.setPadding(0, dp(8), 0, 0);
+        try {
+            Typeface mapped = instafel.app.font.FontManager.map(salawat.getTypeface());
+            if (mapped != null) salawat.setTypeface(mapped);
+        } catch (Throwable ignored) { }
+        box.addView(salawat);
         return box;
     }
 

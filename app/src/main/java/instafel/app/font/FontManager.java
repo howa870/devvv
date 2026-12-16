@@ -294,6 +294,30 @@ public final class FontManager {
         return Result.OK;
     }
 
+    /** Installs a font file already on disk (downloaded by the repo browser). Never deletes src. */
+    public static Result chooseFile(Context context, File src, boolean emoji) {
+        Application a = (Application) context.getApplicationContext();
+        if (app == null) app = a;
+        File dir = new File(a.getFilesDir(), DIR);
+        if (!dir.isDirectory() && !dir.mkdirs()) return Result.ERROR;
+        if (src == null || !src.isFile()) return Result.ERROR;
+        if (src.length() > MAX_FONT_BYTES) return Result.TOO_BIG;
+        if (!loads(src)) return Result.NOT_A_FONT;
+        if (emoji && textFile == null && Build.VERSION.SDK_INT >= 29 && coversLatin(src) && systemBaseFont() == null) return Result.NEEDS_TEXT_BASE;
+        File dest = new File(dir, (emoji ? "emoji" : "text") + ".font");
+        try (InputStream in = new java.io.FileInputStream(src); FileOutputStream out = new FileOutputStream(dest)) {
+            byte[] buf = new byte[64 * 1024];
+            int n;
+            while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
+        } catch (Throwable t) {
+            return Result.ERROR;
+        }
+        prefs().edit().putString(emoji ? KEY_EMOJI : KEY_TEXT, dest.getAbsolutePath()).apply();
+        broken = false;
+        rebuild();
+        return Result.OK;
+    }
+
     /** Forgets both fonts. Screens return to Instagram's own typefaces as they are redrawn. */
     public static void reset(Context context) {
         if (app == null) app = (Application) context.getApplicationContext();

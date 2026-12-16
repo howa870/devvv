@@ -61,7 +61,6 @@ public class ifl_a_menu extends AppCompatActivity {
         addLook(menu);
         addTools(menu);
         addGeneral(menu, preferenceManager);
-        addAbout(menu);
         setContentView(menu);
         warnAboutDebugMode(preferenceManager);
         String pf = getIntent() == null ? null : getIntent().getStringExtra("pick_font");
@@ -87,8 +86,8 @@ public class ifl_a_menu extends AppCompatActivity {
         MenuView.Section s = menu.section(R.string.ifl_section_media);
         screen(s, R.string.ifl_media_tile, R.string.ifl_media_title, R.string.ifl_ui_media_d, ifl_a_media_saver.class);
         feature(s, Features.POST_BUTTONS, R.string.ifl_postbtn_on, R.string.ifl_ui_postbtn, R.string.ifl_ui_postbtn_d);
-        feature(s, Features.CONVERT_H264, R.string.ifl_postbtn_on, R.string.ifl_ui_h264, R.string.ifl_ui_h264_d);
-        feature(s, Features.DM_MEDIA_SAVE, R.string.ifl_postbtn_on, R.string.ifl_ui_dm_media, R.string.ifl_ui_dm_media_d);
+        feature(s, Features.CONVERT_H264, R.string.ifl_ui_h264, R.string.ifl_ui_h264, R.string.ifl_ui_h264_d);
+        feature(s, Features.DM_MEDIA_SAVE, R.string.ifl_ui_dm_media, R.string.ifl_ui_dm_media, R.string.ifl_ui_dm_media_d);
         s.action(Icons.of(this, R.string.ifl_voice_tile_title), R.string.ifl_voice_tile_title, 0,
                 () -> startActivity(new Intent(ifl_a_menu.this, ifl_a_voice_picker.class)));
         s.toggle(Icons.of(this, R.string.ifl_call_tile_on), R.string.ifl_ui_call, R.string.ifl_ui_call_d, new MenuView.Toggle() {
@@ -105,6 +104,8 @@ public class ifl_a_menu extends AppCompatActivity {
                 () -> pickFont(REQ_EMOJI));
         s.action(Icons.of(this, R.string.ifl_font_tile), R.string.ifl_sf_title, R.string.ifl_sf_desc,
                 () -> startActivity(new Intent(ifl_a_menu.this, ifl_a_story_fonts.class)));
+        s.action(Icons.of(this, R.string.ifl_fonts_repo_title), R.string.ifl_fonts_repo_title, R.string.ifl_fonts_repo_short,
+                () -> startActivity(new Intent(ifl_a_menu.this, ifl_a_fonts_repo.class)));
         s.action(Icons.of(this, R.string.ifl_font_reset), R.string.ifl_font_reset, 0, () -> {
             FontManager.reset(ifl_a_menu.this);
             refreshFontRows();
@@ -120,21 +121,21 @@ public class ifl_a_menu extends AppCompatActivity {
                         })
                         .show());
         lang[0].setDescription(Translator.NAMES[Translator.selected(this)]);
-        s.action(Icons.of(this, R.string.ifl_ui_seen), R.string.ifl_hidden_title, R.string.ifl_hidden_settings_d,
+        s.action(Icons.of(this, R.string.ifl_hidden_title), R.string.ifl_hidden_title, R.string.ifl_hidden_settings_d,
                 () -> instafel.app.ui.HiddenChatsUi.settings(ifl_a_menu.this));
-        s.action(Icons.of(this, R.string.ifl_ui_seen), R.string.ifl_archive_title, R.string.ifl_archive_d,
+        s.action(Icons.of(this, R.string.ifl_archive_title), R.string.ifl_archive_title, R.string.ifl_archive_d,
                 () -> startActivity(new android.content.Intent(ifl_a_menu.this, ifl_a_archive.class)));
-        s.action(Icons.of(this, R.string.ifl_ui_seen), R.string.ifl_look_title, R.string.ifl_look_d,
+        s.action(Icons.of(this, R.string.ifl_look_title), R.string.ifl_look_title, R.string.ifl_look_d,
                 () -> startActivity(new Intent(ifl_a_menu.this, ifl_a_look.class)));
         feature(s, Features.DM_FULL_DATES, R.string.ifl_seen_on, R.string.ifl_ui_dates, R.string.ifl_ui_dates_d);
         feature(s, Features.HIDE_THREADS, R.string.ifl_notes_on, R.string.ifl_ui_threads, R.string.ifl_ui_threads_d);
         feature(s, Features.HIDE_THREADS_PROFILE, R.string.ifl_notes_on, R.string.ifl_ui_threads_profile, R.string.ifl_ui_threads_profile_d);
         feature(s, Features.HIDE_PEOPLE_SUGGESTIONS, R.string.ifl_notes_on, R.string.ifl_ui_people_sugg, R.string.ifl_ui_people_sugg_d);
         feature(s, Features.STORY_MENTIONS, R.string.ifl_notes_on, R.string.ifl_ui_story_mentions, R.string.ifl_ui_story_mentions_d);
-        feature(s, Features.VISIT_LOG, R.string.ifl_notes_on, R.string.ifl_ui_visits, R.string.ifl_ui_visits_d);
-        feature(s, Features.HIDE_SUGGESTED_POSTS, R.string.ifl_notes_on, R.string.ifl_ui_sugg_posts, R.string.ifl_ui_sugg_posts_d);
-        feature(s, Features.HIDE_COUNTS, R.string.ifl_notes_on, R.string.ifl_ui_counts, R.string.ifl_ui_counts_d);
-        s.action(Icons.of(this, R.string.ifl_notes_on), R.string.ifl_ui_tabs, R.string.ifl_ui_tabs_d, this::chooseTabs);
+        feature(s, Features.VISIT_LOG, R.string.ifl_ui_visits, R.string.ifl_ui_visits, R.string.ifl_ui_visits_d);
+        feature(s, Features.HIDE_SUGGESTED_POSTS, R.string.ifl_ui_sugg_posts, R.string.ifl_ui_sugg_posts, R.string.ifl_ui_sugg_posts_d);
+        feature(s, Features.HIDE_COUNTS, R.string.ifl_ui_counts, R.string.ifl_ui_counts, R.string.ifl_ui_counts_d);
+        s.action(Icons.of(this, R.string.ifl_ui_tabs), R.string.ifl_ui_tabs, R.string.ifl_ui_tabs_d, this::chooseTabs);
         feature(s, Features.LOCAL_BADGE, R.string.ifl_employee_on, R.string.ifl_ui_badge, R.string.ifl_ui_badge_d);
         feature(s, Features.MAX_VIDEO_QUALITY, R.string.ifl_autoplay_on, R.string.ifl_ui_quality, R.string.ifl_ui_quality_d);
         feature(s, Features.NO_AUTOPLAY, R.string.ifl_autoplay_on, R.string.ifl_ui_autoplay, R.string.ifl_ui_restart_d);
@@ -151,9 +152,9 @@ public class ifl_a_menu extends AppCompatActivity {
         feature(s, Features.TRACE_DEEP, R.string.ifl_taps_on, R.string.ifl_ui_trace_deep, R.string.ifl_ui_trace_deep_d);
         s.action(Icons.of(this, R.string.ifl_trace_save), R.string.ifl_trace_save, 0, this::saveTrace);
         s.action(Icons.of(this, R.string.ifl_dmscan_tile), R.string.ifl_ui_dmscan, 0, this::scanMessages);
-        s.action(Icons.of(this, R.string.ifl_diag_tile), R.string.ifl_usage_title, R.string.ifl_usage_d,
+        s.action(Icons.of(this, R.string.ifl_usage_title), R.string.ifl_usage_title, R.string.ifl_usage_d,
                 () -> startActivity(new Intent(ifl_a_menu.this, ifl_a_usage.class)));
-        s.action(Icons.of(this, R.string.ifl_diag_tile), R.string.ifl_mc_title, R.string.ifl_mc_short,
+        s.action(Icons.of(this, R.string.ifl_mc_title), R.string.ifl_mc_title, R.string.ifl_mc_short,
                 () -> startActivity(new Intent(ifl_a_menu.this, ifl_a_metaconfig.class)));
     }
 
@@ -173,23 +174,6 @@ public class ifl_a_menu extends AppCompatActivity {
         if (preferenceManager.getPreferenceBoolean(PreferenceKeys.ifl_show_admin_dash_as_tile, false)) {
             s.action(menu.plain(R.drawable.ifl_admin), R.string.ifl_ui_admin, 0, this::openAdminDashboard);
         }
-    }
-
-    private void addAbout(MenuView menu) {
-        MenuView.Section s = menu.section(R.string.ifl_a1_01);
-        MenuView.Row about = s.action(menu.plain(R.drawable.ifl_about), R.string.ifl_a1_01, R.string.ifl_ui_credit,
-                () -> GeneralFn.startIntent(ifl_a_menu.this, ifl_a_about.class));
-        about.view.setOnLongClickListener(v -> {
-            if (InstafelEnv.PRODUCTION_MODE) {
-                openAdminDashboard();
-            } else {
-                Toast.makeText(ifl_a_menu.this, "Admin dasboard isn't available on custom generations.", Toast.LENGTH_SHORT).show();
-            }
-            return true;
-        });
-        web(s, menu, R.drawable.ifl_community_icon, R.string.ifl_ui_chat, "https://t.me/instafel");
-        web(s, menu, R.drawable.ifl_about, R.string.ifl_ui_guide, "https://instafel.mamii.dev/wiki");
-        web(s, menu, R.drawable.ifl_developer, R.string.ifl_ui_source, "https://github.com/mamiiblt/instafel");
     }
 
     private void feature(MenuView.Section s, final String key, int iconRes, int title, int desc) {
