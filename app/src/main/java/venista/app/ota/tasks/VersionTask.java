@@ -88,7 +88,7 @@ public class VersionTask extends AsyncTask<String, Void, String> {
                 return;
             }
             new BuildInfoTask(act, ifl_version, ifl_type, lastVersion, venistaDialog, checkType).execute(
-                    "https://api.mamii.dev/content/rels/get/" + lastVersion
+                    "" + lastVersion
             );
         } catch (Exception e) {
             e.printStackTrace();

@@ -119,7 +119,7 @@ public class CheckUpdates {
             if (jsonObject.has("id") && jsonObject.has("name") && jsonObject.has("current_version")) {
                 AutoUpdateInfo autoUpdateInfo = new AutoUpdateInfo(jsonObject.getString("id"), jsonObject.getString("name"), jsonObject.getInt("current_version"));
                 new BackupUpdateTask(activity, preferenceManager, autoUpdateInfo, iflLocale)
-                        .execute("https://raw.githubusercontent.com/venista/backups/main/" + autoUpdateInfo.getBackup_id() + "/manifest.json");
+                        .execute("" + autoUpdateInfo.getBackup_id() + "/manifest.json");
             } else {
                 Toast.makeText(activity, LocalizedStringGetter.getDialogLocalizedString(activity, iflLocale, "ifl_a11_26"), Toast.LENGTH_SHORT).show();
             }
@@ -132,14 +132,14 @@ public class CheckUpdates {
     private static void checkChangelog(Activity activity, long j, long j2) {
         int ifl_version = IflEnvironment.getIflVersion(activity);
         if (j - j2 < 3600000 || ifl_version == 204) {
-            new ChangelogTask(activity, ifl_version).execute("https://api.github.com/repos/venista/venista/contents/mcq.json");
+            new ChangelogTask(activity, ifl_version).execute("");
         }
     }
 
     public static void check(Activity activity, boolean checkType) {
         int ifl_version = IflEnvironment.getIflVersion(activity);
         String ifl_type = IflEnvironment.getType(activity);
-        new VersionTask(activity, ifl_type, ifl_version, checkType).execute("https://api.mamii.dev/content/rels/list?page=1");
+        new VersionTask(activity, ifl_type, ifl_version, checkType).execute("");
     }
 
     public static void showBackupUpdateDialog(Activity activity, Locale locale, String backupId) {
@@ -169,7 +169,7 @@ public class CheckUpdates {
                     System.exit(0);
                     venistaDialog.dismiss();
                 },
-                view -> GeneralFn.openInWebBrowser(activity, "https://venista.mamii.dev/backup?id=" + backupId));
+                view -> GeneralFn.openInWebBrowser(activity, "" + backupId));
         venistaDialog.addSpace("bottom_space", 27);
         venistaDialog.show();
     }

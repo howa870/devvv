@@ -40,7 +40,7 @@ import venista.app.utils.types.PreferenceKeys;
 
 public class GeneralFn {
 
-    public static String DEFAULT_API_PATH = "https://api.mamii.dev";
+    public static String DEFAULT_API_PATH = "";
 
     public static String getApiUrl(Activity activity) {
         PreferenceManager preferenceManager = new PreferenceManager(activity);
@@ -142,6 +142,7 @@ public class GeneralFn {
     }
 
     public static void openInWebBrowser(Context ctx, String url) {
+        if (url == null || url.trim().isEmpty()) return; // removed links open nothing
         try {
             Intent intent = new Intent("android.intent.action.VIEW", Uri.parse(url));
             intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);

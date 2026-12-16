@@ -71,7 +71,7 @@ public class ifl_a_ota extends AppCompatActivity {
         switchView = tileSetting.getSwitchView();
 
         findViewById(R.id.ifl_tile_ota_venista_updater).setOnClickListener(view -> {
-            GeneralFn.openInWebBrowser(ifl_a_ota.this, "https://venista.mamii.dev/about_updater");
+            GeneralFn.openInWebBrowser(ifl_a_ota.this, "");
         });
 
         if (preferenceManager.getPreferenceBoolean(PreferenceKeys.ifl_ota_setting, false)) {

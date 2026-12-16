@@ -155,7 +155,7 @@ public class ifl_a_patches_info  extends AppCompatActivity {
                         venistaDialog.dismiss();
                         String patchURL = patchInfo.path.replaceAll("\\.", "/") + ".kt";
                         openInWebBrowser(ifl_a_patches_info.this,
-                        "https://github.com/mamiiblt/venista/blob/dev/patcher-core/src/main/kotlin/venista/patcher/core/" + patchURL);
+                        "" + patchURL);
                     }
                 });
         venistaDialog.addSpace("bottom_space", 27);

@@ -112,7 +112,7 @@ public class ifl_a_library_backup extends AppCompatActivity implements ApiCallba
         });
 
         ApiGetString apiGetString = new ApiGetString(this, 11);
-        apiGetString.execute("https://raw.githubusercontent.com/venista/backups/main/backups.json");
+        apiGetString.execute("");
     }
 
     public void setAutoUpdateState(boolean newState) {

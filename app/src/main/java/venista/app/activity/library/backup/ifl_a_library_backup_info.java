@@ -84,7 +84,7 @@ public class ifl_a_library_backup_info extends AppCompatActivity implements ApiC
                 backup = new Backup(backupItem.getString("id"), backupItem.getString("name"), backupItem.getString("author"));
 
                 ApiGetString apiGetString = new ApiGetString(this, 11);
-                apiGetString.execute("https://raw.githubusercontent.com/venista/backups/main/" + backup.getId() + "/manifest.json");
+                apiGetString.execute("" + backup.getId() + "/manifest.json");
 
             } else {
                 Toast.makeText(this, this.getString(R.string.ifl_a11_17), Toast.LENGTH_SHORT).show();
@@ -145,7 +145,7 @@ public class ifl_a_library_backup_info extends AppCompatActivity implements ApiC
                         tileAboutAuthor.setOnClickListener(view -> GeneralFn.startIntentWithString(ifl_a_library_backup_info.this, ifl_a_library_backup_info_author.class, backup.getAuthorSocials().toString()));
                         tileApplyBackup.setOnClickListener(view -> {
                             ApiGetString apiGetString = new ApiGetString(ifl_a_library_backup_info.this, 14);
-                            apiGetString.execute("https://raw.githubusercontent.com/venista/backups/main/" + backup.getId() + "/backup.ibackup");
+                            apiGetString.execute("" + backup.getId() + "/backup.ibackup");
                         });
                         areaContent.setVisibility(View.VISIBLE);
                         areaLoading.setVisibility(View.GONE);

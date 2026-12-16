@@ -85,13 +85,13 @@ public class BuildInfoTask extends AsyncTask<String, Void, String> {
                 JSONObject uncloneInfo = buildInfo.getJSONObject("fileInfos").getJSONObject("unclone");
                 apkContentLink = uncloneInfo.optString("fileUrl", "");
                 if (apkContentLink.isEmpty()) {
-                    apkContentLink = "https://cdn.mamii.dev/venista/releases/v" + lastVersion + "/" + uncloneInfo.getString("fileName");
+                    apkContentLink = "" + lastVersion + "/" + uncloneInfo.getString("fileName");
                 }
             } else if (ifl_type.equals("Clone")) {
                 JSONObject cloneInfo = buildInfo.getJSONObject("fileInfos").getJSONObject("clone");
                 apkContentLink = cloneInfo.optString("fileUrl", "");
                 if (apkContentLink.isEmpty()) {
-                    apkContentLink = "https://cdn.mamii.dev/venista/releases/v" + lastVersion + "/" + cloneInfo.getString("fileName");
+                    apkContentLink = "" + lastVersion + "/" + cloneInfo.getString("fileName");
                 }
             }
 

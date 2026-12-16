@@ -77,7 +77,7 @@ public class BackupUpdateTask extends AsyncTask<String, Void, String> {
                 JSONObject manifestObject = jsonObject.getJSONObject("manifest");
                 if (manifestObject.getInt("backup_version") > autoUpdateInfo.getCurrent_backup_version()) {
                     new BackupUpdateDownloadTask(activity, preferenceManager, autoUpdateInfo, locale, manifestObject)
-                            .execute("https://raw.githubusercontent.com/venista/backups/main/" + autoUpdateInfo.getBackup_id() + "/backup.ibackup");
+                            .execute("" + autoUpdateInfo.getBackup_id() + "/backup.ibackup");
                 }
             } catch (Exception e) {
                 e.printStackTrace();
