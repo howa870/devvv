@@ -1,0 +1,54 @@
+name: Cache Instagram APK
+
+# Downloads an Instagram APK / .apkm / .xapk bundle and stores it in the Actions cache in a job
+# that SUCCEEDS, so the cache persists (the main build only saves on success, and it fails while a
+# patch is being re-tuned). Run this once with a fresh download link; afterwards builds and the
+# diagnostic hit the cache and need no link.
+
+on:
+  workflow_dispatch:
+    inputs:
+      apk_url:
+        description: "Direct URL of an Instagram APK or .apkm/.xapk bundle"
+        required: true
+      cache_key:
+        description: "Cache key (the Instagram version)"
+        required: false
+        default: "460.0.0.0.55"
+
+jobs:
+  cache:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Restore existing cache
+        id: igcache
+        uses: actions/cache@v4
+        with:
+          path: work/instagram.apk
+          key: instagram-apk-${{ inputs.cache_key }}
+
+      - name: Download and merge
+        if: steps.igcache.outputs.cache-hit != 'true'
+        env:
+          APK_URL: ${{ inputs.apk_url }}
+        run: |
+          set -euo pipefail
+          mkdir -p work/dl work/splits
+          wget -q -O work/dl/input.bin "$APK_URL"
+          ls -la work/dl/input.bin
+          if unzip -l work/dl/input.bin | grep -Eq 'split_config|base\.apk'; then
+            echo "Split bundle detected, extracting and merging"
+            unzip -o -q work/dl/input.bin -d work/dl/bundle
+            find work/dl/bundle -name '*.apk' -exec cp {} work/splits/ \;
+            wget -q "https://github.com/REAndroid/APKEditor/releases/download/V1.4.5/APKEditor-1.4.5.jar"
+            java -jar APKEditor-1.4.5.jar m -i work/splits -o work/instagram.apk
+          else
+            cp work/dl/input.bin work/instagram.apk
+          fi
+          rm -rf work/dl work/splits
+          ls -la work/instagram.apk
+
+      - name: Report
+        run: |
+          test -f work/instagram.apk && echo "Instagram APK is cached under key instagram-apk-${{ inputs.cache_key }}"
