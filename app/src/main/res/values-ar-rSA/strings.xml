@@ -610,4 +610,11 @@
     <string name="ifl_look_size">الحجم</string>
     <string name="ifl_look_kind">النوع</string>
     <string name="ifl_look_draws">يدعم رسم</string>
+    <string name="ifl_trash_title">سلة المهملات</string>
+    <string name="ifl_trash_unknown">لم يتم العثور على هذه المحادثة في قائمة المحادثات بعد</string>
+    <string name="ifl_trash_empty">لا توجد رسائل محذوفة أو معدلة محفوظة في هذه المحادثة</string>
+    <string name="ifl_trash_all">المحادثة المحفوظة كاملة</string>
+    <string name="ifl_trash_sent">أُرسلت:</string>
+    <string name="ifl_trash_gone">حُذفت / رُصدت:</string>
+    <string name="ifl_trash_sender">المرسل:</string>
 </resources>

@@ -69,6 +69,8 @@ public final class ChatLayer {
     private final FrameLayout layer;
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final ImageView file;
+    private final ImageView trash;
+    private final instafel.app.dm.ChatTrash.Icon trashIcon = new instafel.app.dm.ChatTrash.Icon();
     private final LinearLayout converting;
     private final View mic;
     private final WeakHashMap<View, Object[]> painted = new WeakHashMap<>();
@@ -124,6 +126,7 @@ public final class ChatLayer {
         layer.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
         ((ViewGroup) a.getWindow().getDecorView()).addView(layer, new FrameLayout.LayoutParams(-1, -1));
         file = button(Icons.voiceFile(), R.string.ifl_voice_tile_title, v -> openPicker());
+        trash = button(trashIcon, R.string.ifl_trash_title, v -> instafel.app.dm.ChatTrash.show(activity, chat));
         converting = pill();
         mic = new View(a);
         mic.setOnTouchListener(new Gesture());
@@ -203,6 +206,7 @@ public final class ChatLayer {
 
     private void hide() {
         file.setVisibility(View.GONE);
+        trash.setVisibility(View.GONE);
         converting.setVisibility(View.GONE);
         mic.setVisibility(View.GONE);
     }
@@ -230,6 +234,13 @@ public final class ChatLayer {
         // the chat on screen right now, even when its name could not be read
         currentChat = chat;
         VoiceJob.tick(activity, chat);
+        // the chat's trash bin, on the typing bar at the side away from Instafel's file button
+        int gone = instafel.app.dm.ChatTrash.count(activity, chat);
+        if (chat.isEmpty()) trash.setVisibility(View.GONE);
+        else {
+            trashIcon.setCount(Math.max(0, gone));
+            put(trash, dp(8), at[1] - dp(42));
+        }
         if (VoiceJob.isConverting()) put(converting, dp(96), at[1] - dp(40));
         else converting.setVisibility(View.GONE);
         // the chat's own full-screen background (behind the header, messages and composer);

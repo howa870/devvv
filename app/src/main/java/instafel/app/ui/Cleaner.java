@@ -194,7 +194,7 @@ public final class Cleaner {
             }
             // every host keeps its own cuts (the settings page and the chats list can both be open)
             for (View old : new ArrayList<>(cutHosts)) {
-                if (!byHost.containsKey(old)) { ComposeCollapser.set(a, old, "cleaner", null, background); cutHosts.remove(old); }
+                if (!byHost.containsKey(old)) { ComposeCollapser.drop(old, "cleaner"); cutHosts.remove(old); }
             }
             for (java.util.Map.Entry<View, List<int[]>> en : byHost.entrySet()) {
                 ComposeCollapser.set(a, en.getKey(), "cleaner", en.getValue(), background);

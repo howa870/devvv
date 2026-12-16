@@ -292,9 +292,13 @@ public final class HiddenChatsUi {
                 float top = c.view.getTranslationY() + origin[1] - at[1];
                 cut.add(new int[]{Math.round(top), Math.round(top) + c.view.getHeight()});
             }
-            if (collapsedHost != null && collapsedHost != host) ComposeCollapser.set(a, collapsedHost, "hidden", null, color);
+            if (host == null) {
+                // no hidden row on screen this frame: the twin keeps drawing the whole list
+                if (collapsedHost != null) ComposeCollapser.set(a, collapsedHost, "hidden", null, color);
+                return;
+            }
+            if (collapsedHost != null && collapsedHost != host) ComposeCollapser.drop(collapsedHost, "hidden");
             collapsedHost = host;
-            if (host == null) return;
             for (Cover c : covers) if (c.inList && c.host == host) c.view.setVisibility(View.INVISIBLE);
             ComposeCollapser.set(a, host, "hidden", cut, color);
         }
@@ -449,7 +453,7 @@ public final class HiddenChatsUi {
         }
 
         private void clear() {
-            if (collapsedHost != null) { ComposeCollapser.set(a, collapsedHost, "hidden", null, color); collapsedHost = null; }
+            if (collapsedHost != null) { ComposeCollapser.drop(collapsedHost, "hidden"); collapsedHost = null; }
             if (layer != null) layer.removeAllViews();
             covers.clear();
             for (View r : new ArrayList<>(folded.keySet())) unfold(r);

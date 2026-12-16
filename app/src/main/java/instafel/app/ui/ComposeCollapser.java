@@ -44,7 +44,12 @@ public final class ComposeCollapser extends View {
     public static void set(Activity a, View host, String owner, List<int[]> cuts, int background) {
         ComposeCollapser c = BY_HOST.get(host);
         if (cuts == null || cuts.isEmpty()) {
-            if (c != null) c.drop(owner);
+            // the twin stays (drawing the whole list) until the owner is dropped for good: taking it
+            // away for one frame and back the next showed the cut rows for that frame (the flicker)
+            if (c != null && c.owners.containsKey(owner)) {
+                c.owners.put(owner, new ArrayList<>());
+                if (c.getParent() instanceof ViewGroup) c.update((ViewGroup) c.getParent());
+            }
             return;
         }
         ViewGroup root = (ViewGroup) a.getWindow().getDecorView();
@@ -52,9 +57,21 @@ public final class ComposeCollapser extends View {
             c = new ComposeCollapser(a, host, background);
             BY_HOST.put(host, c);
             root.addView(c, new FrameLayout.LayoutParams(host.getWidth(), host.getHeight()));
+            // laid out at once, so it draws in this very frame (not a frame later, with the list
+            // already hidden: that frame was empty)
+            c.measure(View.MeasureSpec.makeMeasureSpec(host.getWidth(), View.MeasureSpec.EXACTLY),
+                    View.MeasureSpec.makeMeasureSpec(host.getHeight(), View.MeasureSpec.EXACTLY));
+            c.layout(0, 0, host.getWidth(), host.getHeight());
+            instafel.app.trace.Trace.step("collapser", "twin made for a list of " + host.getWidth() + "x" + host.getHeight());
         }
         c.owners.put(owner, new ArrayList<>(cuts));
         c.update(root);
+    }
+
+    /** Takes this owner's cuts away for good on this host (the twin goes when no owner is left). */
+    public static void drop(View host, String owner) {
+        ComposeCollapser c = host == null ? null : BY_HOST.get(host);
+        if (c != null) c.drop(owner);
     }
 
     /** Forgets this owner's cuts on every host. */

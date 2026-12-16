@@ -105,6 +105,20 @@ public final class UrlDownloader {
                         fetch(soundUrl, audio);
                         muxed = new File(cache, "x_" + stamp + ".mp4");
                         grab("sound file: " + audio.length() + " bytes, " + describe(audio));
+                        // Instagram's sound is xHE-AAC (USAC): the phone's own decoder plays it inside
+                        // Instagram, but galleries, players and apps the video is shared to stay
+                        // silent. It is turned into plain AAC-LC, which everything plays.
+                        File plain = new File(cache, "l_" + stamp + ".m4a");
+                        try {
+                            long t0 = android.os.SystemClock.uptimeMillis();
+                            toAacLc(audio, plain);
+                            grab("sound made plain AAC-LC in " + (android.os.SystemClock.uptimeMillis() - t0) + " ms: " + describe(plain));
+                            audio.delete();
+                            audio = plain;
+                        } catch (Throwable e) {
+                            plain.delete();
+                            grab("sound kept as it was (plain AAC failed: " + e + ")");
+                        }
                         mux(main, audio, muxed);
                         float level = loudness(muxed);
                         instafel.app.diag.Diag.note("grab.mux", "picture + sound joined, " + muxed.length() + " bytes, sound level " + level);
@@ -234,6 +248,122 @@ public final class UrlDownloader {
         } catch (Throwable t) {
             return false;
         } finally {
+            x.release();
+        }
+    }
+
+    /**
+     * Decodes a sound file and encodes it again as stereo AAC-LC in an m4a, with times from zero.
+     */
+    static void toAacLc(File in, File out) throws IOException {
+        MediaExtractor x = new MediaExtractor();
+        MediaCodec dec = null, enc = null;
+        MediaMuxer mm = null;
+        boolean started = false;
+        try {
+            x.setDataSource(in.getAbsolutePath());
+            int track = firstTrack(x, "audio/");
+            if (track < 0) throw new IOException("no sound track");
+            MediaFormat inFmt = x.getTrackFormat(track);
+            x.selectTrack(track);
+            dec = MediaCodec.createDecoderByType(inFmt.getString(MediaFormat.KEY_MIME));
+            dec.configure(inFmt, null, null, 0);
+            dec.start();
+            int rate = inFmt.containsKey(MediaFormat.KEY_SAMPLE_RATE) ? inFmt.getInteger(MediaFormat.KEY_SAMPLE_RATE) : 44100;
+            int ch = inFmt.containsKey(MediaFormat.KEY_CHANNEL_COUNT) ? inFmt.getInteger(MediaFormat.KEY_CHANNEL_COUNT) : 2;
+            mm = new MediaMuxer(out.getAbsolutePath(), MediaMuxer.OutputFormat.MUXER_OUTPUT_MPEG_4);
+            MediaCodec.BufferInfo di = new MediaCodec.BufferInfo(), ei = new MediaCodec.BufferInfo();
+            boolean inDone = false, decDone = false, encDone = false;
+            int muxTrack = -1;
+            long frames = 0; // PCM frames given to the encoder
+            byte[] pending = null;
+            int pendingPos = 0;
+            long guard = 0;
+            while (!encDone && guard++ < 2_000_000) {
+                if (!inDone) {
+                    int ib = dec.dequeueInputBuffer(2000);
+                    if (ib >= 0) {
+                        java.nio.ByteBuffer b = dec.getInputBuffer(ib);
+                        int n = b == null ? -1 : x.readSampleData(b, 0);
+                        if (n < 0) { dec.queueInputBuffer(ib, 0, 0, 0, MediaCodec.BUFFER_FLAG_END_OF_STREAM); inDone = true; }
+                        else { dec.queueInputBuffer(ib, 0, n, Math.max(0, x.getSampleTime()), 0); x.advance(); }
+                    }
+                }
+                // decoded PCM waiting to go into the encoder
+                if (pending == null && !decDone) {
+                    int ob = dec.dequeueOutputBuffer(di, 2000);
+                    if (ob == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED) {
+                        MediaFormat f = dec.getOutputFormat();
+                        if (f.containsKey(MediaFormat.KEY_SAMPLE_RATE)) rate = f.getInteger(MediaFormat.KEY_SAMPLE_RATE);
+                        if (f.containsKey(MediaFormat.KEY_CHANNEL_COUNT)) ch = f.getInteger(MediaFormat.KEY_CHANNEL_COUNT);
+                        if (f.containsKey("pcm-encoding") && f.getInteger("pcm-encoding") != 2)
+                            throw new IOException("decoder gives pcm encoding " + f.getInteger("pcm-encoding"));
+                    } else if (ob >= 0) {
+                        java.nio.ByteBuffer o = dec.getOutputBuffer(ob);
+                        if (o != null && di.size > 0) {
+                            pending = new byte[di.size];
+                            o.position(di.offset);
+                            o.get(pending, 0, di.size);
+                            pendingPos = 0;
+                        }
+                        if ((di.flags & MediaCodec.BUFFER_FLAG_END_OF_STREAM) != 0) decDone = true;
+                        dec.releaseOutputBuffer(ob, false);
+                    }
+                }
+                if (enc == null && (pending != null || decDone)) {
+                    MediaFormat ef = MediaFormat.createAudioFormat(MediaFormat.MIMETYPE_AUDIO_AAC, rate, ch);
+                    ef.setInteger(MediaFormat.KEY_AAC_PROFILE, android.media.MediaCodecInfo.CodecProfileLevel.AACObjectLC);
+                    ef.setInteger(MediaFormat.KEY_BIT_RATE, ch >= 2 ? 192_000 : 128_000);
+                    ef.setInteger(MediaFormat.KEY_MAX_INPUT_SIZE, 1 << 16);
+                    enc = MediaCodec.createEncoderByType(MediaFormat.MIMETYPE_AUDIO_AAC);
+                    enc.configure(ef, null, null, MediaCodec.CONFIGURE_FLAG_ENCODE);
+                    enc.start();
+                }
+                if (enc != null && (pending != null || decDone)) {
+                    int ib = enc.dequeueInputBuffer(2000);
+                    if (ib >= 0) {
+                        java.nio.ByteBuffer b = enc.getInputBuffer(ib);
+                        long pts = frames * 1_000_000L / rate;
+                        if (pending == null) {
+                            enc.queueInputBuffer(ib, 0, 0, pts, MediaCodec.BUFFER_FLAG_END_OF_STREAM);
+                        } else {
+                            b.clear();
+                            int frameBytes = 2 * ch;
+                            int n = Math.min(b.remaining(), pending.length - pendingPos);
+                            n -= n % frameBytes;
+                            if (n <= 0) n = Math.min(b.remaining(), pending.length - pendingPos);
+                            b.put(pending, pendingPos, n);
+                            pendingPos += n;
+                            frames += n / frameBytes;
+                            enc.queueInputBuffer(ib, 0, n, pts, 0);
+                            if (pendingPos >= pending.length) pending = null;
+                        }
+                    }
+                }
+                if (enc != null) {
+                    int ob = enc.dequeueOutputBuffer(ei, 2000);
+                    if (ob == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED) {
+                        muxTrack = mm.addTrack(enc.getOutputFormat());
+                        mm.start();
+                        started = true;
+                    } else if (ob >= 0) {
+                        java.nio.ByteBuffer o = enc.getOutputBuffer(ob);
+                        if ((ei.flags & MediaCodec.BUFFER_FLAG_CODEC_CONFIG) == 0 && ei.size > 0 && started && o != null) {
+                            o.position(ei.offset);
+                            o.limit(ei.offset + ei.size);
+                            mm.writeSampleData(muxTrack, o, ei);
+                        }
+                        if ((ei.flags & MediaCodec.BUFFER_FLAG_END_OF_STREAM) != 0) encDone = true;
+                        enc.releaseOutputBuffer(ob, false);
+                    }
+                }
+            }
+            if (!started || frames == 0) throw new IOException("nothing encoded");
+        } finally {
+            try { if (mm != null && started) mm.stop(); } catch (Throwable ignored) { }
+            try { if (mm != null) mm.release(); } catch (Throwable ignored) { }
+            try { if (dec != null) { dec.stop(); dec.release(); } } catch (Throwable ignored) { }
+            try { if (enc != null) { enc.stop(); enc.release(); } } catch (Throwable ignored) { }
             x.release();
         }
     }

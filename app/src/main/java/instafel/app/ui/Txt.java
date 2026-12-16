@@ -699,6 +699,20 @@ public final class Txt {
                 "النوع");
         t(R.string.ifl_look_draws, "Can draw",
                 "يدعم رسم");
+        t(R.string.ifl_trash_title, "Trash",
+                "سلة المهملات");
+        t(R.string.ifl_trash_unknown, "This chat was not found in Instagram's chat list yet",
+                "لم يتم العثور على هذه المحادثة في قائمة المحادثات بعد");
+        t(R.string.ifl_trash_empty, "No deleted or edited messages saved in this chat",
+                "لا توجد رسائل محذوفة أو معدلة محفوظة في هذه المحادثة");
+        t(R.string.ifl_trash_all, "Whole saved chat",
+                "المحادثة المحفوظة كاملة");
+        t(R.string.ifl_trash_sent, "Sent:",
+                "أُرسلت:");
+        t(R.string.ifl_trash_gone, "Deleted / noticed:",
+                "حُذفت / رُصدت:");
+        t(R.string.ifl_trash_sender, "Sender:",
+                "المرسل:");
     }
 
     private Txt() {}

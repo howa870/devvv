@@ -636,4 +636,11 @@
     <string name="ifl_look_size">Size</string>
     <string name="ifl_look_kind">Type</string>
     <string name="ifl_look_draws">Can draw</string>
+    <string name="ifl_trash_title">Trash</string>
+    <string name="ifl_trash_unknown">This chat was not found in Instagram\'s chat list yet</string>
+    <string name="ifl_trash_empty">No deleted or edited messages saved in this chat</string>
+    <string name="ifl_trash_all">Whole saved chat</string>
+    <string name="ifl_trash_sent">Sent:</string>
+    <string name="ifl_trash_gone">Deleted / noticed:</string>
+    <string name="ifl_trash_sender">Sender:</string>
 </resources>
