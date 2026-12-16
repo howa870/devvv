@@ -100,7 +100,7 @@ jobs:
             unzip -l "$zip" | head -40
             exit 1
           fi
-          echo "ifl_sources.zip contains instafel.app.voice classes."
+          echo "ifl_sources.zip contains techcsl.app.voice classes."
 
       # The core jar embeds the Instafel sources as resources, so it must be rebuilt after
       # they were regenerated. It keeps the same file name (same commit hash).

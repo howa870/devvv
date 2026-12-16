@@ -9,25 +9,25 @@
 <resources>
     <!-- sa -->
     <string name="ifl_a5_10">Engedély megtagadva</string>
-    <string name="ifl_a5_11">"Az Instafel értesítési engedélyét megtagadták. Ha ez a probléma továbbra is fennáll, ne felejtsd el bekapcsolni az értesítéseket az alkalmazás beállításaiban."</string>
+    <string name="ifl_a5_11">"Az TechCsl értesítési engedélyét megtagadták. Ha ez a probléma továbbra is fennáll, ne felejtsd el bekapcsolni az értesítéseket az alkalmazás beállításaiban."</string>
     <string name="ifl_a0_08">Egyéb</string>
-    <string name="ifl_a0_10">Engedélyezi az amoled témát az Instafel tevékenységek, párbeszédpanelek és egyéb részek számára.</string>
+    <string name="ifl_a0_10">Engedélyezi az amoled témát az TechCsl tevékenységek, párbeszédpanelek és egyéb részek számára.</string>
     <string name="ifl_a0_11">Hirdetések eltávolítása</string>
     <string name="ifl_a0_12">Eltávolítja a hírfolyamban, a rövidvideóknál vagy más helyeken megjelenő hirdetéseket.</string>
     <string name="ifl_a0_13">Indítsd újra az appot a módosítások alkalmazásához.</string>
     <string name="ifl_a0_14">Alapértelmezés szerint engedélyezve, nem módosítható.</string>
-    <string name="ifl_a0_15">Instafel telepítő</string>
-    <string name="ifl_a0_16">Használd az Instafel telepítőt az automatikus frissítésekhez a Root / Shizuku segítségével.</string>
-    <!-- me.mamiiblt.instafel.ifl_a_menu -->
+    <string name="ifl_a0_15">TechCsl telepítő</string>
+    <string name="ifl_a0_16">Használd az TechCsl telepítőt az automatikus frissítésekhez a Root / Shizuku segítségével.</string>
+    <!-- me.mamiiblt.techcsl.ifl_a_menu -->
     <string name="ifl_a0_02">Frissítés beállításai</string>
     <string name="ifl_a0_03">Nyelv</string>
     <string name="ifl_a0_04">Könyvtár</string>
     <string name="ifl_a0_05">Névjegy</string>
     <string name="ifl_a0_06">Ez a funkció még nem került hozzáadásra</string>
     <string name="ifl_a0_07">Összeomlás jelentések</string>
-    <!-- me.mamiiblt.instafel.ifl_a_about_ifl -->
-    <string name="ifl_a1_01">Instafel-ről</string>
-    <string name="ifl_a1_02">Instafel Verzió</string>
+    <!-- me.mamiiblt.techcsl.ifl_a_about_ifl -->
+    <string name="ifl_a1_01">TechCsl-ről</string>
+    <string name="ifl_a1_02">TechCsl Verzió</string>
     <string name="ifl_a1_03">Telepítés típusa</string>
     <string name="ifl_a1_04">Projekt</string>
     <string name="ifl_a1_07">Klónozott</string>
@@ -44,14 +44,14 @@
     <string name="ifl_a1_21">Közreműködők</string>
     <string name="ifl_a1_22">Alkalmazott javítások információinak megtekintése</string>
     <string name="ifl_a1_23">Alap commit</string>
-    <!-- me.mamiiblt.instafel.ifl_a_about_ig -->
+    <!-- me.mamiiblt.techcsl.ifl_a_about_ig -->
     <string name="ifl_a2_01">Instagram-ról</string>
     <string name="ifl_a2_02">Verzió</string>
     <string name="ifl_a2_03">Verzió kódja</string>
     <string name="ifl_a2_04">Csatorna</string>
     <string name="ifl_a2_05">Felépítése</string>
     <string name="ifl_a3_01">Névjegy</string>
-    <!-- me.mamiiblt.instafel.ifl_a_devmode -->
+    <!-- me.mamiiblt.techcsl.ifl_a_devmode -->
     <string name="ifl_a4_01">Exportálás</string>
     <string name="ifl_a4_02">Importálás</string>
     <string name="ifl_a4_03">Helyi felülbírálatok fájl törlése</string>
@@ -94,7 +94,7 @@
     <string name="ifl_a4_40">%1$s jelzések sikeresen importálva</string>
     <string name="ifl_a4_41">Hiba a tartalom mentési fájlba írása közben.</string>
     <string name="ifl_a4_42">Hiba a mentési fájl exportálása közben</string>
-    <!-- me.mamiiblt.instafel.ifl_a_about_ota -->
+    <!-- me.mamiiblt.techcsl.ifl_a_about_ota -->
     <string name="ifl_a5_01">Frissítések keresése</string>
     <string name="ifl_a5_02">Utolsó ellenőrzés: %1$s</string>
     <string name="ifl_a5_03">Ellenőrzési gyakoriság</string>
@@ -115,14 +115,14 @@
     <string name="ifl_a5_dia_freq_03">Egyszer három naponta</string>
     <string name="ifl_a5_dia_freq_04">Egyszer öt naponta</string>
     <string name="ifl_a5_dia_freq_05">Egyszer egy héten</string>
-    <!-- me.mamiiblt.instafel.ifl_a_language -->
+    <!-- me.mamiiblt.techcsl.ifl_a_language -->
     <string name="ifl_a6_01">Eszköz nyelvének használata</string>
     <string name="ifl_a6_02">Támogatott</string>
     <string name="ifl_a6_03">Nem támogatott</string>
-    <!-- me.mamiiblt.instafel.ifl_a_crashlog -->
+    <!-- me.mamiiblt.techcsl.ifl_a_crashlog -->
     <string name="ifl_a7_01">Jelentések</string>
     <string name="ifl_a7_02">Jelentések törlése</string>
-    <!-- me.mamiiblt.instafel.ifl_a_crashviewer -->
+    <!-- me.mamiiblt.techcsl.ifl_a_crashviewer -->
     <string name="ifl_a8_01">Részletek</string>
     <string name="ifl_a8_02">Napló másolása</string>
     <string name="ifl_a8_03">Napló megosztása</string>
@@ -134,9 +134,9 @@
     <string name="ifl_a8_09">Indok</string>
     <string name="ifl_a8_10">Halmazkövetés</string>
     <string name="ifl_a9_01">Részletek</string>
-    <!-- me.mamiiblt.instafel.ifl_a_about_contributors and translators -->
+    <!-- me.mamiiblt.techcsl.ifl_a_about_contributors and translators -->
     <string name="ifl_a10_01">Közreműködők</string>
-    <!-- me.mamiiblt.instafel.ifl_a_library_menu -->
+    <!-- me.mamiiblt.techcsl.ifl_a_library_menu -->
     <string name="ifl_a11_01">Jelzés könyvtár</string>
     <string name="ifl_a11_02">Mentés könyvtár</string>
     <string name="ifl_a11_03">Hiba a biztonsági mentések API-ból történő lekérése közben</string>
@@ -215,21 +215,21 @@
     <string name="ifl_a11_75">Eltérések B2 és B1 között</string>
     <string name="ifl_a11_76">Eltávolított zászlóazonosítók</string>
     <string name="ifl_a11_77">Hiba a biztonsági mentések összehasonlításakor</string>
-    <!-- me.mamiiblt.instafel.ifl_a_admin_login -->
+    <!-- me.mamiiblt.techcsl.ifl_a_admin_login -->
     <!-- OTA FOUND DIALOG -->
     <string name="ifl_d1_01">Új frissítés</string>
-    <string name="ifl_d1_02">Instafel frissítve lesz a következő verzióra v%1$d (Instagram v%2$s)</string>
+    <string name="ifl_d1_02">TechCsl frissítve lesz a következő verzióra v%1$d (Instagram v%2$s)</string>
     <string name="ifl_d1_03">Mégsem</string>
     <string name="ifl_d1_04">Telepítés</string>
     <string name="ifl_d1_05">Elrejtés</string>
     <string name="ifl_d1_06">Csatlakozás a szerverhez</string>
     <!-- OTA UP-TO-DATE DIALOG -->
-    <string name="ifl_d2_02">Instafel naprakész.</string>
+    <string name="ifl_d2_02">TechCsl naprakész.</string>
     <string name="ifl_d2_01">Naprakész</string>
     <string name="ifl_d2_03">Oké</string>
     <!-- AUTOUPDATE TEXTS -->
     <string name="ifl_t1_01">Hiba történt az apk-telepítő megnyitásakor.</string>
-    <string name="ifl_t1_03">Instafel frissítés sikertelen.</string>
+    <string name="ifl_t1_03">TechCsl frissítés sikertelen.</string>
     <!-- GENERAL_FN CLASS -->
     <string name="ifl_c1_01">A web böngésző nem található az eszközön</string>
     <!--- DIALOG SET FREQ -->
@@ -237,13 +237,13 @@
     <string name="ifl_d3_02">Oké</string>
     <!-- WELCOME_DIALOG -->
     <string name="ifl_d4_01">Üdvözölünk</string>
-    <string name="ifl_d4_02">Üdvözölünk az Instafel, ezt a modot azért fejlesztették, hogy mindenki számára a legújabb funkciókat az Instagram alfa buildeken\\n\\nA menü érhető el a hamburger gomb megnyomásával és lenyomva tartásával a profil fülön.</string>
+    <string name="ifl_d4_02">Üdvözölünk az TechCsl, ezt a modot azért fejlesztették, hogy mindenki számára a legújabb funkciókat az Instagram alfa buildeken\\n\\nA menü érhető el a hamburger gomb megnyomásával és lenyomva tartásával a profil fülön.</string>
     <!-- HOME SHEETS -->
-    <string name="ifl_d5_01">Instafel Quick-menu</string>
+    <string name="ifl_d5_01">TechCsl Quick-menu</string>
     <string name="ifl_d5_02">IFL Version v%1$s (Base: v%2$s)</string>
-    <string name="ifl_d5_03">Open Instafel Menu</string>
+    <string name="ifl_d5_03">Open TechCsl Menu</string>
     <string name="ifl_d5_04">Open IG Experiment Options</string>
-    <string name="ifl_d5_05">Join Instafel Community</string>
+    <string name="ifl_d5_05">Join TechCsl Community</string>
     <string name="ifl_d5_06">Restart Instagram</string>
     <!-- CRASH TOAST -->
 </resources>

@@ -68,7 +68,7 @@ object BuildProject: CLIJob {
         Log.info("Building \"${workingDir.name}\" project...")
         configureEnvironment()
         setOutputAPKFiles()
-        updateInstafelEnv(coreCommit, projectTag, projectVersion)
+        updateAppEnv(coreCommit, projectTag, projectVersion)
         generateAPKs()
         signOutputs()
         generateBuildInfo(coreCommit, projectTag, projectVersion)
@@ -253,7 +253,7 @@ object BuildProject: CLIJob {
         }
     }
 
-    fun updateInstafelEnv(coreCommit: String, projectTag: String, patcherVersion: String) {
+    fun updateAppEnv(coreCommit: String, projectTag: String, patcherVersion: String) {
         var envOkCheck = false;
         Env.Project.appliedPatches.groupPatches.forEach { group ->
             group.patches.forEach { patch ->
@@ -277,11 +277,11 @@ object BuildProject: CLIJob {
                     iflSourceFolder,
                     "instafel",
                     "app",
-                    "InstafelEnv.smali"
+                    "AppEnv.smali"
                 )
             )
 
-            val origEnvFile = File(Utils.mergePaths(Env.PROJECT_DIR, "sources", "InstafelEnv_orig.smali"))
+            val origEnvFile = File(Utils.mergePaths(Env.PROJECT_DIR, "sources", "AppEnv_orig.smali"))
 
             if (origEnvFile.exists()) {
                 FileUtils.copyFile(origEnvFile, envFile)

@@ -9,25 +9,25 @@
 <resources>
     <!-- sa -->
     <string name="ifl_a5_10">Permiso denegado</string>
-    <string name="ifl_a5_11">"Se denegó el permiso de notificaciones de Instafel's. Si el problema persiste, no olvides activar las notificaciones desde la configuración de la aplicación.."</string>
+    <string name="ifl_a5_11">"Se denegó el permiso de notificaciones de TechCsl's. Si el problema persiste, no olvides activar las notificaciones desde la configuración de la aplicación.."</string>
     <string name="ifl_a0_08">Misceláneos</string>
-    <string name="ifl_a0_10">Habilite el tema Amoled para las actividades, diálogos y otras partes de Instafel.</string>
+    <string name="ifl_a0_10">Habilite el tema Amoled para las actividades, diálogos y otras partes de TechCsl.</string>
     <string name="ifl_a0_11">Remover anuncios</string>
     <string name="ifl_a0_12">Elimina los anuncios que se muestran en el feed, reels u otros lugares.</string>
     <string name="ifl_a0_13">Reiniciar la app para aplicar los cambios.</string>
     <string name="ifl_a0_14">Habilitado por defecto, no se puede cambiar.</string>
-    <string name="ifl_a0_15">Actualizador de Instafel</string>
-    <string name="ifl_a0_16">Usa Instafel Updater para actualizaciones automáticas con Root / Shizuku.</string>
-    <!-- me.mamiiblt.instafel.ifl_a_menu -->
+    <string name="ifl_a0_15">Actualizador de TechCsl</string>
+    <string name="ifl_a0_16">Usa TechCsl Updater para actualizaciones automáticas con Root / Shizuku.</string>
+    <!-- me.mamiiblt.techcsl.ifl_a_menu -->
     <string name="ifl_a0_02">Opciones de Actualización</string>
     <string name="ifl_a0_03">Idioma</string>
     <string name="ifl_a0_04">Biblioteca</string>
     <string name="ifl_a0_05">Acerca de</string>
     <string name="ifl_a0_06">Esta función todavía no ha sido agregada</string>
     <string name="ifl_a0_07">Reporte de fallos</string>
-    <!-- me.mamiiblt.instafel.ifl_a_about_ifl -->
-    <string name="ifl_a1_01">Sobre Instafel</string>
-    <string name="ifl_a1_02">Versión de Instafel</string>
+    <!-- me.mamiiblt.techcsl.ifl_a_about_ifl -->
+    <string name="ifl_a1_01">Sobre TechCsl</string>
+    <string name="ifl_a1_02">Versión de TechCsl</string>
     <string name="ifl_a1_03">Tipo de instalación</string>
     <string name="ifl_a1_04">Proyecto</string>
     <string name="ifl_a1_07">Clon</string>
@@ -44,14 +44,14 @@
     <string name="ifl_a1_21">Colaboradores</string>
     <string name="ifl_a1_22">Ver información sobre los parches aplicados</string>
     <string name="ifl_a1_23">Commit principal</string>
-    <!-- me.mamiiblt.instafel.ifl_a_about_ig -->
+    <!-- me.mamiiblt.techcsl.ifl_a_about_ig -->
     <string name="ifl_a2_01">Sobre Instagram</string>
     <string name="ifl_a2_02">Versión</string>
     <string name="ifl_a2_03">Código de versión</string>
     <string name="ifl_a2_04">Canal</string>
     <string name="ifl_a2_05">Arquitectura</string>
     <string name="ifl_a3_01">Acerca de</string>
-    <!-- me.mamiiblt.instafel.ifl_a_devmode -->
+    <!-- me.mamiiblt.techcsl.ifl_a_devmode -->
     <string name="ifl_a4_01">Exportar</string>
     <string name="ifl_a4_02">Importar</string>
     <string name="ifl_a4_03">Eliminar archivo local de sobrescritura.</string>
@@ -94,7 +94,7 @@
     <string name="ifl_a4_40">%1$s flags importadas exitosamente</string>
     <string name="ifl_a4_41">Error al escribir contenido en la copia de seguridad</string>
     <string name="ifl_a4_42">Error al exportar la copia de seguridad</string>
-    <!-- me.mamiiblt.instafel.ifl_a_about_ota -->
+    <!-- me.mamiiblt.techcsl.ifl_a_about_ota -->
     <string name="ifl_a5_01">Revisar actualizaciones</string>
     <string name="ifl_a5_02">Última Revisión: %1$s</string>
     <string name="ifl_a5_03">Revisar frecuencia</string>
@@ -115,14 +115,14 @@
     <string name="ifl_a5_dia_freq_03">Una vez cada tres días</string>
     <string name="ifl_a5_dia_freq_04">Una vez cada cinco días</string>
     <string name="ifl_a5_dia_freq_05">Una vez por semana</string>
-    <!-- me.mamiiblt.instafel.ifl_a_language -->
+    <!-- me.mamiiblt.techcsl.ifl_a_language -->
     <string name="ifl_a6_01">Usar idioma del dispositivo</string>
     <string name="ifl_a6_02">Supported</string>
     <string name="ifl_a6_03">Not Supported</string>
-    <!-- me.mamiiblt.instafel.ifl_a_crashlog -->
+    <!-- me.mamiiblt.techcsl.ifl_a_crashlog -->
     <string name="ifl_a7_01">Reportes</string>
     <string name="ifl_a7_02">Borrar reportes</string>
-    <!-- me.mamiiblt.instafel.ifl_a_crashviewer -->
+    <!-- me.mamiiblt.techcsl.ifl_a_crashviewer -->
     <string name="ifl_a8_01">Detalles</string>
     <string name="ifl_a8_02">Copiar registros</string>
     <string name="ifl_a8_03">Compartir registros</string>
@@ -134,9 +134,9 @@
     <string name="ifl_a8_09">Razón</string>
     <string name="ifl_a8_10">Seguimiento de pila</string>
     <string name="ifl_a9_01">Detalles</string>
-    <!-- me.mamiiblt.instafel.ifl_a_about_contributors and translators -->
+    <!-- me.mamiiblt.techcsl.ifl_a_about_contributors and translators -->
     <string name="ifl_a10_01">Contribuyentes</string>
-    <!-- me.mamiiblt.instafel.ifl_a_library_menu -->
+    <!-- me.mamiiblt.techcsl.ifl_a_library_menu -->
     <string name="ifl_a11_01">Biblioteca de Banderas</string>
     <string name="ifl_a11_02">Biblioteca de Copias de Seguridad</string>
     <string name="ifl_a11_03">Error al obtener copias de seguridad desde la API</string>
@@ -215,21 +215,21 @@
     <string name="ifl_a11_75">Diferencias de B2 a B1</string>
     <string name="ifl_a11_76">IDs de flags eliminados</string>
     <string name="ifl_a11_77">Error al comparar copias de seguridad</string>
-    <!-- me.mamiiblt.instafel.ifl_a_admin_login -->
+    <!-- me.mamiiblt.techcsl.ifl_a_admin_login -->
     <!-- OTA FOUND DIALOG -->
     <string name="ifl_d1_01">Nueva actualización</string>
-    <string name="ifl_d1_02">Instafel ha sido actualizado a la versión v%1$d (Instagram v%2$s)</string>
+    <string name="ifl_d1_02">TechCsl ha sido actualizado a la versión v%1$d (Instagram v%2$s)</string>
     <string name="ifl_d1_03">Cancelar</string>
     <string name="ifl_d1_04">Instalar</string>
     <string name="ifl_d1_05">Esconder</string>
     <string name="ifl_d1_06">Conectándose al servidor de actualizaciones</string>
     <!-- OTA UP-TO-DATE DIALOG -->
-    <string name="ifl_d2_02">Instafel está actualizado</string>
+    <string name="ifl_d2_02">TechCsl está actualizado</string>
     <string name="ifl_d2_01">Actualizar</string>
     <string name="ifl_d2_03">Okey</string>
     <!-- AUTOUPDATE TEXTS -->
     <string name="ifl_t1_01">Ha ocurrido un error al abrir el instalador apk</string>
-    <string name="ifl_t1_03">Fallo al actualizar Instafel</string>
+    <string name="ifl_t1_03">Fallo al actualizar TechCsl</string>
     <!-- GENERAL_FN CLASS -->
     <string name="ifl_c1_01">No se ha encontrado un navegador web en tú dispositivo</string>
     <!--- DIALOG SET FREQ -->
@@ -237,13 +237,13 @@
     <string name="ifl_d3_02">Okey</string>
     <!-- WELCOME_DIALOG -->
     <string name="ifl_d4_01">Bienvenidos</string>
-    <string name="ifl_d4_02">Bienvenido a Instafel, este mod ha sido desarrollado para proporcionar a todos las últimas características en las builds aplha de Instagram\\n\\nnEl menú se puede acceder tocando y manteniendo pulsado el botón de hamburguesa en la pestaña de perfil.</string>
+    <string name="ifl_d4_02">Bienvenido a TechCsl, este mod ha sido desarrollado para proporcionar a todos las últimas características en las builds aplha de Instagram\\n\\nnEl menú se puede acceder tocando y manteniendo pulsado el botón de hamburguesa en la pestaña de perfil.</string>
     <!-- HOME SHEETS -->
-    <string name="ifl_d5_01">Instafel Quick-menu</string>
+    <string name="ifl_d5_01">TechCsl Quick-menu</string>
     <string name="ifl_d5_02">IFL Version v%1$s (Base: v%2$s)</string>
-    <string name="ifl_d5_03">Open Instafel Menu</string>
+    <string name="ifl_d5_03">Open TechCsl Menu</string>
     <string name="ifl_d5_04">Open IG Experiment Options</string>
-    <string name="ifl_d5_05">Join Instafel Community</string>
+    <string name="ifl_d5_05">Join TechCsl Community</string>
     <string name="ifl_d5_06">Restart Instagram</string>
     <!-- CRASH TOAST -->
 </resources>

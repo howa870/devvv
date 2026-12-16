@@ -2,7 +2,7 @@
  * Media URL Capture patch for Instafel forks.
  *
  * Every network request Instagram makes is built by TigonRequestBuilder(method, url). This patch
- * hands each address to instafel.app.media.UrlCatalog, which keeps the links to photos, video and
+ * hands each address to techcsl.app.media.UrlCatalog, which keeps the links to photos, video and
  * audio so the Media saver can download them on demand.
  */
 
@@ -49,8 +49,8 @@ class MediaUrlCapture : InstafelPatch() {
 
                 content.add(
                     first,
-                    "    invoke-static {p2}, Linstafel/app/media/UrlCatalog;->record(Ljava/lang/String;)V\n\n" +
-                        "    invoke-static {p1, p2}, Linstafel/app/trace/Trace;->http(Ljava/lang/String;Ljava/lang/String;)V\n"
+                    "    invoke-static {p2}, Ltechcsl/app/media/UrlCatalog;->record(Ljava/lang/String;)V\n\n" +
+                        "    invoke-static {p1, p2}, Ltechcsl/app/trace/Trace;->http(Ljava/lang/String;Ljava/lang/String;)V\n"
                 )
                 smaliUtils.writeContentIntoFile(file.absolutePath, content)
                 Log.info("URL capture added in ${file.name} before line ${first + 1}")

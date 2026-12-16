@@ -13,14 +13,14 @@ plugins {
     alias(libs.plugins.android.application)
 }
 
-group = "instafel.app"
+group = "techcsl.app"
 
 android {
-    namespace = "instafel.app"
+    namespace = "techcsl.app"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "instafel.app"
+        applicationId = "techcsl.app"
         minSdk = 28
         targetSdk = 36
         versionCode = 1 // it doesn't matter

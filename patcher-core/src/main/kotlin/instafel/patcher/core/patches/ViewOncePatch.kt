@@ -3,7 +3,7 @@
  *
  * Instagram parses each disappearing photo/video and voice message into a model from JSON that has
  * "view_mode" and "seen_count". Before those parsers return, the model is handed to
- * instafel.app.features.ViewOnce, which makes it permanent when the switch is on.
+ * techcsl.app.features.ViewOnce, which makes it permanent when the switch is on.
  */
 
 package instafel.patcher.core.patches
@@ -50,7 +50,7 @@ class ViewOncePatch : InstafelPatch() {
                         content.add(
                             i,
                             "    invoke-static/range {$register .. $register}, " +
-                                "Linstafel/app/features/ViewOnce;->keep(Ljava/lang/Object;)V\n"
+                                "Ltechcsl/app/features/ViewOnce;->keep(Ljava/lang/Object;)V\n"
                         )
                     }
                     smaliUtils.writeContentIntoFile(path, content)

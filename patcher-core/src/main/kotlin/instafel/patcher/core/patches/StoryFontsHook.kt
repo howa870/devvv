@@ -4,7 +4,7 @@
  * When the story text tool turns the typed text into the sticker, it copies the text through
  * Instagram's SpannableUtil and keeps only the span types on an allow-list. Instafel's story font
  * is a span, so it was dropped there and the text fell back to the normal font. This patch adds
- * Instafel's span type to that allow-list (instafel.app.story.StoryFonts.allow), so the chosen
+ * Instafel's span type to that allow-list (techcsl.app.story.StoryFonts.allow), so the chosen
  * font stays on the sticker, on re-editing and on the posted story.
  */
 package instafel.patcher.core.patches
@@ -29,7 +29,7 @@ class StoryFontsHook : InstafelPatch() {
         """^\.method\s+public\s+static\s+(?:final\s+)?(?:varargs\s+)?\w+\(Landroid/text/Spannable;Landroid/text/Spanned;\[Ljava/lang/Class;\)V\s*$"""
     )
     private val allowCall =
-        "    invoke-static/range {p2 .. p2}, Linstafel/app/story/StoryFonts;->allow([Ljava/lang/Class;)[Ljava/lang/Class;\n\n    move-result-object p2\n"
+        "    invoke-static/range {p2 .. p2}, Ltechcsl/app/story/StoryFonts;->allow([Ljava/lang/Class;)[Ljava/lang/Class;\n\n    move-result-object p2\n"
 
     override fun initializeTasks() = mutableListOf<InstafelTask>(
         @PInfos.TaskInfo("Let the story text sticker keep Instafel's font span")

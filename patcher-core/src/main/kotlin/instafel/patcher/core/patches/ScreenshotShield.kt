@@ -47,7 +47,7 @@ class ScreenshotShield : InstafelPatch() {
                                 content.add(
                                     locals + 1,
                                     """
-    invoke-static {}, Linstafel/app/features/Features;->screenshotShield()Z
+    invoke-static {}, Ltechcsl/app/features/Features;->screenshotShield()Z
 
     move-result v0
 

@@ -2,7 +2,7 @@
  * Story mentions for Instafel forks.
  *
  * Instagram's media parser reads "reel_mentions" with one parseFromJsonParser call per mention.
- * Every parsed mention is handed to instafel.app.media.StoryMentions.mention(), and the media
+ * Every parsed mention is handed to techcsl.app.media.StoryMentions.mention(), and the media
  * object the parser finally returns to StoryMentions.media(), which files the mentioned
  * @usernames under that story. The story screen shows a small "@" tag from that.
  */
@@ -74,7 +74,7 @@ class StoryMentionsHook : InstafelPatch() {
                         val m = Regex("""^(\s*)return-object\s+([vp]\d+)\s*$""").matchEntire(mc[j])
                         if (m != null) {
                             val (ind, reg) = m.destructured
-                            mc.add(j, "${ind}invoke-static/range {$reg .. $reg}, Linstafel/app/media/StoryMentions;->mention(Ljava/lang/Object;)V\n")
+                            mc.add(j, "${ind}invoke-static/range {$reg .. $reg}, Ltechcsl/app/media/StoryMentions;->mention(Ljava/lang/Object;)V\n")
                             parsed++
                             j += 2
                             continue
@@ -98,7 +98,7 @@ class StoryMentionsHook : InstafelPatch() {
                     if (t == ".end method") inInit = false
                     if (inInit && Regex("""^\s*return-void\s*$""").matches(dc[j])) {
                         val ind = dc[j].takeWhile { it == ' ' }
-                        dc.add(j, "${ind}invoke-static/range {p0 .. p0}, Linstafel/app/media/StoryMentions;->media(Ljava/lang/Object;)V\n")
+                        dc.add(j, "${ind}invoke-static/range {p0 .. p0}, Ltechcsl/app/media/StoryMentions;->media(Ljava/lang/Object;)V\n")
                         built++
                         j += 2
                         continue

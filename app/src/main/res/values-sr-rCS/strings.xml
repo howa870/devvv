@@ -9,25 +9,25 @@
 <resources>
     <!-- sa -->
     <string name="ifl_a5_10">Nemate dozvolu</string>
-    <string name="ifl_a5_11">"Dozvola za obaveštenja za Instafel je odbijena. Ako se ovaj problem nastavi, ne zaboravite da uključite obaveštenja u podešavanjima aplikacije."</string>
+    <string name="ifl_a5_11">"Dozvola za obaveštenja za TechCsl je odbijena. Ako se ovaj problem nastavi, ne zaboravite da uključite obaveštenja u podešavanjima aplikacije."</string>
     <string name="ifl_a0_08">Razno</string>
-    <string name="ifl_a0_10">Omogućite Amoled temu za Instafel aktivnosti, dijaloge i druge delove.</string>
+    <string name="ifl_a0_10">Omogućite Amoled temu za TechCsl aktivnosti, dijaloge i druge delove.</string>
     <string name="ifl_a0_11">Uklonite reklame</string>
     <string name="ifl_a0_12">Uklanja oglase prikazane u fidu, video zapisima ili na drugim mestima.</string>
     <string name="ifl_a0_13">Ponovo pokrenite aplikaciju da biste primenili promene.</string>
     <string name="ifl_a0_14">Podrazumevano omogućeno, ne može se promeniti.</string>
-    <string name="ifl_a0_15">Instafel ažuriranje</string>
-    <string name="ifl_a0_16">Koristite Instafel Updater za automatska ažuriranja sa Root-om i Shizuku-om</string>
-    <!-- me.mamiiblt.instafel.ifl_a_menu -->
+    <string name="ifl_a0_15">TechCsl ažuriranje</string>
+    <string name="ifl_a0_16">Koristite TechCsl Updater za automatska ažuriranja sa Root-om i Shizuku-om</string>
+    <!-- me.mamiiblt.techcsl.ifl_a_menu -->
     <string name="ifl_a0_02">Podešavanja Ažuriranja</string>
     <string name="ifl_a0_03">Jezik</string>
     <string name="ifl_a0_04">Biblioteka</string>
     <string name="ifl_a0_05">O programu</string>
     <string name="ifl_a0_06">Ova funkcija još nije dodata</string>
     <string name="ifl_a0_07">Izveštaj o greškama</string>
-    <!-- me.mamiiblt.instafel.ifl_a_about_ifl -->
-    <string name="ifl_a1_01">O Instafel-u</string>
-    <string name="ifl_a1_02">Instafel verzija</string>
+    <!-- me.mamiiblt.techcsl.ifl_a_about_ifl -->
+    <string name="ifl_a1_01">O TechCsl-u</string>
+    <string name="ifl_a1_02">TechCsl verzija</string>
     <string name="ifl_a1_03">Tip instalacije</string>
     <string name="ifl_a1_04">Projekat</string>
     <string name="ifl_a1_07">Klon</string>
@@ -44,14 +44,14 @@
     <string name="ifl_a1_21">Saradnici</string>
     <string name="ifl_a1_22">Informacije o primenjenim pečevima</string>
     <string name="ifl_a1_23">Core Commit</string>
-    <!-- me.mamiiblt.instafel.ifl_a_about_ig -->
+    <!-- me.mamiiblt.techcsl.ifl_a_about_ig -->
     <string name="ifl_a2_01">O Instagram-u</string>
     <string name="ifl_a2_02">Verzija</string>
     <string name="ifl_a2_03">Kod verzije</string>
     <string name="ifl_a2_04">Kanal</string>
     <string name="ifl_a2_05">Arhitektura</string>
     <string name="ifl_a3_01">O programu</string>
-    <!-- me.mamiiblt.instafel.ifl_a_devmode -->
+    <!-- me.mamiiblt.techcsl.ifl_a_devmode -->
     <string name="ifl_a4_01">Izvezi</string>
     <string name="ifl_a4_02">Uvezi</string>
     <string name="ifl_a4_03">Obriši datoteku za zamene</string>
@@ -94,7 +94,7 @@
     <string name="ifl_a4_40">%1$s flags successfully exported</string>
     <string name="ifl_a4_41">Greška prilikom pisanja sadržaja u rezervnu datoteku.</string>
     <string name="ifl_a4_42">Greška pri izvozu rezervne kopije datoteke</string>
-    <!-- me.mamiiblt.instafel.ifl_a_about_ota -->
+    <!-- me.mamiiblt.techcsl.ifl_a_about_ota -->
     <string name="ifl_a5_01">Proverite ažuriranja</string>
     <string name="ifl_a5_02">Poslednja provera: %1$s</string>
     <string name="ifl_a5_03">Učestalost provere</string>
@@ -115,14 +115,14 @@
     <string name="ifl_a5_dia_freq_03">Jednom u tri dana</string>
     <string name="ifl_a5_dia_freq_04">Jednom u pet dana</string>
     <string name="ifl_a5_dia_freq_05">Jednom nedeljno</string>
-    <!-- me.mamiiblt.instafel.ifl_a_language -->
+    <!-- me.mamiiblt.techcsl.ifl_a_language -->
     <string name="ifl_a6_01">Koristi jezik uređaja</string>
     <string name="ifl_a6_02">Supported</string>
     <string name="ifl_a6_03">Not Supported</string>
-    <!-- me.mamiiblt.instafel.ifl_a_crashlog -->
+    <!-- me.mamiiblt.techcsl.ifl_a_crashlog -->
     <string name="ifl_a7_01">Izveštaji</string>
     <string name="ifl_a7_02">Obriši izveštaje</string>
-    <!-- me.mamiiblt.instafel.ifl_a_crashviewer -->
+    <!-- me.mamiiblt.techcsl.ifl_a_crashviewer -->
     <string name="ifl_a8_01">Detalji</string>
     <string name="ifl_a8_02">Kopiraj dnevnik</string>
     <string name="ifl_a8_03">Podeli dnevnik</string>
@@ -134,9 +134,9 @@
     <string name="ifl_a8_09">Razlog</string>
     <string name="ifl_a8_10">Stack Trace</string>
     <string name="ifl_a9_01">Detalji</string>
-    <!-- me.mamiiblt.instafel.ifl_a_about_contributors and translators -->
+    <!-- me.mamiiblt.techcsl.ifl_a_about_contributors and translators -->
     <string name="ifl_a10_01">Saradnici</string>
-    <!-- me.mamiiblt.instafel.ifl_a_library_menu -->
+    <!-- me.mamiiblt.techcsl.ifl_a_library_menu -->
     <string name="ifl_a11_01">Flag Library</string>
     <string name="ifl_a11_02">Backup Library</string>
     <string name="ifl_a11_03">Greška pri preuzimanju rezervnih kopija sa API-ja</string>
@@ -215,21 +215,21 @@
     <string name="ifl_a11_75">Razlike B2 do B1</string>
     <string name="ifl_a11_76">Removed Flag IDs</string>
     <string name="ifl_a11_77">Greška pri poređenju rezervnih kopija</string>
-    <!-- me.mamiiblt.instafel.ifl_a_admin_login -->
+    <!-- me.mamiiblt.techcsl.ifl_a_admin_login -->
     <!-- OTA FOUND DIALOG -->
     <string name="ifl_d1_01">Novo ažuriranje</string>
-    <string name="ifl_d1_02">Instafel će biti nadograđen na verziju v%1$d (Instagram v%2$s)</string>
+    <string name="ifl_d1_02">TechCsl će biti nadograđen na verziju v%1$d (Instagram v%2$s)</string>
     <string name="ifl_d1_03">Otkaži</string>
     <string name="ifl_d1_04">Instaliraj</string>
     <string name="ifl_d1_05">Sakrij</string>
     <string name="ifl_d1_06">Povezivanje sa serverom za ažuriranje</string>
     <!-- OTA UP-TO-DATE DIALOG -->
-    <string name="ifl_d2_02">Instafel je ažuriran.</string>
+    <string name="ifl_d2_02">TechCsl je ažuriran.</string>
     <string name="ifl_d2_01">Ažuriran</string>
     <string name="ifl_d2_03">Okej</string>
     <!-- AUTOUPDATE TEXTS -->
     <string name="ifl_t1_01">Došlo je do greške prilikom otvaranja apk-instalera.</string>
-    <string name="ifl_t1_03">Ažuriranje Instafela nije uspelo.</string>
+    <string name="ifl_t1_03">Ažuriranje TechCsla nije uspelo.</string>
     <!-- GENERAL_FN CLASS -->
     <string name="ifl_c1_01">Veb pregledač nije pronađen na vašem uređaju</string>
     <!--- DIALOG SET FREQ -->
@@ -237,13 +237,13 @@
     <string name="ifl_d3_02">Okej</string>
     <!-- WELCOME_DIALOG -->
     <string name="ifl_d4_01">Dobrodošli</string>
-    <string name="ifl_d4_02">Dobrodošli u Instafel, ovaj mod je razvijen da svima pruži najnovije funkcije na alfa verzijama Instagrama.\\n\\nMeniju se može pristupiti pritiskom i držanjem dugmeta hamburger na kartici profila.</string>
+    <string name="ifl_d4_02">Dobrodošli u TechCsl, ovaj mod je razvijen da svima pruži najnovije funkcije na alfa verzijama Instagrama.\\n\\nMeniju se može pristupiti pritiskom i držanjem dugmeta hamburger na kartici profila.</string>
     <!-- HOME SHEETS -->
-    <string name="ifl_d5_01">Instafel Quick-menu</string>
+    <string name="ifl_d5_01">TechCsl Quick-menu</string>
     <string name="ifl_d5_02">IFL Version v%1$s (Base: v%2$s)</string>
-    <string name="ifl_d5_03">Open Instafel Menu</string>
+    <string name="ifl_d5_03">Open TechCsl Menu</string>
     <string name="ifl_d5_04">Open IG Experiment Options</string>
-    <string name="ifl_d5_05">Join Instafel Community</string>
+    <string name="ifl_d5_05">Join TechCsl Community</string>
     <string name="ifl_d5_06">Restart Instagram</string>
     <!-- CRASH TOAST -->
 </resources>

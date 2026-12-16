@@ -23,7 +23,7 @@ import kotlin.system.exitProcess
 @PInfos.PatchInfo(
     name = "Change Home Long Click",
     shortname = "change_home_long_click",
-    desc = "Changes the home button long press function to call InstafelHomeSheet",
+    desc = "Changes the home button long press function to call AppHomeSheet",
     isSingle = true
 )
 class ChangeHomeLongClick : InstafelPatch() {
@@ -189,11 +189,11 @@ class ChangeHomeLongClick : InstafelPatch() {
 
                         iget-object v1, p0, LX/$activityVariableName;->$userSessionVariable:Lcom/instagram/common/session/UserSession;
 
-                        invoke-static {v0, v1}, Linstafel/app/utils/DevHolder;->set(Lcom/instagram/mainactivity/InstagramMainActivity;Lcom/instagram/common/session/UserSession;)V
+                        invoke-static {v0, v1}, Ltechcsl/app/utils/DevHolder;->set(Lcom/instagram/mainactivity/InstagramMainActivity;Lcom/instagram/common/session/UserSession;)V
 
-                        new-instance v2, Linstafel/app/utils/HomeSheetHandler;
+                        new-instance v2, Ltechcsl/app/utils/HomeSheetHandler;
 
-                        invoke-direct {v2, v0}, Linstafel/app/utils/HomeSheetHandler;-><init>(Landroid/content/Context;)V
+                        invoke-direct {v2, v0}, Ltechcsl/app/utils/HomeSheetHandler;-><init>(Landroid/content/Context;)V
 
                         invoke-interface {v2, p1}, Landroid/view/View${'$'}OnLongClickListener;->onLongClick(Landroid/view/View;)Z
 
@@ -240,7 +240,7 @@ class ChangeHomeLongClick : InstafelPatch() {
                 val filePath =
                     "${Env.PROJECT_DIR}/sources/" +
                     "${Env.Project.iflSourcesFolder}/" +
-                    "instafel/app/utils/DevHolder.smali"
+                    "techcsl/app/utils/DevHolder.smali"
 
                 smaliUtils.writeContentIntoFile(
                     filePath,
@@ -421,12 +421,12 @@ class ChangeHomeLongClick : InstafelPatch() {
 
                 val sheetClass = smaliUtils
                     .getSmaliFilesByName(
-                        "/instafel/app/utils/InstafelHomeSheet.smali"
+                        "/techcsl/app/utils/AppHomeSheet.smali"
                     )
                     .firstOrNull()
 
                 if (sheetClass == null) {
-                    failure("InstafelHomeSheet.smali not found.")
+                    failure("AppHomeSheet.smali not found.")
                     exitProcess(-1)
                 }
 
@@ -434,11 +434,11 @@ class ChangeHomeLongClick : InstafelPatch() {
                     .method public openDeveloperOptions()V
                         .registers 7
 
-                        invoke-static {}, Linstafel/app/utils/DevHolder;->getActivity()Lcom/instagram/mainactivity/InstagramMainActivity;
+                        invoke-static {}, Ltechcsl/app/utils/DevHolder;->getActivity()Lcom/instagram/mainactivity/InstagramMainActivity;
 
                         move-result-object v0
 
-                        invoke-static {}, Linstafel/app/utils/DevHolder;->getSession()Lcom/instagram/common/session/UserSession;
+                        invoke-static {}, Ltechcsl/app/utils/DevHolder;->getSession()Lcom/instagram/common/session/UserSession;
 
                         move-result-object v1
 
@@ -458,7 +458,7 @@ class ChangeHomeLongClick : InstafelPatch() {
 
                         invoke-virtual {v3}, LX/$fNavigatorClassName;->$fNavigatorTransitionMethodName()V
 
-                        invoke-virtual {p0}, Linstafel/app/utils/InstafelHomeSheet;->dismissSheetDialog()V
+                        invoke-virtual {p0}, Ltechcsl/app/utils/AppHomeSheet;->dismissSheetDialog()V
 
                         return-void
                     .end method

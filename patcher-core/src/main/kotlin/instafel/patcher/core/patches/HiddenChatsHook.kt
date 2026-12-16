@@ -1,6 +1,6 @@
 /*
  * Hidden chats patch for Instafel forks: every NotificationManager.notify(...) in Instagram goes
- * through instafel.app.features.HiddenChats.notify(...) instead, which posts it unchanged unless
+ * through techcsl.app.features.HiddenChats.notify(...) instead, which posts it unchanged unless
  * it belongs to a hidden chat (then without name and text, or not at all when muted).
  */
 package instafel.patcher.core.patches
@@ -36,7 +36,7 @@ class HiddenChatsHook : InstafelPatch() {
                         changed = true
                         hooked++
                         val (indent, range, regs, sig) = m.destructured
-                        "${indent}invoke-static$range $regs, Linstafel/app/features/HiddenChats;->notify(Landroid/app/NotificationManager;$sig)V"
+                        "${indent}invoke-static$range $regs, Ltechcsl/app/features/HiddenChats;->notify(Landroid/app/NotificationManager;$sig)V"
                     }
                     if (changed) smaliUtils.writeContentIntoFile(file.absolutePath, content)
                 }

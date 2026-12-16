@@ -7,21 +7,21 @@
   ~ project, please contact me via mamii@mamii.dev or other ways.
   -->
 
-<instafel.app.ui.Page
+<techcsl.app.ui.Page
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context="instafel.app.instafel.app.activity.about.ifl_a_about">
+    tools:context="techcsl.app.techcsl.app.activity.about.ifl_a_about">
 
-    <instafel.app.ui.PageTitle
+    <techcsl.app.ui.PageTitle
         android:id="@+id/ifl_page_title"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         app:ifl_attr_ui_titleText="@string/ifl_a11_19" />
 
-    <instafel.app.ui.PageContentArea
+    <techcsl.app.ui.PageContentArea
         android:visibility="visible"
         android:id="@+id/ifl_content_area"
         android:layout_width="match_parent"
@@ -29,7 +29,7 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/ifl_page_title">
 
-        <instafel.app.ui.TileLarge
+        <techcsl.app.ui.TileLarge
             android:id="@+id/ifl_tile_backup_library_author_name"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -38,7 +38,7 @@
             app:ifl_attr_ui_subtitleText="_name"
             app:ifl_attr_ui_titleText="@string/ifl_a11_20" />
 
-        <instafel.app.ui.TileLarge
+        <techcsl.app.ui.TileLarge
             android:id="@+id/ifl_tile_backup_library_social_github"
             android:visibility="visible"
             android:layout_width="match_parent"
@@ -48,7 +48,7 @@
             app:ifl_attr_ui_subtitleText="_link"
             app:ifl_attr_ui_titleText="GitHub" />
 
-        <instafel.app.ui.TileLarge
+        <techcsl.app.ui.TileLarge
             android:id="@+id/ifl_tile_backup_library_social_ig"
             android:visibility="visible"
             android:layout_width="match_parent"
@@ -58,7 +58,7 @@
             app:ifl_attr_ui_subtitleText="_link"
             app:ifl_attr_ui_titleText="Instagram" />
 
-        <instafel.app.ui.TileLarge
+        <techcsl.app.ui.TileLarge
             android:id="@+id/ifl_tile_backup_library_social_medium"
             android:visibility="visible"
             android:layout_width="match_parent"
@@ -69,7 +69,7 @@
             app:ifl_attr_ui_subtitleText="_link"
             app:ifl_attr_ui_titleText="Medium" />
 
-        <instafel.app.ui.TileLarge
+        <techcsl.app.ui.TileLarge
             android:id="@+id/ifl_tile_backup_library_social_x"
             android:visibility="visible"
             android:layout_width="match_parent"
@@ -80,5 +80,5 @@
             app:ifl_attr_ui_subtitleText="_link"
             app:ifl_attr_ui_titleText="X" />
 
-    </instafel.app.ui.PageContentArea>
-</instafel.app.ui.Page>
+    </techcsl.app.ui.PageContentArea>
+</techcsl.app.ui.Page>

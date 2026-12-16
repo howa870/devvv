@@ -1,4 +1,4 @@
-.class public Linstafel/app/utils/DevHolder;
+.class public Ltechcsl/app/utils/DevHolder;
 .super Ljava/lang/Object;
 .source "DevHolder.java"
 
@@ -20,7 +20,7 @@
 .method public static getActivity()Lcom/instagram/mainactivity/InstagramMainActivity;
     .registers 1
 
-    sget-object v0, Linstafel/app/utils/DevHolder;->activity:Lcom/instagram/mainactivity/InstagramMainActivity;
+    sget-object v0, Ltechcsl/app/utils/DevHolder;->activity:Lcom/instagram/mainactivity/InstagramMainActivity;
 
     return-object v0
 .end method
@@ -28,7 +28,7 @@
 .method public static getSession()Lcom/instagram/common/session/UserSession;
     .registers 1
 
-    sget-object v0, Linstafel/app/utils/DevHolder;->userSession:Lcom/instagram/common/session/UserSession;
+    sget-object v0, Ltechcsl/app/utils/DevHolder;->userSession:Lcom/instagram/common/session/UserSession;
 
     return-object v0
 .end method
@@ -36,9 +36,9 @@
 .method public static set(Lcom/instagram/mainactivity/InstagramMainActivity;Lcom/instagram/common/session/UserSession;)V
     .registers 2
 
-    sput-object p0, Linstafel/app/utils/DevHolder;->activity:Lcom/instagram/mainactivity/InstagramMainActivity;
+    sput-object p0, Ltechcsl/app/utils/DevHolder;->activity:Lcom/instagram/mainactivity/InstagramMainActivity;
 
-    sput-object p1, Linstafel/app/utils/DevHolder;->userSession:Lcom/instagram/common/session/UserSession;
+    sput-object p1, Ltechcsl/app/utils/DevHolder;->userSession:Lcom/instagram/common/session/UserSession;
 
     return-void
 .end method

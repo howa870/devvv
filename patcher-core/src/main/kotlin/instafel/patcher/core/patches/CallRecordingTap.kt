@@ -4,7 +4,7 @@
  * Instagram bundles WebRTC with its original, un-obfuscated class names. Its audio threads are
  * the two places every call passes through: WebRtcAudioTrack$AudioTrackThread hands the other
  * person's voice to the speaker, WebRtcAudioRecord$AudioRecordThread reads your microphone.
- * This patch adds one call to instafel.app.call.CallRecorder at each of those spots. The
+ * This patch adds one call to techcsl.app.call.CallRecorder at each of those spots. The
  * recorder itself lives in the Instafel app module and only records while its switch is on.
  */
 
@@ -25,17 +25,17 @@ import java.io.File
 class CallRecordingTap : InstafelPatch() {
 
     private val playoutHook =
-        "invoke-static {%s, %s, %s}, Linstafel/app/call/CallRecorder;->onPlayout(Landroid/media/AudioTrack;Ljava/nio/ByteBuffer;I)V"
+        "invoke-static {%s, %s, %s}, Ltechcsl/app/call/CallRecorder;->onPlayout(Landroid/media/AudioTrack;Ljava/nio/ByteBuffer;I)V"
     private val playoutHybridHook =
-        "invoke-static {%s, %s, %s}, Linstafel/app/call/CallRecorder;->onPlayoutHybrid(Landroid/media/AudioTrack;Ljava/nio/ByteBuffer;I)V"
+        "invoke-static {%s, %s, %s}, Ltechcsl/app/call/CallRecorder;->onPlayoutHybrid(Landroid/media/AudioTrack;Ljava/nio/ByteBuffer;I)V"
     private val anyBufferHook =
-        "invoke-static {%s, %s, %s}, Linstafel/app/call/CallRecorder;->onPlayoutAny(Landroid/media/AudioTrack;Ljava/nio/ByteBuffer;I)V"
+        "invoke-static {%s, %s, %s}, Ltechcsl/app/call/CallRecorder;->onPlayoutAny(Landroid/media/AudioTrack;Ljava/nio/ByteBuffer;I)V"
     private val bytesHook =
-        "invoke-static {%s, %s, %s, %s}, Linstafel/app/call/CallRecorder;->onPlayoutBytes(Landroid/media/AudioTrack;[BII)V"
+        "invoke-static {%s, %s, %s, %s}, Ltechcsl/app/call/CallRecorder;->onPlayoutBytes(Landroid/media/AudioTrack;[BII)V"
     private val shortsHook =
-        "invoke-static {%s, %s, %s, %s}, Linstafel/app/call/CallRecorder;->onPlayoutShorts(Landroid/media/AudioTrack;[SII)V"
+        "invoke-static {%s, %s, %s, %s}, Ltechcsl/app/call/CallRecorder;->onPlayoutShorts(Landroid/media/AudioTrack;[SII)V"
     private val floatsHook =
-        "invoke-static {%s, %s, %s, %s}, Linstafel/app/call/CallRecorder;->onPlayoutFloats(Landroid/media/AudioTrack;[FII)V"
+        "invoke-static {%s, %s, %s, %s}, Ltechcsl/app/call/CallRecorder;->onPlayoutFloats(Landroid/media/AudioTrack;[FII)V"
     private val arrayWrite = Regex(
         """^\s*invoke-virtual\s+\{([^}]*)\},\s*Landroid/media/AudioTrack;->write\((\[B|\[S|\[F)II(?:I)?\)I\s*$"""
     )
@@ -44,7 +44,7 @@ class CallRecordingTap : InstafelPatch() {
         """^\s*invoke-virtual\s+\{([vp]\d+),\s*([vp]\d+),\s*([vp]\d+),\s*[vp]\d+,\s*[vp]\d+,\s*[vp]\d+\},\s*Landroid/media/AudioTrack;->write\(Ljava/nio/ByteBuffer;IIJ\)I\s*$"""
     )
     private val micHook =
-        "invoke-static {%s, %s, %s}, Linstafel/app/call/CallRecorder;->onMic(Landroid/media/AudioRecord;Ljava/nio/ByteBuffer;I)V"
+        "invoke-static {%s, %s, %s}, Ltechcsl/app/call/CallRecorder;->onMic(Landroid/media/AudioRecord;Ljava/nio/ByteBuffer;I)V"
 
     private val playoutCall = Regex(
         """^\s*invoke-virtual\s+\{([vp]\d+),\s*([vp]\d+),\s*([vp]\d+),\s*([vp]\d+)\},\s*Landroid/media/AudioTrack;->write\(Ljava/nio/ByteBuffer;II\)I\s*$"""

@@ -3,7 +3,7 @@
  *
  * Instagram's player picks a quality with AbrContextAwareConfiguration: width caps per surface,
  * a cap on the first bitrate, and multipliers on the measured bandwidth. With the switch on
- * (instafel.app.features.Features.maxVideoQuality) these getters answer "no cap" and "plenty of
+ * (techcsl.app.features.Features.maxVideoQuality) these getters answer "no cap" and "plenty of
  * bandwidth", so reels and videos play in the best quality the post has.
  */
 package instafel.patcher.core.patches
@@ -57,7 +57,7 @@ class VideoMaxQuality : InstafelPatch() {
                         val ret = if (hit.value.first == "I" || hit.value.first == "F") "return v0" else "return v0"
                         val label = ":ifl_quality_keep_$patched"
                         content.add(j, """
-    invoke-static {}, Linstafel/app/features/Features;->maxVideoQuality()Z
+    invoke-static {}, Ltechcsl/app/features/Features;->maxVideoQuality()Z
 
     move-result v0
 

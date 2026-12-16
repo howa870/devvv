@@ -61,7 +61,7 @@ class GhostStories : InstafelPatch() {
         object : InstafelTask() {
             override fun execute() {
                 val content = smaliUtils.getSmaliFileContent(seenStateFile.absolutePath).toMutableList()
-                if (content.any { it.contains("Linstafel/app/ghost/GhostMode;->isStoryGhost") }) {
+                if (content.any { it.contains("Ltechcsl/app/ghost/GhostMode;->isStoryGhost") }) {
                     success("Already patched, skipping.")
                     return
                 }
@@ -89,7 +89,7 @@ class GhostStories : InstafelPatch() {
                 content.add(
                     locals + 1,
                     """
-    invoke-static {}, Linstafel/app/ghost/GhostMode;->isStoryGhost()Z
+    invoke-static {}, Ltechcsl/app/ghost/GhostMode;->isStoryGhost()Z
 
     move-result v0
 

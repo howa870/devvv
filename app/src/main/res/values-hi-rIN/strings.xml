@@ -9,25 +9,25 @@
 <resources>
     <!-- sa -->
     <string name="ifl_a5_10">अनुमति अस्वीकृत</string>
-    <string name="ifl_a5_11">"Instafel की नोटिफिकेशन अनुमति अस्वीकृत कर दी गई। यदि यह समस्या बनी रहती है, तो एप्लिकेशन सेटिंग्स से नोटिफिकेशन चालू करना न भूलें।"</string>
+    <string name="ifl_a5_11">"TechCsl की नोटिफिकेशन अनुमति अस्वीकृत कर दी गई। यदि यह समस्या बनी रहती है, तो एप्लिकेशन सेटिंग्स से नोटिफिकेशन चालू करना न भूलें।"</string>
     <string name="ifl_a0_08">विविध</string>
-    <string name="ifl_a0_10">Instafel की गतिविधियों, डायलॉग्स और अन्य भागों के लिए एमोलेड थीम सक्षम करें।</string>
+    <string name="ifl_a0_10">TechCsl की गतिविधियों, डायलॉग्स और अन्य भागों के लिए एमोलेड थीम सक्षम करें।</string>
     <string name="ifl_a0_11">विज्ञापन हटाएं</string>
     <string name="ifl_a0_12">फ़ीड, रील्स या अन्य स्थानों में दिखाए गए विज्ञापनों को हटाता है।</string>
     <string name="ifl_a0_13">परिवर्तन लागू करने के लिए ऐप पुनः प्रारंभ करें।</string>
     <string name="ifl_a0_14">डिफ़ॉल्ट रूप से सक्षम, बदला नहीं जा सकता।</string>
-    <string name="ifl_a0_15">Instafel Updater</string>
-    <string name="ifl_a0_16">रूट / शिज़ुकु के साथ स्वचालित अपडेट के लिए Instafel Updater का उपयोग करें।</string>
-    <!-- me.mamiiblt.instafel.ifl_a_menu -->
+    <string name="ifl_a0_15">TechCsl Updater</string>
+    <string name="ifl_a0_16">रूट / शिज़ुकु के साथ स्वचालित अपडेट के लिए TechCsl Updater का उपयोग करें।</string>
+    <!-- me.mamiiblt.techcsl.ifl_a_menu -->
     <string name="ifl_a0_02">अपडेट सेटिंग्स</string>
     <string name="ifl_a0_03">भाषा</string>
     <string name="ifl_a0_04">लाइब्रेरी</string>
     <string name="ifl_a0_05">इसके बारे में</string>
     <string name="ifl_a0_06">यह सुविधा अभी तक नहीं जोड़ी गई है</string>
     <string name="ifl_a0_07">क्रैश रिपोर्ट</string>
-    <!-- me.mamiiblt.instafel.ifl_a_about_ifl -->
-    <string name="ifl_a1_01">InstaFel के बारे में</string>
-    <string name="ifl_a1_02">InstaFel का वर्ज़न</string>
+    <!-- me.mamiiblt.techcsl.ifl_a_about_ifl -->
+    <string name="ifl_a1_01">TechCsl के बारे में</string>
+    <string name="ifl_a1_02">TechCsl का वर्ज़न</string>
     <string name="ifl_a1_03">पैकेज के प्रकार</string>
     <string name="ifl_a1_04">project</string>
     <string name="ifl_a1_07">क्लोन</string>
@@ -44,14 +44,14 @@
     <string name="ifl_a1_21">योगदानकर्ता</string>
     <string name="ifl_a1_22">लागू किए गए पैच की जानकारी देखें</string>
     <string name="ifl_a1_23">मुख्य कमिट</string>
-    <!-- me.mamiiblt.instafel.ifl_a_about_ig -->
+    <!-- me.mamiiblt.techcsl.ifl_a_about_ig -->
     <string name="ifl_a2_01">Instagram के बारे में</string>
     <string name="ifl_a2_02">वर्ज़न</string>
     <string name="ifl_a2_03">वर्ज़न कोड</string>
     <string name="ifl_a2_04">वर्ज़न के प्रकार</string>
     <string name="ifl_a2_05">आर्किटेक्चर</string>
     <string name="ifl_a3_01">इसके के बारे में</string>
-    <!-- me.mamiiblt.instafel.ifl_a_devmode -->
+    <!-- me.mamiiblt.techcsl.ifl_a_devmode -->
     <string name="ifl_a4_01">अपने वर्तमान फाइल का बैकअप लें </string>
     <string name="ifl_a4_02">बैकअप फाइल लगाए</string>
     <string name="ifl_a4_03">वर्तमान के बैकअप फाइल को रीसेट करें </string>
@@ -94,7 +94,7 @@
     <string name="ifl_a4_40">%1$s flags सफलतापूर्वक निकला गया</string>
     <string name="ifl_a4_41">बैकअप फ़ाइल में सामग्री लिखते समय समस्या हो रही है</string>
     <string name="ifl_a4_42">बैकअप फ़ाइल निकलते समय समस्या हो रही है</string>
-    <!-- me.mamiiblt.instafel.ifl_a_about_ota -->
+    <!-- me.mamiiblt.techcsl.ifl_a_about_ota -->
     <string name="ifl_a5_01">अपडेट के लिए चेक करें</string>
     <string name="ifl_a5_02">आखरी बार %1$s को चेक किया गया</string>
     <string name="ifl_a5_03">चेक करने का समय</string>
@@ -115,14 +115,14 @@
     <string name="ifl_a5_dia_freq_03">3 दिन में 1 बार</string>
     <string name="ifl_a5_dia_freq_04">5 दिन में 1 बार</string>
     <string name="ifl_a5_dia_freq_05">सप्ताह में 1 बार</string>
-    <!-- me.mamiiblt.instafel.ifl_a_language -->
+    <!-- me.mamiiblt.techcsl.ifl_a_language -->
     <string name="ifl_a6_01">डिवाइस की भाषा इस्तेमाल करें</string>
     <string name="ifl_a6_02">Supported</string>
     <string name="ifl_a6_03">Not Supported</string>
-    <!-- me.mamiiblt.instafel.ifl_a_crashlog -->
+    <!-- me.mamiiblt.techcsl.ifl_a_crashlog -->
     <string name="ifl_a7_01">रिपोर्ट्स</string>
     <string name="ifl_a7_02">रिपोर्ट्स मिटाएं</string>
-    <!-- me.mamiiblt.instafel.ifl_a_crashviewer -->
+    <!-- me.mamiiblt.techcsl.ifl_a_crashviewer -->
     <string name="ifl_a8_01">विस्तार </string>
     <string name="ifl_a8_02">लॉग कॉपी करें</string>
     <string name="ifl_a8_03">लॉग भेजें</string>
@@ -134,9 +134,9 @@
     <string name="ifl_a8_09">वजह</string>
     <string name="ifl_a8_10">स्टैक ट्रेस</string>
     <string name="ifl_a9_01">विस्तार</string>
-    <!-- me.mamiiblt.instafel.ifl_a_about_contributors and translators -->
+    <!-- me.mamiiblt.techcsl.ifl_a_about_contributors and translators -->
     <string name="ifl_a10_01">योगदान करने वाले</string>
-    <!-- me.mamiiblt.instafel.ifl_a_library_menu -->
+    <!-- me.mamiiblt.techcsl.ifl_a_library_menu -->
     <string name="ifl_a11_01">Flags लाइब्रेरी </string>
     <string name="ifl_a11_02">बैकअप लाइब्रेरी </string>
     <string name="ifl_a11_03">API से बैकअप प्राप्त करते समय समस्या आ रही है</string>
@@ -215,21 +215,21 @@
     <string name="ifl_a11_75">B2 से B1 तक के अंतर</string>
     <string name="ifl_a11_76">हटाए गए फ्लैग आईडी</string>
     <string name="ifl_a11_77">बैकअप की तुलना करते समय त्रुटि</string>
-    <!-- me.mamiiblt.instafel.ifl_a_admin_login -->
+    <!-- me.mamiiblt.techcsl.ifl_a_admin_login -->
     <!-- OTA FOUND DIALOG -->
     <string name="ifl_d1_01">नया अपडेट</string>
-    <string name="ifl_d1_02">InstaFel को v%1$d (instagram v%2$s) में अपग्रेड किया जाएगा</string>
+    <string name="ifl_d1_02">TechCsl को v%1$d (instagram v%2$s) में अपग्रेड किया जाएगा</string>
     <string name="ifl_d1_03">रद्द करें</string>
     <string name="ifl_d1_04">इंस्टॉल करें</string>
     <string name="ifl_d1_05">छिपाएं </string>
     <string name="ifl_d1_06">अपडेट सर्वर से कनेक्ट किया जा रहा है</string>
     <!-- OTA UP-TO-DATE DIALOG -->
-    <string name="ifl_d2_02">InstaFel अपडेट किया गया है।</string>
+    <string name="ifl_d2_02">TechCsl अपडेट किया गया है।</string>
     <string name="ifl_d2_01">अपडेट किया गया है</string>
     <string name="ifl_d2_03">ठीक है</string>
     <!-- AUTOUPDATE TEXTS -->
     <string name="ifl_t1_01">apk-इंस्टॉलर खोलते समय एक समस्या हो रही है</string>
-    <string name="ifl_t1_03">InstaFel अपडेट विफल हुआ.</string>
+    <string name="ifl_t1_03">TechCsl अपडेट विफल हुआ.</string>
     <!-- GENERAL_FN CLASS -->
     <string name="ifl_c1_01">आपके डिवाइस पर वेब ब्राउज़र नहीं मिला</string>
     <!--- DIALOG SET FREQ -->
@@ -237,13 +237,13 @@
     <string name="ifl_d3_02">ठीक है</string>
     <!-- WELCOME_DIALOG -->
     <string name="ifl_d4_01">आपका स्वागत है</string>
-    <string name="ifl_d4_02">Instafel में आपका स्वागत है, इस मोड़ को इंस्टाग्राम अल्फा बिल्ड पर सभी को नवीनतम सुविधाएं प्रदान करने के लिए बनाया गया है। प्रोफ़ाइल टैब पर हैमबर्गर बटन को 2 सेकंड तक दबाकर InstaFel मेनू तक पहुंचा जा सकता है।</string>
+    <string name="ifl_d4_02">TechCsl में आपका स्वागत है, इस मोड़ को इंस्टाग्राम अल्फा बिल्ड पर सभी को नवीनतम सुविधाएं प्रदान करने के लिए बनाया गया है। प्रोफ़ाइल टैब पर हैमबर्गर बटन को 2 सेकंड तक दबाकर TechCsl मेनू तक पहुंचा जा सकता है।</string>
     <!-- HOME SHEETS -->
-    <string name="ifl_d5_01">Instafel Quick-menu</string>
+    <string name="ifl_d5_01">TechCsl Quick-menu</string>
     <string name="ifl_d5_02">IFL Version v%1$s (Base: v%2$s)</string>
-    <string name="ifl_d5_03">Open Instafel Menu</string>
+    <string name="ifl_d5_03">Open TechCsl Menu</string>
     <string name="ifl_d5_04">Open IG Experiment Options</string>
-    <string name="ifl_d5_05">Join Instafel Community</string>
+    <string name="ifl_d5_05">Join TechCsl Community</string>
     <string name="ifl_d5_06">Restart Instagram</string>
     <!-- CRASH TOAST -->
 </resources>

@@ -3,7 +3,7 @@
  *
  * Instagram asks one font repository (and a few hundred Typeface.create calls) for every typeface
  * it draws text with, including text drawn straight onto a canvas. This patch passes each typeface
- * that comes out of those places through instafel.app.font.FontManager.map(), which returns the
+ * that comes out of those places through techcsl.app.font.FontManager.map(), which returns the
  * user's font in the same weight and slant, or the original typeface when none is chosen.
  */
 
@@ -26,7 +26,7 @@ import kotlinx.coroutines.runBlocking
 class CustomFontsHook : InstafelPatch() {
 
     private val mapCall =
-        "invoke-static/range {%s .. %s}, Linstafel/app/font/FontManager;->map(Landroid/graphics/Typeface;)Landroid/graphics/Typeface;"
+        "invoke-static/range {%s .. %s}, Ltechcsl/app/font/FontManager;->map(Landroid/graphics/Typeface;)Landroid/graphics/Typeface;"
     private val createCall = Regex(
         """^\s*invoke-static(?:/range)?\s+\{[^}]*\},\s*Landroid/graphics/Typeface;->(?:create|defaultFromStyle)\([^)]*\)Landroid/graphics/Typeface;\s*$"""
     )
@@ -137,7 +137,7 @@ class CustomFontsHook : InstafelPatch() {
                             val locals = content[localsAt].trim().split(" ").last().toIntOrNull() ?: 0
                             if (locals < 1) content[localsAt] = "    .locals 1"
                             content.add(localsAt + 1, """
-    invoke-static {}, Linstafel/app/font/FontManager;->emojiReplaced()Z
+    invoke-static {}, Ltechcsl/app/font/FontManager;->emojiReplaced()Z
 
     move-result v0
 
@@ -178,7 +178,7 @@ class CustomFontsHook : InstafelPatch() {
                                     val locals = lines[la].trim().split(" ").last().toIntOrNull() ?: 0
                                     if (locals < 1) lines[la] = "    .locals 1"
                                     lines.add(la + 1, """
-    invoke-static {}, Linstafel/app/font/FontManager;->emojiReplaced()Z
+    invoke-static {}, Ltechcsl/app/font/FontManager;->emojiReplaced()Z
 
     move-result v0
 

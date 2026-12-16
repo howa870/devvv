@@ -66,7 +66,7 @@ class AddAppTrigger : InstafelPatch() {
             override fun execute() {
                 val fContent = smaliUtils.getSmaliFileContent(baseActivityFile.absolutePath)
 
-                if (fContent.any { it.contains("InitializeInstafel;->triggerCheckUpdates") }) {
+                if (fContent.any { it.contains("AppInit;->triggerCheckUpdates") }) {
                     Log.info("Already patched, skipping...")
                     success("Already patched")
                     return
@@ -146,9 +146,9 @@ class AddAppTrigger : InstafelPatch() {
                     "",
                     "    instance-of v$freeRegister, p0, $MAIN_ACTIVITY_TYPE",
                     "    if-eqz v$freeRegister, $SKIP_LABEL",
-                    "    invoke-static {p0}, Linstafel/app/utils/InitializeInstafel;->triggerCheckUpdates(Landroid/app/Activity;)V",
+                    "    invoke-static {p0}, Ltechcsl/app/utils/AppInit;->triggerCheckUpdates(Landroid/app/Activity;)V",
                     "",
-                    "    invoke-static {p0}, Linstafel/app/utils/InitializeInstafel;->triggerUploadMapping(Landroid/app/Activity;)V",
+                    "    invoke-static {p0}, Ltechcsl/app/utils/AppInit;->triggerUploadMapping(Landroid/app/Activity;)V",
                     "",
                     "    $SKIP_LABEL"
                 )

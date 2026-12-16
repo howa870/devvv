@@ -43,7 +43,7 @@ class FeedTweaks : InstafelPatch() {
         content.add(
             locals + 1,
             """
-    invoke-static {}, Linstafel/app/features/Features;->$call()Z
+    invoke-static {}, Ltechcsl/app/features/Features;->$call()Z
 
     move-result v0
 

@@ -3,7 +3,7 @@
  *
  * Instagram formats a message's time in one helper (found by its "EEE HH:mm" / "EEE h:mm a"
  * formats) whose (Context, long microseconds) -> String method gives "8:30 PM", "Mon 8:30 PM"
- * or "Yesterday". This patch asks instafel.app.dm.DmDates first; when it answers (the switch is
+ * or "Yesterday". This patch asks techcsl.app.dm.DmDates first; when it answers (the switch is
  * on), its "2010/11/11 8:30 PM" is used instead.
  */
 package instafel.patcher.core.patches
@@ -50,7 +50,7 @@ class DmFullDates : InstafelPatch() {
                                 }
                             }
                             content.add(j, """
-    invoke-static/range {$args}, Linstafel/app/dm/DmDates;->format(Landroid/content/Context;J)Ljava/lang/String;
+    invoke-static/range {$args}, Ltechcsl/app/dm/DmDates;->format(Landroid/content/Context;J)Ljava/lang/String;
 
     move-result-object v0
 

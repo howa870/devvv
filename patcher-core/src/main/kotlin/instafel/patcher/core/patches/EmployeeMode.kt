@@ -55,7 +55,7 @@ class EmployeeMode : InstafelPatch() {
                             val m = zeroConst.matchEntire(content[it])
                             m != null && m.groupValues[1] == defReg
                         } ?: continue
-                        content[zeroIdx] = "    invoke-static {}, Linstafel/app/features/Features;->employee()Z\n\n    move-result $defReg"
+                        content[zeroIdx] = "    invoke-static {}, Ltechcsl/app/features/Features;->employee()Z\n\n    move-result $defReg"
                         changed = true
                         changedSites++
                     }

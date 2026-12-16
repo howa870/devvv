@@ -9,25 +9,25 @@
 <resources>
     <!-- sa -->
     <string name="ifl_a5_10">تم رفض الإذن</string>
-    <string name="ifl_a5_11">"تم رفض إذن الإشعارات لتطبيق {Instafel}. إذا استمرت المشكلة، لا تنسَ تفعيل الإشعارات من إعدادات التطبيق."</string>
+    <string name="ifl_a5_11">"تم رفض إذن الإشعارات لتطبيق {TechCsl}. إذا استمرت المشكلة، لا تنسَ تفعيل الإشعارات من إعدادات التطبيق."</string>
     <string name="ifl_a0_08">أخرى</string>
-    <string name="ifl_a0_10">فعّل المظهر AMOLED في {Instafel} لكل الأنشطة، وباقي أجزاء التطبيق.</string>
+    <string name="ifl_a0_10">فعّل المظهر AMOLED في {TechCsl} لكل الأنشطة، وباقي أجزاء التطبيق.</string>
     <string name="ifl_a0_11">إزالة الإعلانات</string>
     <string name="ifl_a0_12">تفعيل إزالة الإعلانات في الخلاصة، وبقية أجزاء التطبيق.</string>
     <string name="ifl_a0_13">أعد تشغيل التطبيق لتطبيق التغييرات.</string>
     <string name="ifl_a0_14">مفعل افتراضيًا، ولا يمكن تغييره.</string>
-    <string name="ifl_a0_15">تحديث {Instafel}</string>
-    <string name="ifl_a0_16">استخدم محدث {Instafel} للتحديثات التلقائية مع صلاحيات روت و {Shizuku}</string>
-    <!-- me.mamiiblt.instafel.ifl_a_menu -->
+    <string name="ifl_a0_15">تحديث {TechCsl}</string>
+    <string name="ifl_a0_16">استخدم محدث {TechCsl} للتحديثات التلقائية مع صلاحيات روت و {Shizuku}</string>
+    <!-- me.mamiiblt.techcsl.ifl_a_menu -->
     <string name="ifl_a0_02">تحديث الإعدادات</string>
     <string name="ifl_a0_03">اللغة</string>
     <string name="ifl_a0_04">المكتبة</string>
     <string name="ifl_a0_05">عن</string>
     <string name="ifl_a0_06">لم تتم إضافة هذه الخاصية بعد</string>
     <string name="ifl_a0_07"></string>
-    <!-- me.mamiiblt.instafel.ifl_a_about_ifl -->
-    <string name="ifl_a1_01">عن {Instafel}</string>
-    <string name="ifl_a1_02">إصدار {Instafel}</string>
+    <!-- me.mamiiblt.techcsl.ifl_a_about_ifl -->
+    <string name="ifl_a1_01">عن {TechCsl}</string>
+    <string name="ifl_a1_02">إصدار {TechCsl}</string>
     <string name="ifl_a1_03">نوع التثبيت</string>
     <string name="ifl_a1_04">المشروع</string>
     <string name="ifl_a1_07">استنساخ التطبيق</string>
@@ -44,14 +44,14 @@
     <string name="ifl_a1_21">المساهمون</string>
     <string name="ifl_a1_22">معلومات عن التصحيحات المطبقة</string>
     <string name="ifl_a1_23">التزام أساسي</string>
-    <!-- me.mamiiblt.instafel.ifl_a_about_ig -->
+    <!-- me.mamiiblt.techcsl.ifl_a_about_ig -->
     <string name="ifl_a2_01">عن Instagram</string>
     <string name="ifl_a2_02">الإصدار</string>
     <string name="ifl_a2_03">رمز الإصدار</string>
     <string name="ifl_a2_04">القناة</string>
     <string name="ifl_a2_05">معمارية</string>
     <string name="ifl_a3_01">عن</string>
-    <!-- me.mamiiblt.instafel.ifl_a_devmode -->
+    <!-- me.mamiiblt.techcsl.ifl_a_devmode -->
     <string name="ifl_a4_01">تصدير</string>
     <string name="ifl_a4_02">استيراد</string>
     <string name="ifl_a4_03">حذف مِلَفّ التعديلات</string>
@@ -94,7 +94,7 @@
     <string name="ifl_a4_40">%1$s تم تصدير العلامات بنجاح</string>
     <string name="ifl_a4_41">خطأ عند محاولة حفظ المحتوى في النسخة الاحتياطية.</string>
     <string name="ifl_a4_42">حدث خطأ في تصدير مِلَفّ النسخ الاحتياطي</string>
-    <!-- me.mamiiblt.instafel.ifl_a_about_ota -->
+    <!-- me.mamiiblt.techcsl.ifl_a_about_ota -->
     <string name="ifl_a5_01">التحقق من وجود تحديثات</string>
     <string name="ifl_a5_02">الفحص الأخير %1$s</string>
     <string name="ifl_a5_03">تكرار الفحص</string>
@@ -115,14 +115,14 @@
     <string name="ifl_a5_dia_freq_03">مرة واحدة كل ثلاثة أيام</string>
     <string name="ifl_a5_dia_freq_04">مرة كل خمسة أيام</string>
     <string name="ifl_a5_dia_freq_05">مرة واحدة في الأسبوع</string>
-    <!-- me.mamiiblt.instafel.ifl_a_language -->
+    <!-- me.mamiiblt.techcsl.ifl_a_language -->
     <string name="ifl_a6_01">استخدام لغة الجهاز</string>
     <string name="ifl_a6_02">Supported</string>
     <string name="ifl_a6_03">Not Supported</string>
-    <!-- me.mamiiblt.instafel.ifl_a_crashlog -->
+    <!-- me.mamiiblt.techcsl.ifl_a_crashlog -->
     <string name="ifl_a7_01">التقارير</string>
     <string name="ifl_a7_02">حذف التقارير</string>
-    <!-- me.mamiiblt.instafel.ifl_a_crashviewer -->
+    <!-- me.mamiiblt.techcsl.ifl_a_crashviewer -->
     <string name="ifl_a8_01">التفاصيل</string>
     <string name="ifl_a8_02">سجل النسخ</string>
     <string name="ifl_a8_03">سجل المشاركة</string>
@@ -134,9 +134,9 @@
     <string name="ifl_a8_09">السبب</string>
     <string name="ifl_a8_10">أثر التتبع</string>
     <string name="ifl_a9_01">التفاصيل</string>
-    <!-- me.mamiiblt.instafel.ifl_a_about_contributors and translators -->
+    <!-- me.mamiiblt.techcsl.ifl_a_about_contributors and translators -->
     <string name="ifl_a10_01">المساهمون</string>
-    <!-- me.mamiiblt.instafel.ifl_a_library_menu -->
+    <!-- me.mamiiblt.techcsl.ifl_a_library_menu -->
     <string name="ifl_a11_01">مكتبة</string>
     <string name="ifl_a11_02">مكتبة النسخ الاحتياطي</string>
     <string name="ifl_a11_03">خطأ أثناء الحصول على نسخ احتياطية من واجهة برمجة التطبيقات</string>
@@ -215,7 +215,7 @@
     <string name="ifl_a11_75">\"الاختلافات من B2 إلى B1</string>
     <string name="ifl_a11_76">معرّفات الأعلام التي تمّت إزالته</string>
     <string name="ifl_a11_77">خطأ أثناء مقارنة النسخ الاحتياطية</string>
-    <!-- me.mamiiblt.instafel.ifl_a_admin_login -->
+    <!-- me.mamiiblt.techcsl.ifl_a_admin_login -->
     <!-- OTA FOUND DIALOG -->
     <string name="ifl_d1_01">تحديث جديد</string>
     <string name="ifl_d1_02">سيتم تحديث إنستافل إلى الإصدار %1$d (Instagram v%2$s)</string>
@@ -241,11 +241,11 @@
 
 يمكنك الوصول إلى القائمة بالضغط المستمر على زر القائمة في تبويب الملف الشخصي.</string>
     <!-- HOME SHEETS -->
-    <string name="ifl_d5_01">Instafel Quick-menu</string>
+    <string name="ifl_d5_01">TechCsl Quick-menu</string>
     <string name="ifl_d5_02">IFL Version v%1$s (Base: v%2$s)</string>
-    <string name="ifl_d5_03">Open Instafel Menu</string>
+    <string name="ifl_d5_03">Open TechCsl Menu</string>
     <string name="ifl_d5_04">Open IG Experiment Options</string>
-    <string name="ifl_d5_05">Join Instafel Community</string>
+    <string name="ifl_d5_05">Join TechCsl Community</string>
     <string name="ifl_d5_06">Restart Instagram</string>
     <!-- VOICE FROM FILE -->
     <string name="ifl_voice_tile_title">إرسال ملف صوتي كبصمة</string>
@@ -345,7 +345,7 @@
     <string name="ifl_media_downloading">جارٍ التحميل…</string>
     <!-- CRASH TOAST -->
     <!-- NEW SETTINGS SCREEN -->
-    <string name="ifl_home_button">إعدادات Instafel</string>
+    <string name="ifl_home_button">إعدادات TechCsl</string>
     <string name="ifl_ui_search">ابحث في الإعدادات…</string>
     <string name="ifl_ui_no_results">لا توجد نتائج</string>
     <string name="ifl_ui_general">عام</string>
@@ -379,7 +379,7 @@
     <string name="ifl_ui_dmscan">فحص تخزين الرسائل</string>
     <string name="ifl_ui_crashes">تقارير الأعطال</string>
     <string name="ifl_ui_admin">لوحة المشرف</string>
-    <string name="ifl_ui_credit">Instafel من تطوير mamiiblt</string>
+    <string name="ifl_ui_credit">TechCsl من تطوير mamiiblt</string>
     <string name="ifl_ui_chat">مجموعة المجتمع</string>
     <string name="ifl_ui_guide">الدليل</string>
     <string name="ifl_ui_source">الكود المصدري</string>
@@ -519,7 +519,7 @@
     <string name="ifl_reel_link_video">رابط الفيديو</string>
     <string name="ifl_reel_link_audio">رابط الصوت</string>
     <string name="ifl_ui_trace_deep">التتبع العميق</string>
-    <string name="ifl_ui_trace_deep_d">التقرير يشمل نصوص الشاشات وكل خطوة من خطوات Instafel والانهيارات وسجل التطبيق الكامل لهذا التشغيل</string>
+    <string name="ifl_ui_trace_deep_d">التقرير يشمل نصوص الشاشات وكل خطوة من خطوات TechCsl والانهيارات وسجل التطبيق الكامل لهذا التشغيل</string>
     <string name="ifl_msg_info">معلومات الرسالة</string>
     <string name="ifl_msg_info_pick">أي رسالة؟</string>
     <string name="ifl_msg_info_type">النوع</string>
@@ -558,7 +558,7 @@
     <string name="ifl_post_media">المحتوى</string>
     <string name="ifl_post_place">المكان / التصنيف</string>
     <string name="ifl_post_author">الناشر</string>
-    <string name="ifl_archive_title">أرشيف Instafel</string>
+    <string name="ifl_archive_title">أرشيف TechCsl</string>
     <string name="ifl_archive_d">سجل التحميلات، الرسائل المحذوفة والمعدلة، بيانات الحسابات؛ مع التصدير كصفحة</string>
     <string name="ifl_archive_downloads">التحميلات</string>
     <string name="ifl_archive_messages">المحذوف والمعدّل</string>
@@ -646,7 +646,7 @@
     <string name="ifl_ui_h264">تحويل الفيديو إلى H.264</string>
     <string name="ifl_ui_h264_d">تحويل الريلز والستوريات المحفوظة بصيغة AV1/VP9 حتى تشتغل بكل معرض ومشغل وواتساب</string>
     <string name="ifl_ui_dm_media">حفظ وسائط الرسائل المحذوفة</string>
-    <string name="ifl_ui_dm_media_d">يحفظ نسخة من صور وفيديوهات وبصمات الرسائل الحديثة، وإذا انحذفت أو اختفت تنحفظ بالمعرض (Instafel/Deleted)</string>
+    <string name="ifl_ui_dm_media_d">يحفظ نسخة من صور وفيديوهات وبصمات الرسائل الحديثة، وإذا انحذفت أو اختفت تنحفظ بالمعرض (TechCsl/Deleted)</string>
     <string name="ifl_ui_sugg_posts">إخفاء المنشورات المقترحة</string>
     <string name="ifl_ui_sugg_posts_d">فقط منشورات الحسابات التي تتابعها في الصفحة الرئيسية</string>
     <string name="ifl_ui_counts">إخفاء الأرقام</string>
@@ -679,7 +679,7 @@
     <string name="ifl_lock_done_off">تمت إزالة القفل</string>
     <string name="ifl_msg_copy_part">نسخ جزء من النص</string>
     <string name="ifl_msg_translate">ترجمة</string>
-    <string name="ifl_trash_media_saved">الوسائط محفوظة (المعرض: Instafel/Deleted)</string>
+    <string name="ifl_trash_media_saved">الوسائط محفوظة (المعرض: TechCsl/Deleted)</string>
     <string name="ifl_rec_note_send">حفظ وإرسال</string>
     <string name="ifl_fonts_repo_title">متجر الخطوط والإيموجي</string>
     <string name="ifl_fonts_repo_short">تصفح الخطوط ومجموعات الإيموجي مع معاينة وحمّلها وطبّقها</string>
@@ -690,4 +690,5 @@
     <string name="ifl_fonts_repo_download">تحميل</string>
     <string name="ifl_fonts_repo_downloading">جارٍ التحميل…</string>
     <string name="ifl_fonts_repo_applied">مطبّق ✓</string>
+    <string name="ifl_trace_unlocked">تم فتح تسجيل النشاط</string>
 </resources>
