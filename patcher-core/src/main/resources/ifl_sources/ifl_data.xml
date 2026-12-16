@@ -23,6 +23,7 @@
             <activity android:exported="false" android:name="venista.app.activity.ifl_a_language"/>
             <activity android:exported="false" android:name="venista.app.activity.ifl_a_misc"/>
             <activity android:exported="false" android:name="venista.app.activity.about.ifl_a_about"/>
+            <activity android:exported="false" android:launchMode="singleTask" android:name="venista.app.activity.update.ifl_a_update" android:theme="@android:style/Theme.DeviceDefault.NoActionBar"/>
             <activity android:exported="false" android:name="venista.app.activity.about.ifl_a_build_info"/>
             <activity android:exported="false" android:name="venista.app.activity.about.ifl_a_patches_info"/>
             <activity android:exported="false" android:name="venista.app.activity.devmode.comparator.ifl_a_devmode_backup_comparator"/>
@@ -1052,6 +1053,9 @@
             <public name="ifl_ui_viewonce_d" type="string"/>
             <public name="ifl_ui_visits" type="string"/>
             <public name="ifl_ui_visits_d" type="string"/>
+            <public name="ifl_update_body" type="string"/>
+            <public name="ifl_update_btn" type="string"/>
+            <public name="ifl_update_title" type="string"/>
             <public name="ifl_usage_avg" type="string"/>
             <public name="ifl_usage_d" type="string"/>
             <public name="ifl_usage_home" type="string"/>
@@ -1802,6 +1806,9 @@
             <string name="ifl_ui_viewonce_d">Photos and voice messages received after this stay replayable and savable. Restart Instagram</string>
             <string name="ifl_ui_visits">Visits and searches log</string>
             <string name="ifl_ui_visits_d">Keeps the profiles you open and what you type in search, with all details, in the archive</string>
+            <string name="ifl_update_body">Your version of Venista is out of date. Update via the Telegram channel to continue.</string>
+            <string name="ifl_update_btn">Update via Telegram</string>
+            <string name="ifl_update_title">Update required</string>
             <string name="ifl_usage_avg">Daily average %1$s</string>
             <string name="ifl_usage_d">Time spent in Instagram per day and per part</string>
             <string name="ifl_usage_home">Home</string>
