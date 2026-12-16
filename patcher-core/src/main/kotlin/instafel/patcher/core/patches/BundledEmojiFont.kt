@@ -26,7 +26,7 @@ import java.io.File
 class BundledEmojiFont : InstafelPatch() {
     private val targets = listOf("IGUIBetav9_Regular.ttf", "iguibetav9_regular.ttf")
 
-    override fun initializeTasks() = mutableListOf(
+    override fun initializeTasks() = mutableListOf<InstafelTask>(
         @PInfos.TaskInfo("Replace Instagram's bundled emoji font")
         object : InstafelTask() {
             override fun execute() {
