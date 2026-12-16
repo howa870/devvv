@@ -862,6 +862,13 @@
             <public name="ifl_trace_save" type="string"/>
             <public name="ifl_trace_saved" type="string"/>
             <public name="ifl_translate_to" type="string"/>
+            <public name="ifl_trash_all" type="string"/>
+            <public name="ifl_trash_empty" type="string"/>
+            <public name="ifl_trash_gone" type="string"/>
+            <public name="ifl_trash_sender" type="string"/>
+            <public name="ifl_trash_sent" type="string"/>
+            <public name="ifl_trash_title" type="string"/>
+            <public name="ifl_trash_unknown" type="string"/>
             <public name="ifl_typing_off" type="string"/>
             <public name="ifl_typing_on" type="string"/>
             <public name="ifl_ui_admin" type="string"/>
@@ -1477,6 +1484,13 @@
             <string name="ifl_trace_save">Save trace log to Downloads</string>
             <string name="ifl_trace_saved">Saved: %1$s</string>
             <string name="ifl_translate_to">Translate to</string>
+            <string name="ifl_trash_all">Whole saved chat</string>
+            <string name="ifl_trash_empty">No deleted or edited messages saved in this chat</string>
+            <string name="ifl_trash_gone">Deleted / noticed:</string>
+            <string name="ifl_trash_sender">Sender:</string>
+            <string name="ifl_trash_sent">Sent:</string>
+            <string name="ifl_trash_title">Trash</string>
+            <string name="ifl_trash_unknown">"This chat was not found in Instagram's chat list yet"</string>
             <string name="ifl_typing_off">Hide typing indicator: OFF (tap to turn on)</string>
             <string name="ifl_typing_on">Hide typing indicator: ON (tap to turn off)</string>
             <string name="ifl_ui_admin">Admin dashboard</string>
@@ -2052,6 +2066,13 @@
             <string name="ifl_trace_save">حفظ سجل التتبع في التنزيلات</string>
             <string name="ifl_trace_saved">تم الحفظ: %1$s</string>
             <string name="ifl_translate_to">لغة الترجمة</string>
+            <string name="ifl_trash_all">المحادثة المحفوظة كاملة</string>
+            <string name="ifl_trash_empty">لا توجد رسائل محذوفة أو معدلة محفوظة في هذه المحادثة</string>
+            <string name="ifl_trash_gone">حُذفت / رُصدت:</string>
+            <string name="ifl_trash_sender">المرسل:</string>
+            <string name="ifl_trash_sent">أُرسلت:</string>
+            <string name="ifl_trash_title">سلة المهملات</string>
+            <string name="ifl_trash_unknown">لم يتم العثور على هذه المحادثة في قائمة المحادثات بعد</string>
             <string name="ifl_typing_off">إخفاء مؤشر الكتابة: متوقف (اضغط للتشغيل)</string>
             <string name="ifl_typing_on">إخفاء مؤشر الكتابة: مفعّل (اضغط للإيقاف)</string>
             <string name="ifl_ui_admin">لوحة المشرف</string>
