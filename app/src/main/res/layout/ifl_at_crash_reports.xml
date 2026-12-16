@@ -14,9 +14,9 @@
     android:layout_width="match_parent"
     android:background="?ifl_attr_background_color"
     android:layout_height="match_parent"
-    tools:context="techcsl.app.techcsl.app.activity.crash_manager.ifl_a_crash_reports">
+    tools:context="venista.app.venista.app.activity.crash_manager.ifl_a_crash_reports">
 
-    <techcsl.app.ui.PageTitle
+    <venista.app.ui.PageTitle
         android:id="@+id/ifl_page_title"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -26,7 +26,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <techcsl.app.ui.PageContentArea
+    <venista.app.ui.PageContentArea
         android:id="@+id/ifl_page_area"
         android:layout_width="match_parent"
         android:layout_height="0dp"
@@ -35,7 +35,7 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/ifl_page_title">
 
-        <techcsl.app.ui.TileCompact
+        <venista.app.ui.TileCompact
             android:id="@+id/ifl_tile_crashlog_delete_logs"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -54,7 +54,7 @@
 
 
         </LinearLayout>
-    </techcsl.app.ui.PageContentArea>
+    </venista.app.ui.PageContentArea>
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>

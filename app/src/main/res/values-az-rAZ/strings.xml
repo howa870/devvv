@@ -11,23 +11,23 @@
     <string name="ifl_a5_10">Hələ yeni bir yeniləmə yoxdur</string>
     <string name="ifl_a5_11">"Yeniləmələr izlənir, amma hələ bir şey yoxdur"</string>
     <string name="ifl_a0_08">Müxtəlif</string>
-    <string name="ifl_a0_10">TechCsl fəaliyyətləri, dialoqlar və digər hissələr üçün amoled mövzusunu aktiv edin.</string>
+    <string name="ifl_a0_10">Venista fəaliyyətləri, dialoqlar və digər hissələr üçün amoled mövzusunu aktiv edin.</string>
     <string name="ifl_a0_11">Reklamları Kaldır</string>
     <string name="ifl_a0_12">Feeddə, reelslərdə və ya digər yerlərdə göstərilən reklamları silər.</string>
     <string name="ifl_a0_13">Dəyişiklikləri tətbiq etmək üçün tətbiqi yenidən başladın.</string>
     <string name="ifl_a0_14">Varsayılan olaraq aktivdir, dəyişdirilə bilməz.</string>
-    <string name="ifl_a0_15">TechCsl Yeniləyicisi</string>
-    <string name="ifl_a0_16">Root və Shizuku ilə avtomatik yeniləmələr üçün TechCsl Yeniləyicisindən istifadə edin.</string>
-    <!-- me.mamiiblt.techcsl.ifl_a_menu -->
+    <string name="ifl_a0_15">Venista Yeniləyicisi</string>
+    <string name="ifl_a0_16">Root və Shizuku ilə avtomatik yeniləmələr üçün Venista Yeniləyicisindən istifadə edin.</string>
+    <!-- me.mamiiblt.venista.ifl_a_menu -->
     <string name="ifl_a0_02">Yeniləmə Parametrləri</string>
     <string name="ifl_a0_03">Dil</string>
     <string name="ifl_a0_04">Kitabxana</string>
     <string name="ifl_a0_05">Haqqında</string>
     <string name="ifl_a0_06">Bu xüsusiyyət hələ əlavə edilməyib</string>
     <string name="ifl_a0_07">Çöküş Hesabatları</string>
-    <!-- me.mamiiblt.techcsl.ifl_a_about_ifl -->
-    <string name="ifl_a1_01">TechCsl Haqqında</string>
-    <string name="ifl_a1_02">TechCsl Versiyası</string>
+    <!-- me.mamiiblt.venista.ifl_a_about_ifl -->
+    <string name="ifl_a1_01">Venista Haqqında</string>
+    <string name="ifl_a1_02">Venista Versiyası</string>
     <string name="ifl_a1_03">Quraşdırma Növü</string>
     <string name="ifl_a1_04">Layihə</string>
     <string name="ifl_a1_07">Klon</string>
@@ -44,14 +44,14 @@
     <string name="ifl_a1_21">Töhfə verənlər</string>
     <string name="ifl_a1_22">Tətbiq olunmuş yamaqlar haqqında məlumatlara bax</string>
     <string name="ifl_a1_23">Əsas Commit</string>
-    <!-- me.mamiiblt.techcsl.ifl_a_about_ig -->
+    <!-- me.mamiiblt.venista.ifl_a_about_ig -->
     <string name="ifl_a2_01">Instagram Haqqında</string>
     <string name="ifl_a2_02">Versiya</string>
     <string name="ifl_a2_03">Versiya Kodu</string>
     <string name="ifl_a2_04">Kanal</string>
     <string name="ifl_a2_05">Memari</string>
     <string name="ifl_a3_01">Haqqında</string>
-    <!-- me.mamiiblt.techcsl.ifl_a_devmode -->
+    <!-- me.mamiiblt.venista.ifl_a_devmode -->
     <string name="ifl_a4_01">Ixrac Et</string>
     <string name="ifl_a4_02">Daxil Et</string>
     <string name="ifl_a4_03">Əvəzləmə Faylını Sil</string>
@@ -94,7 +94,7 @@
     <string name="ifl_a4_40">%1$s bayraqları uğurla ixrac edildi</string>
     <string name="ifl_a4_41">Nüxsələmə faylına məzmun yazarkən xəta baş verdi.</string>
     <string name="ifl_a4_42">Nüxsələmə faylını ixrac edərkən xəta baş verdi</string>
-    <!-- me.mamiiblt.techcsl.ifl_a_about_ota -->
+    <!-- me.mamiiblt.venista.ifl_a_about_ota -->
     <string name="ifl_a5_01">Yeniləmələri Yoxla</string>
     <string name="ifl_a5_02">Son yoxlama: %1$s</string>
     <string name="ifl_a5_03">Yeniləmə Çıxarıldı</string>
@@ -115,14 +115,14 @@
     <string name="ifl_a5_dia_freq_03">Hər üç gündə bir</string>
     <string name="ifl_a5_dia_freq_04">Hər beş gündə bir</string>
     <string name="ifl_a5_dia_freq_05">Həftədə bir</string>
-    <!-- me.mamiiblt.techcsl.ifl_a_language -->
+    <!-- me.mamiiblt.venista.ifl_a_language -->
     <string name="ifl_a6_01">Cihaz dilini istifadə et</string>
     <string name="ifl_a6_02">Supported</string>
     <string name="ifl_a6_03">Not Supported</string>
-    <!-- me.mamiiblt.techcsl.ifl_a_crashlog -->
+    <!-- me.mamiiblt.venista.ifl_a_crashlog -->
     <string name="ifl_a7_01">Hesabatlar</string>
     <string name="ifl_a7_02">Hesabatları sil</string>
-    <!-- me.mamiiblt.techcsl.ifl_a_crashviewer -->
+    <!-- me.mamiiblt.venista.ifl_a_crashviewer -->
     <string name="ifl_a8_01">Təfərrüatlar</string>
     <string name="ifl_a8_02">Loqnu kopyala</string>
     <string name="ifl_a8_03">Loqnu paylaş</string>
@@ -134,9 +134,9 @@
     <string name="ifl_a8_09">Səbəb</string>
     <string name="ifl_a8_10">Yığma izi</string>
     <string name="ifl_a9_01">Təfərrüatlar</string>
-    <!-- me.mamiiblt.techcsl.ifl_a_about_contributors and translators -->
+    <!-- me.mamiiblt.venista.ifl_a_about_contributors and translators -->
     <string name="ifl_a10_01">Töhfələr</string>
-    <!-- me.mamiiblt.techcsl.ifl_a_library_menu -->
+    <!-- me.mamiiblt.venista.ifl_a_library_menu -->
     <string name="ifl_a11_01">Bayraq Kitabxanası</string>
     <string name="ifl_a11_02">Nüxsə Kitabxanası</string>
     <string name="ifl_a11_03">API-dən Nüxsələri alarkən səhv oldu</string>
@@ -215,21 +215,21 @@
     <string name="ifl_a11_75">B2-dən B1-yə fərqlər</string>
     <string name="ifl_a11_76">Silinmiş Bayraq ID-ləri</string>
     <string name="ifl_a11_77">Nüxsələri müqayisə edərkən səhv oldu</string>
-    <!-- me.mamiiblt.techcsl.ifl_a_admin_login -->
+    <!-- me.mamiiblt.venista.ifl_a_admin_login -->
     <!-- OTA FOUND DIALOG -->
     <string name="ifl_d1_01">Yeni Yeniləmə</string>
-    <string name="ifl_d1_02">TechCsl v%1$d (Instagram v%2$s) versiyasına yenilənəcək</string>
+    <string name="ifl_d1_02">Venista v%1$d (Instagram v%2$s) versiyasına yenilənəcək</string>
     <string name="ifl_d1_03">Ləğv et</string>
     <string name="ifl_d1_04">Quraşdır</string>
     <string name="ifl_d1_05">Gizlət</string>
     <string name="ifl_d1_06">Yeniləmə serverinə qoşuluruq</string>
     <!-- OTA UP-TO-DATE DIALOG -->
-    <string name="ifl_d2_02">TechCsl ən son versiyadadır.</string>
+    <string name="ifl_d2_02">Venista ən son versiyadadır.</string>
     <string name="ifl_d2_01">Ən son versiya</string>
     <string name="ifl_d2_03">Tamam</string>
     <!-- AUTOUPDATE TEXTS -->
     <string name="ifl_t1_01">apk-installer açılarkən səhv baş verdi.</string>
-    <string name="ifl_t1_03">TechCsl yeniləməsi baş tutmadı.</string>
+    <string name="ifl_t1_03">Venista yeniləməsi baş tutmadı.</string>
     <!-- GENERAL_FN CLASS -->
     <string name="ifl_c1_01">Cihazınızda web brauzer tapılmadı</string>
     <!--- DIALOG SET FREQ -->
@@ -237,13 +237,13 @@
     <string name="ifl_d3_02">Tamam</string>
     <!-- WELCOME_DIALOG -->
     <string name="ifl_d4_01">Xoş gəldiniz</string>
-    <string name="ifl_d4_02">TechCsl-ə xoş gəlmisiniz, bu mod Instagram alpha versiyalarını ən son xüsusiyyətlərlə təqdim etmək üçün hazırlanmışdır.\\n\\nMenyu, profil hissəsində hamburger düyməsinə basaraq əldə edilə bilər.</string>
+    <string name="ifl_d4_02">Venista-ə xoş gəlmisiniz, bu mod Instagram alpha versiyalarını ən son xüsusiyyətlərlə təqdim etmək üçün hazırlanmışdır.\\n\\nMenyu, profil hissəsində hamburger düyməsinə basaraq əldə edilə bilər.</string>
     <!-- HOME SHEETS -->
-    <string name="ifl_d5_01">TechCsl Quick-menu</string>
+    <string name="ifl_d5_01">Venista Quick-menu</string>
     <string name="ifl_d5_02">IFL Version v%1$s (Base: v%2$s)</string>
-    <string name="ifl_d5_03">Open TechCsl Menu</string>
+    <string name="ifl_d5_03">Open Venista Menu</string>
     <string name="ifl_d5_04">Open IG Experiment Options</string>
-    <string name="ifl_d5_05">Join TechCsl Community</string>
+    <string name="ifl_d5_05">Join Venista Community</string>
     <string name="ifl_d5_06">Restart Instagram</string>
     <!-- CRASH TOAST -->
 </resources>

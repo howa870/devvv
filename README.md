@@ -1,1 +1,1 @@
- [TeleGram](t.me/techcsl)
+ [TeleGram](t.me/venista)

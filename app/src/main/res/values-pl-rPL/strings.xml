@@ -9,25 +9,25 @@
 <resources>
     <!-- sa -->
     <string name="ifl_a5_10">Brak uprawnień</string>
-    <string name="ifl_a5_11">"TechCsl nie ma uprawnień do wyświetlania powiadomień. Jeśli problem będzie się powtarzał, upewnij się, że powiadomienia są włączone w ustawieniach aplikacji."</string>
+    <string name="ifl_a5_11">"Venista nie ma uprawnień do wyświetlania powiadomień. Jeśli problem będzie się powtarzał, upewnij się, że powiadomienia są włączone w ustawieniach aplikacji."</string>
     <string name="ifl_a0_08">Różne</string>
-    <string name="ifl_a0_10">Włącz motyw AMOLED dla okien, dialogów i innych elementów TechCsla.</string>
+    <string name="ifl_a0_10">Włącz motyw AMOLED dla okien, dialogów i innych elementów Venistaa.</string>
     <string name="ifl_a0_11">Usuń reklamy</string>
     <string name="ifl_a0_12">Usuwa reklamy wyświetlane na stronie głównej, w rolkach lub innych sekcjach.</string>
     <string name="ifl_a0_13">Uruchom ponownie aplikację, aby zastosować zmiany.</string>
     <string name="ifl_a0_14">Domyślnie włączone, nie można zmienić.</string>
-    <string name="ifl_a0_15">Aktualizator TechCsl</string>
-    <string name="ifl_a0_16">Użyj aplikacji TechCsl Updater do automatycznych aktualizacji z rootem i Shizuku</string>
-    <!-- me.mamiiblt.techcsl.ifl_a_menu -->
+    <string name="ifl_a0_15">Aktualizator Venista</string>
+    <string name="ifl_a0_16">Użyj aplikacji Venista Updater do automatycznych aktualizacji z rootem i Shizuku</string>
+    <!-- me.mamiiblt.venista.ifl_a_menu -->
     <string name="ifl_a0_02">Aktualizacje</string>
     <string name="ifl_a0_03">Język</string>
     <string name="ifl_a0_04">Biblioteka</string>
     <string name="ifl_a0_05">Informacje</string>
     <string name="ifl_a0_06">Ta funkcja nie została jeszcze dodana</string>
     <string name="ifl_a0_07">Raporty o awariach</string>
-    <!-- me.mamiiblt.techcsl.ifl_a_about_ifl -->
-    <string name="ifl_a1_01">O TechCsl</string>
-    <string name="ifl_a1_02">Wersja TechCsl</string>
+    <!-- me.mamiiblt.venista.ifl_a_about_ifl -->
+    <string name="ifl_a1_01">O Venista</string>
+    <string name="ifl_a1_02">Wersja Venista</string>
     <string name="ifl_a1_03">Typ instalacji</string>
     <string name="ifl_a1_04">Projekt</string>
     <string name="ifl_a1_07">Klon</string>
@@ -44,14 +44,14 @@
     <string name="ifl_a1_21">Współtwórcy</string>
     <string name="ifl_a1_22">Zobacz informacje o zastosowanych poprawkach</string>
     <string name="ifl_a1_23">Główny commit</string>
-    <!-- me.mamiiblt.techcsl.ifl_a_about_ig -->
+    <!-- me.mamiiblt.venista.ifl_a_about_ig -->
     <string name="ifl_a2_01">O Instagramie</string>
     <string name="ifl_a2_02">Wersja</string>
     <string name="ifl_a2_03">Kod wersji</string>
     <string name="ifl_a2_04">Kanał</string>
     <string name="ifl_a2_05">Architektura</string>
     <string name="ifl_a3_01">Informacje</string>
-    <!-- me.mamiiblt.techcsl.ifl_a_devmode -->
+    <!-- me.mamiiblt.venista.ifl_a_devmode -->
     <string name="ifl_a4_01">Eksportuj</string>
     <string name="ifl_a4_02">Importuj</string>
     <string name="ifl_a4_03">Usuń plik ustawień</string>
@@ -94,7 +94,7 @@
     <string name="ifl_a4_40">Pomyślnie wyeksportowano flagę: %1$s</string>
     <string name="ifl_a4_41">Błąd podczas zapisu zawartości do kopii zapasowej.</string>
     <string name="ifl_a4_42">Błąd podczas eksportowania kopii zapasowej.</string>
-    <!-- me.mamiiblt.techcsl.ifl_a_about_ota -->
+    <!-- me.mamiiblt.venista.ifl_a_about_ota -->
     <string name="ifl_a5_01">Sprawdź aktualizacje</string>
     <string name="ifl_a5_02">Ostatnie sprawdzenie: %1$s</string>
     <string name="ifl_a5_03">Częstotliwość sprawdzania</string>
@@ -115,14 +115,14 @@
     <string name="ifl_a5_dia_freq_03">Co trzy dni</string>
     <string name="ifl_a5_dia_freq_04">Co pięć dni</string>
     <string name="ifl_a5_dia_freq_05">Raz w tygodniu</string>
-    <!-- me.mamiiblt.techcsl.ifl_a_language -->
+    <!-- me.mamiiblt.venista.ifl_a_language -->
     <string name="ifl_a6_01">Użyj języka urządzenia</string>
     <string name="ifl_a6_02">Supported</string>
     <string name="ifl_a6_03">Not Supported</string>
-    <!-- me.mamiiblt.techcsl.ifl_a_crashlog -->
+    <!-- me.mamiiblt.venista.ifl_a_crashlog -->
     <string name="ifl_a7_01">Raporty</string>
     <string name="ifl_a7_02">Usuń raporty</string>
-    <!-- me.mamiiblt.techcsl.ifl_a_crashviewer -->
+    <!-- me.mamiiblt.venista.ifl_a_crashviewer -->
     <string name="ifl_a8_01">Szczegóły</string>
     <string name="ifl_a8_02">Skopiuj log</string>
     <string name="ifl_a8_03">Udostępnij log</string>
@@ -134,9 +134,9 @@
     <string name="ifl_a8_09">Przyczyna</string>
     <string name="ifl_a8_10">Ślad stosu</string>
     <string name="ifl_a9_01">Szczegóły</string>
-    <!-- me.mamiiblt.techcsl.ifl_a_about_contributors and translators -->
+    <!-- me.mamiiblt.venista.ifl_a_about_contributors and translators -->
     <string name="ifl_a10_01">Współtwórcy</string>
-    <!-- me.mamiiblt.techcsl.ifl_a_library_menu -->
+    <!-- me.mamiiblt.venista.ifl_a_library_menu -->
     <string name="ifl_a11_01">Biblioteka flag</string>
     <string name="ifl_a11_02">Biblioteka kopii zapasowych</string>
     <string name="ifl_a11_03">Błąd podczas pobierania kopii zapasowych z API</string>
@@ -215,21 +215,21 @@
     <string name="ifl_a11_75">Różnice K2 względem K1</string>
     <string name="ifl_a11_76">Usunięte ID flag</string>
     <string name="ifl_a11_77">Błąd podczas porównywania kopii</string>
-    <!-- me.mamiiblt.techcsl.ifl_a_admin_login -->
+    <!-- me.mamiiblt.venista.ifl_a_admin_login -->
     <!-- OTA FOUND DIALOG -->
     <string name="ifl_d1_01">Nowa aktualizacja</string>
-    <string name="ifl_d1_02">TechCsl zostanie zaktualizowany do wersji v%1$d (Instagram v%2$s)</string>
+    <string name="ifl_d1_02">Venista zostanie zaktualizowany do wersji v%1$d (Instagram v%2$s)</string>
     <string name="ifl_d1_03">Anuluj</string>
     <string name="ifl_d1_04">Zainstaluj</string>
     <string name="ifl_d1_05">Ukryj</string>
     <string name="ifl_d1_06">Łączenie z serwerem aktualizacji</string>
     <!-- OTA UP-TO-DATE DIALOG -->
-    <string name="ifl_d2_02">TechCsl jest już w najnowszej wersji.</string>
+    <string name="ifl_d2_02">Venista jest już w najnowszej wersji.</string>
     <string name="ifl_d2_01">Brak aktualizacji</string>
     <string name="ifl_d2_03">OK</string>
     <!-- AUTOUPDATE TEXTS -->
     <string name="ifl_t1_01">Wystąpił błąd podczas otwierania instalatora APK.</string>
-    <string name="ifl_t1_03">Aktualizacja TechCsl nie powiodła się.</string>
+    <string name="ifl_t1_03">Aktualizacja Venista nie powiodła się.</string>
     <!-- GENERAL_FN CLASS -->
     <string name="ifl_c1_01">Nie znaleziono przeglądarki na tym urządzeniu</string>
     <!--- DIALOG SET FREQ -->
@@ -237,13 +237,13 @@
     <string name="ifl_d3_02">OK</string>
     <!-- WELCOME_DIALOG -->
     <string name="ifl_d4_01">Witamy</string>
-    <string name="ifl_d4_02">Witamy w TechCsl! Ten mod został stworzony, aby zapewnić wszystkim dostęp do najnowszych funkcji z wersji alpha Instagrama.\n\nMenu można otworzyć, przytrzymując przycisk z trzema kreskami (hamburger) na karcie profilu.</string>
+    <string name="ifl_d4_02">Witamy w Venista! Ten mod został stworzony, aby zapewnić wszystkim dostęp do najnowszych funkcji z wersji alpha Instagrama.\n\nMenu można otworzyć, przytrzymując przycisk z trzema kreskami (hamburger) na karcie profilu.</string>
     <!-- HOME SHEETS -->
-    <string name="ifl_d5_01">TechCsl Quick-menu</string>
+    <string name="ifl_d5_01">Venista Quick-menu</string>
     <string name="ifl_d5_02">IFL Version v%1$s (Base: v%2$s)</string>
-    <string name="ifl_d5_03">Open TechCsl Menu</string>
+    <string name="ifl_d5_03">Open Venista Menu</string>
     <string name="ifl_d5_04">Open IG Experiment Options</string>
-    <string name="ifl_d5_05">Join TechCsl Community</string>
+    <string name="ifl_d5_05">Join Venista Community</string>
     <string name="ifl_d5_06">Restart Instagram</string>
     <!-- CRASH TOAST -->
 </resources>

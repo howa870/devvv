@@ -84,17 +84,17 @@ override fun runJob(vararg args: Any) {
 
 fun copyInstafelSmaliSources() {
     Log.info("Copying Instafel smali sources")
-    // dex splitting can place techcsl/app under smali/ or smali_classesN/, so look in each
+    // dex splitting can place venista/app under smali/ or smali_classesN/, so look in each
     val sourcesRoot = File(Utils.mergePaths(Env.PROJECT_DIR, "sources"))
     val smaliDirs = (sourcesRoot.listFiles { f -> f.isDirectory && (f.name == "smali" || f.name.startsWith("smali_classes")) } ?: emptyArray())
         .sortedBy { it.name }
     var sourceFolder: File? = null
     for (dir in smaliDirs) {
-        val candidate = File(Utils.mergePaths(dir.absolutePath, "techcsl", "app"))
+        val candidate = File(Utils.mergePaths(dir.absolutePath, "venista", "app"))
         if (candidate.isDirectory) { sourceFolder = candidate; break }
     }
     if (sourceFolder == null) {
-        throw java.io.FileNotFoundException("techcsl/app not found in any smali folder under $sourcesRoot (dirs: ${smaliDirs.map { it.name }})")
+        throw java.io.FileNotFoundException("venista/app not found in any smali folder under $sourcesRoot (dirs: ${smaliDirs.map { it.name }})")
     }
     Log.info("Found Instafel smali at ${sourceFolder.absolutePath}")
     val destFolder = File(Utils.mergePaths(Env.PROJECT_DIR, "smali_sources"))

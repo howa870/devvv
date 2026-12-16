@@ -32,7 +32,7 @@ class EmployeeMode : InstafelPatch() {
                 var changedSites = 0
                 for (file in smaliUtils.getSmaliFilesByName("/")) {
                     val path = file.absolutePath
-                    if (!path.endsWith(".smali") || path.contains("/techcsl/")) continue
+                    if (!path.endsWith(".smali") || path.contains("/venista/")) continue
                     val raw = file.readText()
                     if (!raw.contains("is_employee") && !raw.contains("IS_EMPLOYEE") && !raw.contains("IsEmployee")) continue
                     if (raw.contains("Features;->employee")) continue
@@ -55,7 +55,7 @@ class EmployeeMode : InstafelPatch() {
                             val m = zeroConst.matchEntire(content[it])
                             m != null && m.groupValues[1] == defReg
                         } ?: continue
-                        content[zeroIdx] = "    invoke-static {}, Ltechcsl/app/features/Features;->employee()Z\n\n    move-result $defReg"
+                        content[zeroIdx] = "    invoke-static {}, Lvenista/app/features/Features;->employee()Z\n\n    move-result $defReg"
                         changed = true
                         changedSites++
                     }

@@ -59,7 +59,7 @@ class CopyInstafelSources: InstafelPatch() {
                         Env.PROJECT_DIR,
                         "sources",
                         smallDexFolder.name,
-                        "techcsl"
+                        "venista"
                     )
                 )
 
@@ -186,8 +186,8 @@ class CopyInstafelSources: InstafelPatch() {
             override fun execute() {
                 val smaliFolder = File(
                     Utils.mergePaths(
-                        smaliUtils.getSmaliFolderByPaths("techcsl", "app")!!.absolutePath,
-                        "techcsl", "app"
+                        smaliUtils.getSmaliFolderByPaths("venista", "app")!!.absolutePath,
+                        "venista", "app"
                     )
                 )
 

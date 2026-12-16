@@ -189,11 +189,11 @@ class ChangeHomeLongClick : InstafelPatch() {
 
                         iget-object v1, p0, LX/$activityVariableName;->$userSessionVariable:Lcom/instagram/common/session/UserSession;
 
-                        invoke-static {v0, v1}, Ltechcsl/app/utils/DevHolder;->set(Lcom/instagram/mainactivity/InstagramMainActivity;Lcom/instagram/common/session/UserSession;)V
+                        invoke-static {v0, v1}, Lvenista/app/utils/DevHolder;->set(Lcom/instagram/mainactivity/InstagramMainActivity;Lcom/instagram/common/session/UserSession;)V
 
-                        new-instance v2, Ltechcsl/app/utils/HomeSheetHandler;
+                        new-instance v2, Lvenista/app/utils/HomeSheetHandler;
 
-                        invoke-direct {v2, v0}, Ltechcsl/app/utils/HomeSheetHandler;-><init>(Landroid/content/Context;)V
+                        invoke-direct {v2, v0}, Lvenista/app/utils/HomeSheetHandler;-><init>(Landroid/content/Context;)V
 
                         invoke-interface {v2, p1}, Landroid/view/View${'$'}OnLongClickListener;->onLongClick(Landroid/view/View;)Z
 
@@ -240,7 +240,7 @@ class ChangeHomeLongClick : InstafelPatch() {
                 val filePath =
                     "${Env.PROJECT_DIR}/sources/" +
                     "${Env.Project.iflSourcesFolder}/" +
-                    "techcsl/app/utils/DevHolder.smali"
+                    "venista/app/utils/DevHolder.smali"
 
                 smaliUtils.writeContentIntoFile(
                     filePath,
@@ -421,7 +421,7 @@ class ChangeHomeLongClick : InstafelPatch() {
 
                 val sheetClass = smaliUtils
                     .getSmaliFilesByName(
-                        "/techcsl/app/utils/AppHomeSheet.smali"
+                        "/venista/app/utils/AppHomeSheet.smali"
                     )
                     .firstOrNull()
 
@@ -434,11 +434,11 @@ class ChangeHomeLongClick : InstafelPatch() {
                     .method public openDeveloperOptions()V
                         .registers 7
 
-                        invoke-static {}, Ltechcsl/app/utils/DevHolder;->getActivity()Lcom/instagram/mainactivity/InstagramMainActivity;
+                        invoke-static {}, Lvenista/app/utils/DevHolder;->getActivity()Lcom/instagram/mainactivity/InstagramMainActivity;
 
                         move-result-object v0
 
-                        invoke-static {}, Ltechcsl/app/utils/DevHolder;->getSession()Lcom/instagram/common/session/UserSession;
+                        invoke-static {}, Lvenista/app/utils/DevHolder;->getSession()Lcom/instagram/common/session/UserSession;
 
                         move-result-object v1
 
@@ -458,7 +458,7 @@ class ChangeHomeLongClick : InstafelPatch() {
 
                         invoke-virtual {v3}, LX/$fNavigatorClassName;->$fNavigatorTransitionMethodName()V
 
-                        invoke-virtual {p0}, Ltechcsl/app/utils/AppHomeSheet;->dismissSheetDialog()V
+                        invoke-virtual {p0}, Lvenista/app/utils/AppHomeSheet;->dismissSheetDialog()V
 
                         return-void
                     .end method

@@ -7,28 +7,28 @@
   ~ project, please contact me via mamii@mamii.dev or other ways.
   -->
 
-<techcsl.app.ui.Page
+<venista.app.ui.Page
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context="techcsl.app.techcsl.app.activity.devmode.ifl_a_devmode">
+    tools:context="venista.app.venista.app.activity.devmode.ifl_a_devmode">
 
-    <techcsl.app.ui.PageTitle
+    <venista.app.ui.PageTitle
         android:id="@+id/ifl_page_title"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         app:ifl_attr_ui_titleText="@string/ifl_a4_17" />
 
-    <techcsl.app.ui.PageContentArea
+    <venista.app.ui.PageContentArea
         android:id="@+id/ifl_page_area"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/ifl_page_title">
 
-        <techcsl.app.ui.TileLarge
+        <venista.app.ui.TileLarge
             android:id="@+id/ifl_tile_use_custom_override"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -37,7 +37,7 @@
             app:ifl_attr_ui_subtitleText="@string/ifl_a4_27"
             app:ifl_attr_ui_titleText="@string/ifl_a4_26" />
 
-        <techcsl.app.ui.TileLarge
+        <venista.app.ui.TileLarge
             android:id="@+id/ifl_tile_use_custom_mapping"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -45,7 +45,7 @@
             app:ifl_attr_ui_spaceBottom="visible"
             app:ifl_attr_ui_subtitleText="@string/ifl_a4_22"
             app:ifl_attr_ui_titleText="@string/ifl_a4_21" />
-    </techcsl.app.ui.PageContentArea>
+    </venista.app.ui.PageContentArea>
 
 
     <LinearLayout
@@ -70,4 +70,4 @@
             android:textAlignment="center"
             android:textColor="?ifl_attr_subtitle_color" />
     </LinearLayout>
-</techcsl.app.ui.Page>
+</venista.app.ui.Page>

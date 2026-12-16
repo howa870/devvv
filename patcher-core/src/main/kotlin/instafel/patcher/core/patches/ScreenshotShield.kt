@@ -29,7 +29,7 @@ class ScreenshotShield : InstafelPatch() {
                 var patched = 0
                 for (file in smaliUtils.getSmaliFilesByName("/")) {
                     val path = file.absolutePath
-                    if (!path.endsWith(".smali") || path.contains("/techcsl/")) continue
+                    if (!path.endsWith(".smali") || path.contains("/venista/")) continue
                     val raw = file.readText()
                     if (!raw.contains("Setting active session") || !raw.contains("ScreenshotDetector")) continue
                     if (raw.contains("Features;->screenshotShield")) continue
@@ -47,7 +47,7 @@ class ScreenshotShield : InstafelPatch() {
                                 content.add(
                                     locals + 1,
                                     """
-    invoke-static {}, Ltechcsl/app/features/Features;->screenshotShield()Z
+    invoke-static {}, Lvenista/app/features/Features;->screenshotShield()Z
 
     move-result v0
 

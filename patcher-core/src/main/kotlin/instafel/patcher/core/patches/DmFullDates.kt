@@ -3,7 +3,7 @@
  *
  * Instagram formats a message's time in one helper (found by its "EEE HH:mm" / "EEE h:mm a"
  * formats) whose (Context, long microseconds) -> String method gives "8:30 PM", "Mon 8:30 PM"
- * or "Yesterday". This patch asks techcsl.app.dm.DmDates first; when it answers (the switch is
+ * or "Yesterday". This patch asks venista.app.dm.DmDates first; when it answers (the switch is
  * on), its "2010/11/11 8:30 PM" is used instead.
  */
 package instafel.patcher.core.patches
@@ -27,7 +27,7 @@ class DmFullDates : InstafelPatch() {
         object : InstafelTask() {
             override fun execute() {
                 for (file in smaliUtils.getSmaliFilesByName("/")) {
-                    if (file.path.contains("/techcsl/")) continue
+                    if (file.path.contains("/venista/")) continue
                     val text = file.readText()
                     if (!text.contains("\"EEE HH:mm\"") || !text.contains("\"EEE h:mm a\"")) continue
                     if (!text.contains("(Landroid/content/Context;J)Ljava/lang/String;")) continue
@@ -50,7 +50,7 @@ class DmFullDates : InstafelPatch() {
                                 }
                             }
                             content.add(j, """
-    invoke-static/range {$args}, Ltechcsl/app/dm/DmDates;->format(Landroid/content/Context;J)Ljava/lang/String;
+    invoke-static/range {$args}, Lvenista/app/dm/DmDates;->format(Landroid/content/Context;J)Ljava/lang/String;
 
     move-result-object v0
 

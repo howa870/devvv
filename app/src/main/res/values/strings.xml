@@ -10,17 +10,17 @@
 <resources>
     <!-- sa -->
     <string name="ifl_a5_10">Permission Denied</string>
-    <string name="ifl_a5_11">"TechCsl's notification permission was denied. If this problem persists, do not forget to turn on notifications from the application settings."</string>
+    <string name="ifl_a5_11">"Venista's notification permission was denied. If this problem persists, do not forget to turn on notifications from the application settings."</string>
     <string name="ifl_a0_08">Miscellaneous</string>
-    <string name="ifl_a0_10">Enable amoled theme for TechCsl activities, dialogs and other parts.</string>
+    <string name="ifl_a0_10">Enable amoled theme for Venista activities, dialogs and other parts.</string>
     <string name="ifl_a0_11">Remove Ads</string>
     <string name="ifl_a0_12">Removes ads displayed in the feed, reels, or other places.</string>
     <string name="ifl_a0_13">Restart app for apply changes.</string>
     <string name="ifl_a0_14">Enabled by default, cannot be changed.</string>
-    <string name="ifl_a0_15">TechCsl Updater</string>
-    <string name="ifl_a0_16">Use TechCsl Updater for automatic updates with Root and Shizuku</string>
+    <string name="ifl_a0_15">Venista Updater</string>
+    <string name="ifl_a0_16">Use Venista Updater for automatic updates with Root and Shizuku</string>
 
-    <!-- me.mamiiblt.techcsl.ifl_a_menu -->
+    <!-- me.mamiiblt.venista.ifl_a_menu -->
     <string name="ifl_a0_02">Update Settings</string>
     <string name="ifl_a0_03">Language</string>
     <string name="ifl_a0_04">Library</string>
@@ -28,9 +28,9 @@
     <string name="ifl_a0_06">This feature has not been added yet</string>
     <string name="ifl_a0_07">Crash Reports</string>
 
-    <!-- me.mamiiblt.techcsl.ifl_a_about_ifl -->
-    <string name="ifl_a1_01">About TechCsl</string>
-    <string name="ifl_a1_02">TechCsl Version</string>
+    <!-- me.mamiiblt.venista.ifl_a_about_ifl -->
+    <string name="ifl_a1_01">About Venista</string>
+    <string name="ifl_a1_02">Venista Version</string>
     <string name="ifl_a1_03">Installation Type</string>
     <string name="ifl_a1_04">Project</string>
     <string name="ifl_a1_07">Clone</string>
@@ -48,7 +48,7 @@
     <string name="ifl_a1_22">Information about applied patches</string>
     <string name="ifl_a1_23">Core Commit</string>
 
-    <!-- me.mamiiblt.techcsl.ifl_a_about_ig -->
+    <!-- me.mamiiblt.venista.ifl_a_about_ig -->
     <string name="ifl_a2_01">About Instagram</string>
     <string name="ifl_a2_02">Version</string>
     <string name="ifl_a2_03">Version Code</string>
@@ -56,7 +56,7 @@
     <string name="ifl_a2_05">Architecture</string>
     <string name="ifl_a3_01">About</string>
 
-    <!-- me.mamiiblt.techcsl.ifl_a_devmode -->
+    <!-- me.mamiiblt.venista.ifl_a_devmode -->
     <string name="ifl_a4_01">Export</string>
     <string name="ifl_a4_02">Import</string>
     <string name="ifl_a4_03">Delete Overrides File</string>
@@ -100,7 +100,7 @@
     <string name="ifl_a4_41">Error while writing content into backup file.</string>
     <string name="ifl_a4_42">Error while exporting backup file</string>
 
-    <!-- me.mamiiblt.techcsl.ifl_a_about_ota -->
+    <!-- me.mamiiblt.venista.ifl_a_about_ota -->
     <string name="ifl_a5_01">Check for Updates</string>
     <string name="ifl_a5_02">Last check: %1$s</string>
     <string name="ifl_a5_03">Check Frequency</string>
@@ -124,16 +124,16 @@
     <string name="ifl_a5_dia_freq_04">Once in five days</string>
     <string name="ifl_a5_dia_freq_05">Once a week</string>
 
-    <!-- me.mamiiblt.techcsl.ifl_a_language -->
+    <!-- me.mamiiblt.venista.ifl_a_language -->
     <string name="ifl_a6_01">Use Device Language</string>
     <string name="ifl_a6_02">Supported</string>
     <string name="ifl_a6_03">Not Supported</string>
 
-    <!-- me.mamiiblt.techcsl.ifl_a_crashlog -->
+    <!-- me.mamiiblt.venista.ifl_a_crashlog -->
     <string name="ifl_a7_01">Reports</string>
     <string name="ifl_a7_02">Delete Reports</string>
 
-    <!-- me.mamiiblt.techcsl.ifl_a_crashviewer -->
+    <!-- me.mamiiblt.venista.ifl_a_crashviewer -->
     <string name="ifl_a8_01">Details</string>
     <string name="ifl_a8_02">Copy Log</string>
     <string name="ifl_a8_03">Share Log</string>
@@ -147,10 +147,10 @@
 
     <string name="ifl_a9_01">Details</string>
 
-    <!-- me.mamiiblt.techcsl.ifl_a_about_contributors and translators -->
+    <!-- me.mamiiblt.venista.ifl_a_about_contributors and translators -->
     <string name="ifl_a10_01">Contributors</string>
 
-    <!-- me.mamiiblt.techcsl.ifl_a_library_menu -->
+    <!-- me.mamiiblt.venista.ifl_a_library_menu -->
     <string name="ifl_a11_01">Flag Library</string>
     <string name="ifl_a11_02">Backup Library</string>
     <string name="ifl_a11_03">Error while getting backups from API</string>
@@ -230,14 +230,14 @@
     <string name="ifl_a11_76">Removed Flag IDs</string>
     <string name="ifl_a11_77">Error while comparing backups</string>
 
-    <!-- me.mamiiblt.techcsl.ifl_a_admin_login -->
+    <!-- me.mamiiblt.venista.ifl_a_admin_login -->
     <string name="ifl_a12_05" translatable="false">Username or password is cannot be empty</string>
     <string name="ifl_a12_06" translatable="false">Please wait server response..</string>
 
 
     <!-- OTA FOUND DIALOG -->
     <string name="ifl_d1_01">New Update</string>
-    <string name="ifl_d1_02">TechCsl will be upgraded to version v%1$d (Instagram v%2$s)</string>
+    <string name="ifl_d1_02">Venista will be upgraded to version v%1$d (Instagram v%2$s)</string>
     <string name="ifl_d1_03">Cancel</string>
     <string name="ifl_d1_04">Install</string>
     <string name="ifl_d1_05">Hide</string>
@@ -245,13 +245,13 @@
 
     <!-- OTA UP-TO-DATE DIALOG -->
 
-    <string name="ifl_d2_02">TechCsl is up-to-date.</string>
+    <string name="ifl_d2_02">Venista is up-to-date.</string>
     <string name="ifl_d2_01">Up-to-date</string>
     <string name="ifl_d2_03">Okay</string>
 
     <!-- AUTOUPDATE TEXTS -->
     <string name="ifl_t1_01">An error occurred while opening the apk-installer.</string>
-    <string name="ifl_t1_03">TechCsl update failed.</string>
+    <string name="ifl_t1_03">Venista update failed.</string>
 
     <!-- GENERAL_FN CLASS -->
     <string name="ifl_c1_01">A web browser was not found on your device</string>
@@ -262,14 +262,14 @@
 
     <!-- WELCOME_DIALOG -->
     <string name="ifl_d4_01">Welcome</string>
-    <string name="ifl_d4_02">TechCsl is a set of patches that adds more features to the latest Instagram alpha builds\\n\\nThe menu can be accessed by pressing and holding the home tab.</string>
+    <string name="ifl_d4_02">Venista is a set of patches that adds more features to the latest Instagram alpha builds\\n\\nThe menu can be accessed by pressing and holding the home tab.</string>
 
     <!-- HOME SHEETS -->
-    <string name="ifl_d5_01">TechCsl Quick-menu</string>
+    <string name="ifl_d5_01">Venista Quick-menu</string>
     <string name="ifl_d5_02">IFL Version v%1$s (Base: v%2$s)</string>
-    <string name="ifl_d5_03">Open TechCsl Menu</string>
+    <string name="ifl_d5_03">Open Venista Menu</string>
     <string name="ifl_d5_04">Open IG Experiment Options</string>
-    <string name="ifl_d5_05">Join TechCsl Community</string>
+    <string name="ifl_d5_05">Join Venista Community</string>
     <string name="ifl_d5_06">Restart Instagram</string>
 
     <!-- VOICE FROM FILE -->
@@ -299,7 +299,7 @@
     <!-- CALL RECORDING -->
     <string name="ifl_call_tile_on">Call recording: ON (both sides)</string>
     <string name="ifl_call_tile_off">Call recording: OFF (tap to record calls)</string>
-    <string name="ifl_call_started">TechCsl is recording this call. Let the other person know.</string>
+    <string name="ifl_call_started">Venista is recording this call. Let the other person know.</string>
     <string name="ifl_call_saved">Call recording saved to %1$s</string>
     <string name="ifl_call_save_failed">Could not save the call recording: %1$s</string>
     <!-- FONT AND EMOJI -->
@@ -369,9 +369,9 @@
     <string name="ifl_section_tools">TOOLS</string>
     <string name="ifl_media_downloading">Downloading…</string>
     <!-- CRASH TOAST -->
-    <string name="ifl_crash_toast" translatable="false">TechCsl crashed, visit Crash Reports for more details.</string>
+    <string name="ifl_crash_toast" translatable="false">Venista crashed, visit Crash Reports for more details.</string>
     <!-- NEW SETTINGS SCREEN -->
-    <string name="ifl_home_button">TechCsl settings</string>
+    <string name="ifl_home_button">Venista settings</string>
     <string name="ifl_ui_search">Search settings…</string>
     <string name="ifl_ui_no_results">Nothing matches</string>
     <string name="ifl_ui_general">GENERAL</string>
@@ -405,7 +405,7 @@
     <string name="ifl_ui_dmscan">Scan message storage</string>
     <string name="ifl_ui_crashes">Crash reports</string>
     <string name="ifl_ui_admin">Admin dashboard</string>
-    <string name="ifl_ui_credit">TechCsl by mamiiblt</string>
+    <string name="ifl_ui_credit">Venista by mamiiblt</string>
     <string name="ifl_ui_chat">Community chat</string>
     <string name="ifl_ui_guide">Guide</string>
     <string name="ifl_ui_source">Source code</string>
@@ -545,7 +545,7 @@
     <string name="ifl_reel_link_video">Video link</string>
     <string name="ifl_reel_link_audio">Sound link</string>
     <string name="ifl_ui_trace_deep">Deep trace</string>
-    <string name="ifl_ui_trace_deep_d">Reports include the words on screens, every TechCsl step, crashes and the full app log of this run</string>
+    <string name="ifl_ui_trace_deep_d">Reports include the words on screens, every Venista step, crashes and the full app log of this run</string>
     <string name="ifl_msg_info">Message info</string>
     <string name="ifl_msg_info_pick">Which message?</string>
     <string name="ifl_msg_info_type">Type</string>
@@ -584,7 +584,7 @@
     <string name="ifl_post_media">Content</string>
     <string name="ifl_post_place">Place / label</string>
     <string name="ifl_post_author">Author</string>
-    <string name="ifl_archive_title">TechCsl archive</string>
+    <string name="ifl_archive_title">Venista archive</string>
     <string name="ifl_archive_d">Downloads log, deleted and edited messages, accounts data; export as a page</string>
     <string name="ifl_archive_downloads">Downloads</string>
     <string name="ifl_archive_messages">Deleted &amp; edited</string>
@@ -672,7 +672,7 @@
     <string name="ifl_ui_h264">Convert videos to H.264</string>
     <string name="ifl_ui_h264_d">Saved reels and stories in AV1/VP9 are converted so every gallery, player and WhatsApp plays them</string>
     <string name="ifl_ui_dm_media">Keep media of deleted messages</string>
-    <string name="ifl_ui_dm_media_d">Keeps a copy of recent chat pictures, videos and voice notes; when one is unsent or vanishes it goes to the gallery (TechCsl/Deleted)</string>
+    <string name="ifl_ui_dm_media_d">Keeps a copy of recent chat pictures, videos and voice notes; when one is unsent or vanishes it goes to the gallery (Venista/Deleted)</string>
     <string name="ifl_ui_sugg_posts">Hide suggested posts</string>
     <string name="ifl_ui_sugg_posts_d">Only posts of accounts you follow in the home feed</string>
     <string name="ifl_ui_counts">Hide numbers</string>
@@ -705,7 +705,7 @@
     <string name="ifl_lock_done_off">Chat lock removed</string>
     <string name="ifl_msg_copy_part">Copy part of the text</string>
     <string name="ifl_msg_translate">Translate</string>
-    <string name="ifl_trash_media_saved">media kept (gallery: TechCsl/Deleted)</string>
+    <string name="ifl_trash_media_saved">media kept (gallery: Venista/Deleted)</string>
     <string name="ifl_rec_note_send">Save and send</string>
     <string name="ifl_fonts_repo_title">Fonts &amp; emoji store</string>
     <string name="ifl_fonts_repo_short">Browse fonts and emoji sets with a preview, download and apply</string>

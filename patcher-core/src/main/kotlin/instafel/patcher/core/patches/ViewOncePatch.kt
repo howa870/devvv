@@ -3,7 +3,7 @@
  *
  * Instagram parses each disappearing photo/video and voice message into a model from JSON that has
  * "view_mode" and "seen_count". Before those parsers return, the model is handed to
- * techcsl.app.features.ViewOnce, which makes it permanent when the switch is on.
+ * venista.app.features.ViewOnce, which makes it permanent when the switch is on.
  */
 
 package instafel.patcher.core.patches
@@ -30,7 +30,7 @@ class ViewOncePatch : InstafelPatch() {
                 var done = 0
                 for (file in smaliUtils.getSmaliFilesByName("/")) {
                     val path = file.absolutePath
-                    if (!path.endsWith(".smali") || path.contains("/techcsl/")) continue
+                    if (!path.endsWith(".smali") || path.contains("/venista/")) continue
                     val raw = file.readText()
                     if (!raw.contains("\"view_mode\"") || !raw.contains("\"seen_count\"")) continue
                     if (raw.contains("features/ViewOnce;->keep")) { done++; continue }
@@ -50,7 +50,7 @@ class ViewOncePatch : InstafelPatch() {
                         content.add(
                             i,
                             "    invoke-static/range {$register .. $register}, " +
-                                "Ltechcsl/app/features/ViewOnce;->keep(Ljava/lang/Object;)V\n"
+                                "Lvenista/app/features/ViewOnce;->keep(Ljava/lang/Object;)V\n"
                         )
                     }
                     smaliUtils.writeContentIntoFile(path, content)

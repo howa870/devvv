@@ -9,25 +9,25 @@
 <resources>
     <!-- sa -->
     <string name="ifl_a5_10">Berechtigung verweigert</string>
-    <string name="ifl_a5_11">"Die Benachrichtigungsberechtigung für TechCsl wurde verweigert. Wenn dieses Problem weiterhin besteht, vergiss nicht, die Benachrichtigungen in den App-Einstellungen zu aktivieren."</string>
+    <string name="ifl_a5_11">"Die Benachrichtigungsberechtigung für Venista wurde verweigert. Wenn dieses Problem weiterhin besteht, vergiss nicht, die Benachrichtigungen in den App-Einstellungen zu aktivieren."</string>
     <string name="ifl_a0_08">Sonstiges</string>
-    <string name="ifl_a0_10">Amoled-Design für TechCsl-Aktivitäten, Dialoge und andere Bereiche aktivieren.</string>
+    <string name="ifl_a0_10">Amoled-Design für Venista-Aktivitäten, Dialoge und andere Bereiche aktivieren.</string>
     <string name="ifl_a0_11">Werbung entfernen</string>
     <string name="ifl_a0_12">Entfernt Werbung im Feed, bei Reels oder an anderen Stellen.</string>
     <string name="ifl_a0_13">App neu starten, um Änderungen zu übernehmen.</string>
     <string name="ifl_a0_14">Standardmäßig aktiviert, kann nicht geändert werden.</string>
-    <string name="ifl_a0_15">TechCsl-Updater</string>
-    <string name="ifl_a0_16">Verwende den TechCsl-Updater für automatische Updates mit Root und Shizuku.</string>
-    <!-- me.mamiiblt.techcsl.ifl_a_menu -->
+    <string name="ifl_a0_15">Venista-Updater</string>
+    <string name="ifl_a0_16">Verwende den Venista-Updater für automatische Updates mit Root und Shizuku.</string>
+    <!-- me.mamiiblt.venista.ifl_a_menu -->
     <string name="ifl_a0_02">Updateeinstellungen</string>
     <string name="ifl_a0_03">Sprache</string>
     <string name="ifl_a0_04">Bibliothek</string>
     <string name="ifl_a0_05">Über</string>
     <string name="ifl_a0_06">Diese Funktion wurde noch nicht hinzugefügt</string>
     <string name="ifl_a0_07">Absturzberichte</string>
-    <!-- me.mamiiblt.techcsl.ifl_a_about_ifl -->
-    <string name="ifl_a1_01">Über TechCsl</string>
-    <string name="ifl_a1_02">TechCsl-Version</string>
+    <!-- me.mamiiblt.venista.ifl_a_about_ifl -->
+    <string name="ifl_a1_01">Über Venista</string>
+    <string name="ifl_a1_02">Venista-Version</string>
     <string name="ifl_a1_03">Installationsart</string>
     <string name="ifl_a1_04">Projekt</string>
     <string name="ifl_a1_07">Klonen</string>
@@ -44,14 +44,14 @@
     <string name="ifl_a1_21">Mitwirkende</string>
     <string name="ifl_a1_22">Informationen zu angewendeten Patches anzeigen</string>
     <string name="ifl_a1_23">Kern-Commit</string>
-    <!-- me.mamiiblt.techcsl.ifl_a_about_ig -->
+    <!-- me.mamiiblt.venista.ifl_a_about_ig -->
     <string name="ifl_a2_01">Über Instagram</string>
     <string name="ifl_a2_02">Version</string>
     <string name="ifl_a2_03">Versionscode</string>
     <string name="ifl_a2_04">Kanal</string>
     <string name="ifl_a2_05">Architektur</string>
     <string name="ifl_a3_01">Info</string>
-    <!-- me.mamiiblt.techcsl.ifl_a_devmode -->
+    <!-- me.mamiiblt.venista.ifl_a_devmode -->
     <string name="ifl_a4_01">Exportieren</string>
     <string name="ifl_a4_02">Importieren</string>
     <string name="ifl_a4_03">Override-Datei löschen</string>
@@ -94,7 +94,7 @@
     <string name="ifl_a4_40">%1$s Flags erfolgreich exportiert</string>
     <string name="ifl_a4_41">Fehler beim Schreiben des Inhalts in die Backup-Datei.</string>
     <string name="ifl_a4_42">Fehler beim Exportieren der Backup-Datei</string>
-    <!-- me.mamiiblt.techcsl.ifl_a_about_ota -->
+    <!-- me.mamiiblt.venista.ifl_a_about_ota -->
     <string name="ifl_a5_01">Nach Updates suchen</string>
     <string name="ifl_a5_02">Letzte Prüfung: %1$s</string>
     <string name="ifl_a5_03">Prüfhäufigkeit</string>
@@ -115,14 +115,14 @@
     <string name="ifl_a5_dia_freq_03">Alle drei Tage</string>
     <string name="ifl_a5_dia_freq_04">Alle fünf Tage</string>
     <string name="ifl_a5_dia_freq_05">Einmal pro Woche</string>
-    <!-- me.mamiiblt.techcsl.ifl_a_language -->
+    <!-- me.mamiiblt.venista.ifl_a_language -->
     <string name="ifl_a6_01">Gerätesprache verwenden</string>
     <string name="ifl_a6_02">Supported</string>
     <string name="ifl_a6_03">Not Supported</string>
-    <!-- me.mamiiblt.techcsl.ifl_a_crashlog -->
+    <!-- me.mamiiblt.venista.ifl_a_crashlog -->
     <string name="ifl_a7_01">Berichte</string>
     <string name="ifl_a7_02">Berichte löschen</string>
-    <!-- me.mamiiblt.techcsl.ifl_a_crashviewer -->
+    <!-- me.mamiiblt.venista.ifl_a_crashviewer -->
     <string name="ifl_a8_01">Details</string>
     <string name="ifl_a8_02">Protokoll kopieren</string>
     <string name="ifl_a8_03">Protokoll teilen</string>
@@ -134,9 +134,9 @@
     <string name="ifl_a8_09">Grund</string>
     <string name="ifl_a8_10">Stacktrace</string>
     <string name="ifl_a9_01">Details</string>
-    <!-- me.mamiiblt.techcsl.ifl_a_about_contributors and translators -->
+    <!-- me.mamiiblt.venista.ifl_a_about_contributors and translators -->
     <string name="ifl_a10_01">Mitwirkende</string>
-    <!-- me.mamiiblt.techcsl.ifl_a_library_menu -->
+    <!-- me.mamiiblt.venista.ifl_a_library_menu -->
     <string name="ifl_a11_01">Flag-Bibliothek</string>
     <string name="ifl_a11_02">Backup-Bibliothek</string>
     <string name="ifl_a11_03">Fehler beim Abrufen der Backups von der API</string>
@@ -215,21 +215,21 @@
     <string name="ifl_a11_75">Unterschiede B2 zu B1</string>
     <string name="ifl_a11_76">Entfernte Flag-IDs</string>
     <string name="ifl_a11_77">Fehler beim Vergleichen der Backups</string>
-    <!-- me.mamiiblt.techcsl.ifl_a_admin_login -->
+    <!-- me.mamiiblt.venista.ifl_a_admin_login -->
     <!-- OTA FOUND DIALOG -->
     <string name="ifl_d1_01">Neues Update</string>
-    <string name="ifl_d1_02">TechCsl wird auf Version v%1$d aktualisiert (Instagram v%2$s)</string>
+    <string name="ifl_d1_02">Venista wird auf Version v%1$d aktualisiert (Instagram v%2$s)</string>
     <string name="ifl_d1_03">Abbrechen</string>
     <string name="ifl_d1_04">Installieren</string>
     <string name="ifl_d1_05">Ausblenden</string>
     <string name="ifl_d1_06">Verbindung zum Update-Server wird hergestellt</string>
     <!-- OTA UP-TO-DATE DIALOG -->
-    <string name="ifl_d2_02">TechCsl ist auf dem neuesten Stand.</string>
+    <string name="ifl_d2_02">Venista ist auf dem neuesten Stand.</string>
     <string name="ifl_d2_01">Aktuell</string>
     <string name="ifl_d2_03">Okay</string>
     <!-- AUTOUPDATE TEXTS -->
     <string name="ifl_t1_01">Beim Öffnen des APK-Installers ist ein Fehler aufgetreten.</string>
-    <string name="ifl_t1_03">TechCsl-Update fehlgeschlagen.</string>
+    <string name="ifl_t1_03">Venista-Update fehlgeschlagen.</string>
     <!-- GENERAL_FN CLASS -->
     <string name="ifl_c1_01">Es wurde kein Webbrowser auf deinem Gerät gefunden</string>
     <!--- DIALOG SET FREQ -->
@@ -237,13 +237,13 @@
     <string name="ifl_d3_02">OK</string>
     <!-- WELCOME_DIALOG -->
     <string name="ifl_d4_01">Willkommen</string>
-    <string name="ifl_d4_02">Willkommen bei TechCsl! Dieses Mod wurde entwickelt, um allen die neuesten Funktionen der Instagram-Alpha-Versionen bereitzustellen.\\n\\nDas Menü kann durch langes Drücken der Hamburger-Schaltfläche im Profil-Tab geöffnet werden.</string>
+    <string name="ifl_d4_02">Willkommen bei Venista! Dieses Mod wurde entwickelt, um allen die neuesten Funktionen der Instagram-Alpha-Versionen bereitzustellen.\\n\\nDas Menü kann durch langes Drücken der Hamburger-Schaltfläche im Profil-Tab geöffnet werden.</string>
     <!-- HOME SHEETS -->
-    <string name="ifl_d5_01">TechCsl Quick-menu</string>
+    <string name="ifl_d5_01">Venista Quick-menu</string>
     <string name="ifl_d5_02">IFL Version v%1$s (Base: v%2$s)</string>
-    <string name="ifl_d5_03">Open TechCsl Menu</string>
+    <string name="ifl_d5_03">Open Venista Menu</string>
     <string name="ifl_d5_04">Open IG Experiment Options</string>
-    <string name="ifl_d5_05">Join TechCsl Community</string>
+    <string name="ifl_d5_05">Join Venista Community</string>
     <string name="ifl_d5_06">Restart Instagram</string>
     <!-- CRASH TOAST -->
 </resources>

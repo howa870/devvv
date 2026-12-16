@@ -9,25 +9,25 @@
 <resources>
     <!-- sa -->
     <string name="ifl_a5_10">權限遭拒</string>
-    <string name="ifl_a5_11">"TechCsl 的通知權限已被拒絕。如果此問題持續發生，請別忘記從應用程式設定中開啟通知。"</string>
+    <string name="ifl_a5_11">"Venista 的通知權限已被拒絕。如果此問題持續發生，請別忘記從應用程式設定中開啟通知。"</string>
     <string name="ifl_a0_08">雜項</string>
-    <string name="ifl_a0_10">為 TechCsl 活動、對話框與其他元件啟用 Amoled 主題。</string>
+    <string name="ifl_a0_10">為 Venista 活動、對話框與其他元件啟用 Amoled 主題。</string>
     <string name="ifl_a0_11">移除廣告</string>
     <string name="ifl_a0_12">移除顯示於動態流、Reel 與其他地方的廣告。</string>
     <string name="ifl_a0_13">重啟應用程式以套用變更。</string>
     <string name="ifl_a0_14">預設啟用，無法更改。</string>
-    <string name="ifl_a0_15">TechCsl 更新器</string>
+    <string name="ifl_a0_15">Venista 更新器</string>
     <string name="ifl_a0_16">透過 Root 權限和 Shizuku 使用 Instfel 更新器自動更新</string>
-    <!-- me.mamiiblt.techcsl.ifl_a_menu -->
+    <!-- me.mamiiblt.venista.ifl_a_menu -->
     <string name="ifl_a0_02">更新設定</string>
     <string name="ifl_a0_03">語言</string>
     <string name="ifl_a0_04">資料庫</string>
     <string name="ifl_a0_05">關於</string>
     <string name="ifl_a0_06">此功能尚未添加</string>
     <string name="ifl_a0_07">崩潰報告</string>
-    <!-- me.mamiiblt.techcsl.ifl_a_about_ifl -->
-    <string name="ifl_a1_01">關於 TechCsl</string>
-    <string name="ifl_a1_02">TechCsl 版本</string>
+    <!-- me.mamiiblt.venista.ifl_a_about_ifl -->
+    <string name="ifl_a1_01">關於 Venista</string>
+    <string name="ifl_a1_02">Venista 版本</string>
     <string name="ifl_a1_03">安裝類型</string>
     <string name="ifl_a1_04">專案</string>
     <string name="ifl_a1_07">複製</string>
@@ -44,14 +44,14 @@
     <string name="ifl_a1_21">貢獻者</string>
     <string name="ifl_a1_22">已套用的修補資訊</string>
     <string name="ifl_a1_23">核心提交</string>
-    <!-- me.mamiiblt.techcsl.ifl_a_about_ig -->
+    <!-- me.mamiiblt.venista.ifl_a_about_ig -->
     <string name="ifl_a2_01">關於 Instagram</string>
     <string name="ifl_a2_02">版本</string>
     <string name="ifl_a2_03">版本號碼</string>
     <string name="ifl_a2_04">渠道</string>
     <string name="ifl_a2_05">架構</string>
     <string name="ifl_a3_01">關於</string>
-    <!-- me.mamiiblt.techcsl.ifl_a_devmode -->
+    <!-- me.mamiiblt.venista.ifl_a_devmode -->
     <string name="ifl_a4_01">匯出</string>
     <string name="ifl_a4_02">匯入</string>
     <string name="ifl_a4_03">刪除覆蓋檔</string>
@@ -94,7 +94,7 @@
     <string name="ifl_a4_40">已成功匯出 %1$s 旗幟</string>
     <string name="ifl_a4_41">寫入備份檔案內容時發生錯誤。</string>
     <string name="ifl_a4_42">匯出備份檔時發生錯誤</string>
-    <!-- me.mamiiblt.techcsl.ifl_a_about_ota -->
+    <!-- me.mamiiblt.venista.ifl_a_about_ota -->
     <string name="ifl_a5_01">檢查更新</string>
     <string name="ifl_a5_02">上次檢查：%1$s</string>
     <string name="ifl_a5_03">檢查頻率</string>
@@ -115,14 +115,14 @@
     <string name="ifl_a5_dia_freq_03">每三天</string>
     <string name="ifl_a5_dia_freq_04">每五天</string>
     <string name="ifl_a5_dia_freq_05">每週</string>
-    <!-- me.mamiiblt.techcsl.ifl_a_language -->
+    <!-- me.mamiiblt.venista.ifl_a_language -->
     <string name="ifl_a6_01">使用裝置語言</string>
     <string name="ifl_a6_02">Supported</string>
     <string name="ifl_a6_03">Not Supported</string>
-    <!-- me.mamiiblt.techcsl.ifl_a_crashlog -->
+    <!-- me.mamiiblt.venista.ifl_a_crashlog -->
     <string name="ifl_a7_01">報告</string>
     <string name="ifl_a7_02">刪除報告</string>
-    <!-- me.mamiiblt.techcsl.ifl_a_crashviewer -->
+    <!-- me.mamiiblt.venista.ifl_a_crashviewer -->
     <string name="ifl_a8_01">詳細資訊</string>
     <string name="ifl_a8_02">複製日誌</string>
     <string name="ifl_a8_03">分享日誌</string>
@@ -134,9 +134,9 @@
     <string name="ifl_a8_09">原因</string>
     <string name="ifl_a8_10">堆疊追蹤</string>
     <string name="ifl_a9_01">詳細資訊</string>
-    <!-- me.mamiiblt.techcsl.ifl_a_about_contributors and translators -->
+    <!-- me.mamiiblt.venista.ifl_a_about_contributors and translators -->
     <string name="ifl_a10_01">貢獻者</string>
-    <!-- me.mamiiblt.techcsl.ifl_a_library_menu -->
+    <!-- me.mamiiblt.venista.ifl_a_library_menu -->
     <string name="ifl_a11_01">旗幟庫</string>
     <string name="ifl_a11_02">備份旗幟庫</string>
     <string name="ifl_a11_03">從 API 取得備份庫時發生錯誤</string>
@@ -215,16 +215,16 @@
     <string name="ifl_a11_75">B2 相對 B1 的差異</string>
     <string name="ifl_a11_76">移除旗幟編號</string>
     <string name="ifl_a11_77">比對備份時發生錯誤</string>
-    <!-- me.mamiiblt.techcsl.ifl_a_admin_login -->
+    <!-- me.mamiiblt.venista.ifl_a_admin_login -->
     <!-- OTA FOUND DIALOG -->
     <string name="ifl_d1_01">新更新</string>
-    <string name="ifl_d1_02">TechCsl 將會更新至 v%1$d（Instagram v%2$s）</string>
+    <string name="ifl_d1_02">Venista 將會更新至 v%1$d（Instagram v%2$s）</string>
     <string name="ifl_d1_03">取消</string>
     <string name="ifl_d1_04">安裝</string>
     <string name="ifl_d1_05">隱藏</string>
     <string name="ifl_d1_06">正在連線至更新伺服器</string>
     <!-- OTA UP-TO-DATE DIALOG -->
-    <string name="ifl_d2_02">TechCsl 已為最新版。</string>
+    <string name="ifl_d2_02">Venista 已為最新版。</string>
     <string name="ifl_d2_01">最新版</string>
     <string name="ifl_d2_03">確認</string>
     <!-- AUTOUPDATE TEXTS -->
@@ -237,13 +237,13 @@
     <string name="ifl_d3_02">確定</string>
     <!-- WELCOME_DIALOG -->
     <string name="ifl_d4_01">歡迎</string>
-    <string name="ifl_d4_02">歡迎來到 TechCsl，此模組開發旨在提供所有人 Instagram Alpha 建構的最新的功能\\n\\n選單可以透過長按個人檔案頁面的漢堡選單開啟。</string>
+    <string name="ifl_d4_02">歡迎來到 Venista，此模組開發旨在提供所有人 Instagram Alpha 建構的最新的功能\\n\\n選單可以透過長按個人檔案頁面的漢堡選單開啟。</string>
     <!-- HOME SHEETS -->
-    <string name="ifl_d5_01">TechCsl Quick-menu</string>
+    <string name="ifl_d5_01">Venista Quick-menu</string>
     <string name="ifl_d5_02">IFL Version v%1$s (Base: v%2$s)</string>
-    <string name="ifl_d5_03">Open TechCsl Menu</string>
+    <string name="ifl_d5_03">Open Venista Menu</string>
     <string name="ifl_d5_04">Open IG Experiment Options</string>
-    <string name="ifl_d5_05">Join TechCsl Community</string>
+    <string name="ifl_d5_05">Join Venista Community</string>
     <string name="ifl_d5_06">Restart Instagram</string>
     <!-- CRASH TOAST -->
 </resources>

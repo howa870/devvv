@@ -13,14 +13,14 @@ plugins {
     alias(libs.plugins.android.application)
 }
 
-group = "techcsl.app"
+group = "venista.app"
 
 android {
-    namespace = "techcsl.app"
+    namespace = "venista.app"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "techcsl.app"
+        applicationId = "venista.app"
         minSdk = 28
         targetSdk = 36
         versionCode = 1 // it doesn't matter

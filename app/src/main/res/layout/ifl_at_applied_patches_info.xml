@@ -7,10 +7,10 @@
   ~ project, please contact me via mamii@mamii.dev or other ways.
   -->
 
-<techcsl.app.ui.Page android:layout_width="fill_parent" android:layout_height="fill_parent"
+<venista.app.ui.Page android:layout_width="fill_parent" android:layout_height="fill_parent"
                        xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <techcsl.app.ui.PageTitle android:id="@id/ifl_page_title" android:layout_width="fill_parent" android:layout_height="wrap_content" app:ifl_attr_ui_titleText="@string/ifl_a1_14" />
-    <techcsl.app.ui.PageContentArea android:id="@+id/ifl_page_area_pinfo" android:layout_width="fill_parent" android:layout_height="0.0dip" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintTop_toBottomOf="@id/ifl_page_title">
+    <venista.app.ui.PageTitle android:id="@id/ifl_page_title" android:layout_width="fill_parent" android:layout_height="wrap_content" app:ifl_attr_ui_titleText="@string/ifl_a1_14" />
+    <venista.app.ui.PageContentArea android:id="@+id/ifl_page_area_pinfo" android:layout_width="fill_parent" android:layout_height="0.0dip" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintTop_toBottomOf="@id/ifl_page_title">
         <LinearLayout
                 android:id="@+id/ifl_patches_layout"
                 android:layout_width="match_parent"
@@ -18,5 +18,5 @@
                 android:orientation="vertical">
 
         </LinearLayout>
-     </techcsl.app.ui.PageContentArea>
-</techcsl.app.ui.Page>
+     </venista.app.ui.PageContentArea>
+</venista.app.ui.Page>

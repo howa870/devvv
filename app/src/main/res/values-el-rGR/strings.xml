@@ -9,25 +9,25 @@
 <resources>
     <!-- sa -->
     <string name="ifl_a5_10">Η άδεια αρνήθηκε</string>
-    <string name="ifl_a5_11">"Η άδεια ειδοποιήσεων αρνήθηκε στο TechCsl. Αν τι πρόβλημα παραμένει, ενεργοποιήστε τις ειδοποιήσεις από τις πληροφορίες της εφαρμογής στις ρυθμίσεις του τηλεφώνου."</string>
+    <string name="ifl_a5_11">"Η άδεια ειδοποιήσεων αρνήθηκε στο Venista. Αν τι πρόβλημα παραμένει, ενεργοποιήστε τις ειδοποιήσεις από τις πληροφορίες της εφαρμογής στις ρυθμίσεις του τηλεφώνου."</string>
     <string name="ifl_a0_08">Διάφορα</string>
-    <string name="ifl_a0_10">Ενεργοποίηση κατάμαυρης εμφάνισης για δραστηριότητες, διαλόγους και άλλα μέρη μέσα στο μενού του TechCsl.</string>
+    <string name="ifl_a0_10">Ενεργοποίηση κατάμαυρης εμφάνισης για δραστηριότητες, διαλόγους και άλλα μέρη μέσα στο μενού του Venista.</string>
     <string name="ifl_a0_11">Αφαίρεση διαφημίσεων</string>
     <string name="ifl_a0_12">Αφαίρεση των διαφημίσεων στη ροή, στα Reels και άλλα μέρη.</string>
     <string name="ifl_a0_13">Επανακκινήστε την εφαρμογή για να εφαρμοστούν οι αλλαγές.</string>
     <string name="ifl_a0_14">Προεπιλεγμένο ενεργό, δεν μπορεί να αλλάξει.</string>
-    <string name="ifl_a0_15">TechCsl Updater</string>
-    <string name="ifl_a0_16">Χρησιμοποιήστε το TechCsl Updater για αυτόματες ενημερώσεις με Root / Shizuku.</string>
-    <!-- me.mamiiblt.techcsl.ifl_a_menu -->
+    <string name="ifl_a0_15">Venista Updater</string>
+    <string name="ifl_a0_16">Χρησιμοποιήστε το Venista Updater για αυτόματες ενημερώσεις με Root / Shizuku.</string>
+    <!-- me.mamiiblt.venista.ifl_a_menu -->
     <string name="ifl_a0_02">Ρυθμίσεις Ενημερώσεων</string>
     <string name="ifl_a0_03">Γλώσσα</string>
     <string name="ifl_a0_04">Βιβλιοθήκες</string>
     <string name="ifl_a0_05">Σχετικά με</string>
     <string name="ifl_a0_06">Αυτή η λειτουργία δεν είναι διαθέσιμη ακόμα.</string>
     <string name="ifl_a0_07">Αναφορές Σφαλμάτων</string>
-    <!-- me.mamiiblt.techcsl.ifl_a_about_ifl -->
-    <string name="ifl_a1_01">Σχετικά με το TechCsl</string>
-    <string name="ifl_a1_02">Έκδοση TechCsl</string>
+    <!-- me.mamiiblt.venista.ifl_a_about_ifl -->
+    <string name="ifl_a1_01">Σχετικά με το Venista</string>
+    <string name="ifl_a1_02">Έκδοση Venista</string>
     <string name="ifl_a1_03">Μέθοδος Εγκατάστασης</string>
     <string name="ifl_a1_04">Έργο</string>
     <string name="ifl_a1_07">Κλώνος</string>
@@ -44,14 +44,14 @@
     <string name="ifl_a1_21">Συντελεστές</string>
     <string name="ifl_a1_22">Προβολή πληροφοριών για τα εφαρμοσμένα patches</string>
     <string name="ifl_a1_23">Βασικό Commit</string>
-    <!-- me.mamiiblt.techcsl.ifl_a_about_ig -->
-    <string name="ifl_a2_01">Σχετικά με το TechCsl</string>
+    <!-- me.mamiiblt.venista.ifl_a_about_ig -->
+    <string name="ifl_a2_01">Σχετικά με το Venista</string>
     <string name="ifl_a2_02">Έκδοση</string>
     <string name="ifl_a2_03">Κωδικός έκδοσης</string>
     <string name="ifl_a2_04">Κανάλι</string>
     <string name="ifl_a2_05">Αρχιτεκτονική</string>
     <string name="ifl_a3_01">Σχετικά με</string>
-    <!-- me.mamiiblt.techcsl.ifl_a_devmode -->
+    <!-- me.mamiiblt.venista.ifl_a_devmode -->
     <string name="ifl_a4_01">Εξαγωγή</string>
     <string name="ifl_a4_02">Εισαγωγή</string>
     <string name="ifl_a4_03">Διαγραφή αρχείου ρυθμίσεων</string>
@@ -94,7 +94,7 @@
     <string name="ifl_a4_40">%1$s σημαίες εξήχθησαν επιτυχώς.</string>
     <string name="ifl_a4_41">Σφάλμα κατά την εγγραφή στο αντίγραφο ρυθμίσεων.</string>
     <string name="ifl_a4_42">Σφάλμα κατά την εξαγωγή του αντιγράφου ρυθμίσεων.</string>
-    <!-- me.mamiiblt.techcsl.ifl_a_about_ota -->
+    <!-- me.mamiiblt.venista.ifl_a_about_ota -->
     <string name="ifl_a5_01">Έλεγχος για ενημερώσεις</string>
     <string name="ifl_a5_02">Τελευταίος έλεγχος: %1$s</string>
     <string name="ifl_a5_03">Συχνότητα ελέγχου</string>
@@ -115,14 +115,14 @@
     <string name="ifl_a5_dia_freq_03">Κάθε τρεις ημέρες</string>
     <string name="ifl_a5_dia_freq_04">Κάθε πέντε ημέρες</string>
     <string name="ifl_a5_dia_freq_05">Κάθε εβδομάδα</string>
-    <!-- me.mamiiblt.techcsl.ifl_a_language -->
+    <!-- me.mamiiblt.venista.ifl_a_language -->
     <string name="ifl_a6_01">Χρήση προεπιλεγμένης γλώσσας</string>
     <string name="ifl_a6_02">Supported</string>
     <string name="ifl_a6_03">Not Supported</string>
-    <!-- me.mamiiblt.techcsl.ifl_a_crashlog -->
+    <!-- me.mamiiblt.venista.ifl_a_crashlog -->
     <string name="ifl_a7_01">Καταγραφές Σφαλμάτων</string>
     <string name="ifl_a7_02">Διαγραφή Καταγραφών</string>
-    <!-- me.mamiiblt.techcsl.ifl_a_crashviewer -->
+    <!-- me.mamiiblt.venista.ifl_a_crashviewer -->
     <string name="ifl_a8_01">Λεπτομέρειες Καταγραφής</string>
     <string name="ifl_a8_02">Αντιγραφή καταγραφής</string>
     <string name="ifl_a8_03">Κοινοποίηση Καταγραφής</string>
@@ -134,9 +134,9 @@
     <string name="ifl_a8_09">Αιτία</string>
     <string name="ifl_a8_10">Καταγραφή</string>
     <string name="ifl_a9_01">Λεπτομέρειες</string>
-    <!-- me.mamiiblt.techcsl.ifl_a_about_contributors and translators -->
+    <!-- me.mamiiblt.venista.ifl_a_about_contributors and translators -->
     <string name="ifl_a10_01">Συνεισφέροντες</string>
-    <!-- me.mamiiblt.techcsl.ifl_a_library_menu -->
+    <!-- me.mamiiblt.venista.ifl_a_library_menu -->
     <string name="ifl_a11_01">Βιβλιοθήκη σημαιών</string>
     <string name="ifl_a11_02">Βιβλιοθήκη αντιγράφων ρυθμίσεων</string>
     <string name="ifl_a11_03">Σφάλμα κατά τη φόρτωση των αντιγράφων ρυθμίσεων από το API</string>
@@ -215,21 +215,21 @@
     <string name="ifl_a11_75">Διαφορές από B2 σε B1</string>
     <string name="ifl_a11_76">Καταργημένα Flag IDs</string>
     <string name="ifl_a11_77">Σφάλμα κατά τη σύγκριση των αντιγράφων ασφαλείας</string>
-    <!-- me.mamiiblt.techcsl.ifl_a_admin_login -->
+    <!-- me.mamiiblt.venista.ifl_a_admin_login -->
     <!-- OTA FOUND DIALOG -->
     <string name="ifl_d1_01">Νέα ενημέρωση</string>
-    <string name="ifl_d1_02">Το TechCsl θα ενημερωθεί στην έκδοση v%1$d (Instagram v%2$s).</string>
+    <string name="ifl_d1_02">Το Venista θα ενημερωθεί στην έκδοση v%1$d (Instagram v%2$s).</string>
     <string name="ifl_d1_03">Ακύρωση</string>
     <string name="ifl_d1_04">Εγκατάσταση</string>
     <string name="ifl_d1_05">Απόκρυψη</string>
     <string name="ifl_d1_06">Σύνδεση στον διακομιστή των ενημερώσεων...</string>
     <!-- OTA UP-TO-DATE DIALOG -->
-    <string name="ifl_d2_02">Το TechCsl είναι στη τελευταία έκδοση.</string>
+    <string name="ifl_d2_02">Το Venista είναι στη τελευταία έκδοση.</string>
     <string name="ifl_d2_01">Ενημερωμένο</string>
     <string name="ifl_d2_03">Εντάξει</string>
     <!-- AUTOUPDATE TEXTS -->
     <string name="ifl_t1_01">Σφάλμα κατά το άνοιγμα του προγράμματος εγκατάστασης του αρχείου ενημέρωσης.</string>
-    <string name="ifl_t1_03">Σφάλμα ενημέρωσης του TechCsl.</string>
+    <string name="ifl_t1_03">Σφάλμα ενημέρωσης του Venista.</string>
     <!-- GENERAL_FN CLASS -->
     <string name="ifl_c1_01">Δε βρέθηκε φυλλομετρητής μέσα στο κινητό σας.</string>
     <!--- DIALOG SET FREQ -->
@@ -237,13 +237,13 @@
     <string name="ifl_d3_02">Εντάξει</string>
     <!-- WELCOME_DIALOG -->
     <string name="ifl_d4_01">Καλωσήρθατε</string>
-    <string name="ifl_d4_02">Καλωσήρθατε στο TechCsl, μια τροποποιημένη εκδοχή του Instagram με στόχο την άμεση πρόσβαση στις πειραματικές εκδόσεις της εφαρμογής.\\n\\nΠατήστε τον εικόνα του προφίλ σας στο κάτω μέρος και μετά πιέστε παρατεταμένα τις τρεις γραμμές πάνω δεξιά για να μεταφερθείτε στις ρυθμίσεις του TechCsl.</string>
+    <string name="ifl_d4_02">Καλωσήρθατε στο Venista, μια τροποποιημένη εκδοχή του Instagram με στόχο την άμεση πρόσβαση στις πειραματικές εκδόσεις της εφαρμογής.\\n\\nΠατήστε τον εικόνα του προφίλ σας στο κάτω μέρος και μετά πιέστε παρατεταμένα τις τρεις γραμμές πάνω δεξιά για να μεταφερθείτε στις ρυθμίσεις του Venista.</string>
     <!-- HOME SHEETS -->
-    <string name="ifl_d5_01">TechCsl Quick-menu</string>
+    <string name="ifl_d5_01">Venista Quick-menu</string>
     <string name="ifl_d5_02">IFL Version v%1$s (Base: v%2$s)</string>
-    <string name="ifl_d5_03">Open TechCsl Menu</string>
+    <string name="ifl_d5_03">Open Venista Menu</string>
     <string name="ifl_d5_04">Open IG Experiment Options</string>
-    <string name="ifl_d5_05">Join TechCsl Community</string>
+    <string name="ifl_d5_05">Join Venista Community</string>
     <string name="ifl_d5_06">Restart Instagram</string>
     <!-- CRASH TOAST -->
 </resources>

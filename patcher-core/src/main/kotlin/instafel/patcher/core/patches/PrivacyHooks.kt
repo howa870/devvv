@@ -43,7 +43,7 @@ class PrivacyHooks : InstafelPatch() {
         content.add(
             locals + 1,
             """
-    invoke-static {}, Ltechcsl/app/features/Features;->$call()Z
+    invoke-static {}, Lvenista/app/features/Features;->$call()Z
 
     move-result v0
 
@@ -61,7 +61,7 @@ class PrivacyHooks : InstafelPatch() {
         var done = 0
         for (file in smaliUtils.getSmaliFilesByName("/")) {
             val path = file.absolutePath
-            if (!path.endsWith(".smali") || path.contains("/techcsl/")) continue
+            if (!path.endsWith(".smali") || path.contains("/venista/")) continue
             val raw = file.readText()
             if (!raw.contains(marker)) continue
             if (raw.contains("Features;->$call")) continue

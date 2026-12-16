@@ -9,25 +9,25 @@
 <resources>
     <!-- sa -->
     <string name="ifl_a5_10">Permissão Negada</string>
-    <string name="ifl_a5_11">"A permissão de notificação do TechCsl foi negada. Se esse problema persistir, não esqueça de ativar as notificações nas configurações do app."</string>
+    <string name="ifl_a5_11">"A permissão de notificação do Venista foi negada. Se esse problema persistir, não esqueça de ativar as notificações nas configurações do app."</string>
     <string name="ifl_a0_08">Diversos</string>
-    <string name="ifl_a0_10">Habilite o tema Amoled para atividades, diálogos e outras partes do TechCsl.</string>
+    <string name="ifl_a0_10">Habilite o tema Amoled para atividades, diálogos e outras partes do Venista.</string>
     <string name="ifl_a0_11">Remover Anúncios</string>
     <string name="ifl_a0_12">Remove anúncios exibidos no feed, nos reels ou em outros lugares.</string>
     <string name="ifl_a0_13">Reinicie o App para aplicar as alterações.</string>
     <string name="ifl_a0_14">Ativado por padrão, não pode ser alterado.</string>
-    <string name="ifl_a0_15">TechCsl Updater</string>
-    <string name="ifl_a0_16">Use o TechCsl Updater para atualizações automáticas com Root e Shizuku</string>
-    <!-- me.mamiiblt.techcsl.ifl_a_menu -->
+    <string name="ifl_a0_15">Venista Updater</string>
+    <string name="ifl_a0_16">Use o Venista Updater para atualizações automáticas com Root e Shizuku</string>
+    <!-- me.mamiiblt.venista.ifl_a_menu -->
     <string name="ifl_a0_02">Configurações de Atualização</string>
     <string name="ifl_a0_03">Idioma</string>
     <string name="ifl_a0_04">Biblioteca</string>
     <string name="ifl_a0_05">Sobre</string>
     <string name="ifl_a0_06">Este recurso ainda não foi adicionado</string>
     <string name="ifl_a0_07">Relatórios de Falhas</string>
-    <!-- me.mamiiblt.techcsl.ifl_a_about_ifl -->
-    <string name="ifl_a1_01">Sobre o TechCsl</string>
-    <string name="ifl_a1_02">Versão do TechCsl</string>
+    <!-- me.mamiiblt.venista.ifl_a_about_ifl -->
+    <string name="ifl_a1_01">Sobre o Venista</string>
+    <string name="ifl_a1_02">Versão do Venista</string>
     <string name="ifl_a1_03">Tipo de Instalação</string>
     <string name="ifl_a1_04">Projeto</string>
     <string name="ifl_a1_07">Clone</string>
@@ -44,14 +44,14 @@
     <string name="ifl_a1_21">Contribuidores</string>
     <string name="ifl_a1_22">Informações sobre os patches aplicados</string>
     <string name="ifl_a1_23">Commit principal</string>
-    <!-- me.mamiiblt.techcsl.ifl_a_about_ig -->
+    <!-- me.mamiiblt.venista.ifl_a_about_ig -->
     <string name="ifl_a2_01">Sobre o Instagram</string>
     <string name="ifl_a2_02">Versão</string>
     <string name="ifl_a2_03">Código da Versão</string>
     <string name="ifl_a2_04">Canal</string>
     <string name="ifl_a2_05">Arquitetura</string>
     <string name="ifl_a3_01">Sobre</string>
-    <!-- me.mamiiblt.techcsl.ifl_a_devmode -->
+    <!-- me.mamiiblt.venista.ifl_a_devmode -->
     <string name="ifl_a4_01">Exportar</string>
     <string name="ifl_a4_02">Importar</string>
     <string name="ifl_a4_03">Excluir arquivo de substituições</string>
@@ -94,7 +94,7 @@
     <string name="ifl_a4_40">%1$s flags exportadas com sucesso</string>
     <string name="ifl_a4_41">Erro ao gravar o conteúdo no arquivo de backup.</string>
     <string name="ifl_a4_42">Erro ao exportar o arquivo de backup</string>
-    <!-- me.mamiiblt.techcsl.ifl_a_about_ota -->
+    <!-- me.mamiiblt.venista.ifl_a_about_ota -->
     <string name="ifl_a5_01">Verificar Atualizações</string>
     <string name="ifl_a5_02">Última verificação: %1$s</string>
     <string name="ifl_a5_03">Frequência de Verificação</string>
@@ -115,14 +115,14 @@
     <string name="ifl_a5_dia_freq_03">Uma vez a cada três dias</string>
     <string name="ifl_a5_dia_freq_04">Uma vez a cada cinco dias</string>
     <string name="ifl_a5_dia_freq_05">Uma vez por semana</string>
-    <!-- me.mamiiblt.techcsl.ifl_a_language -->
+    <!-- me.mamiiblt.venista.ifl_a_language -->
     <string name="ifl_a6_01">Usar o Idioma do Dispositivo</string>
     <string name="ifl_a6_02">Suportado</string>
     <string name="ifl_a6_03">Não Suportado</string>
-    <!-- me.mamiiblt.techcsl.ifl_a_crashlog -->
+    <!-- me.mamiiblt.venista.ifl_a_crashlog -->
     <string name="ifl_a7_01">Relatórios</string>
     <string name="ifl_a7_02">Excluir Relatórios</string>
-    <!-- me.mamiiblt.techcsl.ifl_a_crashviewer -->
+    <!-- me.mamiiblt.venista.ifl_a_crashviewer -->
     <string name="ifl_a8_01">Detalhes</string>
     <string name="ifl_a8_02">Copiar Registros</string>
     <string name="ifl_a8_03">Compartilhar Registros</string>
@@ -134,9 +134,9 @@
     <string name="ifl_a8_09">Motivo</string>
     <string name="ifl_a8_10">Rastreamento de Pilha</string>
     <string name="ifl_a9_01">Detalhes</string>
-    <!-- me.mamiiblt.techcsl.ifl_a_about_contributors and translators -->
+    <!-- me.mamiiblt.venista.ifl_a_about_contributors and translators -->
     <string name="ifl_a10_01">Contribuidores</string>
-    <!-- me.mamiiblt.techcsl.ifl_a_library_menu -->
+    <!-- me.mamiiblt.venista.ifl_a_library_menu -->
     <string name="ifl_a11_01">Biblioteca de Flags</string>
     <string name="ifl_a11_02">Biblioteca de Backup</string>
     <string name="ifl_a11_03">Erro ao obter backups da API</string>
@@ -215,21 +215,21 @@
     <string name="ifl_a11_75">Diferenças B2 para B1</string>
     <string name="ifl_a11_76">IDs de flags removidos</string>
     <string name="ifl_a11_77">Erro ao comparar backups</string>
-    <!-- me.mamiiblt.techcsl.ifl_a_admin_login -->
+    <!-- me.mamiiblt.venista.ifl_a_admin_login -->
     <!-- OTA FOUND DIALOG -->
     <string name="ifl_d1_01">Nova Atualização</string>
-    <string name="ifl_d1_02">TechCsl será atualizado para a versão v%1$d (Instagram v%2$s)</string>
+    <string name="ifl_d1_02">Venista será atualizado para a versão v%1$d (Instagram v%2$s)</string>
     <string name="ifl_d1_03">Cancelar</string>
     <string name="ifl_d1_04">Instalar</string>
     <string name="ifl_d1_05">Ocultar</string>
     <string name="ifl_d1_06">Conectando ao servidor de atualização</string>
     <!-- OTA UP-TO-DATE DIALOG -->
-    <string name="ifl_d2_02">TechCsl está atualizado.</string>
+    <string name="ifl_d2_02">Venista está atualizado.</string>
     <string name="ifl_d2_01">Atualizado</string>
     <string name="ifl_d2_03">Ok</string>
     <!-- AUTOUPDATE TEXTS -->
     <string name="ifl_t1_01">Ocorreu um erro ao abrir o instalador do Apk.</string>
-    <string name="ifl_t1_03">A atualização do TechCsl falhou.</string>
+    <string name="ifl_t1_03">A atualização do Venista falhou.</string>
     <!-- GENERAL_FN CLASS -->
     <string name="ifl_c1_01">Um navegador da web não foi encontrado no seu dispositivo</string>
     <!--- DIALOG SET FREQ -->
@@ -237,13 +237,13 @@
     <string name="ifl_d3_02">Ok</string>
     <!-- WELCOME_DIALOG -->
     <string name="ifl_d4_01">Seja bem-vindo(a)</string>
-    <string name="ifl_d4_02">Bem-vindo ao TechCsl, este mod foi desenvolvido para fornecer a todos os recursos mais recentes nas versões alfa do Instagram\\n\\nO menu pode ser acessado pressionando e segurando o botão de hambúrguer na aba do perfil.</string>
+    <string name="ifl_d4_02">Bem-vindo ao Venista, este mod foi desenvolvido para fornecer a todos os recursos mais recentes nas versões alfa do Instagram\\n\\nO menu pode ser acessado pressionando e segurando o botão de hambúrguer na aba do perfil.</string>
     <!-- HOME SHEETS -->
-    <string name="ifl_d5_01">Menu rápido techcsl</string>
+    <string name="ifl_d5_01">Menu rápido venista</string>
     <string name="ifl_d5_02">IFL Versão v%1$s (Base: v%2$s)</string>
-    <string name="ifl_d5_03">Abrir Menu TechCsl</string>
+    <string name="ifl_d5_03">Abrir Menu Venista</string>
     <string name="ifl_d5_04">Abrir Opções de Experimento IG</string>
-    <string name="ifl_d5_05">Junte-se à Comunidade TechCsl</string>
+    <string name="ifl_d5_05">Junte-se à Comunidade Venista</string>
     <string name="ifl_d5_06">Reiniciar o Instagram</string>
     <!-- CRASH TOAST -->
 </resources>

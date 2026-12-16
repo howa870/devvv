@@ -5,7 +5,7 @@
  * classes are obfuscated, so nothing is hard-coded: every class and field name is
  * discovered from stable fingerprints (string constants and method signatures) and fed into
  * a small generated smali class (VoiceGlue). The Instafel app side lives in
- * techcsl.app.voice (VoiceBridge, VoiceMessageConverter).
+ * venista.app.voice (VoiceBridge, VoiceMessageConverter).
  */
 
 package instafel.patcher.core.patches
@@ -182,12 +182,12 @@ class SendAudioAsVoice : InstafelPatch() {
                     return
                 }
                 val voiceDir = File(
-                    Utils.mergePaths(Env.PROJECT_DIR, "sources", iflFolder, "techcsl", "app", "voice")
+                    Utils.mergePaths(Env.PROJECT_DIR, "sources", iflFolder, "venista", "app", "voice")
                 )
                 if (!File(voiceDir, "VoiceBridge.smali").exists()) {
                     failure(
                         "VoiceBridge.smali is missing from the copied Instafel sources. " +
-                            "Rebuild ifl_sources.zip from the app module that contains techcsl.app.voice."
+                            "Rebuild ifl_sources.zip from the app module that contains venista.app.voice."
                     )
                     return
                 }
@@ -200,7 +200,7 @@ class SendAudioAsVoice : InstafelPatch() {
                 val ifaceMethods = providerMethods.joinToString("\n") { name ->
                     ".method public $name()Ljava/lang/String;\n" +
                         "    .locals 1\n" +
-                        "    iget-object v0, p0, Ltechcsl/app/voice/VoiceGlue;->path:Ljava/lang/String;\n" +
+                        "    iget-object v0, p0, Lvenista/app/voice/VoiceGlue;->path:Ljava/lang/String;\n" +
                         "    return-object v0\n" +
                         ".end method\n"
                 }
@@ -215,7 +215,7 @@ class SendAudioAsVoice : InstafelPatch() {
                     .replace("%SEND%", sendMethodName)
 
                 FileUtils.writeStringToFile(File(voiceDir, "VoiceGlue.smali"), glue, Charsets.UTF_8)
-                success("VoiceGlue.smali written to ${iflFolder}/techcsl/app/voice")
+                success("VoiceGlue.smali written to ${iflFolder}/venista/app/voice")
             }
         },
 
@@ -224,7 +224,7 @@ class SendAudioAsVoice : InstafelPatch() {
             override fun execute() {
                 val content = smaliUtils.getSmaliFileContent(controllerFile.absolutePath).toMutableList()
 
-                if (content.any { it.contains("Ltechcsl/app/voice/VoiceGlue;->onController") }) {
+                if (content.any { it.contains("Lvenista/app/voice/VoiceGlue;->onController") }) {
                     success("Already patched, skipping.")
                     return
                 }
@@ -250,7 +250,7 @@ class SendAudioAsVoice : InstafelPatch() {
 
                 content.add(
                     superInit + 1,
-                    "\n    invoke-static {p0}, Ltechcsl/app/voice/VoiceGlue;->onController(Ljava/lang/Object;)V\n"
+                    "\n    invoke-static {p0}, Lvenista/app/voice/VoiceGlue;->onController(Ljava/lang/Object;)V\n"
                 )
                 smaliUtils.writeContentIntoFile(controllerFile.absolutePath, content)
                 success("Controller registration injected.")
@@ -260,7 +260,7 @@ class SendAudioAsVoice : InstafelPatch() {
         @PInfos.TaskInfo("Add long-press shortcut on the chat gallery button")
         object : InstafelTask() {
             private val hookCall =
-                "invoke-static {%s}, Ltechcsl/app/voice/VoiceBridge;->attachLongPress(Landroid/view/View;)V"
+                "invoke-static {%s}, Lvenista/app/voice/VoiceBridge;->attachLongPress(Landroid/view/View;)V"
 
             override fun execute() {
                 // Optional convenience: the Instafel menu entry works without it, so every

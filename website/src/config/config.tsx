@@ -9,7 +9,7 @@
 export const SITE_CONFIG = {
   name: "Instafel",
   footerTitle: "Instafel",
-  siteName: "techcsl.app",
+  siteName: "venista.app",
   description: "Get latest Instafel updates, backups, blogs and more!",
   contactDescription:
     "Have a question or want to work together? Feel free to reach out!",

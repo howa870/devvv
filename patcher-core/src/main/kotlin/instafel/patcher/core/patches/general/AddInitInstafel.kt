@@ -60,9 +60,9 @@ class AddInitInstafel: InstafelPatch() {
                         Log.info("Unused register is v$unusedRegister before line $i in onCreate method")
 
                         val content = listOf(
-                            "    invoke-static {$onCreateVariableName}, Ltechcsl/app/utils/AppInit;->setContext(Landroid/app/Application;)V",
-                            "    new-instance v$unusedRegister, Ltechcsl/app/utils/AppCrashHandler;",
-                            "    invoke-direct {v$unusedRegister, $onCreateVariableName}, Ltechcsl/app/utils/AppCrashHandler;-><init>(Landroid/content/Context;)V",
+                            "    invoke-static {$onCreateVariableName}, Lvenista/app/utils/AppInit;->setContext(Landroid/app/Application;)V",
+                            "    new-instance v$unusedRegister, Lvenista/app/utils/AppCrashHandler;",
+                            "    invoke-direct {v$unusedRegister, $onCreateVariableName}, Lvenista/app/utils/AppCrashHandler;-><init>(Landroid/content/Context;)V",
                             "    invoke-static {v$unusedRegister}, Ljava/lang/Thread;->setDefaultUncaughtExceptionHandler(Ljava/lang/Thread\$UncaughtExceptionHandler;)V"
                         )
 

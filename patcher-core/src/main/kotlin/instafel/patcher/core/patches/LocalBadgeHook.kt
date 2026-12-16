@@ -3,7 +3,7 @@
  *
  * Instagram keeps each account in one user object (found by its toMap strings) whose
  * "is_verified" field every screen reads. Right before every read of that field this patch calls
- * techcsl.app.features.LocalBadge.forObject(user), which sets it to true for your own account
+ * venista.app.features.LocalBadge.forObject(user), which sets it to true for your own account
  * when the switch is on. Your own ID comes from the logged-in-user ("LocalUser") parser, where
  * the patch calls LocalBadge.self(id). Only this phone sees the badge.
  */
@@ -128,7 +128,7 @@ class LocalBadgeHook : InstafelPatch() {
         @PInfos.TaskInfo("Write the field names into LocalBadge")
         object : InstafelTask() {
             override fun execute() {
-                val f = smaliUtils.getSmaliFilesByName("techcsl/app/features/LocalBadge.smali").firstOrNull()
+                val f = smaliUtils.getSmaliFilesByName("venista/app/features/LocalBadge.smali").firstOrNull()
                     ?: run { failure("LocalBadge.smali not found (run after the instafel patch)."); return }
                 // verified_users.txt in the repository: one username per line
                 val listFile = System.getenv("IFL_VERIFIED_USERS")?.let { File(it) }
@@ -156,7 +156,7 @@ class LocalBadgeHook : InstafelPatch() {
                 val read = Regex("""^(\s*)iget-object\s+([vp]\d+),\s*([vp]\d+),\s*(?:${Regex.escape(target)}|${Regex.escape(blue)})\s*$""")
                 var hooked = 0
                 for (file in allSmali()) {
-                    if (file.path.contains("/techcsl/")) continue
+                    if (file.path.contains("/venista/")) continue
                     val text = file.readText()
                     if (!text.contains(target) && !text.contains(blue)) continue
                     val content = text.lines().toMutableList()
@@ -166,7 +166,7 @@ class LocalBadgeHook : InstafelPatch() {
                         val m = read.matchEntire(content[i])
                         if (m != null) {
                             val obj = m.groupValues[3]
-                            content.add(i, "${m.groupValues[1]}invoke-static/range {$obj .. $obj}, Ltechcsl/app/features/LocalBadge;->forObject(Ljava/lang/Object;)V\n")
+                            content.add(i, "${m.groupValues[1]}invoke-static/range {$obj .. $obj}, Lvenista/app/features/LocalBadge;->forObject(Ljava/lang/Object;)V\n")
                             i += 2
                             hooked++
                             changed = true
@@ -186,7 +186,7 @@ class LocalBadgeHook : InstafelPatch() {
             override fun execute() {
                 var hooked = 0
                 for (file in allSmali()) {
-                    if (file.path.contains("/techcsl/")) continue
+                    if (file.path.contains("/venista/")) continue
                     val text = file.readText()
                     if (!text.contains("0x5d50723d") || !text.contains("getOptionalBooleanValueByHashCode")) continue
                     val content = text.lines().toMutableList()
@@ -207,7 +207,7 @@ class LocalBadgeHook : InstafelPatch() {
                                     val m = Regex("""^(\s*)return-object\s+([vp]\d+)\s*$""").matchEntire(content[j])
                                     if (m != null) {
                                         val (indent, r) = m.destructured
-                                        content.add(j, "${indent}invoke-static {p0, $r}, Ltechcsl/app/features/LocalBadge;->pando(Ljava/lang/Object;Ljava/lang/Boolean;)Ljava/lang/Boolean;\n\n${indent}move-result-object $r\n")
+                                        content.add(j, "${indent}invoke-static {p0, $r}, Lvenista/app/features/LocalBadge;->pando(Ljava/lang/Object;Ljava/lang/Boolean;)Ljava/lang/Boolean;\n\n${indent}move-result-object $r\n")
                                         hooked++
                                         changed = true
                                     }
@@ -251,14 +251,14 @@ class LocalBadgeHook : InstafelPatch() {
                                 val m = Regex("""^(\s*)return-object\s+(v\d+)\s*$""").matchEntire(content[j])
                                 if (m != null) {
                                     val (indent, r) = m.destructured
-                                    content.add(j, "${indent}invoke-static {p0, p1, $r}, Ltechcsl/app/features/LocalBadge;->tree(Ljava/lang/Object;ILjava/lang/Boolean;)Ljava/lang/Boolean;\n\n${indent}move-result-object $r\n")
+                                    content.add(j, "${indent}invoke-static {p0, p1, $r}, Lvenista/app/features/LocalBadge;->tree(Ljava/lang/Object;ILjava/lang/Boolean;)Ljava/lang/Boolean;\n\n${indent}move-result-object $r\n")
                                     n++
                                 }
                             } else {
                                 val m = Regex("""^(\s*)return\s+(v\d+)\s*$""").matchEntire(content[j])
                                 if (m != null) {
                                     val (indent, r) = m.destructured
-                                    content.add(j, "${indent}invoke-static {p0, p1, $r}, Ltechcsl/app/features/LocalBadge;->treeZ(Ljava/lang/Object;IZ)Z\n\n${indent}move-result $r\n")
+                                    content.add(j, "${indent}invoke-static {p0, p1, $r}, Lvenista/app/features/LocalBadge;->treeZ(Ljava/lang/Object;IZ)Z\n\n${indent}move-result $r\n")
                                     n++
                                 }
                             }
@@ -292,7 +292,7 @@ class LocalBadgeHook : InstafelPatch() {
                             val m = put.matchEntire(content[i])
                             if (m != null) {
                                 val r = m.groupValues[2]
-                                content.add(i + 1, "${m.groupValues[1]}invoke-static/range {$r .. $r}, Ltechcsl/app/features/LocalBadge;->self(Ljava/lang/String;)V\n")
+                                content.add(i + 1, "${m.groupValues[1]}invoke-static/range {$r .. $r}, Lvenista/app/features/LocalBadge;->self(Ljava/lang/String;)V\n")
                                 n++
                                 i += 2
                                 continue
