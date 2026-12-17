@@ -10,7 +10,7 @@ on:
       cache_key:
         description: "Cached Instagram APK key"
         required: false
-        default: "460.0.0.0.55"
+        default: "459.1.0.56.68-arm64"
 
 jobs:
   diag:

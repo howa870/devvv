@@ -15,7 +15,11 @@ on:
       cache_key:
         description: "Cache key (the Instagram version)"
         required: false
-        default: "460.0.0.0.55"
+        default: "459.1.0.56.68-arm64"
+      parts_dir:
+        description: "Folder of split base parts to assemble (per arch)"
+        required: false
+        default: "ig_base_parts_arm64"
 
 jobs:
   cache:
@@ -35,16 +39,17 @@ jobs:
         if: steps.igcache.outputs.cache-hit != 'true'
         env:
           APK_URL: ${{ inputs.apk_url }}
+          PARTS_DIR: ${{ inputs.parts_dir }}
         run: |
           set -euo pipefail
           mkdir -p work/dl work/splits
           if [ -n "$APK_URL" ]; then
             wget -q -O work/dl/input.bin "$APK_URL"
           else
-            echo "No URL: assembling from ig_base_parts/"
-            cat ig_base_parts/part_* > work/dl/input.bin
-            if [ -f ig_base_parts/sha256.txt ]; then
-              echo "$(cat ig_base_parts/sha256.txt)  work/dl/input.bin" | sha256sum -c -
+            echo "No URL: assembling from $PARTS_DIR/"
+            cat "$PARTS_DIR"/part_* > work/dl/input.bin
+            if [ -f "$PARTS_DIR/sha256.txt" ]; then
+              echo "$(cat "$PARTS_DIR/sha256.txt")  work/dl/input.bin" | sha256sum -c -
             fi
           fi
           ls -la work/dl/input.bin
