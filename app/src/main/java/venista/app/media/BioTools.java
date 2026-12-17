@@ -97,6 +97,23 @@ public final class BioTools extends Overlay {
         rows.add(new venista.app.ui.InfoSheet.Row(Txt.s(R.string.ifl_account_joined), Txt.s(R.string.ifl_account_joined_hint), true));
         // everything else Instagram has about the account, also what the profile never shows
         String json = venista.app.features.UserData.json(user);
+        // --- profile enrichment: how often you opened this account, and type/category/verified ---
+        try {
+            if (!user.isEmpty()) {
+                int vc = venista.app.archive.Archive.get(a).visitCount(user);
+                if (vc > 0) rows.add(new venista.app.ui.InfoSheet.Row("الزيارات", vc + "×", false));
+            }
+            if (json != null) {
+                org.json.JSONObject o = new org.json.JSONObject(json);
+                org.json.JSONObject u = o.optJSONObject("user"); if (u == null) u = o;
+                if (u.optBoolean("is_verified", false)) rows.add(new venista.app.ui.InfoSheet.Row("موثّق", "✓", false));
+                if (u.optBoolean("is_business", u.optBoolean("is_business_account", false)))
+                    rows.add(new venista.app.ui.InfoSheet.Row("النوع", "حساب أعمال", false));
+                String cat = u.optString("category", u.optString("category_name", ""));
+                if (!cat.isEmpty() && !"null".equals(cat)) rows.add(new venista.app.ui.InfoSheet.Row("التصنيف", cat, false));
+                if (u.optBoolean("is_private", false)) rows.add(new venista.app.ui.InfoSheet.Row("الخصوصية", "حساب خاص", false));
+            }
+        } catch (Throwable ignored) { }
         venista.app.trace.Trace.step("account.info", "hidden data for @" + user + ": " + (json == null ? "not seen yet" : json.length() + " chars"));
         if (json != null) {
             rows.add(new venista.app.ui.InfoSheet.Row("—", Txt.s(R.string.ifl_account_hidden), false));
