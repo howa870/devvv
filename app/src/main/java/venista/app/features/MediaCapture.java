@@ -121,6 +121,69 @@ public final class MediaCapture {
         } catch (Throwable ignored) { }
     }
 
+    private static int reels;
+
+    /**
+     * Called by the reel_cache_capture patch with Instagram's own list of reel items (one per user's
+     * story tray entry) as it caches them. Each item is a Pando tree carrying the owner, the story
+     * media with its tappable mentions, expiry, and a broadcast object when the user is live.
+     */
+    public static void considerReels(java.util.List<?> items) {
+        if (items == null) return;
+        for (Object item : items) {
+            try { considerReel(item); } catch (Throwable ignored) { }
+        }
+    }
+
+    private static void considerReel(Object item) {
+        if (item == null) return;
+        String json = toJson(item);
+        if (json == null) return;
+        JSONObject o;
+        try { o = new JSONObject(json); } catch (Throwable t) { return; }
+        String owner = findUsername(o);
+        Application app = app();
+        if (app == null) return;
+        // store the whole reel JSON per owner (mentions/expiry resolved from it later)
+        if (owner != null) {
+            long expire = o.optLong("expiring_at", o.optLong("latest_reel_media", 0));
+            Archive.get(app).putStory("reel|" + owner, owner, expire, json);
+        }
+        // a live user has a broadcast object somewhere in the reel
+        JSONObject b = findBroadcast(o);
+        if (b != null) {
+            String bid = b.optString("id", b.optString("broadcast_id", null));
+            String status = b.optString("broadcast_status", b.optString("dash_playback_url", null) != null ? "active" : null);
+            long viewers = b.optLong("viewer_count", 0);
+            String bUser = findUsername(b);
+            Archive.get(app).putLive(bid != null ? bid : "reel|" + owner, bUser != null ? bUser : owner, status, viewers, b.toString());
+            if (++lives <= 5 || lives % 10 == 0)
+                Trace.step("cache.live", "live @" + (bUser != null ? bUser : owner) + " bid=" + bid + " status=" + status);
+        }
+        if (++reels <= 5 || reels % 25 == 0)
+            Trace.step("cache.reel", "reel #" + reels + " @" + owner + " mentions=" + mentionsIn(json).size() + (b != null ? " LIVE" : ""));
+    }
+
+    // Finds a nested broadcast object (has broadcast_id / dash url) anywhere in the reel JSON.
+    private static JSONObject findBroadcast(Object node) {
+        if (node instanceof JSONObject) {
+            JSONObject o = (JSONObject) node;
+            if (o.has("broadcast_id") || o.has("dash_abr_playback_url") || o.has("dash_playback_url")
+                    || (o.has("broadcast_status") && o.has("id"))) return o;
+            for (java.util.Iterator<String> it = o.keys(); it.hasNext(); ) {
+                JSONObject r = findBroadcast(o.opt(it.next()));
+                if (r != null) return r;
+            }
+        } else if (node instanceof JSONArray) {
+            JSONArray a = (JSONArray) node;
+            for (int i = 0; i < a.length(); i++) {
+                JSONObject r = findBroadcast(a.opt(i));
+                if (r != null) return r;
+            }
+        }
+        return null;
+    }
+
     /** Usernames (lowercase) that Instagram showed us are live, for badging search results. */
     public static Set<String> liveUsernames() {
         Application app = app();
