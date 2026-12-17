@@ -49,6 +49,8 @@ public final class Trace {
 
     private static final ArrayDeque<String> BUFFER = new ArrayDeque<>();
     private static final Map<Window, Boolean> WRAPPED = new WeakHashMap<>();
+    // Cache valid and invalid IDs per Resources object so deep tracing does not repeat failing lookups.
+    private static final Map<android.content.res.Resources, Map<Integer, String>> ID_NAMES = new WeakHashMap<>();
     private static volatile Application app;
     private static final ThreadLocal<SimpleDateFormat> TIME = new ThreadLocal<SimpleDateFormat>() {
         @Override protected SimpleDateFormat initialValue() { return new SimpleDateFormat("HH:mm:ss.SSS", Locale.US); }
@@ -507,10 +509,24 @@ public final class Trace {
     static String idName(View v) {
         int id = v.getId();
         if (id == View.NO_ID) return "-";
-        try {
-            return v.getResources().getResourceEntryName(id);
-        } catch (Throwable t) {
-            return "0x" + Integer.toHexString(id);
+        android.content.res.Resources resources = v.getResources();
+        synchronized (ID_NAMES) {
+            Map<Integer, String> names = ID_NAMES.get(resources);
+            if (names == null) {
+                names = new java.util.HashMap<>();
+                ID_NAMES.put(resources, names);
+            }
+            String cached = names.get(id);
+            if (cached != null) return cached;
+            String name;
+            try {
+                name = resources.getResourceEntryName(id);
+            } catch (Throwable t) {
+                name = "0x" + Integer.toHexString(id);
+            }
+            if (names.size() >= 1024) names.clear();
+            names.put(id, name);
+            return name;
         }
     }
 

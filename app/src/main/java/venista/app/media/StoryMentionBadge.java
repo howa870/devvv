@@ -20,12 +20,11 @@ import java.util.LinkedHashSet;
 import venista.app.diag.Diag;
 
 /**
- * A small pink-red "@ n" tag under the username of a story that mentions accounts. Tapping it
- * lists them. Read from the story's sticker labels a few times a second, before frames are drawn.
+ * A small story-sticker-style @ tag at the top of a story that mentions accounts. Tapping it lists them.
+ * Read from the story's sticker labels a few times a second, before frames are drawn.
  */
 public final class StoryMentionBadge {
     private static boolean installed;
-    private static final int COLOR = 0xFFF0355B;
 
     private static volatile java.util.List<String> CURRENT = new java.util.ArrayList<>();
 
@@ -97,6 +96,8 @@ public final class StoryMentionBadge {
                     return true;
                 }
                 last = now;
+                nameRect.setEmpty();
+                timeRect.setEmpty();
                 View stickers = stickersId == 0 ? null : decor.findViewById(stickersId);
                 LinkedHashSet<String> found = new LinkedHashSet<>(StoryTools.mentionNames(stickers));
                 // Instagram's own data: the story's mentions as it was loaded
@@ -121,8 +122,9 @@ public final class StoryMentionBadge {
                 CURRENT_OWNER = user;
                 names = new java.util.ArrayList<>(found);
                 CURRENT = names;
-                // the mark stays on every story (also "@0"): mentions Instagram hides show here
-                if (!venista.app.features.Features.get(a, venista.app.features.Features.STORY_MENTIONS)) { hide(); }
+                // Keep the download affordance available, but never display an empty @ marker.
+                if (!venista.app.features.Features.get(a, venista.app.features.Features.STORY_MENTIONS)) hide();
+                else if (found.isEmpty()) hideBadge();
                 else { show(decor, found.size()); position(r); }
                 saveButton(decor, r);
             } catch (Throwable t) {
@@ -156,18 +158,18 @@ public final class StoryMentionBadge {
             if (badge == null || badge.getParent() == null) {
                 badge = new TextView(a);
                 badge.setTextColor(Color.WHITE);
-                badge.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
+                badge.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
                 badge.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
-                badge.setMinWidth(dp(20));
-                badge.setMinHeight(dp(20));
+                badge.setMinWidth(dp(28));
+                badge.setMinHeight(dp(28));
                 badge.setElevation(dp(2));
                 badge.setGravity(Gravity.CENTER);
-                int p = dp(5);
-                badge.setPadding(p, 0, p, 0);
+                int p = dp(9);
+                badge.setPadding(p, dp(2), p, dp(2));
                 GradientDrawable bg = new GradientDrawable();
-                bg.setColor(COLOR);
-                bg.setCornerRadius(dp(10));
-                bg.setStroke(dp(1), 0xFFFFFFFF);
+                bg.setColor(0xCC171717);
+                bg.setCornerRadius(dp(7));
+                bg.setStroke(dp(1), 0x99FFFFFF);
                 badge.setBackground(bg);
                 badge.setOnClickListener(v -> {
                     venista.app.trace.Trace.event("ACT", "Venista button: story mentions (" + names.size() + ")");
@@ -178,14 +180,15 @@ public final class StoryMentionBadge {
                         ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
             }
             if (count != shownCount) {
-                badge.setText("@" + count);
+                badge.setText("@");
+                badge.setContentDescription("@؛ اضغط لعرض الحسابات المذكورة في الستوري");
                 shownCount = count;
                 Diag.note("story.badge", "story mentions " + count);
             }
             badge.setVisibility(View.VISIBLE);
         }
 
-        /** Between the username and the time at the top (next to the name when no time shows). */
+        /** Below the story header, aligned to the username and clamped inside the visible screen. */
         private void position(Rect title) {
             if (badge == null) return;
             View decor = a.getWindow().getDecorView();
@@ -193,15 +196,13 @@ public final class StoryMentionBadge {
             boolean rtl = decor.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL;
             Rect name = nameRect.isEmpty() ? title : nameRect;
             int w = badge.getWidth() == 0 ? dp(24) : badge.getWidth(), h = badge.getHeight() == 0 ? dp(20) : badge.getHeight();
-            float x;
-            if (!timeRect.isEmpty() && Math.abs(timeRect.centerY() - name.centerY()) < name.height()) {
-                // the gap between the two, made a little wider by moving the time aside is not ours to do:
-                // sit centred in the gap, or right after the name when the gap is too small
-                float gapStart = rtl ? timeRect.right : name.right, gapEnd = rtl ? name.left : timeRect.left;
-                x = gapEnd - gapStart >= w + dp(4) ? (gapStart + gapEnd - w) / 2f : (rtl ? name.left - w - dp(4) : name.right + dp(4));
-            } else x = rtl ? name.left - w - dp(5) : name.right + dp(5);
-            badge.setTranslationX(x - at[0]);
-            badge.setTranslationY(name.centerY() - h / 2f - at[1]);
+            int margin = dp(12);
+            float x = (rtl ? name.right - w : name.left) - at[0];
+            float y = name.bottom + dp(6) - at[1];
+            x = Math.max(margin, Math.min(x, decor.getWidth() - w - margin));
+            y = Math.max(margin, Math.min(y, decor.getHeight() - h - margin));
+            badge.setTranslationX(x);
+            badge.setTranslationY(y);
         }
 
         /** A download button on every story and highlight, under the top bar, at its far end. */
@@ -282,6 +283,11 @@ public final class StoryMentionBadge {
             if (save != null) save.setVisibility(View.GONE);
             CURRENT = new java.util.ArrayList<>();
             CURRENT_OWNER = null; // Do not let bulk-save actions reuse the previous story's owner.
+            hideBadge();
+        }
+
+        /** Hides only the mentions marker when this story has no discoverable account names. */
+        private void hideBadge() {
             if (badge != null) badge.setVisibility(View.GONE);
         }
 
