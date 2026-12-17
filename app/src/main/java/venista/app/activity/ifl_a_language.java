@@ -92,14 +92,24 @@ public class ifl_a_language extends AppCompatActivity {
                 -> LocalizationUtils.setStateOfDevice(ifl_a_language.this, isChecked));
     }
 
+    private void markRecreate() {
+        new PreferenceManager(this).setPreferenceBoolean(PreferenceKeys.ifl_ui_recreate, true);
+    }
+
+    @Override
+    public void onBackPressed() { // Android < 13
+        markRecreate();
+        super.onBackPressed();
+    }
+
     private void registerBack() {
-        getOnBackPressedDispatcher().addCallback(this, new androidx.activity.OnBackPressedCallback(true) {
-            @Override public void handleOnBackPressed() {
-                new PreferenceManager(ifl_a_language.this)
-                        .setPreferenceBoolean(PreferenceKeys.ifl_ui_recreate, true);
-                setEnabled(false);
-                getOnBackPressedDispatcher().onBackPressed();
-            }
-        });
+        // Android 13+ predictive back (androidx dispatcher is stripped by the host's R8)
+        if (android.os.Build.VERSION.SDK_INT >= 33) {
+            try {
+                getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
+                        android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT,
+                        () -> { markRecreate(); finish(); });
+            } catch (Throwable ignored) { }
+        }
     }
 }

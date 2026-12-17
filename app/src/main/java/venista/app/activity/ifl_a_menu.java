@@ -48,19 +48,31 @@ public class ifl_a_menu extends AppCompatActivity {
     private MenuView.Row emojiRow;
     private MenuView menu;
 
+    // In-page back: inside a category, go to the settings list first; otherwise leave.
+    private boolean handleBack() {
+        if (menu != null && menu.onBack()) return true; // consumed → stay in settings
+        return false;
+    }
+
+    @Override
+    public void onBackPressed() { // used on Android < 13 (no predictive back)
+        if (handleBack()) return;
+        super.onBackPressed();
+    }
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        // On targetSdk 33+ with predictive back, the old onBackPressed() override is never called,
-        // so the device back used to pop straight out of settings. Drive the in-page navigation
-        // through the back-pressed dispatcher, which is wired into predictive back on every API.
-        getOnBackPressedDispatcher().addCallback(this, new androidx.activity.OnBackPressedCallback(true) {
-            @Override public void handleOnBackPressed() {
-                if (menu != null && menu.onBack()) return; // a category/search was open → back to list
-                setEnabled(false);
-                getOnBackPressedDispatcher().onBackPressed();
-            }
-        });
+        // On Android 13+ with predictive back, onBackPressed() is never called, which used to pop
+        // straight out of settings. androidx's own dispatcher is stripped from the host app by R8,
+        // so drive navigation through the platform OnBackInvokedDispatcher (framework, no androidx).
+        if (android.os.Build.VERSION.SDK_INT >= 33) {
+            try {
+                getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
+                        android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT,
+                        () -> { if (!handleBack()) finish(); });
+            } catch (Throwable ignored) { }
+        }
         updateIflUi(this);
         updateIflLocale(this, true);
 
