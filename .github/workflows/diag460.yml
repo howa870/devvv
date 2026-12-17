@@ -102,6 +102,27 @@ jobs:
             done
           fi
 
+      - name: Dump reel cache (reel_cache_capture)
+        run: |
+          cd "$SMALI_ROOT"
+          echo "===== does readable reels/store path survive? ====="
+          find smali* -path '*instagram/reels/store*' 2>/dev/null | head -20 || echo NONE
+          echo "===== ReelResponseCache / UserReelMediaDatabase by name ====="
+          grep -rl "ReelResponseCache" smali* 2>/dev/null | head; grep -rl "UserReelMediaDatabase" smali* 2>/dev/null | head
+          echo "===== reel-ish room/table strings ====="
+          grep -rhoE '"[a-z_]*reel[a-z_]*"' smali* 2>/dev/null | sort | uniq -c | sort -rn | head -20
+          echo "===== classes with an add method (String,List,Z)V, and their referenced const-strings ====="
+          for f in $(grep -rlE '^\.method[^(]*\(Ljava/lang/String;Ljava/util/List;Z\)V' smali* 2>/dev/null | head -40); do
+            cls=$(grep -m1 '^\.class' "$f" | grep -oE 'L[^;]+;')
+            sup=$(grep -m1 '^\.super' "$f" | grep -oE 'L[^;]+;')
+            strs=$(grep -ohE 'const-string[^,]*,\s*"[^"]{3,40}"' "$f" 2>/dev/null | grep -oE '"[^"]+"' | tr '\n' ' ' | cut -c1-200)
+            # only show ones that smell like reels/stories
+            if grep -qiE 'reel|stor|tray|broadcast|expir' "$f" 2>/dev/null; then
+              echo "--- $f  class=$cls super=$sup"
+              echo "    strings: $strs"
+            fi
+          done
+
       - name: Dump call recording (AudioTrack / AudioRecord sites)
         run: |
           cd "$SMALI_ROOT"
