@@ -139,6 +139,7 @@ public final class MediaCapture {
 
     private static void considerReel(Object item) {
         if (item == null) return;
+        if (SEEN.put(item, Boolean.TRUE) != null) return; // same reel reached via another hook/frame
         String json = toJson(item);
         if (json == null) return;
         JSONObject o;

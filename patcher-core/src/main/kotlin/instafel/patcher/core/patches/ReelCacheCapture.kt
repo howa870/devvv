@@ -42,37 +42,76 @@ class ReelCacheCapture : InstafelPatch() {
                 val file = files.first()
                 val content = smaliUtils.getSmaliFileContent(file.absolutePath).toMutableList()
 
-                // the add method: (String key, List items, boolean). Its obfuscated name varies, so
-                // match by descriptor, not name.
-                val sig = "(Ljava/lang/String;Ljava/util/List;Z)V"
-                val mStart = content.indexOfFirst {
-                    val t = it.trim()
-                    t.startsWith(".method") && t.endsWith(sig)
+                // Which method actually carries the fetched reels varies by version (add vs vend vs
+                // writeToDisk), and its obfuscated name changes every release. So hook EVERY method
+                // in the class that takes a List parameter, passing that List to MediaCapture. The
+                // capture dedups per tree, so hitting the same reels through more than one method is
+                // harmless. This needs no fixed method name — only the stable class path.
+                var hooks = 0
+                var i = 0
+                while (i < content.size) {
+                    val line = content[i].trim()
+                    if (line.startsWith(".method") && line.contains("(") && line.contains("Ljava/util/List;")) {
+                        val mEnd = (i until content.size).firstOrNull { content[it].trim() == ".end method" }
+                        if (mEnd == null) { i++; continue }
+                        val reg = listParamRegister(line)
+                        if (reg != null) {
+                            val body = content.subList(i, mEnd)
+                            val already = body.any { it.contains("MediaCapture;->considerReels") }
+                            val first = (i + 1 until mEnd).firstOrNull {
+                                val t = content[it].trim()
+                                t.isNotEmpty() && !t.startsWith(".") && !t.startsWith("#") && !t.startsWith(":")
+                            }
+                            if (!already && first != null) {
+                                content.add(first, "    invoke-static {$reg}, Lvenista/app/features/MediaCapture;->considerReels(Ljava/util/List;)V\n")
+                                hooks++
+                                i = first // content shifted; continue after the inserted line
+                            }
+                        }
+                    }
+                    i++
                 }
-                if (mStart < 0) {
-                    Log.info("No add method $sig in ReelResponseCache; skipping reel capture (app still builds).")
-                    success("Reel cache add method not found on this base; capture skipped.")
+                if (hooks == 0) {
+                    Log.info("No List-taking method in ReelResponseCache to hook; skipping reel capture (app still builds).")
+                    success("Reel cache has no List method on this base; capture skipped.")
                     return
                 }
-                val mEnd = (mStart until content.size).firstOrNull { content[it].trim() == ".end method" }
-                    ?: run { failure("Add method is unterminated."); return }
-                val body = content.subList(mStart, mEnd)
-                if (body.any { it.contains("MediaCapture;->considerReels") }) {
-                    success("Already patched, skipping.")
-                    return
-                }
-
-                // instance method: p0=this, p1=String key, p2=List items, p3=boolean
-                val first = (mStart + 1 until mEnd).firstOrNull {
-                    val t = content[it].trim()
-                    t.isNotEmpty() && !t.startsWith(".") && !t.startsWith("#") && !t.startsWith(":")
-                } ?: run { failure("Add method has no code."); return }
-
-                val call = "    invoke-static {p2}, Lvenista/app/features/MediaCapture;->considerReels(Ljava/util/List;)V\n"
-                content.add(first, call)
                 smaliUtils.writeContentIntoFile(file.absolutePath, content)
-                Log.info("Reel cache capture added in ${file.name} before line ${first + 1}")
-                success("Every cached reel now reaches MediaCapture.")
+                Log.info("Reel cache capture added to $hooks method(s) in ${file.name}")
+                success("Hooked $hooks reel-cache method(s); cached reels now reach MediaCapture.")
+            }
+
+            /**
+             * The p-register of the first java.util.List parameter in a smali method declaration,
+             * or null if none. Accounts for the implicit `this` (instance methods) and for wide
+             * (long/double) parameters occupying two registers.
+             */
+            private fun listParamRegister(methodLine: String): String? {
+                val params = Regex("""\((.*)\)""").find(methodLine)?.groupValues?.get(1) ?: return null
+                val isStatic = methodLine.contains(" static ")
+                var p = if (isStatic) 0 else 1 // p0 is `this` on instance methods
+                var k = 0
+                while (k < params.length) {
+                    val start = k
+                    while (k < params.length && params[k] == '[') k++ // skip array dimensions
+                    val isArray = k > start
+                    val c = params[k]
+                    val element: String
+                    if (c == 'L') {
+                        val end = params.indexOf(';', k)
+                        if (end < 0) return null
+                        element = params.substring(k, end + 1)
+                        k = end + 1
+                    } else {
+                        element = c.toString()
+                        k += 1
+                    }
+                    // a bare long/double occupies two registers; arrays and objects occupy one
+                    val width = if (!isArray && (element == "J" || element == "D")) 2 else 1
+                    if (!isArray && element == "Ljava/util/List;") return "p$p"
+                    p += width
+                }
+                return null
             }
         }
     )
