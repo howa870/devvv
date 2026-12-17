@@ -62,8 +62,9 @@ public final class MediaCapture {
             if (bcast != null || dash != null) { captureLive(tree); return; }
 
             String id = str(g, tree, ID);
-            // a media id is "<mediaPk>_<userPk>"; a plain user/really-anything id has no underscore
-            if (id != null && id.indexOf('_') > 0) captureStory(tree, id);
+            // a media id is strictly "<mediaPk>_<userPk>" (both numeric) — this rejects junk like
+            // "control_center" or sticker ids that merely contain an underscore
+            if (id != null && id.matches("\\d+_\\d+")) captureStory(tree, id);
         } catch (Throwable ignored) { }
     }
 
@@ -78,6 +79,7 @@ public final class MediaCapture {
             if (app != null) Archive.get(app).putStory(id, user, expire, json);
             if (++stories <= 3 || stories % 25 == 0)
                 Trace.step("cache.story", "stored #" + stories + " media=" + id + " @" + user + " mentions=" + mentionsIn(json).size());
+            if (stories <= 2) dumpStructure("story", o, json);
         } catch (Throwable ignored) { }
     }
 
@@ -162,6 +164,20 @@ public final class MediaCapture {
         }
         if (++reels <= 5 || reels % 25 == 0)
             Trace.step("cache.reel", "reel #" + reels + " @" + owner + " mentions=" + mentionsIn(json).size() + (b != null ? " LIVE" : ""));
+    }
+
+    // One-time diagnostic: reveal the real JSON shape so owner/mention extraction can be fixed.
+    private static void dumpStructure(String tag, JSONObject o, String json) {
+        try {
+            StringBuilder keys = new StringBuilder();
+            for (java.util.Iterator<String> it = o.keys(); it.hasNext(); ) {
+                if (keys.length() > 0) keys.append(',');
+                keys.append(it.next());
+            }
+            Trace.step("cache.keys", tag + " top-level keys: " + keys);
+            String sample = json.length() > 1200 ? json.substring(0, 1200) + "…" : json;
+            Trace.step("cache.sample", tag + " " + sample);
+        } catch (Throwable ignored) { }
     }
 
     // Finds a nested broadcast object (has broadcast_id / dash url) anywhere in the reel JSON.
