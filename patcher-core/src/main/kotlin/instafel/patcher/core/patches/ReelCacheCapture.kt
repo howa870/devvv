@@ -33,7 +33,10 @@ class ReelCacheCapture : InstafelPatch() {
                 val files = smaliUtils.getSmaliFilesByName("ReelResponseCache.smali")
                     .filter { it.absolutePath.replace('\\', '/').endsWith("/reels/store/responsecache/ReelResponseCache.smali") }
                 if (files.size != 1) {
-                    failure("Expected one ReelResponseCache class, found ${files.size}.")
+                    // fail-soft: a future Instagram version may rename/move this. Don't break the whole
+                    // build — skip capture (reports will show cache.reel=0 so we notice) and move on.
+                    Log.info("ReelResponseCache not found (${files.size}); skipping reel capture (app still builds).")
+                    success("Reel cache class not found on this base; capture skipped.")
                     return
                 }
                 val file = files.first()
@@ -46,7 +49,11 @@ class ReelCacheCapture : InstafelPatch() {
                     val t = it.trim()
                     t.startsWith(".method") && t.endsWith(sig)
                 }
-                if (mStart < 0) { failure("No add method $sig in ReelResponseCache."); return }
+                if (mStart < 0) {
+                    Log.info("No add method $sig in ReelResponseCache; skipping reel capture (app still builds).")
+                    success("Reel cache add method not found on this base; capture skipped.")
+                    return
+                }
                 val mEnd = (mStart until content.size).firstOrNull { content[it].trim() == ".end method" }
                     ?: run { failure("Add method is unterminated."); return }
                 val body = content.subList(mStart, mEnd)
