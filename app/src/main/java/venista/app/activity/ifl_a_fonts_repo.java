@@ -42,11 +42,11 @@ import venista.app.ui.Txt;
  * nothing heavy is downloaded to browse; tapping "download" pulls the font itself in the
  * background with a progress bar and then sets it as the app's text or emoji font.
  *
- * The manifest URL is {@link #MANIFEST}; point it at your own to offer any TTF/OTF.
+ * The manifest URL is {@link #MANIFEST()}; point it at your own to offer any TTF/OTF.
  */
 public class ifl_a_fonts_repo extends Activity {
     // raw manifest in the repository; each item: {name, kind:"font"|"emoji", size, url, preview, by}
-    private static final String MANIFEST = "https://raw.githubusercontent.com/wwgtr/WWGTR-Insta/main/fonts/manifest.json";
+    private static String MANIFEST() { return venista.app.sec.Vt.g(5); }
     private static final int BG = 0xFF0C1014, CARD = 0xFF1A1F24, LABEL = 0xFFA8B0B8, BLUE = 0xFF0095F6, GREEN = 0xFF2ECC71;
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
     private static final ExecutorService NET = Executors.newFixedThreadPool(3);
@@ -75,7 +75,7 @@ public class ifl_a_fonts_repo extends Activity {
     private void load(TextView loading) {
         NET.execute(() -> {
             try {
-                String json = fetchText(MANIFEST);
+                String json = fetchText(MANIFEST());
                 JSONArray arr = new JSONObject(json).optJSONArray("items");
                 if (arr == null) arr = new JSONArray(json);
                 final JSONArray items = arr;

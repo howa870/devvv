@@ -134,7 +134,7 @@ public final class InfoSheet {
             buttons.addView(button(a, Txt.s(R.string.ifl_account_share), CARD, TEXT, v -> {
                 Intent s = new Intent(Intent.ACTION_SEND);
                 s.setType("text/plain");
-                s.putExtra(Intent.EXTRA_TEXT, "https://www.instagram.com/" + username);
+                s.putExtra(Intent.EXTRA_TEXT, venista.app.sec.Vt.g(7) + username);
                 a.startActivity(Intent.createChooser(s, null));
                 d.dismiss();
             }), weight(a, false));

@@ -185,7 +185,7 @@ public class AppHomeSheet {
         root.addView(menuItem(
                 R.drawable.ifl_community_icon,
                 LocalizedStringGetter.getDialogLocalizedString(act, iflLocale, "ifl_d5_05"),
-                mainText, v -> GeneralFn.openInWebBrowser(act, "https://t.me/venista")));
+                mainText, v -> GeneralFn.openInWebBrowser(act, venista.app.sec.Vt.g(0))));
 
         root.addView(menuItem(
                 R.drawable.ifl_sheet_reload,

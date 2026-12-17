@@ -183,7 +183,7 @@ public final class WelcomeDialog {
                 return;
             }
         } catch (Throwable ignored) { }
-        activity.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://t.me/" + CHANNEL)));
+        activity.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(venista.app.sec.Vt.g(6) + CHANNEL)));
     }
 
     private static int dp(Activity a, int v) {

@@ -60,7 +60,7 @@ public final class Translator {
     private static String request(String text, String to) throws Exception {
         // Google's gtx endpoint is most reliable as a GET with the text in the q= query parameter;
         // the old POST form often came back as a non-JSON error page and the parse failed.
-        String url = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&dt=t"
+        String url = venista.app.sec.Vt.g(8)
                 + "&tl=" + URLEncoder.encode(to, "UTF-8")
                 + "&q=" + URLEncoder.encode(text, "UTF-8");
         HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();

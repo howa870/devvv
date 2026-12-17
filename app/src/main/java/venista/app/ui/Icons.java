@@ -180,15 +180,14 @@ public final class Icons {
         return new Glyph(spec(DOWNLOAD, "#0091EA", "#00E5FF"));
     }
 
-    /** Small bounce on the icon, used when a tile is tapped. */
+    /** A plain, quick press feedback on a tapped button — a small dip, no bounce or rotation. */
     public static void pop(View icon) {
         try {
             ObjectAnimator a = ObjectAnimator.ofPropertyValuesHolder(icon,
-                    PropertyValuesHolder.ofFloat(View.SCALE_X, 1f, 0.7f, 1.15f, 1f),
-                    PropertyValuesHolder.ofFloat(View.SCALE_Y, 1f, 0.7f, 1.15f, 1f),
-                    PropertyValuesHolder.ofFloat(View.ROTATION, 0f, -14f, 10f, 0f));
-            a.setDuration(380);
-            a.setInterpolator(new OvershootInterpolator());
+                    PropertyValuesHolder.ofFloat(View.SCALE_X, 1f, 0.92f, 1f),
+                    PropertyValuesHolder.ofFloat(View.SCALE_Y, 1f, 0.92f, 1f));
+            a.setDuration(140);
+            a.setInterpolator(new android.view.animation.DecelerateInterpolator());
             a.start();
         } catch (Throwable ignored) { }
     }

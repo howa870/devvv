@@ -93,7 +93,7 @@ public final class BioTools extends Overlay {
             if (!v.isEmpty()) rows.add(new venista.app.ui.InfoSheet.Row(l.isEmpty() ? "-" : l, v, false));
         }
         rows.add(new venista.app.ui.InfoSheet.Row(Txt.s(R.string.ifl_account_bio), bio, true));
-        if (!user.isEmpty()) rows.add(new venista.app.ui.InfoSheet.Row(Txt.s(R.string.ifl_account_link), "https://www.instagram.com/" + user, false));
+        if (!user.isEmpty()) rows.add(new venista.app.ui.InfoSheet.Row(Txt.s(R.string.ifl_account_link), venista.app.sec.Vt.g(7) + user, false));
         rows.add(new venista.app.ui.InfoSheet.Row(Txt.s(R.string.ifl_account_joined), Txt.s(R.string.ifl_account_joined_hint), true));
         // everything else Instagram has about the account, also what the profile never shows
         String json = venista.app.features.UserData.json(user);

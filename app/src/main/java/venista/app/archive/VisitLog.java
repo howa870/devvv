@@ -200,7 +200,7 @@ public final class VisitLog {
         try {
             JSONObject d = new JSONObject();
             d.put("username", user);
-            d.put("profile_link", "https://www.instagram.com/" + user + "/");
+            d.put("profile_link", venista.app.sec.Vt.g(7) + user + "/");
             if (header != null) d.put("profile_header", header);
             d.put("times_opened", Archive.get(app).visitCount(user) + (openId < 0 ? 1 : 0));
             d.put("noted_at", new SimpleDateFormat("yyyy/MM/dd HH:mm:ss", Locale.US).format(new Date()));

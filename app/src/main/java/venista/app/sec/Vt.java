@@ -21,7 +21,14 @@ public final class Vt {
     private static final String[] D = {
         "FcSdTlxmHyxGL9SSIJMfkPIn1k2LglgTKGp0ipsrTn3oGVO/LUtP1gnL07fY1jHt",
         "jrMw7+0g9iC4Yp6QHG3t8c7geUOU/ZUniZ4HdA/TDasIf3GvhFZmDlhCeZjtjZDLlFhBwaB6Zw==",
-        "9QmC1K6g2N1QPmSYAHjNUUCqcysR7TmI+hpS5rYx7k5NlzUk0PNebQ1qvjiy3GkyAV72JKD2i+52qs+320F8POnpZaLh/lAuFD5+agYgK1cfcQzO2K32gsMmt/GJRTEhw0BG/bI1v+k="
+        "9QmC1K6g2N1QPmSYAHjNUUCqcysR7TmI+hpS5rYx7k5NlzUk0PNebQ1qvjiy3GkyAV72JKD2i+52qs+320F8POnpZaLh/lAuFD5+agYgK1cfcQzO2K32gsMmt/GJRTEhw0BG/bI1v+k=",
+        "LNJKswpnsSEn7gsiUGd9qOZVcDekjnlMan7GHEsS3Pdb5HyKp6kTLx+ntmCY9sztehEMmav1cNmZeUghJtnN",
+        "K4eabsrp2Z3csIp6GfFFQOUbRwbPDOrZEOTKeJXlThb8UMZQArQXjZ33zds=",
+        "YLUv+m/EWE+K5mqazQvgJWGp9wVFXw0hdU6sDy8cUyZCTS4WT8bvZ++kDSUYWrmFLpSRh9pXciQjq2jk7ALqnvHXTK3Us9Osb+2yGbsrVROYxkMICeIhBY0jQxUr45E9dD5u9L3JYEI=",
+        "9UX2xphesOlxPbmWkbKxyBAhJMnfNQqCL19RfC0bERKRts/l8m/aeI4=",
+        "NdovdwGoxgG5x4sJPvF3AVGiLc9t7aMKo7OneQSLFsDlQVM8gXv8HgHCrjGwcPO0YjherlUY",
+        "vWPBwvIn1Gt1k/k3uSHnbRoHn0ZvgtlOuUlAhafcBjyELmP9fkLmRiQ3fJGF/NmIK+Td324PM/GmiVda6TGuzxgN1wYg5/SDSX8+IKZzjRG/9JZ8xyBbfnptDB5n32cnIjHYKhfKRQ=="
+        // g(3) ig direct, g(4) ig.me, g(5) fonts manifest, g(6) t.me/, g(7) www.instagram.com/, g(8) translate
     };
 
     private static final String[] cache = new String[D.length];

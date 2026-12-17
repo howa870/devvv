@@ -81,20 +81,17 @@ public final class ReelDownloadButton {
                     button.setLayerType(View.LAYER_TYPE_SOFTWARE, null); // for the icon's shadow
                     button.setContentDescription(venista.app.ui.Txt.s(venista.app.R.string.ifl_reel_save));
                     button.setOnClickListener(v -> {
-                        Trace.event("ACT", "Venista button: reel download (action column)");
-                        v.animate().scaleX(0.8f).scaleY(0.8f).setDuration(90).withEndAction(() -> v.animate().scaleX(1f).scaleY(1f).setDuration(120).start()).start();
+                        Trace.event("ACT", "Venista button: reel download (Arabic side)");
                         MediaGrab.chooseVideo(a, "CLIPS");
                     });
                     decor.addView(button, new FrameLayout.LayoutParams(size, size));
                 }
                 ViewGroup.LayoutParams lp = button.getLayoutParams();
                 if (lp.width != size) { lp.width = size; lp.height = size; button.setLayoutParams(lp); }
-                float gap = 10 * a.getResources().getDisplayMetrics().density;
-                // sit directly above the like button, centred on the same column (no cross-screen
-                // mirroring — it belongs to the action stack, wherever that stack is)
-                float centred = at[0] - origin[0] + (target.getWidth() - size) / 2f;
-                button.setTranslationX(centred);
-                button.setTranslationY(at[1] - origin[1] - size - gap);
+                // place it on the Arabic (right) side of the screen, level with the like button
+                float margin = 8 * a.getResources().getDisplayMetrics().density;
+                button.setTranslationX(decor.getWidth() - size - margin);
+                button.setTranslationY(at[1] - origin[1]);
                 // follow the column's own fading (e.g. while the caption is open)
                 View column = (View) target.getParent();
                 if (column != null && column.getParent() instanceof View) column = (View) column.getParent();

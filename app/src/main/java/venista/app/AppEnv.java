@@ -33,7 +33,8 @@ public class AppEnv {
 
     // This method fields need to be set from translation merge task.
     public static LocaleList getSupportedLocaleList() {
-        String[] supportedLanguages = { "en-US", "ar-SA", "az-AZ", "de-DE", "el-GR", "es-ES", "fr-FR", "hi-IN", "hu-HU", "in-ID", "it-IT", "pl-PL", "pt-BR", "sr-CS", "th-TH", "tr-TR", "zh-CN", "zh-HK", "zh-TW" };
+        // Arabic (Iraq) only — all other languages removed from the settings list by request.
+        String[] supportedLanguages = { "ar-IQ" };
         Locale[] locales = new Locale[supportedLanguages.length];
 
         for (int i = 0; i < supportedLanguages.length; i++) {

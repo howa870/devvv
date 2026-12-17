@@ -142,9 +142,9 @@ public class ifl_a_hidden_chats extends Activity {
             android.content.Intent i;
             if (c != null && c.id != null) {
                 i = new android.content.Intent(android.content.Intent.ACTION_VIEW,
-                        android.net.Uri.parse("https://www.instagram.com/direct/t/" + c.id + "/"));
+                        android.net.Uri.parse(venista.app.sec.Vt.g(3) + c.id + "/"));
             } else if (c != null && c.usernames.size() == 1) {
-                i = new android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse("https://ig.me/m/" + c.usernames.get(0)));
+                i = new android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(venista.app.sec.Vt.g(4) + c.usernames.get(0)));
             } else {
                 android.widget.Toast.makeText(this, Txt.s(R.string.ifl_hidden_open_search), android.widget.Toast.LENGTH_LONG).show();
                 return;
