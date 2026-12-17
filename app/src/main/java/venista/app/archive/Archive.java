@@ -35,7 +35,7 @@ public final class Archive extends SQLiteOpenHelper {
     }
 
     private Archive(Context c) {
-        super(c.getApplicationContext(), "ifl_archive.db", null, 2);
+        super(c.getApplicationContext(), "ifl_archive.db", null, 3);
     }
 
     public static synchronized Archive get(Context c) {
@@ -47,14 +47,84 @@ public final class Archive extends SQLiteOpenHelper {
         db.execSQL("CREATE TABLE downloads (id INTEGER PRIMARY KEY AUTOINCREMENT, at INTEGER, title TEXT, kind TEXT, url TEXT, saved TEXT, size INTEGER, details TEXT, result TEXT)");
         db.execSQL("CREATE TABLE people (username TEXT PRIMARY KEY, first_seen INTEGER, last_seen INTEGER, json TEXT)");
         visitsTable(db);
+        mediaTables(db);
     }
 
     private static void visitsTable(SQLiteDatabase db) {
         db.execSQL("CREATE TABLE IF NOT EXISTS visits (id INTEGER PRIMARY KEY AUTOINCREMENT, at INTEGER, left_at INTEGER, kind TEXT, username TEXT, query TEXT, source TEXT, json TEXT)");
     }
 
+    // Raw-JSON caches of stories and live broadcasts as they stream past, the same approach that
+    // keeps mention/tappable resolution working across Instagram versions: we parse our stored JSON
+    // instead of Instagram's live model classes, whose shapes change every release.
+    private static void mediaTables(SQLiteDatabase db) {
+        db.execSQL("CREATE TABLE IF NOT EXISTS stories (media_id TEXT PRIMARY KEY, username TEXT, expire INTEGER, json TEXT, at INTEGER)");
+        db.execSQL("CREATE TABLE IF NOT EXISTS lives (broadcast_id TEXT PRIMARY KEY, username TEXT, status TEXT, viewers INTEGER, json TEXT, at INTEGER)");
+    }
+
     @Override public void onUpgrade(SQLiteDatabase db, int o, int n) {
         if (o < 2) visitsTable(db);
+        if (o < 3) mediaTables(db);
+    }
+
+    /** Stores (or refreshes) one story's raw JSON, keyed by media id. */
+    public void putStory(String mediaId, String username, long expire, String json) {
+        if (mediaId == null || json == null) return;
+        try {
+            ContentValues v = new ContentValues();
+            v.put("media_id", mediaId);
+            if (username != null) v.put("username", username.toLowerCase(java.util.Locale.ROOT));
+            v.put("expire", expire);
+            v.put("json", json);
+            v.put("at", System.currentTimeMillis());
+            getWritableDatabase().insertWithOnConflict("stories", null, v, SQLiteDatabase.CONFLICT_REPLACE);
+        } catch (Throwable ignored) { }
+    }
+
+    /** Stores (or refreshes) one live broadcast's raw JSON, keyed by broadcast id. */
+    public void putLive(String broadcastId, String username, String status, long viewers, String json) {
+        if (broadcastId == null || json == null) return;
+        try {
+            ContentValues v = new ContentValues();
+            v.put("broadcast_id", broadcastId);
+            if (username != null) v.put("username", username.toLowerCase(java.util.Locale.ROOT));
+            v.put("status", status);
+            v.put("viewers", viewers);
+            v.put("json", json);
+            v.put("at", System.currentTimeMillis());
+            getWritableDatabase().insertWithOnConflict("lives", null, v, SQLiteDatabase.CONFLICT_REPLACE);
+        } catch (Throwable ignored) { }
+    }
+
+    /** Stored story JSON blobs for a username (most recent first), for mention resolution. */
+    public List<String> storiesOf(String username) {
+        List<String> out = new ArrayList<>();
+        if (username == null) return out;
+        try (android.database.Cursor c = getReadableDatabase().rawQuery(
+                "SELECT json FROM stories WHERE username=? ORDER BY at DESC LIMIT 50",
+                new String[]{username.toLowerCase(java.util.Locale.ROOT)})) {
+            while (c.moveToNext()) out.add(c.getString(0));
+        } catch (Throwable ignored) { }
+        return out;
+    }
+
+    /** Usernames currently cached as live (status not ended), most recent first. */
+    public java.util.Set<String> liveUsernames() {
+        java.util.Set<String> out = new java.util.HashSet<>();
+        try (android.database.Cursor c = getReadableDatabase().rawQuery(
+                "SELECT DISTINCT username FROM lives WHERE username IS NOT NULL AND (status IS NULL OR status NOT IN ('ended','post_live','hard_delete'))", null)) {
+            while (c.moveToNext()) { String u = c.getString(0); if (u != null) out.add(u); }
+        } catch (Throwable ignored) { }
+        return out;
+    }
+
+    public int storyCount() { return count("stories"); }
+    public int liveCount() { return count("lives"); }
+
+    private int count(String table) {
+        try (android.database.Cursor c = getReadableDatabase().rawQuery("SELECT COUNT(*) FROM " + table, null)) {
+            return c.moveToFirst() ? c.getInt(0) : 0;
+        } catch (Throwable ignored) { return 0; }
     }
 
     /** Adds a visit or search; returns its row id (-1 on failure). */

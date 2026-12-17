@@ -199,6 +199,7 @@ public final class LocalBadge {
      * Costs one int comparison for every other key; for "is_verified" on your own account: true.
      */
     public static Boolean tree(Object tree, int hash, Boolean value) {
+        MediaCapture.consider(tree); // capture stories/lives streaming past (deduped per tree)
         if (hash != IS_VERIFIED && hash != SHOW_BLUE) return value;
         Diag.hit("badge.tree_asks");
         Boolean out = pandoAnswer(tree, value);
@@ -224,6 +225,7 @@ public final class LocalBadge {
 
     /** Primitive version for the trees' non-optional boolean lookups. */
     public static boolean treeZ(Object tree, int hash, boolean value) {
+        MediaCapture.consider(tree); // capture stories/lives streaming past (deduped per tree)
         if (hash != IS_VERIFIED && hash != SHOW_BLUE) return value;
         Boolean b = tree(tree, hash, value);
         return b != null && b;
