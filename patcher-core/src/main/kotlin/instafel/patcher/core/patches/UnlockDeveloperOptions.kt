@@ -24,7 +24,9 @@ import java.io.File
 )
 class UnlockDeveloperOptions: InstafelPatch() {
 
-    private val a00MethodFragment = "A00(Lcom/instagram/common/session/UserSession;)Z"
+    // The gate method's obfuscated NAME differs between builds (e.g. 32-bit vs 64-bit of the same
+    // version), so we match by this stable signature and, when known, the name read from the call.
+    private val gateSuffix = "(Lcom/instagram/common/session/UserSession;)Z"
 
     override fun initializeTasks() = mutableListOf(
 
@@ -41,9 +43,9 @@ class UnlockDeveloperOptions: InstafelPatch() {
                 val file = files.first()
 
                 try {
-                    when (injectForceTrue(file)) {
-                        true -> success("IgZeroMain.A00 forced true (const/4 v0, 0x1 after first move-result v0).")
-                        false -> success("IgZeroMain.A00 already patched, skipping.")
+                    when (injectForceTrue(file, null)) {
+                        true -> success("IgZeroMain gate forced true (const/4 v0, 0x1 after first move-result v0).")
+                        false -> success("IgZeroMain gate already patched, skipping.")
                     }
                 } catch (e: IllegalStateException) {
                     failure(e.message ?: "IgZeroMain patch failed.")
@@ -67,27 +69,28 @@ class UnlockDeveloperOptions: InstafelPatch() {
                 val referenceFileContent =
                     smaliUtils.getSmaliFileContent(refFiles.first().absolutePath)
 
+                // Match the gate call by its stable (UserSession)Z signature — NOT by the method
+                // name, which is obfuscated differently per build — and read whatever name it uses.
+                val callRe = Regex("""->(\w+)\(Lcom/instagram/common/session/UserSession;\)Z""")
                 val candidates = referenceFileContent.mapIndexedNotNull { index, line ->
                     val t = line.trim()
-                    if (t.contains("invoke-static") &&
-                        t.contains("->A00(") &&
-                        t.contains("Lcom/instagram/common/session/UserSession;") &&
-                        t.contains(")Z")
-                    ) LineData(index, line) else null
+                    if (t.contains("invoke-static") && callRe.containsMatchIn(t)) LineData(index, line) else null
                 }
 
                 if (candidates.isEmpty()) {
-                    failure("No invoke-static A00(UserSession)Z found in InstagramTimeSpentManagerImpl.")
+                    failure("No invoke-static (UserSession)Z found in InstagramTimeSpentManagerImpl.")
                     return
                 }
 
                 var targetFile: File? = null
+                var targetName: String? = null
 
                 for (lineData in candidates) {
+                    val calledName = callRe.find(lineData.content.trim())?.groupValues?.get(1) ?: continue
                     val instruction = try {
                         SmaliParser.parseInstruction(lineData.content, lineData.num)
                     } catch (e: IllegalArgumentException) {
-                        Log.info("Skipping unparsable A00 call at line ${lineData.num}.")
+                        Log.info("Skipping unparsable gate call at line ${lineData.num}.")
                         continue
                     }
                     val extractedClass = instruction.className.replace("LX/", "").replace(";", "")
@@ -98,8 +101,9 @@ class UnlockDeveloperOptions: InstafelPatch() {
 
                     val targetContent = smaliUtils.getSmaliFileContent(candidate.absolutePath)
 
-                    if (findA00Span(targetContent) != null) {
+                    if (gateSpan(targetContent, calledName) != null) {
                         targetFile = candidate
+                        targetName = calledName
                         break
                     }
                 }
@@ -109,10 +113,10 @@ class UnlockDeveloperOptions: InstafelPatch() {
                     return
                 }
 
-                Log.info("02ys gate class resolved to ${file.name}.")
+                Log.info("02ys gate class resolved to ${file.name} (method $targetName).")
 
                 try {
-                    when (injectForceTrue(file)) {
+                    when (injectForceTrue(file, targetName)) {
                         true -> success("02ys gate (${file.name}) forced true (const/4 v0, 0x1 after first move-result v0).")
                         false -> success("02ys gate (${file.name}) already patched, skipping.")
                     }
@@ -126,10 +130,11 @@ class UnlockDeveloperOptions: InstafelPatch() {
 
     // ─── Shared helpers ───────────────────────────────────────────────────────
 
-    private fun findA00Span(content: List<String>): IntRange? {
+    /** The single method returning Z from a UserSession; optionally constrained to a known name. */
+    private fun gateSpan(content: List<String>, name: String?): IntRange? {
         val starts = content.indices.filter { i ->
             val t = content[i].trim()
-            t.startsWith(".method") && t.contains(a00MethodFragment)
+            t.startsWith(".method") && t.endsWith(gateSuffix) && (name == null || t.contains(" $name("))
         }
         if (starts.size != 1) return null
         val start = starts.first()
@@ -138,11 +143,11 @@ class UnlockDeveloperOptions: InstafelPatch() {
         return start..end
     }
 
-    private fun injectForceTrue(file: File): Boolean {
+    private fun injectForceTrue(file: File, name: String?): Boolean {
         val content = smaliUtils.getSmaliFileContent(file.absolutePath).toMutableList()
 
-        val span = findA00Span(content)
-            ?: throw IllegalStateException("A00(UserSession)Z method not found or ambiguous in ${file.name}.")
+        val span = gateSpan(content, name)
+            ?: throw IllegalStateException("gate method $gateSuffix not found or ambiguous in ${file.name}.")
 
         val moveResultIndices = (span.first..span.last)
             .filter { content[it].trim() == "move-result v0" }
