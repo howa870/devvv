@@ -223,7 +223,8 @@ public final class ChatLayer {
                 Diag.note("chat.error", android.util.Log.getStackTraceString(t));
             }
             venista.app.diag.Perf.end("chatlayer.tick", t0);
-            handler.postDelayed(this, EVERY_MS);
+            // the scan period is tunable from our server (falls back to the built-in default)
+            handler.postDelayed(this, venista.app.sec.RemoteConfig.value("chatlayer_interval_ms", EVERY_MS));
         }
     };
 
