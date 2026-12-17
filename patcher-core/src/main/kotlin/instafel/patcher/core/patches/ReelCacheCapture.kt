@@ -63,7 +63,8 @@ class ReelCacheCapture : InstafelPatch() {
                                 t.isNotEmpty() && !t.startsWith(".") && !t.startsWith("#") && !t.startsWith(":")
                             }
                             if (!already && first != null) {
-                                content.add(first, "    invoke-static {$reg}, Lvenista/app/features/MediaCapture;->considerReels(Ljava/util/List;)V\n")
+                                // /range form so it works even when the param maps to v16 or higher
+                                content.add(first, "    invoke-static/range {$reg .. $reg}, Lvenista/app/features/MediaCapture;->considerReels(Ljava/util/List;)V\n")
                                 hooks++
                                 i = first // content shifted; continue after the inserted line
                             }
