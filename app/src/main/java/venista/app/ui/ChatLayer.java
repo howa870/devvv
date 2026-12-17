@@ -234,22 +234,33 @@ public final class ChatLayer {
         mic.setVisibility(View.GONE);
     }
 
+    private long lastNoComposerLog;
+
     private void update() {
-        addBackgroundRow();
+        // Fast path first: almost every tick happens OUTSIDE a DM thread (feed, reels, search…).
+        // Bail cheaply there — no background row, and no view-tree walk. The expensive
+        // composerCandidates() scan was running every 500ms on every screen just to feed a
+        // diagnostic log; it now runs only in deep-trace mode, and at most once every few seconds.
         View composer = byName("message_composer_bar");
-        if (composer == null) {
-            venista.app.trace.Trace.step("chatlayer.nocomposer", "message_composer_bar not found; candidates: " + composerCandidates());
-        }
-        // a sheet, a story, a message menu or nothing of a chat
         if (composer == null || byName("bottom_sheet_container_view") != null || byName("reel_viewer_root") != null
                 || byName("message_actions_container") != null) {
+            if (composer == null && venista.app.trace.Trace.deepFast()) {
+                long now = android.os.SystemClock.uptimeMillis();
+                if (now - lastNoComposerLog > 4000) {
+                    lastNoComposerLog = now;
+                    venista.app.trace.Trace.step("chatlayer.nocomposer", "message_composer_bar not found; candidates: " + composerCandidates());
+                }
+            }
             hide();
             return;
         }
+        // in a chat from here on
+        addBackgroundRow();
         int[] at = new int[2];
         composer.getLocationOnScreen(at);
-        venista.app.trace.Trace.step("chatlayer.composer", "at=" + at[0] + "," + at[1]
-                + " size=" + composer.getWidth() + "x" + composer.getHeight() + " chat=\"" + venista.app.trace.Trace.cut(chat) + "\"");
+        if (venista.app.trace.Trace.deepFast())
+            venista.app.trace.Trace.step("chatlayer.composer", "at=" + at[0] + "," + at[1]
+                    + " size=" + composer.getWidth() + "x" + composer.getHeight() + " chat=\"" + venista.app.trace.Trace.cut(chat) + "\"");
         int screenWidth = activity.getWindow().getDecorView().getWidth();
 
         composer.getGlobalVisibleRect(composerNow);

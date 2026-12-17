@@ -70,7 +70,7 @@ public final class MediaCapture {
 
     private static void captureStory(Object tree, String id) {
         String json = toJson(tree);
-        if (json == null) return;
+        if (json == null || json.length() < 4) return; // Pando trees don't serialize to useful JSON ("{}")
         try {
             JSONObject o = new JSONObject(json);
             String user = findUsername(o);
