@@ -29,8 +29,9 @@ class ReelCacheCapture : InstafelPatch() {
         @PInfos.TaskInfo("Hook the reel cache's add method")
         object : InstafelTask() {
             override fun execute() {
-                val files = smaliUtils.getSmaliFilesByName("ReelResponseCache")
-                    .filter { it.absolutePath.replace('\\', '/').endsWith("/com/instagram/reels/store/ReelResponseCache.smali") }
+                // official 460 keeps the class name but under …/reels/store/responsecache/
+                val files = smaliUtils.getSmaliFilesByName("ReelResponseCache.smali")
+                    .filter { it.absolutePath.replace('\\', '/').endsWith("/reels/store/responsecache/ReelResponseCache.smali") }
                 if (files.size != 1) {
                     failure("Expected one ReelResponseCache class, found ${files.size}.")
                     return
