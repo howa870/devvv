@@ -173,12 +173,15 @@ jobs:
             rm -rf work/dl work/splits
           fi
           cp work/instagram.apk .output/instagram.apk
-          # Shrink: drop non-ARM native libraries. Real phones are ARM (armeabi-v7a / arm64-v8a);
-          # x86/x86_64/mips only serve emulators, so removing them saves tens of MB off the clone.
+          # Shrink: keep only 64-bit ARM native libraries. Essentially every phone from the last
+          # several years is arm64-v8a; dropping x86/x86_64/mips (emulator-only) and armeabi-v7a
+          # (legacy 32-bit) removes a whole copy of the native code and cuts tens of MB.
+          echo "=== native lib arches present ==="
+          unzip -l .output/instagram.apk | grep -oE 'lib/[^/]+/' | sort | uniq -c || true
           before=$(stat -c%s .output/instagram.apk)
-          zip -q -d .output/instagram.apk 'lib/x86/*' 'lib/x86_64/*' 'lib/mips/*' 'lib/mips64/*' 2>/dev/null || true
+          zip -q -d .output/instagram.apk 'lib/x86/*' 'lib/x86_64/*' 'lib/mips/*' 'lib/mips64/*' 'lib/armeabi-v7a/*' 'lib/armeabi/*' 2>/dev/null || true
           after=$(stat -c%s .output/instagram.apk)
-          echo "APK size: $before -> $after bytes (dropped non-ARM libs)"
+          echo "APK size: $before -> $after bytes (kept arm64-v8a only)"
           ls -la .output/instagram.apk
           echo "ready=true" >> "$GITHUB_OUTPUT"
 
