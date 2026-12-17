@@ -45,6 +45,7 @@ public class ifl_a_language extends AppCompatActivity {
         updateIflUi(this);
         updateIflLocale(this, true);
         setContentView(R.layout.ifl_at_language);
+        registerBack();
 
         PreferenceManager preferenceManager = new PreferenceManager(this);
         String savedLanguageData = preferenceManager.getPreferenceString(PreferenceKeys.ifl_lang_rw, "def");
@@ -91,10 +92,14 @@ public class ifl_a_language extends AppCompatActivity {
                 -> LocalizationUtils.setStateOfDevice(ifl_a_language.this, isChecked));
     }
 
-    @Override
-    public void onBackPressed() {
-        PreferenceManager preferenceManager = new PreferenceManager(this);
-        preferenceManager.setPreferenceBoolean(PreferenceKeys.ifl_ui_recreate, true);
-        super.onBackPressed();
+    private void registerBack() {
+        getOnBackPressedDispatcher().addCallback(this, new androidx.activity.OnBackPressedCallback(true) {
+            @Override public void handleOnBackPressed() {
+                new PreferenceManager(ifl_a_language.this)
+                        .setPreferenceBoolean(PreferenceKeys.ifl_ui_recreate, true);
+                setEnabled(false);
+                getOnBackPressedDispatcher().onBackPressed();
+            }
+        });
     }
 }

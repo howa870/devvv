@@ -72,7 +72,9 @@ public final class ReelDownloadButton {
                 if (!shownOnce) { shownOnce = true; Trace.step("reel.button", "shown above the like button"); }
                 target.getLocationOnScreen(at);
                 decor.getLocationOnScreen(origin);
-                int size = Math.round(target.getWidth() * 0.62f);
+                // match the like button's footprint so it reads as part of the same stack and is
+                // as easy to hit as Instagram's own buttons
+                int size = Math.round(target.getWidth() * 0.9f);
                 if (button == null || button.getParent() == null) {
                     button = new ImageView(a);
                     button.setImageDrawable(new Icon());
@@ -87,12 +89,11 @@ public final class ReelDownloadButton {
                 }
                 ViewGroup.LayoutParams lp = button.getLayoutParams();
                 if (lp.width != size) { lp.width = size; lp.height = size; button.setLayoutParams(lp); }
-                float gap = 6 * a.getResources().getDisplayMetrics().density;
+                float gap = 10 * a.getResources().getDisplayMetrics().density;
+                // sit directly above the like button, centred on the same column (no cross-screen
+                // mirroring — it belongs to the action stack, wherever that stack is)
                 float centred = at[0] - origin[0] + (target.getWidth() - size) / 2f;
-                // in Arabic (RTL) the action column sits on the left: put the button on the other
-                // side, mirrored across the screen, so it does not crowd the edge
-                boolean rtl = a.getResources().getConfiguration().getLayoutDirection() == View.LAYOUT_DIRECTION_RTL;
-                button.setTranslationX(rtl ? decor.getWidth() - centred - size : centred);
+                button.setTranslationX(centred);
                 button.setTranslationY(at[1] - origin[1] - size - gap);
                 // follow the column's own fading (e.g. while the caption is open)
                 View column = (View) target.getParent();

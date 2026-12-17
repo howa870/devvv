@@ -49,15 +49,18 @@ public class ifl_a_menu extends AppCompatActivity {
     private MenuView menu;
 
     @Override
-    public void onBackPressed() {
-        // inside a category, the back button returns to the main settings list first
-        if (menu != null && menu.onBack()) return;
-        super.onBackPressed();
-    }
-
-    @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        // On targetSdk 33+ with predictive back, the old onBackPressed() override is never called,
+        // so the device back used to pop straight out of settings. Drive the in-page navigation
+        // through the back-pressed dispatcher, which is wired into predictive back on every API.
+        getOnBackPressedDispatcher().addCallback(this, new androidx.activity.OnBackPressedCallback(true) {
+            @Override public void handleOnBackPressed() {
+                if (menu != null && menu.onBack()) return; // a category/search was open → back to list
+                setEnabled(false);
+                getOnBackPressedDispatcher().onBackPressed();
+            }
+        });
         updateIflUi(this);
         updateIflLocale(this, true);
 

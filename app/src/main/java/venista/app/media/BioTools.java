@@ -83,6 +83,8 @@ public final class BioTools extends Overlay {
         final String all = sb.toString().trim();
         String user = text(screen, "action_bar_title", "igds_action_bar_title");
         java.util.List<venista.app.ui.InfoSheet.Row> rows = new java.util.ArrayList<>();
+        // the @username as its own copyable row (it was only in the sheet subtitle before)
+        if (!user.isEmpty()) rows.add(new venista.app.ui.InfoSheet.Row("@", user, false));
         rows.add(new venista.app.ui.InfoSheet.Row("ID", id.isEmpty() ? Txt.s(R.string.ifl_account_id_unknown) : id, false));
         rows.add(new venista.app.ui.InfoSheet.Row(Txt.s(R.string.ifl_account_pronouns),
                 text(screen, "profile_header_pronouns_above_vanity", "profile_header_pronouns"), false));

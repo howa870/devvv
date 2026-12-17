@@ -21,19 +21,34 @@ import venista.app.features.Translator;
 public final class TextActions {
     private TextActions() {}
 
+    // One of our text dialogs is on screen. The long-press overlay checks this so that
+    // long-pressing the selectable text *inside* our own dialog does not open a second one
+    // (which looked like the dialog "appearing more than once").
+    private static volatile boolean showing;
+
+    public static boolean isShowing() { return showing; }
+
     public static void show(Activity activity, String text) {
         if (text == null || text.trim().isEmpty()) {
             Toast.makeText(activity, Txt.s(R.string.ifl_text_none), Toast.LENGTH_SHORT).show();
             return;
         }
         final String all = text.trim();
-        dialog(activity)
+        AlertDialog d = dialog(activity)
                 .setView(selectable(activity, all))
-                .setPositiveButton(Txt.s(R.string.ifl_text_copy), (d, w) -> copy(activity, all))
+                .setPositiveButton(Txt.s(R.string.ifl_text_copy), (dd, w) -> copy(activity, all))
                 .setNeutralButton(Txt.s(R.string.ifl_text_translate, Translator.NAMES[Translator.selected(activity)]),
-                        (d, w) -> translate(activity, all))
+                        (dd, w) -> translate(activity, all))
                 .setNegativeButton(Txt.s(android.R.string.cancel), null)
-                .show();
+                .create();
+        track(d);
+        d.show();
+    }
+
+    /** Keep {@link #showing} true for as long as any of our text dialogs is on screen. */
+    private static void track(AlertDialog d) {
+        showing = true;
+        d.setOnDismissListener(x -> showing = false);
     }
 
     public static void copy(Context c, String text) {
@@ -50,11 +65,13 @@ public final class TextActions {
                 Toast.makeText(activity, Txt.s(R.string.ifl_text_translate_failed), Toast.LENGTH_LONG).show();
                 return;
             }
-            dialog(activity)
+            AlertDialog d = dialog(activity)
                     .setView(selectable(activity, out))
-                    .setPositiveButton(Txt.s(R.string.ifl_text_copy), (d, w) -> copy(activity, out))
+                    .setPositiveButton(Txt.s(R.string.ifl_text_copy), (dd, w) -> copy(activity, out))
                     .setNegativeButton(Txt.s(android.R.string.cancel), null)
-                    .show();
+                    .create();
+            track(d);
+            d.show();
         });
     }
 

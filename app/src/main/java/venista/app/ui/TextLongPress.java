@@ -41,6 +41,7 @@ public final class TextLongPress {
         try {
             if (activity == null) return;
             if (!enabled(activity)) { venista.app.trace.Trace.step("longpress.off", "text long-press disabled"); return; }
+            if (TextActions.isShowing()) return; // don't stack a second dialog over our own
             long now = System.currentTimeMillis();
             if (now - lastShownAt < 700) return; // debounce repeats
             View hit = deepest(roots(activity), (int) x, (int) y);

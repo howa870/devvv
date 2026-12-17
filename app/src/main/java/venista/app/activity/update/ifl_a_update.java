@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.content.Intent;
 import android.graphics.Color;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.Gravity;
 import android.view.View;
@@ -70,6 +71,17 @@ public class ifl_a_update extends Activity {
         root.addView(card, new LinearLayout.LayoutParams(-1, -2));
         setContentView(root);
         setFinishOnTouchOutside(false);
+
+        // On targetSdk 33+ with predictive back, an empty onBackPressed() is never called, which
+        // would let the wall be swiped away. Register a platform back callback that eats the gesture
+        // (highest priority) so the gate stays undismissable while the install is still blocked.
+        if (Build.VERSION.SDK_INT >= 33) {
+            try {
+                getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
+                        android.window.OnBackInvokedDispatcher.PRIORITY_OVERLAY,
+                        () -> { /* swallow: the wall cannot be dismissed */ });
+            } catch (Throwable ignored) { }
+        }
     }
 
     private void openTelegram() {
