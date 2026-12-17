@@ -77,14 +77,30 @@ jobs:
       - name: Dump voice recording class (send_audio_as_voice)
         run: |
           cd "$SMALI_ROOT"
-          echo "===== 'empty waveForm' / 'Send recording failed' / 'chronometer reported' ====="
-          for s in "empty waveForm" "Send recording failed" "chronometer reported"; do
-            echo "--- \"$s\" ---"; grep -rl "$s" smali* 2>/dev/null || echo NONE
-          done
-          for f in $(grep -rlE 'empty waveForm|Send recording failed|chronometer reported' smali* 2>/dev/null | sort -u); do
-            echo "========== $f =========="
-            grep -nE '^\.method|^\.field|empty waveForm|Send recording failed|chronometer reported' "$f" | head -80
-          done
+          ctrl=$(grep -rl '"empty waveForm"' smali* 2>/dev/null | head -1)
+          echo "CONTROLLER: $ctrl"
+          handler=$(awk '/^\.method/{m=$0} /empty waveForm/{print m; exit}' "$ctrl")
+          echo "HANDLER METHOD: $handler"
+          echo "=== all static (L..;L..;)V methods in controller ==="
+          grep -nE '^\.method.* static .*\(L[^;]+;L[^;]+;\)V' "$ctrl" | head
+          rec=$(printf '%s' "$handler" | sed -E 's/.*\(L[^;]+;(L[^;]+;)\)V.*/\1/')
+          echo "RECORDING DESC (2nd param): $rec"
+          recpath=$(printf '%s' "$rec" | sed -E 's/^L//; s/;$//').smali
+          recfile=$(find smali* -path "*$recpath" 2>/dev/null | head -1)
+          echo "RECORDING FILE: $recfile"
+          if [ -n "$recfile" ]; then
+            echo "===== recording .class / ALL <init> / fields ====="
+            grep -nE '^\.class|<init>\(|^\.field' "$recfile" | head -60
+            echo "===== each ctor param class -> its methods (to find the ()String provider iface) ====="
+            ctorsig=$(grep -E '\.method.*<init>\(' "$recfile" | head -1)
+            echo "CTOR: $ctorsig"
+            printf '%s' "$ctorsig" | grep -oE 'L[^;]+;' | sort -u | while read -r d; do
+              p=$(printf '%s' "$d" | sed -E 's/^L//; s/;$//').smali
+              pf=$(find smali* -path "*$p" 2>/dev/null | head -1)
+              echo "--- param $d ($pf) ---"
+              [ -n "$pf" ] && { head -1 "$pf"; grep -E '^\.method' "$pf" | head -15; }
+            done
+          fi
 
       - name: Dump call recording (AudioTrack / AudioRecord sites)
         run: |
