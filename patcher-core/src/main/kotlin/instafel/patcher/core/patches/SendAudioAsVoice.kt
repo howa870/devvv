@@ -40,6 +40,31 @@ class SendAudioAsVoice : InstafelPatch() {
     lateinit var durationField: String
     lateinit var listField: String
     var providerMethods = listOf<String>()
+    var recordingCtorParams = listOf<String>()
+    var enumDefaults = mapOf<String, String>()
+
+    /** Splits a smali parameter descriptor string into individual descriptors, in order. */
+    private fun parseDescriptors(sig: String): List<String> {
+        val out = ArrayList<String>()
+        var i = 0
+        while (i < sig.length) {
+            when (sig[i]) {
+                'L' -> { val e = sig.indexOf(';', i); out.add(sig.substring(i, e + 1)); i = e + 1 }
+                '[' -> {
+                    var j = i; while (j < sig.length && sig[j] == '[') j++
+                    if (j < sig.length && sig[j] == 'L') { val e = sig.indexOf(';', j); out.add(sig.substring(i, e + 1)); i = e + 1 }
+                    else { out.add(sig.substring(i, j + 1)); i = j + 1 }
+                }
+                else -> { out.add(sig[i].toString()); i++ }
+            }
+        }
+        return out
+    }
+
+    private fun fileFor(desc: String): File? {
+        val path = desc.removePrefix("L").removeSuffix(";") + ".smali"
+        return smaliUtils.getSmaliFilesByName("/$path").firstOrNull { it.absolutePath.endsWith("/$path") }
+    }
 
     override fun initializeTasks() = mutableListOf(
 
@@ -125,16 +150,17 @@ class SendAudioAsVoice : InstafelPatch() {
             override fun execute() {
                 val lines = smaliUtils.getSmaliFileContent(recordingFile.absolutePath)
 
-                val ctor = lines.firstOrNull { it.startsWith(".method") && it.contains("<init>") }
-                val ctorMatch = ctor?.let {
-                    Regex("""<init>\((L[^;]+;)Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;\)V""").find(it)
-                }
-                if (ctorMatch == null) {
-                    failure("Recording constructor has an unexpected shape: $ctor")
-                    return
-                }
-                providerIfaceDesc = ctorMatch.groupValues[1]
+                // The constructor shape changes across Instagram versions (e.g. 459 was
+                // (iface, Integer, 3×String); 460 is (enum, iface, 3×String)). Rather than hard-code
+                // a shape, parse the parameters and discover each one's role.
+                val ctor = lines.firstOrNull { it.startsWith(".method") && it.contains(" constructor <init>(") }
+                    ?: run { failure("No constructor in recording class $recordingDesc."); return }
+                val sig = Regex("""<init>\((.*)\)V""").find(ctor)?.groupValues?.get(1)
+                    ?: run { failure("Cannot read recording constructor params: $ctor"); return }
+                recordingCtorParams = parseDescriptors(sig)
+                Log.info("Recording constructor params: $recordingCtorParams")
 
+                // duration = the one public non-final int; waveform = the one public final List
                 val fields = lines.filter { it.startsWith(".field") }
                 val durations = fields.mapNotNull {
                     Regex("""^\.field\s+public\s+(?!final)(?:\w+\s+)*?(\w+):I$""").find(it)?.groupValues?.get(1)
@@ -148,28 +174,45 @@ class SendAudioAsVoice : InstafelPatch() {
                 }
                 durationField = durations.first()
                 listField = lists.first()
-                Log.info("Duration field: $durationField, waveform list field: $listField")
 
-                val ifacePath = providerIfaceDesc.removePrefix("L").removeSuffix(";") + ".smali"
-                val ifaceFiles = smaliUtils.getSmaliFilesByName("/$ifacePath").filter { it.absolutePath.endsWith("/$ifacePath") }
-                if (ifaceFiles.size != 1) {
-                    failure("Path provider interface not found or ambiguous (${ifaceFiles.size}).")
+                // provider interface = the constructor param that is an interface whose every
+                // abstract method is ()Ljava/lang/String; (the glue returns the file path for each).
+                providerIfaceDesc = ""
+                for (p in recordingCtorParams) {
+                    if (!p.startsWith("L")) continue
+                    val pf = fileFor(p) ?: continue
+                    val pl = smaliUtils.getSmaliFileContent(pf.absolutePath)
+                    if (pl.isEmpty() || !pl.first().contains(" interface ")) continue
+                    val abstractMethods = pl.filter { it.startsWith(".method") && it.contains(" abstract ") }
+                    val stringGetters = abstractMethods.mapNotNull {
+                        Regex("""abstract\s+(\w+)\(\)Ljava/lang/String;$""").find(it)?.groupValues?.get(1)
+                    }
+                    if (abstractMethods.isNotEmpty() && stringGetters.size == abstractMethods.size) {
+                        providerIfaceDesc = p
+                        providerMethods = stringGetters
+                        break
+                    }
+                }
+                if (providerIfaceDesc.isEmpty()) {
+                    failure("No path-provider interface (all ()String) among ctor params: $recordingCtorParams")
                     return
                 }
-                val methods = smaliUtils.getSmaliFileContent(ifaceFiles.first().absolutePath)
-                    .filter { it.startsWith(".method") }
-                providerMethods = methods.map {
-                    Regex("""^\.method\s+public\s+abstract\s+(\w+)\(\)Ljava/lang/String;$""").find(it)?.groupValues?.get(1)
-                        ?: run {
-                            failure("Provider interface has a method the glue cannot implement: $it")
-                            return
-                        }
+
+                // for any enum param, resolve a default constant to pass
+                val enums = HashMap<String, String>()
+                for (p in recordingCtorParams) {
+                    if (p == providerIfaceDesc || !p.startsWith("L")) continue
+                    val pf = fileFor(p) ?: continue
+                    val pl = smaliUtils.getSmaliFileContent(pf.absolutePath)
+                    if (pl.isEmpty() || !pl.first().contains(" enum ")) continue
+                    val c = pl.firstNotNullOfOrNull {
+                        Regex("""^\.field\s+public\s+static\s+final\s+enum\s+(\w+):${Regex.escape(p)}$""").find(it)?.groupValues?.get(1)
+                    }
+                    if (c != null) enums[p] = c
                 }
-                if (providerMethods.isEmpty()) {
-                    failure("Provider interface has no methods.")
-                    return
-                }
-                success("Provider interface $providerIfaceDesc with methods $providerMethods")
+                enumDefaults = enums
+                Log.info("Duration=$durationField list=$listField provider=$providerIfaceDesc$providerMethods enums=$enumDefaults")
+                success("Recording ctor $recordingCtorParams; provider $providerIfaceDesc $providerMethods")
             }
         },
 
@@ -205,8 +248,36 @@ class SendAudioAsVoice : InstafelPatch() {
                         ".end method\n"
                 }
 
+                // Build the recording object according to the discovered constructor shape:
+                // the glue goes at the provider-interface position, a default constant at any enum
+                // position, Integer.valueOf(0) at an Integer position, and null elsewhere.
+                val n = recordingCtorParams.size
+                val build = StringBuilder()
+                recordingCtorParams.forEachIndexed { idx, p ->
+                    val r = "v" + (4 + idx)
+                    when {
+                        p == providerIfaceDesc -> {
+                            build.append("    new-instance $r, Lvenista/app/voice/VoiceGlue;\n")
+                            build.append("    invoke-direct {$r, p1}, Lvenista/app/voice/VoiceGlue;-><init>(Ljava/lang/String;)V\n")
+                        }
+                        enumDefaults.containsKey(p) ->
+                            build.append("    sget-object $r, $p->${enumDefaults[p]}:$p\n")
+                        p == "Ljava/lang/Integer;" -> {
+                            build.append("    const/4 $r, 0x0\n")
+                            build.append("    invoke-static {$r}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;\n")
+                            build.append("    move-result-object $r\n")
+                        }
+                        else -> build.append("    const/4 $r, 0x0\n") // null object / zero primitive
+                    }
+                }
+                build.append("    new-instance v3, $recordingDesc\n")
+                build.append("    invoke-direct/range {v3 .. v${3 + n}}, $recordingDesc-><init>(${recordingCtorParams.joinToString("")})V")
+                val locals = maxOf(9, 4 + n)
+
                 val glue = template
                     .replace("%IFACE_METHODS%", ifaceMethods)
+                    .replace("%BUILD_REC%", build.toString())
+                    .replace("%LOCALS%", locals.toString())
                     .replace("%IFACE%", providerIfaceDesc)
                     .replace("%CTRL%", controllerDesc)
                     .replace("%REC%", recordingDesc)

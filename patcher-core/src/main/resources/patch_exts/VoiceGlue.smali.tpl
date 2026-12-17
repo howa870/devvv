@@ -39,22 +39,13 @@
 # Builds Instagram's own recording object from a file and hands it to the same handler
 # that runs when the user stops a normal voice recording.
 .method public send(Ljava/lang/String;I[F)Z
-    .locals 9
+    .locals %LOCALS%
     invoke-static {}, Lvenista/app/voice/VoiceBridge;->getController()Ljava/lang/Object;
     move-result-object v0
     if-eqz v0, :cond_no
     check-cast v0, %CTRL%
 
-    new-instance v4, Lvenista/app/voice/VoiceGlue;
-    invoke-direct {v4, p1}, Lvenista/app/voice/VoiceGlue;-><init>(Ljava/lang/String;)V
-    const/4 v5, 0x0
-    invoke-static {v5}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
-    move-result-object v5
-    const/4 v6, 0x0
-    const/4 v7, 0x0
-    const/4 v8, 0x0
-    new-instance v3, %REC%
-    invoke-direct/range {v3 .. v8}, %REC%-><init>(%IFACE%Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+%BUILD_REC%
 
     iput p2, v3, %REC%->%DUR%:I
     iget-object v1, v3, %REC%->%LIST%:Ljava/util/List;
