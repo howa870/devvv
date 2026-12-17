@@ -103,6 +103,8 @@ jobs:
           fi
 
       - name: Dump reel cache (reel_cache_capture)
+        if: ${{ always() }}
+        continue-on-error: true
         run: |
           cd "$SMALI_ROOT"
           echo "===== does readable reels/store path survive? ====="
