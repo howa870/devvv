@@ -68,11 +68,24 @@ public final class TextActions {
             AlertDialog d = dialog(activity)
                     .setView(selectable(activity, out))
                     .setPositiveButton(Txt.s(R.string.ifl_text_copy), (dd, w) -> copy(activity, out))
+                    // change the target language and re-translate the same source text
+                    .setNeutralButton(Translator.NAMES[Translator.selected(activity)], (dd, w) -> pickLanguage(activity, text))
                     .setNegativeButton(Txt.s(android.R.string.cancel), null)
                     .create();
             track(d);
             d.show();
         });
+    }
+
+    /** Lets the user switch the target language, then re-translates the original text. */
+    private static void pickLanguage(Activity activity, String source) {
+        new AlertDialog.Builder(activity, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+                .setTitle(Txt.s(R.string.ifl_text_translate, ""))
+                .setItems(Translator.NAMES, (dd, which) -> {
+                    Translator.select(activity, which);
+                    translate(activity, source);
+                })
+                .show();
     }
 
     /** The text in a scrolling, selectable view: long-press a word and drag to choose any part. */

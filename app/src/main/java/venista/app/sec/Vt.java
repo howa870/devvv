@@ -28,8 +28,9 @@ public final class Vt {
         "9UX2xphesOlxPbmWkbKxyBAhJMnfNQqCL19RfC0bERKRts/l8m/aeI4=",
         "NdovdwGoxgG5x4sJPvF3AVGiLc9t7aMKo7OneQSLFsDlQVM8gXv8HgHCrjGwcPO0YjherlUY",
         "vWPBwvIn1Gt1k/k3uSHnbRoHn0ZvgtlOuUlAhafcBjyELmP9fkLmRiQ3fJGF/NmIK+Td324PM/GmiVda6TGuzxgN1wYg5/SDSX8+IKZzjRG/9JZ8xyBbfnptDB5n32cnIjHYKhfKRQ==",
-        "DCdko3so7FK5D4qS4TvGitRyD2tdwoCaGev+JEGxsrJkADpObiU2tTpwatMFjimMYeuTb/s7hY8DHJO5xKe8x2sNaYJ7URAuC9NogfSM6HgewnOWQXZzhtc+FrDArrMlv5f7Xy1aQw=="
-        // g(3) ig direct, g(4) ig.me, g(5) fonts manifest, g(6) t.me/, g(7) www.instagram.com/, g(8) translate, g(9) remote config
+        "DCdko3so7FK5D4qS4TvGitRyD2tdwoCaGev+JEGxsrJkADpObiU2tTpwatMFjimMYeuTb/s7hY8DHJO5xKe8x2sNaYJ7URAuC9NogfSM6HgewnOWQXZzhtc+FrDArrMlv5f7Xy1aQw==",
+        "PmACs/46tkeBfDvmte4niElLpPWAPrPieDeslXqA2UolHnMLrrkZCrXMh++8K9JbRP6sxgg2yYBYzA=="
+        // g(3) ig direct, g(4) ig.me, g(5) fonts manifest, g(6) t.me/, g(7) www.instagram.com/, g(8) translate, g(9) remote config, g(10) translate fallback (lingva)
     };
 
     private static final String[] cache = new String[D.length];

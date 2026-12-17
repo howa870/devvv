@@ -27,6 +27,12 @@ public final class Translator {
 
     private Translator() {}
 
+    // small bounded cache so re-opening the same text doesn't hit the network (and dodges rate limits)
+    private static final java.util.LinkedHashMap<String, String> CACHE =
+            new java.util.LinkedHashMap<String, String>(64, 0.75f, true) {
+                @Override protected boolean removeEldestEntry(java.util.Map.Entry<String, String> e) { return size() > 200; }
+            };
+
     public static int selected(Context c) {
         String code = c.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString("to", "ar");
         for (int i = 0; i < CODES.length; i++) if (CODES[i].equals(code)) return i;
@@ -43,18 +49,51 @@ public final class Translator {
         final Handler main = new Handler(Looper.getMainLooper());
         venista.app.trace.Trace.step("translate.start", "to=" + to + " chars=" + (text == null ? -1 : text.length())
                 + " text=\"" + venista.app.trace.Trace.cut(text) + "\"");
+        final String key = to + "|" + text;
+        synchronized (CACHE) {
+            String hit = CACHE.get(key);
+            if (hit != null) { main.post(() -> result.done(hit)); return; }
+        }
         new Thread(() -> {
             String out = null;
             try {
                 out = request(text, to);
-                venista.app.trace.Trace.step("translate.ok", "result chars=" + (out == null ? -1 : out.length())
-                        + " \"" + venista.app.trace.Trace.cut(out) + "\"");
+                venista.app.trace.Trace.step("translate.ok", "google chars=" + (out == null ? -1 : out.length()));
             } catch (Throwable t) {
-                venista.app.trace.Trace.step("translate.FAIL", t.getClass().getSimpleName() + ": " + t.getMessage());
+                venista.app.trace.Trace.step("translate.FAIL", "google " + t.getClass().getSimpleName() + ": " + t.getMessage());
+            }
+            if (out == null || out.isEmpty()) {
+                try {
+                    out = requestFallback(text, to); // lingva, only when Google failed
+                    venista.app.trace.Trace.step("translate.ok", "fallback chars=" + (out == null ? -1 : out.length()));
+                } catch (Throwable t) {
+                    venista.app.trace.Trace.step("translate.FAIL", "fallback " + t.getClass().getSimpleName() + ": " + t.getMessage());
+                }
             }
             final String shown = out;
+            if (shown != null && !shown.isEmpty()) synchronized (CACHE) { CACHE.put(key, shown); }
             main.post(() -> result.done(shown));
         }, "IflTranslate").start();
+    }
+
+    /** Fallback engine (Lingva) used only when Google returns nothing. */
+    private static String requestFallback(String text, String to) throws Exception {
+        String url = venista.app.sec.Vt.g(10) + to + "/" + URLEncoder.encode(text, "UTF-8");
+        HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
+        c.setConnectTimeout(10000);
+        c.setReadTimeout(15000);
+        c.setRequestProperty("User-Agent", "Mozilla/5.0");
+        try {
+            ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+            try (InputStream in = c.getInputStream()) {
+                byte[] buffer = new byte[4096];
+                int n;
+                while ((n = in.read(buffer)) > 0) bytes.write(buffer, 0, n);
+            }
+            return new org.json.JSONObject(bytes.toString("UTF-8")).optString("translation", null);
+        } finally {
+            c.disconnect();
+        }
     }
 
     private static String request(String text, String to) throws Exception {
