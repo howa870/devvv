@@ -97,6 +97,30 @@ public final class MediaCapture {
         } catch (Throwable ignored) { }
     }
 
+    /**
+     * Persist the mentions a story showed on screen, so they survive the viewer and build a
+     * who-mentioned-whom history resolvable later from JSON — the same store the capture path uses.
+     */
+    public static void rememberStoryMentions(String owner, List<String> names, long ageSeconds) {
+        if (owner == null || names == null || names.isEmpty()) return;
+        Application app = app();
+        if (app == null) return;
+        try {
+            JSONObject o = new JSONObject();
+            o.put("username", owner);
+            JSONArray arr = new JSONArray();
+            for (String n : names) {
+                JSONObject u = new JSONObject().put("username", n);
+                arr.put(new JSONObject().put("mention", new JSONObject().put("user", u)));
+            }
+            o.put("tappable_objects", arr);
+            long taken = ageSeconds >= 0 ? System.currentTimeMillis() / 1000 - ageSeconds : 0;
+            // one row per owner per hour-bucket, so re-reads of the same open story overwrite
+            String key = owner.toLowerCase(Locale.ROOT) + "|" + (taken / 3600);
+            Archive.get(app).putStory(key, owner, taken + 86400, o.toString());
+        } catch (Throwable ignored) { }
+    }
+
     /** Usernames (lowercase) that Instagram showed us are live, for badging search results. */
     public static Set<String> liveUsernames() {
         Application app = app();

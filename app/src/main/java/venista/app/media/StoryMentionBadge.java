@@ -122,6 +122,9 @@ public final class StoryMentionBadge {
                 CURRENT_OWNER = user;
                 names = new java.util.ArrayList<>(found);
                 CURRENT = names;
+                // keep a persistent record of who was mentioned (Honista-style archive)
+                if (user != null && !found.isEmpty())
+                    venista.app.features.MediaCapture.rememberStoryMentions(user, names, age);
                 // Keep the download affordance available, but never display an empty @ marker.
                 if (!venista.app.features.Features.get(a, venista.app.features.Features.STORY_MENTIONS)) hide();
                 else if (found.isEmpty()) hideBadge();
