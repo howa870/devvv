@@ -52,6 +52,27 @@ public class ifl_a_fonts_repo extends Activity {
     private static final ExecutorService NET = Executors.newFixedThreadPool(3);
 
     private LinearLayout list;
+    // one entry per card so the search/filter can show or hide them without reloading
+    private static final class Item { View card; String name; boolean emoji; }
+    private final java.util.List<Item> items = new java.util.ArrayList<>();
+    private String query = "";
+    private int filterKind = 0; // 0 = all, 1 = fonts, 2 = emoji
+    private android.widget.TextView[] chips;
+
+    private void applyFilter() {
+        String q = query.trim().toLowerCase(java.util.Locale.ROOT);
+        for (Item it : items) {
+            boolean kindOk = filterKind == 0 || (filterKind == 1 && !it.emoji) || (filterKind == 2 && it.emoji);
+            boolean nameOk = q.isEmpty() || it.name.toLowerCase(java.util.Locale.ROOT).contains(q);
+            it.card.setVisibility(kindOk && nameOk ? View.VISIBLE : View.GONE);
+        }
+        if (chips != null) for (int i = 0; i < chips.length; i++) {
+            GradientDrawable g = new GradientDrawable();
+            g.setCornerRadius(dp(14));
+            g.setColor(i == filterKind ? BLUE : CARD);
+            chips[i].setBackground(g);
+        }
+    }
 
     @Override protected void onCreate(Bundle b) {
         setTheme(android.R.style.Theme_DeviceDefault_NoActionBar);
@@ -67,6 +88,48 @@ public class ifl_a_fonts_repo extends Activity {
         TextView d = text(Txt.s(R.string.ifl_fonts_repo_desc), 13, LABEL, false);
         d.setPadding(0, dp(6), 0, dp(10));
         list.addView(d);
+
+        // search box
+        android.widget.EditText search = new android.widget.EditText(this);
+        search.setHint("بحث…");
+        search.setTextColor(Color.WHITE);
+        search.setHintTextColor(LABEL);
+        search.setTextSize(15);
+        search.setSingleLine(true);
+        search.setPadding(dp(14), dp(10), dp(14), dp(10));
+        GradientDrawable sg = new GradientDrawable();
+        sg.setColor(CARD); sg.setCornerRadius(dp(12));
+        search.setBackground(sg);
+        search.addTextChangedListener(new android.text.TextWatcher() {
+            public void beforeTextChanged(CharSequence s, int a, int b2, int c) {}
+            public void onTextChanged(CharSequence s, int a, int b2, int c) { query = s.toString(); applyFilter(); }
+            public void afterTextChanged(android.text.Editable s) {}
+        });
+        LinearLayout.LayoutParams sp2 = new LinearLayout.LayoutParams(-1, -2);
+        sp2.bottomMargin = dp(8);
+        list.addView(search, sp2);
+
+        // category chips: All / Fonts / Emoji
+        LinearLayout chipRow = new LinearLayout(this);
+        chipRow.setOrientation(LinearLayout.HORIZONTAL);
+        String[] labels = {"الكل", "خطوط", "إيموجي"};
+        chips = new android.widget.TextView[3];
+        for (int i = 0; i < 3; i++) {
+            final int k = i;
+            TextView chip = text(labels[i], 13, Color.WHITE, true);
+            chip.setGravity(Gravity.CENTER);
+            chip.setPadding(dp(14), dp(7), dp(14), dp(7));
+            LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(-2, -2);
+            cp.rightMargin = dp(8);
+            chip.setOnClickListener(v -> { filterKind = k; applyFilter(); });
+            chips[i] = chip;
+            chipRow.addView(chip, cp);
+        }
+        LinearLayout.LayoutParams crp = new LinearLayout.LayoutParams(-1, -2);
+        crp.bottomMargin = dp(10);
+        list.addView(chipRow, crp);
+        applyFilter(); // colour the chips
+
         TextView loading = text(Txt.s(R.string.ifl_fonts_repo_loading), 14, LABEL, false);
         list.addView(loading);
         load(loading);
@@ -84,9 +147,17 @@ public class ifl_a_fonts_repo extends Activity {
                     list.removeView(loading);
                     for (int i = 0; i < items.length(); i++) {
                         JSONObject o = items.optJSONObject(i);
-                        if (o != null) list.addView(card(o));
+                        if (o == null) continue;
+                        View c = card(o);
+                        list.addView(c);
+                        Item it = new Item();
+                        it.card = c;
+                        it.name = o.optString("name", "");
+                        it.emoji = "emoji".equalsIgnoreCase(o.optString("kind", ""));
+                        this.items.add(it);
                     }
                     if (items.length() == 0) list.addView(text(Txt.s(R.string.ifl_fonts_repo_empty), 14, LABEL, false));
+                    applyFilter();
                 });
             } catch (Throwable t) {
                 Trace.step("fonts.repo", "manifest failed: " + t);
