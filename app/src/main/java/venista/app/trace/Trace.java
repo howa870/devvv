@@ -153,11 +153,22 @@ public final class Trace {
         } catch (Throwable ignored) { }
     }
 
+    /** When on (diagnostic), every distinct request URL is logged in full, values included. */
+    public static volatile boolean FULL_NET = true;
+    private static final java.util.Set<String> NET_SEEN =
+            java.util.Collections.synchronizedSet(new java.util.LinkedHashSet<>());
+
     /** Called from patched smali for every network request. Must never throw. */
     public static void http(String method, String url) {
         venista.app.media.ProfileInfo.record(url);
         try {
             if (!enabled() || url == null) return;
+            if (FULL_NET) {
+                // full endpoint map for analysis: each distinct URL once, complete with query values
+                String line = (method == null ? "?" : method) + " " + url;
+                if (NET_SEEN.size() < 1200 && NET_SEEN.add(line)) event("NET", line);
+                return;
+            }
             String clean = url;
             int q = clean.indexOf('?');
             String names = "";
