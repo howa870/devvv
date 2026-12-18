@@ -8,6 +8,8 @@
   -->
 
 <resources>
+    <string name="app_name" translatable="false">SAFNSTA</string>
+
     <!-- sa -->
     <string name="ifl_a5_10">Permission Denied</string>
     <string name="ifl_a5_11">"Venista's notification permission was denied. If this problem persists, do not forget to turn on notifications from the application settings."</string>
