@@ -1,0 +1,1621 @@
+aaip_composer_block_stub 0x7f0b002e (1 files): smali_classes4/X/09Dq.smali
+above_composer_views 0x7f0b0039 (2 files): smali_classes21/X/0gDJ.smali, smali_classes7/X/0E5m.smali
+action_bar 0x7f0b00a9 (14 files): smali/X/009A.smali, smali_classes12/X/0GwI.smali, smali_classes12/X/0GuF.smali, smali_classes12/X/0GxA.smali, smali_classes12/X/0Gwe.smali, smali_classes12/X/0GuH.smali
+action_bar_LinearLayout 0x7f0b00aa (3 files): smali_classes2/X/04sX.smali, smali_classes5/X/0LMs.smali, smali_classes6/X/01XI.smali
+action_bar_action_buttons 0x7f0b00ab (1 files): smali_classes2/instagram/features/feed/mainfeed/actionbar/MainFeedActionBar.smali
+action_bar_action_text 0x7f0b00ac (2 files): smali_classes19/X/0X0p.smali, smali_classes2/X/00sT.smali
+action_bar_action_text_view_stub 0x7f0b00ad (1 files): smali_classes2/X/00sT.smali
+action_bar_activity_content 0x7f0b00ae (2 files): smali/X/008d.smali, smali_classes23/androidx/appcompat/widget/ActionBarOverlayLayout.smali
+action_bar_button_action 0x7f0b00b0 (3 files): smali_classes19/X/0X0f.smali, smali_classes2/X/00sT.smali, smali_classes21/com/instagram/newsfeed/fragment/NewsfeedFragment.smali
+action_bar_button_action_view_stub 0x7f0b00b1 (1 files): smali_classes2/X/00sT.smali
+action_bar_button_back 0x7f0b00b2 (14 files): smali_classes12/X/0GwI.smali, smali_classes12/X/0GuF.smali, smali_classes12/X/0GxA.smali, smali_classes12/X/0Gwe.smali, smali_classes12/X/0GuH.smali, smali_classes12/X/0GvF.smali
+action_bar_button_cancel 0x7f0b00b3 (4 files): smali_classes12/X/0GoH.smali, smali_classes12/X/0GXa.smali, smali_classes13/X/0J3r.smali, smali_classes13/X/0J2y.smali
+action_bar_button_done 0x7f0b00b4 (7 files): smali_classes12/X/0GwI.smali, smali_classes12/X/0C4Y.smali, smali_classes12/X/0GuF.smali, smali_classes12/X/0GXa.smali, smali_classes13/X/0J3r.smali, smali_classes13/X/0J2y.smali
+action_bar_button_next 0x7f0b00b5 (2 files): smali_classes12/X/0GxA.smali, smali_classes12/X/0GvF.smali
+action_bar_button_text 0x7f0b00b6 (4 files): smali_classes11/X/0GD9.smali, smali_classes13/X/0V2A.smali, smali_classes19/X/0E77.smali, smali_classes2/X/00sT.smali
+action_bar_buttons_container_left 0x7f0b00b7 (1 files): smali_classes2/instagram/features/feed/mainfeed/actionbar/MainFeedActionBar.smali
+action_bar_buttons_container_right 0x7f0b00b8 (1 files): smali_classes2/instagram/features/feed/mainfeed/actionbar/MainFeedActionBar.smali
+action_bar_cancel 0x7f0b00ba (1 files): smali_classes15/X/0G3u.smali
+action_bar_container 0x7f0b00bb (38 files): smali/X/009A.smali, smali_classes11/X/0Uli.smali, smali_classes11/X/0G1O.smali, smali_classes11/X/0GLY.smali, smali_classes11/X/0G2z.smali, smali_classes11/X/0Gt8.smali
+action_bar_divider 0x7f0b00bc (2 files): smali_classes19/X/0X0p.smali, smali_classes2/instagram/features/feed/mainfeed/actionbar/MainFeedActionBar.smali
+action_bar_dsa_title 0x7f0b00bd (1 files): smali_classes8/X/0GdG.smali
+action_bar_end_action_buttons 0x7f0b00be (1 files): smali_classes4/com/instagram/igds/components/actionbar/IgdsActionBar.smali
+action_bar_gradient 0x7f0b00bf (1 files): smali_classes2/X/00sT.smali
+action_bar_gradient_view_stub 0x7f0b00c0 (1 files): smali_classes2/X/00sT.smali
+action_bar_immersive_gradient 0x7f0b00c1 (1 files): smali_classes2/X/00sT.smali
+action_bar_immersive_gradient_view_stub 0x7f0b00c2 (1 files): smali_classes2/X/00sT.smali
+action_bar_inbox_button 0x7f0b00c3 (2 files): smali_classes2/X/0Gln.smali, smali_classes2/instagram/features/feed/mainfeed/actionbar/MainFeedActionBar.smali
+action_bar_large_title 0x7f0b00c5 (1 files): smali_classes3/X/08x9.smali
+action_bar_large_title_auto_size 0x7f0b00c6 (1 files): smali_classes3/X/08x9.smali
+action_bar_left_button 0x7f0b00c8 (2 files): smali_classes2/X/0Gln.smali, smali_classes2/instagram/features/feed/mainfeed/actionbar/MainFeedActionBar.smali
+action_bar_little_icon_container 0x7f0b00c9 (1 files): smali_classes3/X/08x9.smali
+action_bar_nav_logo 0x7f0b00ca (1 files): smali_classes8/X/0GdG.smali
+action_bar_navigation_button 0x7f0b00cb (1 files): smali_classes4/com/instagram/igds/components/actionbar/IgdsActionBar.smali
+action_bar_new_title_container 0x7f0b00cc (1 files): smali_classes2/X/00sT.smali
+action_bar_new_title_container_view_stub 0x7f0b00cd (1 files): smali_classes2/X/00sT.smali
+action_bar_overflow_text 0x7f0b00d0 (1 files): smali_classes16/com/instagram/profile/ui/fadeinfollowbutton/FadeInFollowButton.smali
+action_bar_recycler_view 0x7f0b00d1 (3 files): smali_classes19/X/0Rx8.smali, smali_classes19/com/instagram/creation/capture/quickcapture/sundial/edit/stacked/actionbar/ClipsTimelineActionBarViewController.smali, smali_classes19/instagram/features/creation/capture/quickcapture/sundial/edit/stacked/view/ClipsStackedTimelineViewController.smali
+action_bar_red_dot_container 0x7f0b00d3 (1 files): smali_classes3/X/08x9.smali
+action_bar_right_side_buttons 0x7f0b00d4 (1 files): smali_classes2/X/00sT.smali
+action_bar_right_side_buttons_wrapper 0x7f0b00d5 (2 files): smali_classes16/X/0C49.smali, smali_classes2/X/00sT.smali
+action_bar_search_edit_text 0x7f0b00d7 (3 files): smali_classes11/X/0GDF.smali, smali_classes2/X/00sT.smali, smali_classes21/com/instagram/discovery/actionbar/ExploreActionBar.smali
+action_bar_search_hints_text_layout 0x7f0b00d8 (4 files): smali_classes11/X/0GDF.smali, smali_classes19/X/0WzI.smali, smali_classes2/X/00sT.smali, smali_classes21/com/instagram/discovery/actionbar/ExploreActionBar.smali
+action_bar_shadow 0x7f0b00d9 (4 files): smali_classes12/X/0Qsu.smali, smali_classes18/X/0TFX.smali, smali_classes19/X/0X0f.smali, smali_classes2/X/00sT.smali
+action_bar_start_action_buttons_view_stub 0x7f0b00dc (1 files): smali_classes4/com/instagram/igds/components/actionbar/IgdsActionBar.smali
+action_bar_sub_title 0x7f0b00dd (1 files): smali_classes16/com/instagram/discovery/mediamap/fragment/LocationListFragment.smali
+action_bar_subtitle 0x7f0b00de (2 files): smali_classes11/X/0QTD.smali, smali_classes27/androidx/appcompat/widget/ActionBarContextView.smali
+action_bar_subtitle_above 0x7f0b00df (1 files): smali_classes3/X/08x9.smali
+action_bar_subtitle_below 0x7f0b00e0 (1 files): smali_classes3/X/08x9.smali
+action_bar_tab_favorites 0x7f0b00e2 (3 files): smali_classes16/instagram/features/feed/contextualfeed/ContextualFeedFragment.smali, smali_classes2/X/0Gln.smali, smali_classes2/instagram/features/feed/mainfeed/actionbar/MainFeedActionBar.smali
+action_bar_tab_following 0x7f0b00e3 (6 files): smali_classes16/instagram/features/feed/contextualfeed/ContextualFeedFragment.smali, smali_classes2/X/0Gln.smali, smali_classes2/instagram/features/feed/mainfeed/actionbar/MainFeedActionBar.smali, smali_classes23/instagram/features/feed/mainfeed/actionbar/MainFeedFeedSwitcherTabs.smali, smali_classes24/X/0hPd.smali, smali_classes24/X/0taU.smali
+action_bar_tab_for_you 0x7f0b00e4 (4 files): smali_classes16/instagram/features/feed/contextualfeed/ContextualFeedFragment.smali, smali_classes2/instagram/features/feed/mainfeed/actionbar/MainFeedActionBar.smali, smali_classes23/instagram/features/feed/mainfeed/actionbar/MainFeedFeedSwitcherTabs.smali, smali_classes24/X/0hPd.smali
+action_bar_tab_layout 0x7f0b00e5 (2 files): smali_classes23/X/0VW7.smali, smali_classes5/instagram/features/clips/viewer/actionbar/ClipsViewerActionBar.smali
+action_bar_tab_layout_stub 0x7f0b00e6 (2 files): smali_classes15/X/0E33.smali, smali_classes5/instagram/features/clips/viewer/actionbar/ClipsViewerActionBar.smali
+action_bar_textview_custom_title_container 0x7f0b00e7 (1 files): smali_classes2/X/00sT.smali
+action_bar_textview_title 0x7f0b00e8 (3 files): smali_classes13/instagram/features/creation/base/ui/mediaeditactionbar/MediaEditActionBar.smali, smali_classes19/X/0X0f.smali, smali_classes8/X/0OJN.smali
+action_bar_title 0x7f0b00ea (19 files): smali_classes11/X/0QTD.smali, smali_classes12/X/0GwI.smali, smali_classes12/X/0GxA.smali, smali_classes12/X/0Gwe.smali, smali_classes12/X/0GXa.smali, smali_classes12/X/0GuH.smali
+action_bar_title_accessory_icon 0x7f0b00eb (1 files): smali_classes4/com/instagram/igds/components/actionbar/IgdsActionBar.smali
+action_bar_title_accessory_view 0x7f0b00ec (1 files): smali_classes3/X/08x9.smali
+action_bar_title_and_icons 0x7f0b00ed (1 files): smali_classes3/X/08x9.smali
+action_bar_title_chevron 0x7f0b00ee (4 files): smali_classes2/instagram/features/feed/mainfeed/actionbar/MainFeedActionBar.smali, smali_classes3/X/08x9.smali, smali_classes5/X/0DYM.smali, smali_classes7/com/instagram/profile/actionbar/ProfileActionBar.smali
+action_bar_title_imageview 0x7f0b00ef (1 files): smali_classes17/X/0lA4.smali
+action_bar_title_layout 0x7f0b00f0 (1 files): smali_classes16/com/instagram/discovery/mediamap/fragment/LocationListFragment.smali
+action_bar_title_not_verified_badge 0x7f0b00f1 (1 files): smali_classes7/com/instagram/profile/actionbar/ProfileActionBar.smali
+action_bar_title_notifications_container 0x7f0b00f2 (1 files): smali_classes4/com/instagram/igds/components/actionbar/IgdsActionBar.smali
+action_bar_title_red_dot 0x7f0b00f3 (3 files): smali_classes3/X/08x9.smali, smali_classes7/X/0Blf.smali, smali_classes7/com/instagram/profile/actionbar/ProfileActionBar.smali
+action_bar_title_subtitle_container 0x7f0b00f4 (1 files): smali_classes4/com/instagram/igds/components/actionbar/IgdsActionBar.smali
+action_bar_title_textview 0x7f0b00f5 (1 files): smali_classes17/X/0lA4.smali
+action_bar_title_unread_message_count 0x7f0b00f6 (1 files): smali_classes3/X/08x9.smali
+action_bar_title_verified_badge 0x7f0b00f7 (3 files): smali_classes3/X/08x9.smali, smali_classes7/X/0Blf.smali, smali_classes7/com/instagram/profile/actionbar/ProfileActionBar.smali
+action_bar_title_view 0x7f0b00f8 (1 files): smali_classes2/instagram/features/feed/mainfeed/actionbar/MainFeedActionBar.smali
+action_bar_transparent_overlay 0x7f0b00f9 (1 files): smali_classes2/X/00sT.smali
+action_bar_username_container 0x7f0b00fb (1 files): smali_classes7/com/instagram/profile/actionbar/ProfileActionBar.smali
+action_bar_view_stub 0x7f0b00fc (4 files): smali_classes3/X/0Jgy.smali, smali_classes3/X/08x7.smali, smali_classes6/X/0KJK.smali, smali_classes7/com/instagram/profile/fragment/UserDetailFragment.smali
+action_bar_wrapper 0x7f0b00fd (9 files): smali_classes2/X/00sT.smali, smali_classes21/X/0g5n.smali, smali_classes22/X/0U1Q.smali, smali_classes4/X/03Jo.smali, smali_classes4/X/08VH.smali, smali_classes4/X/03FD.smali
+add_audio_label 0x7f0b0177 (1 files): smali_classes13/instagram/features/creation/fragment/EditMediaInfoFragment.smali
+add_audio_label_stub 0x7f0b0178 (1 files): smali_classes13/instagram/features/creation/fragment/EditMediaInfoFragment.smali
+add_caption_textview 0x7f0b017c (2 files): smali_classes8/X/065t.smali, smali_classes8/X/0HEZ.smali
+add_clips_button_plus 0x7f0b0184 (1 files): smali_classes19/instagram/features/creation/capture/quickcapture/sundial/edit/stacked/view/ClipsStackedTimelineViewController.smali
+add_comment_textview 0x7f0b0186 (2 files): smali_classes22/X/0SZ8.smali, smali_classes7/X/04L1.smali
+add_saved_reply_button 0x7f0b01aa (2 files): smali_classes12/X/0GWt.smali, smali_classes12/X/0GWR.smali
+agent_voice_settings_section_stub 0x7f0b021d (1 files): smali_classes11/X/0G2z.smali
+all_reviews_action_bar 0x7f0b02a4 (2 files): smali_classes24/X/0hLI.smali, smali_classes24/com/instagram/commercepage/fragment/AllReviewsFragment.smali
+animated_comment_bar 0x7f0b02d2 (1 files): smali_classes2/X/04xJ.smali
+archive_download_button 0x7f0b0325 (1 files): smali_classes20/X/0Rz4.smali
+aud_composer_block_stub 0x7f0b0379 (1 files): smali_classes4/X/08TN.smali
+audio_bar_compose_stub 0x7f0b039f (1 files): smali_classes7/X/0KWK.smali
+audio_bar_outer_container 0x7f0b03a1 (1 files): smali_classes13/com/instagram/ui/widget/audiobar/AudioBar.smali
+audio_bar_stub 0x7f0b03a2 (1 files): smali_classes15/X/0Ws0.smali
+audio_browser_landing_page_loading_spinner 0x7f0b03a3 (1 files): smali_classes15/X/0R7V.smali
+audio_button 0x7f0b03a4 (3 files): smali_classes19/X/0g6m.smali, smali_classes20/X/0ls2.smali, smali_classes21/X/0qA1.smali
+audio_cancel_button 0x7f0b03a5 (1 files): smali_classes24/X/0hPs.smali
+audio_done_button 0x7f0b03a6 (1 files): smali_classes24/X/0hPs.smali
+audio_effect_background 0x7f0b03a7 (1 files): smali_classes23/X/0X4r.smali
+audio_effect_icon 0x7f0b03a8 (1 files): smali_classes23/X/0X4r.smali
+audio_effect_name 0x7f0b03a9 (1 files): smali_classes23/X/0X4r.smali
+audio_enhance_slider 0x7f0b03ab (1 files): smali_classes24/X/0hPs.smali
+audio_filter_background 0x7f0b03ac (1 files): smali_classes23/X/0X4r.smali
+audio_filter_icon 0x7f0b03ad (1 files): smali_classes23/X/0X4r.smali
+audio_filter_name 0x7f0b03ae (1 files): smali_classes23/X/0X4r.smali
+audio_icon 0x7f0b03b1 (1 files): smali_classes30/X/0tXa.smali
+audio_icon_view_stub 0x7f0b03b2 (10 files): smali_classes13/instagram/features/creation/fragment/EditMediaInfoFragment.smali, smali_classes16/X/0XZM.smali, smali_classes16/X/0Xm2.smali, smali_classes21/X/0fSj.smali, smali_classes21/X/0hOC.smali, smali_classes21/X/0SRX.smali
+audio_image 0x7f0b03b3 (1 files): smali_classes13/X/0M7J.smali
+audio_indicator_stub 0x7f0b03b5 (1 files): smali_classes24/X/0U3v.smali
+audio_list_container 0x7f0b03b6 (1 files): smali_classes20/X/0Y0t.smali
+audio_output_switch_button 0x7f0b03b9 (1 files): smali_classes20/X/0ls2.smali
+audio_page_compose_view 0x7f0b03ba (1 files): smali_classes22/X/0dpU.smali
+audio_page_floating_buttons_container 0x7f0b03bb (1 files): smali_classes22/X/0dZw.smali
+audio_parts_attribution_container 0x7f0b03bd (1 files): smali_classes22/X/0oKA.smali
+audio_parts_attribution_label 0x7f0b03be (1 files): smali_classes22/X/0UY4.smali
+audio_parts_attribution_list 0x7f0b03bf (1 files): smali_classes22/X/0UY4.smali
+audio_picker_list 0x7f0b03c0 (1 files): smali_classes15/X/0RD8.smali
+audio_picker_subtitle 0x7f0b03c1 (1 files): smali_classes15/X/0RD8.smali
+audio_pill_simplification_container 0x7f0b03c4 (1 files): smali_classes8/instagram/features/creation/capture/quickcapture/sundial/ClipsTimelineEditorDrawerController.smali
+audio_playback_button 0x7f0b03c5 (1 files): smali_classes25/X/0V9t.smali
+audio_promo_arrow_button 0x7f0b03c6 (1 files): smali_classes7/X/0MZJ.smali
+audio_promo_x_button 0x7f0b03c7 (1 files): smali_classes7/X/0MZJ.smali
+audio_promotion_icon 0x7f0b03c8 (1 files): smali_classes7/X/0MZJ.smali
+audio_promotion_subtitle 0x7f0b03c9 (1 files): smali_classes7/X/0MZJ.smali
+audio_promotion_title 0x7f0b03ca (1 files): smali_classes7/X/0MZJ.smali
+audio_repair_slider 0x7f0b03cc (1 files): smali_classes24/X/0hPs.smali
+audio_selected_icon 0x7f0b03cd (1 files): smali_classes13/X/0M7J.smali
+audio_stem_replace_drawer_container 0x7f0b03ce (1 files): smali_classes18/X/0W1d.smali
+audio_stem_replace_fragment_container 0x7f0b03cf (2 files): smali_classes18/X/0hBB.smali, smali_classes18/X/0W1d.smali
+audio_stem_replace_nav 0x7f0b03d0 (1 files): smali_classes15/X/0R5U.smali
+audio_stem_replace_preview_container 0x7f0b03d1 (1 files): smali_classes18/X/0W1d.smali
+audio_stem_replace_preview_frame 0x7f0b03d2 (1 files): smali_classes18/X/0W1d.smali
+audio_stem_replace_preview_shimmer 0x7f0b03d3 (1 files): smali_classes18/X/0W1d.smali
+audio_stem_replace_save_button 0x7f0b03d4 (1 files): smali_classes18/X/0W1d.smali
+audio_stem_replace_toolbar 0x7f0b03d5 (1 files): smali_classes18/X/0W1d.smali
+audio_stem_replace_viewer_preview 0x7f0b03d6 (1 files): smali_classes18/X/0W1d.smali
+audio_subtitle 0x7f0b03d7 (2 files): smali_classes13/X/0M7J.smali, smali_classes15/X/0HVI.smali
+audio_suggested_text 0x7f0b03d8 (1 files): smali_classes24/X/0oVC.smali
+audio_title 0x7f0b03d9 (1 files): smali_classes13/X/0M7J.smali
+audio_track_time 0x7f0b03db (1 files): smali_classes22/X/0oKz.smali
+audio_track_time_shimmer 0x7f0b03dc (1 files): smali_classes22/X/0oKz.smali
+audio_unavailable_dialog 0x7f0b03dd (1 files): smali_classes7/com/instagram/music/search/MusicBrowserHomeFragment.smali
+audio_unavailable_text_label 0x7f0b03de (1 files): smali_classes13/instagram/features/creation/fragment/EditMediaInfoFragment.smali
+audio_unavailable_warning_icon 0x7f0b03df (1 files): smali_classes13/instagram/features/creation/fragment/EditMediaInfoFragment.smali
+auto_conf_not_save_button 0x7f0b03fd (1 files): smali_classes17/X/0XRi.smali
+auto_conf_save_button 0x7f0b03fe (1 files): smali_classes17/X/0XRi.smali
+basel_action_bar_adjust_button 0x7f0b04da (1 files): smali_classes19/X/0UWZ.smali
+basel_action_bar_animate_button 0x7f0b04db (1 files): smali_classes19/X/0UWZ.smali
+basel_action_bar_background_button 0x7f0b04dc (1 files): smali_classes19/X/0UWZ.smali
+basel_action_bar_block_button 0x7f0b04dd (1 files): smali_classes19/X/0UWZ.smali
+basel_action_bar_camera_tracking_button 0x7f0b04de (1 files): smali_classes19/X/0UWZ.smali
+basel_action_bar_copy_button 0x7f0b04df (2 files): smali_classes19/X/0UWZ.smali, smali_classes7/X/0GwL.smali
+basel_action_bar_duplicate_audio_button 0x7f0b04e0 (1 files): smali_classes19/X/0UWZ.smali
+basel_action_bar_enhance_button 0x7f0b04e1 (1 files): smali_classes19/X/0UWZ.smali
+basel_action_bar_freeze_frame_button 0x7f0b04e2 (1 files): smali_classes19/X/0UWZ.smali
+basel_action_bar_lip_sync_button 0x7f0b04e3 (1 files): smali_classes19/X/0UWZ.smali
+basel_action_bar_mask_button 0x7f0b04e4 (1 files): smali_classes19/X/0UWZ.smali
+basel_action_bar_modify_button 0x7f0b04e5 (1 files): smali_classes19/X/0UWZ.smali
+basel_action_bar_opacity_button 0x7f0b04e6 (1 files): smali_classes19/X/0UWZ.smali
+basel_action_bar_paste_button 0x7f0b04e7 (2 files): smali_classes19/X/0UWZ.smali, smali_classes7/X/0GwL.smali
+basel_action_bar_project_thumbnail_button 0x7f0b04e8 (1 files): smali_classes19/X/0UWZ.smali
+basel_action_bar_remove_bg_button 0x7f0b04e9 (2 files): smali_classes19/X/0UWZ.smali, smali_classes7/X/0GwL.smali
+basel_action_bar_retouch_button 0x7f0b04ea (1 files): smali_classes19/X/0UWZ.smali
+basel_action_bar_reverse_button 0x7f0b04eb (1 files): smali_classes19/X/0UWZ.smali
+basel_action_bar_search_button 0x7f0b04ec (1 files): smali_classes19/X/0UWZ.smali
+basel_action_bar_set_range_to_clip_button 0x7f0b04ed (1 files): smali_classes19/X/0UWZ.smali
+basel_action_bar_sound_fx_button 0x7f0b04ee (1 files): smali_classes19/X/0UWZ.smali
+basel_action_bar_split_audio_button 0x7f0b04ef (1 files): smali_classes19/X/0UWZ.smali
+basel_action_bar_stabilize_button 0x7f0b04f0 (1 files): smali_classes19/X/0UWZ.smali
+basel_action_bar_sticker_replace_button 0x7f0b04f1 (1 files): smali_classes19/X/0UWZ.smali
+basel_action_bar_trim_end_button 0x7f0b04f2 (1 files): smali_classes19/X/0UWZ.smali
+basel_action_bar_trim_start_button 0x7f0b04f3 (1 files): smali_classes19/X/0UWZ.smali
+basel_action_bar_video_effect_button 0x7f0b04f4 (1 files): smali_classes19/X/0UWZ.smali
+basel_action_bar_voice_enhance_button 0x7f0b04f5 (1 files): smali_classes19/X/0UWZ.smali
+basel_text_composer_pane_sheet_host 0x7f0b050c (1 files): smali_classes22/com/instagram/basel/text/composer/TextComposerFragment.smali
+birthday_center_action_bar 0x7f0b0547 (1 files): smali_classes9/X/0Cx9.smali
+birthday_effects_settings_action_bar 0x7f0b0559 (1 files): smali_classes17/X/0XMY.smali
+birthday_selfie_story_share_controls_action_bar 0x7f0b0571 (2 files): smali_classes8/X/0PCM.smali, smali_classes8/X/0PCI.smali
+block_commenter_search_edit_text 0x7f0b05b8 (1 files): smali_classes28/X/0g7x.smali
+block_comments_from_upsell_bottom_bar 0x7f0b05b9 (1 files): smali_classes11/X/0Gqh.smali
+block_comments_from_upsell_headline 0x7f0b05ba (1 files): smali_classes11/X/0Gqh.smali
+block_comments_from_upsell_row_one 0x7f0b05bb (1 files): smali_classes11/X/0Gqh.smali
+block_comments_from_upsell_row_two 0x7f0b05bc (1 files): smali_classes11/X/0Gqh.smali
+block_comments_from_upsell_scrollview 0x7f0b05bd (1 files): smali_classes11/X/0Gqh.smali
+blocked_dmm_composer_stub 0x7f0b05bf (1 files): smali_classes4/X/08Pp.smali
+blocked_profile_header_imageview 0x7f0b05c6 (2 files): smali_classes7/X/0PYh.smali, smali_classes7/com/instagram/profile/fragment/UserDetailFragment.smali
+blocker_composer_controls_button_left 0x7f0b05ca (1 files): smali_classes4/X/02CB.smali
+blocker_composer_controls_button_right 0x7f0b05cb (1 files): smali_classes4/X/02CB.smali
+blocker_composer_header_subtitle 0x7f0b05cc (1 files): smali_classes4/X/02CB.smali
+blocker_composer_header_title 0x7f0b05cd (1 files): smali_classes4/X/02CB.smali
+blocker_composer_stub 0x7f0b05ce (1 files): smali_classes4/X/08Ts.smali
+broadcast_chat_composer_buttons_horizontal_stub 0x7f0b0719 (1 files): smali_classes4/X/0EcQ.smali
+broadcast_chat_composer_buttons_vertical_stub 0x7f0b071b (1 files): smali_classes4/X/0EcQ.smali
+broadcast_chat_composer_container_divider 0x7f0b071d (1 files): smali_classes4/X/0EcQ.smali
+broadcast_chat_composer_social_context_stub 0x7f0b071e (1 files): smali_classes4/X/0EcQ.smali
+btn_download_retry 0x7f0b0760 (1 files): smali_classes23/X/0fEH.smali
+business_ai_response_mode_composer_stub 0x7f0b07da (2 files): smali_classes22/X/0SW9.smali, smali_classes4/X/08TN.smali
+buy_and_send_button 0x7f0b0831 (1 files): smali_classes21/X/0gJV.smali
+camera_recording_timer_text 0x7f0b08b7 (1 files): smali_classes23/X/0p9z.smali
+camera_send_button_text 0x7f0b08bf (2 files): smali_classes18/X/0ir0.smali, smali_classes7/X/0H8m.smali
+caption 0x7f0b0956 (2 files): smali_classes27/X/0kVE.smali, smali_classes4/X/08Vs.smali
+caption_add_on_action_bar 0x7f0b0957 (2 files): smali_classes13/X/0J3r.smali, smali_classes13/X/0J2y.smali
+caption_add_on_recyclerview 0x7f0b0958 (1 files): smali_classes13/X/0ULe.smali
+caption_attribution 0x7f0b0959 (1 files): smali_classes25/X/0V9t.smali
+caption_body 0x7f0b095b (2 files): smali_classes15/X/0Yhy.smali, smali_classes25/X/0V9t.smali
+caption_box_divider 0x7f0b095c (1 files): smali_classes13/X/0ULe.smali
+caption_card_header_divider 0x7f0b095d (1 files): smali_classes22/X/0dq4.smali
+caption_card_header_view 0x7f0b095e (1 files): smali_classes22/X/0dq4.smali
+caption_done_button 0x7f0b0960 (1 files): smali_classes13/X/0Ygt.smali
+caption_done_button_stub 0x7f0b0961 (1 files): smali_classes13/X/0Ygt.smali
+caption_edit_text 0x7f0b0962 (1 files): smali_classes17/X/0XVn.smali
+caption_format_dropdown 0x7f0b0963 (1 files): smali_classes13/X/0ULe.smali
+caption_format_dropdown_container 0x7f0b0964 (1 files): smali_classes13/X/0ULe.smali
+caption_input_text_view 0x7f0b0966 (3 files): smali_classes13/X/0ULe.smali, smali_classes13/X/0Ygt.smali, smali_classes13/instagram/features/clips/edit/ClipsEditMetadataController.smali
+caption_input_text_view_overlay 0x7f0b0967 (1 files): smali_classes13/instagram/features/clips/edit/ClipsEditMetadataController.smali
+caption_limit_text 0x7f0b0968 (1 files): smali_classes17/X/0XVn.smali
+caption_mentions_view_stub 0x7f0b096a (1 files): smali_classes8/X/0GnD.smali
+caption_multiple_caption_label 0x7f0b096b (1 files): smali_classes13/X/0ULe.smali
+caption_spacer 0x7f0b096c (1 files): smali_classes13/X/0ULe.smali
+caption_stub 0x7f0b096d (2 files): smali_classes7/X/0FyY.smali, smali_classes7/X/0G1N.smali
+caption_subtitle 0x7f0b096e (2 files): smali_classes15/X/0Yhy.smali, smali_classes25/X/0V9t.smali
+caption_subtitle_decoration 0x7f0b0970 (1 files): smali_classes25/X/0V9t.smali
+caption_tagging_name_view 0x7f0b0971 (1 files): smali_classes8/X/0JHw.smali
+caption_tagging_profile_view 0x7f0b0972 (1 files): smali_classes8/X/0JHw.smali
+caption_text 0x7f0b0973 (2 files): smali_classes11/X/0JPD.smali, smali_classes16/X/0Xfw.smali
+caption_text_view 0x7f0b0974 (1 files): smali_classes13/X/0L8X.smali
+caption_text_view_stub 0x7f0b0975 (1 files): smali_classes6/X/0Gbq.smali
+caption_title 0x7f0b0976 (2 files): smali_classes15/X/0Yhy.smali, smali_classes25/X/0V9t.smali
+captions_mentions_reshare_disclaimer 0x7f0b0978 (1 files): smali_classes8/X/0GnD.smali
+captions_row_stub 0x7f0b0979 (1 files): smali_classes13/X/0O4O.smali
+capture_controls_send_button_container 0x7f0b097c (2 files): smali_classes7/X/0H8m.smali, smali_classes8/X/026O.smali
+carousel_comment_tooltip_banner 0x7f0b09bb (1 files): smali_classes7/X/0DKQ.smali
+carousel_comment_tooltip_banner_stub 0x7f0b09bc (2 files): smali_classes7/X/0E5m.smali, smali_classes7/X/0Put.smali
+change_name_save_button 0x7f0b0a4c (1 files): smali_classes11/X/0GpT.smali
+clips_action_bar 0x7f0b0ae9 (1 files): smali_classes8/instagram/features/creation/capture/quickcapture/sundial/ClipsPostCaptureController.smali
+clips_action_bar_add_audio_from_link_button 0x7f0b0aea (1 files): smali_classes19/X/0UWZ.smali
+clips_action_bar_add_audio_link_button 0x7f0b0aeb (1 files): smali_classes19/X/0UWZ.smali
+clips_action_bar_add_clips_button 0x7f0b0aec (2 files): smali_classes19/X/0UWZ.smali, smali_classes7/X/0GwL.smali
+clips_action_bar_add_gif_button 0x7f0b0aed (2 files): smali_classes19/X/0UWZ.smali, smali_classes7/X/0GwL.smali
+clips_action_bar_add_link_button 0x7f0b0aee (1 files): smali_classes19/X/0UWZ.smali
+clips_action_bar_add_music_button 0x7f0b0aef (2 files): smali_classes19/X/0UWZ.smali, smali_classes7/X/0GwL.smali
+clips_action_bar_add_sticker_button 0x7f0b0af0 (2 files): smali_classes19/X/0UWZ.smali, smali_classes7/X/0GwL.smali
+clips_action_bar_add_text_button 0x7f0b0af1 (2 files): smali_classes19/X/0UWZ.smali, smali_classes7/X/0GwL.smali
+clips_action_bar_ai_editor_button 0x7f0b0af2 (1 files): smali_classes19/X/0UWZ.smali
+clips_action_bar_ai_fonts_button 0x7f0b0af3 (2 files): smali_classes19/X/0UWZ.smali, smali_classes7/X/0GwL.smali
+clips_action_bar_apply_to_all_button 0x7f0b0af4 (2 files): smali_classes19/X/0UWZ.smali, smali_classes7/X/0GwL.smali
+clips_action_bar_ar_effects_button 0x7f0b0af5 (2 files): smali_classes19/X/0UWZ.smali, smali_classes7/X/0GwL.smali
+clips_action_bar_audio_adjust_button 0x7f0b0af6 (2 files): smali_classes19/X/0UWZ.smali, smali_classes7/X/0GwL.smali
+clips_action_bar_audio_effects_button 0x7f0b0af7 (2 files): smali_classes19/X/0UWZ.smali, smali_classes7/X/0GwL.smali
+clips_action_bar_audio_replace_button 0x7f0b0af8 (2 files): smali_classes19/X/0UWZ.smali, smali_classes7/X/0GwL.smali
+clips_action_bar_auto_duck_button 0x7f0b0af9 (1 files): smali_classes19/X/0UWZ.smali
+clips_action_bar_back_button 0x7f0b0afa (4 files): smali_classes19/X/0Rx8.smali, smali_classes19/X/0UWZ.smali, smali_classes19/com/instagram/creation/capture/quickcapture/sundial/edit/stacked/actionbar/ClipsTimelineActionBarViewController.smali, smali_classes7/X/0GwL.smali
+clips_action_bar_beats_markers_button 0x7f0b0afb (1 files): smali_classes19/X/0UWZ.smali
+clips_action_bar_cancel_button 0x7f0b0afc (3 files): smali_classes19/X/0UWZ.smali, smali_classes19/com/instagram/creation/capture/quickcapture/sundial/edit/stacked/actionbar/ClipsTimelineActionBarViewController.smali, smali_classes7/X/0GwL.smali
+clips_action_bar_captions_button 0x7f0b0afd (3 files): smali_classes19/X/0UWZ.smali, smali_classes21/X/0rix.smali, smali_classes7/X/0GwL.smali
+clips_action_bar_captions_edit_phrase_button 0x7f0b0afe (1 files): smali_classes19/X/0UWZ.smali
+clips_action_bar_captions_link_button 0x7f0b0aff (1 files): smali_classes19/X/0UWZ.smali
+clips_action_bar_captions_merge_left_phrase_button 0x7f0b0b00 (1 files): smali_classes19/X/0UWZ.smali
+clips_action_bar_captions_merge_right_phrase_button 0x7f0b0b01 (1 files): smali_classes19/X/0UWZ.smali
+clips_action_bar_captions_move_phrase_button 0x7f0b0b02 (1 files): smali_classes19/X/0UWZ.smali
+clips_action_bar_captions_style_button 0x7f0b0b03 (1 files): smali_classes19/X/0UWZ.smali
+clips_action_bar_container_homecoming 0x7f0b0b04 (1 files): smali_classes5/X/0DYM.smali
+clips_action_bar_container_overlaid 0x7f0b0b05 (1 files): smali_classes5/X/0DYM.smali
+clips_action_bar_creation_done_button 0x7f0b0b06 (3 files): smali_classes19/X/0UWZ.smali, smali_classes19/com/instagram/creation/capture/quickcapture/sundial/edit/stacked/actionbar/ClipsTimelineActionBarViewController.smali, smali_classes7/X/0GwL.smali
+clips_action_bar_cutout_button 0x7f0b0b07 (2 files): smali_classes19/X/0UWZ.smali, smali_classes7/X/0GwL.smali
+clips_action_bar_discard_button 0x7f0b0b08 (4 files): smali_classes19/X/0Rx8.smali, smali_classes19/X/0UWZ.smali, smali_classes19/com/instagram/creation/capture/quickcapture/sundial/edit/stacked/actionbar/ClipsTimelineActionBarViewController.smali, smali_classes7/X/0GwL.smali
+clips_action_bar_done_button 0x7f0b0b09 (2 files): smali_classes19/X/0UWZ.smali, smali_classes7/X/0GwL.smali
+clips_action_bar_doodles_new_button 0x7f0b0b0a (1 files): smali_classes19/X/0UWZ.smali
+clips_action_bar_duplicate_button 0x7f0b0b0b (1 files): smali_classes19/X/0UWZ.smali
+clips_action_bar_duplicate_text_button 0x7f0b0b0c (2 files): smali_classes19/X/0UWZ.smali, smali_classes7/X/0GwL.smali
+clips_action_bar_edit_timed_element_button 0x7f0b0b0d (2 files): smali_classes19/X/0UWZ.smali, smali_classes7/X/0GwL.smali
+clips_action_bar_edit_transcript_button 0x7f0b0b0e (2 files): smali_classes19/X/0UWZ.smali, smali_classes7/X/0GwL.smali
+clips_action_bar_edit_video_button 0x7f0b0b0f (2 files): smali_classes19/X/0UWZ.smali, smali_classes7/X/0GwL.smali
+clips_action_bar_end_action_buttons 0x7f0b0b10 (4 files): smali_classes15/X/0E33.smali, smali_classes27/X/0p1j.smali, smali_classes5/X/09HG.smali, smali_classes5/instagram/features/clips/viewer/actionbar/ClipsViewerActionBar.smali
+clips_action_bar_extract_audio_button 0x7f0b0b11 (1 files): smali_classes19/X/0UWZ.smali
+clips_action_bar_filter_controls_button 0x7f0b0b12 (2 files): smali_classes19/X/0UWZ.smali, smali_classes7/X/0GwL.smali
+clips_action_bar_greenscreen_button 0x7f0b0b13 (2 files): smali_classes19/X/0UWZ.smali, smali_classes7/X/0GwL.smali
+clips_action_bar_import_audio_button 0x7f0b0b14 (2 files): smali_classes19/X/0UWZ.smali, smali_classes7/X/0GwL.smali
+clips_action_bar_jump_cut_add_button 0x7f0b0b15 (1 files): smali_classes19/X/0UWZ.smali
+clips_action_bar_jump_cut_button 0x7f0b0b16 (2 files): smali_classes19/X/0UWZ.smali, smali_classes7/X/0GwL.smali
+clips_action_bar_jump_cut_next_button 0x7f0b0b17 (1 files): smali_classes19/X/0UWZ.smali
+clips_action_bar_jump_cut_previous_button 0x7f0b0b18 (1 files): smali_classes19/X/0UWZ.smali
+clips_action_bar_jump_cut_remove_button 0x7f0b0b19 (1 files): smali_classes19/X/0UWZ.smali
+clips_action_bar_jump_cut_split_button 0x7f0b0b1a (1 files): smali_classes19/X/0UWZ.smali
+clips_action_bar_lyrics_button 0x7f0b0b1b (2 files): smali_classes19/X/0UWZ.smali, smali_classes7/X/0GwL.smali
+clips_action_bar_main_clip_overlay_button 0x7f0b0b1c (2 files): smali_classes19/X/0UWZ.smali, smali_classes7/X/0GwL.smali
+clips_action_bar_mirror_button 0x7f0b0b1d (2 files): smali_classes19/X/0UWZ.smali, smali_classes7/X/0GwL.smali
+clips_action_bar_music_browser_button 0x7f0b0b1e (1 files): smali_classes19/X/0UWZ.smali
+clips_action_bar_overlay_button 0x7f0b0b1f (1 files): smali_classes7/X/0GwL.smali
+clips_action_bar_precise_transform_button 0x7f0b0b20 (1 files): smali_classes19/X/0UWZ.smali
+clips_action_bar_reorder_button 0x7f0b0b21 (2 files): smali_classes19/X/0UWZ.smali, smali_classes7/X/0GwL.smali
+clips_action_bar_reorder_done_button 0x7f0b0b22 (2 files): smali_classes19/X/0UWZ.smali, smali_classes7/X/0GwL.smali
+clips_action_bar_reset_button 0x7f0b0b23 (2 files): smali_classes19/X/0UWZ.smali, smali_classes7/X/0GwL.smali
+clips_action_bar_save_button 0x7f0b0b24 (2 files): smali_classes19/X/0UWZ.smali, smali_classes7/X/0GwL.smali
+clips_action_bar_sender_info_stub 0x7f0b0b25 (2 files): smali_classes15/X/0E33.smali, smali_classes5/instagram/features/clips/viewer/actionbar/ClipsViewerActionBar.smali
+clips_action_bar_slip_button 0x7f0b0b26 (2 files): smali_classes19/X/0UWZ.smali, smali_classes7/X/0GwL.smali
+clips_action_bar_snippet_replace_button 0x7f0b0b27 (1 files): smali_classes19/X/0UWZ.smali
+clips_action_bar_speed_button 0x7f0b0b28 (2 files): smali_classes19/X/0UWZ.smali, smali_classes7/X/0GwL.smali
+clips_action_bar_split_button 0x7f0b0b29 (2 files): smali_classes19/X/0UWZ.smali, smali_classes7/X/0GwL.smali
+clips_action_bar_split_timed_element_button 0x7f0b0b2a (2 files): smali_classes19/X/0UWZ.smali, smali_classes7/X/0GwL.smali
+clips_action_bar_start_action_buttons 0x7f0b0b2b (6 files): smali_classes15/X/0E33.smali, smali_classes16/X/0HX8.smali, smali_classes16/X/0dnQ.smali, smali_classes27/X/0p1j.smali, smali_classes5/X/0Raj.smali, smali_classes5/instagram/features/clips/viewer/actionbar/ClipsViewerActionBar.smali
+clips_action_bar_text_to_speech_button 0x7f0b0b2c (2 files): smali_classes19/X/0UWZ.smali, smali_classes7/X/0GwL.smali
+clips_action_bar_transform_cancel_button 0x7f0b0b2d (2 files): smali_classes19/X/0UWZ.smali, smali_classes7/X/0GwL.smali
+clips_action_bar_transform_controls_button 0x7f0b0b2e (2 files): smali_classes19/X/0UWZ.smali, smali_classes7/X/0GwL.smali
+clips_action_bar_transform_nine_by_sixteen_button 0x7f0b0b2f (2 files): smali_classes19/X/0UWZ.smali, smali_classes7/X/0GwL.smali
+clips_action_bar_video_replace_button 0x7f0b0b30 (2 files): smali_classes19/X/0UWZ.smali, smali_classes7/X/0GwL.smali
+clips_action_bar_voice_effect_button 0x7f0b0b31 (2 files): smali_classes19/X/0UWZ.smali, smali_classes7/X/0GwL.smali
+clips_action_bar_voiceover_button 0x7f0b0b32 (2 files): smali_classes19/X/0UWZ.smali, smali_classes7/X/0GwL.smali
+clips_action_bar_volume_controls_button 0x7f0b0b33 (2 files): smali_classes19/X/0UWZ.smali, smali_classes7/X/0GwL.smali
+clips_action_bar_volume_fade_button 0x7f0b0b34 (2 files): smali_classes19/X/0UWZ.smali, smali_classes7/X/0GwL.smali
+clips_action_maintrack_to_overlay_button 0x7f0b0b35 (2 files): smali_classes19/X/0UWZ.smali, smali_classes7/X/0GwL.smali
+clips_action_overlay_to_maintrack_button 0x7f0b0b36 (2 files): smali_classes19/X/0UWZ.smali, smali_classes7/X/0GwL.smali
+clips_ad_long_press_link_icon_stub 0x7f0b0b38 (1 files): smali_classes5/X/0B1o.smali
+clips_ad_long_press_progress_bar_stub 0x7f0b0b3a (1 files): smali_classes5/X/0B1o.smali
+clips_ad_long_press_text_stub 0x7f0b0b3c (1 files): smali_classes5/X/0B1o.smali
+clips_attribution 0x7f0b0b46 (1 files): smali_classes13/instagram/features/creation/sharesheet/preview/ClipsViewerPreviewView.smali
+clips_author_info_component 0x7f0b0b49 (2 files): smali_classes5/X/0KPi.smali, smali_classes5/X/0KPN.smali
+clips_author_profile_pic 0x7f0b0b4a (4 files): smali_classes16/X/0F6H.smali, smali_classes16/X/0XKu.smali, smali_classes16/X/0XMC.smali, smali_classes5/X/0KTy.smali
+clips_author_username 0x7f0b0b4b (1 files): smali_classes5/X/0KVj.smali
+clips_autoscroll_recently_viewed_button_stub 0x7f0b0b4d (1 files): smali_classes5/X/09FX.smali
+clips_background_dimmer_stub 0x7f0b0b4e (2 files): smali_classes22/X/0iJX.smali, smali_classes22/X/0U1Q.smali
+clips_bottom_legibility_gradient_component 0x7f0b0b4f (2 files): smali_classes25/X/0X57.smali, smali_classes5/X/0Kt4.smali
+clips_bottom_sheet_container_stub 0x7f0b0b50 (1 files): smali_classes5/X/09HP.smali
+clips_bottom_sheet_fragment_transaction_view 0x7f0b0b51 (2 files): smali_classes21/X/0ndo.smali, smali_classes5/X/09HP.smali
+clips_bottom_space_filler 0x7f0b0b52 (2 files): smali_classes21/X/0pcb.smali, smali_classes21/X/0mEY.smali
+clips_bottom_space_filler_stub 0x7f0b0b53 (1 files): smali_classes21/X/0mEY.smali
+clips_caption_component 0x7f0b0b54 (4 files): smali_classes16/X/0XMg.smali, smali_classes16/X/0grm.smali, smali_classes5/X/0KPn.smali, smali_classes7/X/0EOp.smali
+clips_capture_recording_duration_timer 0x7f0b0b55 (1 files): smali_classes8/X/033Q.smali
+clips_capture_recording_duration_timer_text 0x7f0b0b56 (1 files): smali_classes8/X/033Q.smali
+clips_carousel_image_media_content 0x7f0b0b57 (5 files): smali_classes16/X/0P35.smali, smali_classes16/X/0dnQ.smali, smali_classes2/X/03yK.smali, smali_classes7/X/0MPq.smali, smali_classes7/X/0Cn3.smali
+clips_carousel_indicator_component 0x7f0b0b58 (1 files): smali_classes16/X/0P2S.smali
+clips_carousel_rebind_gate 0x7f0b0b59 (1 files): smali_classes23/X/0X9s.smali
+clips_carousel_video_media_content 0x7f0b0b5a (5 files): smali_classes16/X/0WpZ.smali, smali_classes16/X/0dnQ.smali, smali_classes2/X/03yK.smali, smali_classes7/X/0MPq.smali, smali_classes7/X/0Cn3.smali
+clips_carousel_viewpager 0x7f0b0b5b (6 files): smali_classes10/X/0258.smali, smali_classes16/X/0aiu.smali, smali_classes16/X/0P37.smali, smali_classes16/X/0QDP.smali, smali_classes2/X/03yK.smali, smali_classes5/X/0LMg.smali
+clips_close_friends_indicator_component 0x7f0b0b5d (1 files): smali_classes23/X/0e8O.smali
+clips_comment_composer_stub 0x7f0b0b60 (1 files): smali_classes16/X/0IVD.smali
+clips_container 0x7f0b0b61 (1 files): smali_classes3/X/07Fi.smali
+clips_control_panel_footer_stub 0x7f0b0b63 (1 files): smali_classes5/X/0LVA.smali
+clips_count 0x7f0b0b64 (1 files): smali_classes8/X/033Q.smali
+clips_count_display_button 0x7f0b0b65 (2 files): smali_classes13/X/0L9Q.smali, smali_classes5/X/0BBO.smali
+clips_creator_pick_bar_stub 0x7f0b0b68 (1 files): smali_classes16/X/0QLQ.smali
+clips_cta 0x7f0b0b69 (1 files): smali_classes8/X/0HN0.smali
+clips_debug_overlay_stub 0x7f0b0b6a (1 files): smali_classes13/X/0BRe.smali
+clips_debug_text 0x7f0b0b6b (1 files): smali_classes8/X/0PDC.smali
+clips_dismiss_button 0x7f0b0b6c (1 files): smali_classes3/X/07Fi.smali
+clips_download_privacy_nux_button 0x7f0b0b6d (1 files): smali_classes13/X/0J0F.smali
+clips_download_privacy_nux_description 0x7f0b0b6e (1 files): smali_classes13/X/0J0F.smali
+clips_download_privacy_nux_icon 0x7f0b0b6f (1 files): smali_classes13/X/0J0F.smali
+clips_download_privacy_nux_link 0x7f0b0b70 (1 files): smali_classes13/X/0J0F.smali
+clips_edit_button_stub 0x7f0b0b72 (1 files): smali_classes8/X/026O.smali
+clips_edit_thumbnail_tray 0x7f0b0b73 (2 files): smali_classes19/X/0X0S.smali, smali_classes8/X/033Q.smali
+clips_editor_audio_adjust_scroll 0x7f0b0b76 (1 files): smali_classes19/X/0Z6M.smali
+clips_editor_audio_container 0x7f0b0b77 (2 files): smali_classes19/X/0mCb.smali, smali_classes8/X/0HkC.smali
+clips_editor_audio_dimmer 0x7f0b0b78 (1 files): smali_classes19/X/0Z6M.smali
+clips_editor_audio_elements_container 0x7f0b0b79 (2 files): smali_classes19/X/0Sv8.smali, smali_classes8/X/0HkC.smali
+clips_editor_audio_tray 0x7f0b0b7a (1 files): smali_classes19/X/0Z6M.smali
+clips_editor_audio_waveform 0x7f0b0b7c (1 files): smali_classes19/X/0Z6M.smali
+clips_editor_delete_button 0x7f0b0b7f (1 files): smali_classes19/X/0SFX.smali
+clips_editor_elements_container 0x7f0b0b80 (2 files): smali_classes19/instagram/features/creation/capture/quickcapture/sundial/edit/stacked/view/ClipsStackedTimelineViewController.smali, smali_classes8/X/0HkC.smali
+clips_editor_empty_state_action_bar 0x7f0b0b81 (1 files): smali_classes8/X/0PTL.smali
+clips_editor_filmstrip_state_action_bar 0x7f0b0b82 (1 files): smali_classes8/X/0PTL.smali
+clips_editor_helper_text 0x7f0b0b83 (1 files): smali_classes19/instagram/features/creation/capture/quickcapture/sundial/edit/stacked/view/ClipsStackedTimelineViewController.smali
+clips_editor_interactive_elements_container 0x7f0b0b84 (1 files): smali_classes8/X/0HkC.smali
+clips_editor_item_add_transition_button 0x7f0b0b85 (1 files): smali_classes13/X/0Eug.smali
+clips_editor_item_delete_button 0x7f0b0b86 (1 files): smali_classes19/X/0die.smali
+clips_editor_item_effect_picker_stub 0x7f0b0b87 (1 files): smali_classes20/X/0Rz4.smali
+clips_editor_sticky_tracks 0x7f0b0b8a (1 files): smali_classes19/instagram/features/creation/capture/quickcapture/sundial/edit/stacked/view/ClipsStackedTimelineViewController.smali
+clips_editor_sticky_tracks_container 0x7f0b0b8b (2 files): smali_classes19/instagram/features/creation/capture/quickcapture/sundial/edit/stacked/view/ClipsStackedTimelineViewController.smali, smali_classes8/X/0HkC.smali
+clips_editor_timed_elements_container 0x7f0b0b90 (1 files): smali_classes8/X/0HkC.smali
+clips_editor_tracks_container 0x7f0b0b91 (1 files): smali_classes19/instagram/features/creation/capture/quickcapture/sundial/edit/stacked/view/ClipsStackedTimelineViewController.smali
+clips_editor_tracks_nested_scrollview 0x7f0b0b92 (2 files): smali_classes19/instagram/features/creation/capture/quickcapture/sundial/edit/stacked/view/ClipsStackedTimelineViewController.smali, smali_classes8/X/074S.smali
+clips_editor_tracks_recyclerview_stub 0x7f0b0b94 (1 files): smali_classes19/instagram/features/creation/capture/quickcapture/sundial/edit/stacked/view/ClipsStackedTimelineViewController.smali
+clips_editor_tracks_touch_interceptor 0x7f0b0b95 (3 files): smali_classes19/instagram/features/creation/capture/quickcapture/sundial/edit/stacked/view/ClipsStackedTimelineViewController.smali, smali_classes8/X/074S.smali, smali_classes8/X/0HkC.smali
+clips_editor_transition_effect_label 0x7f0b0b96 (1 files): smali_classes19/instagram/features/creation/capture/quickcapture/sundial/edit/stacked/view/ClipsStackedTimelineViewController.smali
+clips_editor_transition_effects_rebound_viewpager 0x7f0b0b97 (1 files): smali_classes20/X/0Rz4.smali
+clips_editor_transition_effects_shutter_button 0x7f0b0b98 (1 files): smali_classes20/X/0Rz4.smali
+clips_editor_transition_progress_indicator 0x7f0b0b9a (1 files): smali_classes13/X/0Eug.smali
+clips_editor_video_overlay_elements_container 0x7f0b0b9c (1 files): smali_classes8/X/0HkC.smali
+clips_editor_video_overlay_tray 0x7f0b0b9e (1 files): smali_classes19/X/0Sv7.smali
+clips_editor_video_track_recyclerview 0x7f0b0b9f (5 files): smali_classes19/X/0Sv8.smali, smali_classes19/X/0kg5.smali, smali_classes19/instagram/features/creation/capture/quickcapture/sundial/edit/stacked/view/ClipsStackedTimelineViewController.smali, smali_classes8/X/074S.smali, smali_classes8/X/0HkC.smali
+clips_editor_voiceover_container 0x7f0b0ba0 (1 files): smali_classes19/X/0mCb.smali
+clips_emoji_reaction_bar_stub 0x7f0b0ba1 (1 files): smali_classes22/X/0U1R.smali
+clips_expanded_author_info_component 0x7f0b0ba3 (2 files): smali_classes5/X/0KPi.smali, smali_classes5/X/0KMN.smali
+clips_expanded_touch_view 0x7f0b0ba4 (1 files): smali_classes5/X/0BbW.smali
+clips_footer_mask_container 0x7f0b0ba6 (3 files): smali_classes22/X/0U1Q.smali, smali_classes5/X/0A5d.smali, smali_classes5/X/0B4o.smali
+clips_friend_lane_composer_stub 0x7f0b0ba7 (1 files): smali_classes16/X/0YgA.smali
+clips_gen_ai_group 0x7f0b0ba8 (1 files): smali_classes13/instagram/features/clips/edit/ClipsEditMetadataController.smali
+clips_gen_ai_toggle 0x7f0b0baa (1 files): smali_classes13/instagram/features/clips/edit/ClipsEditMetadataController.smali
+clips_gen_ai_toggle_row_divider 0x7f0b0bab (1 files): smali_classes13/instagram/features/clips/edit/ClipsEditMetadataController.smali
+clips_gen_ai_toggle_row_icon 0x7f0b0bac (1 files): smali_classes13/instagram/features/clips/edit/ClipsEditMetadataController.smali
+clips_gen_ai_toggle_row_switch 0x7f0b0bad (1 files): smali_classes13/instagram/features/clips/edit/ClipsEditMetadataController.smali
+clips_gen_ai_toggle_subtitle 0x7f0b0bae (1 files): smali_classes13/instagram/features/clips/edit/ClipsEditMetadataController.smali
+clips_gen_ai_toggle_text 0x7f0b0baf (1 files): smali_classes13/instagram/features/clips/edit/ClipsEditMetadataController.smali
+clips_grid 0x7f0b0bb0 (1 files): smali_classes16/X/0Xbv.smali
+clips_grid_media_content 0x7f0b0bb1 (6 files): smali_classes16/X/0XMK.smali, smali_classes16/X/0XHa.smali, smali_classes16/X/0OK3.smali, smali_classes16/X/0haf.smali, smali_classes23/X/0c3I.smali, smali_classes7/X/0Cn3.smali
+clips_grid_recyclerview 0x7f0b0bb2 (7 files): smali_classes16/X/0Xg6.smali, smali_classes24/X/0taI.smali, smali_classes24/X/0qBI.smali, smali_classes24/X/0hN6.smali, smali_classes7/X/0AkU.smali, smali_classes7/X/090R.smali
+clips_grid_shimmer_container 0x7f0b0bb3 (5 files): smali_classes16/X/0Xbv.smali, smali_classes16/X/0Xg6.smali, smali_classes24/X/0hN6.smali, smali_classes7/X/0AkU.smali, smali_classes7/X/090R.smali
+clips_header_container 0x7f0b0bb4 (1 files): smali_classes3/X/07Fi.smali
+clips_header_cta 0x7f0b0bb5 (1 files): smali_classes3/X/07Fi.smali
+clips_header_icon 0x7f0b0bb6 (1 files): smali_classes3/X/07Fi.smali
+clips_header_subtitle 0x7f0b0bb7 (1 files): smali_classes3/X/07Fi.smali
+clips_header_title 0x7f0b0bb8 (1 files): smali_classes3/X/07Fi.smali
+clips_hero_ext_screenshot_card 0x7f0b0bb9 (4 files): smali_classes16/X/0haf.smali, smali_classes23/X/0c3I.smali, smali_classes5/X/0LQa.smali, smali_classes7/X/0Cn3.smali
+clips_highlights_text_container 0x7f0b0bba (1 files): smali_classes6/com/instagram/ui/mediaactions/keyframe/VideoKeyframeHighlightsTextView.smali
+clips_highlights_text_container_rv 0x7f0b0bbb (1 files): smali_classes6/com/instagram/ui/mediaactions/keyframe/VideoKeyframeHighlightsTextView.smali
+clips_homecoming_refresh_container_view_stub 0x7f0b0bbc (1 files): smali_classes5/X/0CuQ.smali
+clips_hosted_live_comment_button 0x7f0b0bbe (1 files): smali_classes5/X/0KwF.smali
+clips_hosted_live_heart_button 0x7f0b0bbf (3 files): smali_classes12/X/0TqN.smali, smali_classes16/X/0XCn.smali, smali_classes5/X/0KwF.smali
+clips_item_confetti_stub 0x7f0b0bc6 (1 files): smali_classes8/X/0GPj.smali
+clips_item_loadstate_placeholder_container 0x7f0b0bc7 (1 files): smali_classes16/X/0RTi.smali
+clips_item_loadstate_placeholder_shimmer_view 0x7f0b0bc8 (1 files): smali_classes16/X/0RTi.smali
+clips_item_overlay_component 0x7f0b0bc9 (2 files): smali_classes10/X/0258.smali, smali_classes5/X/0Ku1.smali
+clips_items_view 0x7f0b0bca (3 files): smali_classes2/X/0Csn.smali, smali_classes2/X/04cF.smali, smali_classes3/X/07Fi.smali
+clips_journey_aware_grid_media_content 0x7f0b0bcb (3 files): smali_classes16/X/0XFO.smali, smali_classes5/X/0KCc.smali, smali_classes7/X/0Cn3.smali
+clips_keyframe_highlights_text_container 0x7f0b0bcc (2 files): smali_classes18/X/0jit.smali, smali_classes21/X/0nmr.smali
+clips_keyframe_indicator_stub 0x7f0b0bcd (2 files): smali_classes3/X/0Jgy.smali, smali_classes5/com/instagram/ui/mediaactions/VideoScrubberSeekBar.smali
+clips_keyframes_container 0x7f0b0bce (4 files): smali_classes20/X/0lpR.smali, smali_classes5/X/0LVA.smali, smali_classes5/X/0Ghr.smali, smali_classes5/com/instagram/ui/mediaactions/VideoScrubberSeekBar.smali
+clips_left_action_button 0x7f0b0bcf (1 files): smali_classes8/X/05S9.smali
+clips_linear_layout_container 0x7f0b0bd0 (4 files): smali_classes20/X/0Rz4.smali, smali_classes5/X/0A5d.smali, smali_classes5/X/0Plf.smali, smali_classes5/X/0LLc.smali
+clips_long_press_controls_footer_stub 0x7f0b0bd2 (1 files): smali_classes5/X/0LVA.smali
+clips_media_component 0x7f0b0bd3 (13 files): smali_classes13/X/0BSG.smali, smali_classes13/X/0BF4.smali, smali_classes16/X/0aiu.smali, smali_classes16/X/0dgT.smali, smali_classes16/X/0D7C.smali, smali_classes23/X/0eLG.smali
+clips_media_dimming_view 0x7f0b0bd4 (2 files): smali_classes16/X/0a6t.smali, smali_classes7/X/0Cn3.smali
+clips_media_info_component 0x7f0b0bd5 (2 files): smali_classes10/X/0258.smali, smali_classes5/X/0Ku4.smali
+clips_midscene_leadgen_text_input 0x7f0b0bd6 (2 files): smali_classes16/X/0XMB.smali, smali_classes23/X/0pzT.smali
+clips_music_editor_stub 0x7f0b0bd7 (1 files): smali_classes23/X/0Y3w.smali
+clips_mute_button 0x7f0b0bd8 (2 files): smali_classes21/X/0VSs.smali, smali_classes5/X/0Ku2.smali
+clips_navigation_bar_area 0x7f0b0bd9 (1 files): smali_classes16/instagram/features/clips/viewer/navigationbar/ClipsViewerNavigationBar.smali
+clips_navigation_bar_container 0x7f0b0bda (1 files): smali_classes16/X/0C47.smali
+clips_navigation_bar_row 0x7f0b0bdb (1 files): smali_classes16/instagram/features/clips/viewer/navigationbar/ClipsViewerNavigationBar.smali
+clips_netego_controller 0x7f0b0bdd (1 files): smali_classes2/X/03TA.smali
+clips_netego_thumbnail_viewpoint_helper 0x7f0b0bde (2 files): smali_classes2/X/03TA.smali, smali_classes6/X/03L6.smali
+clips_next_button_stub 0x7f0b0be0 (1 files): smali_classes8/X/026O.smali
+clips_nux_sheet_cancel_button 0x7f0b0be4 (1 files): smali_classes13/X/0J0H.smali
+clips_nux_sheet_icon3 0x7f0b0be8 (1 files): smali_classes13/X/0J0H.smali
+clips_nux_sheet_learn_more 0x7f0b0bea (1 files): smali_classes13/X/0J0H.smali
+clips_nux_sheet_scroll_view 0x7f0b0beb (1 files): smali_classes13/X/0J0H.smali
+clips_nux_sheet_share_button 0x7f0b0bec (1 files): smali_classes13/X/0J0H.smali
+clips_nux_sheet_text1 0x7f0b0bed (1 files): smali_classes13/X/0J0H.smali
+clips_nux_sheet_text2 0x7f0b0bee (1 files): smali_classes13/X/0J0H.smali
+clips_nux_sheet_text3 0x7f0b0bef (1 files): smali_classes13/X/0J0H.smali
+clips_nux_sheet_text4 0x7f0b0bf0 (1 files): smali_classes13/X/0J0H.smali
+clips_only_toggle 0x7f0b0bf2 (1 files): smali_classes13/instagram/features/creation/publishscreen/fragment/clips/ClipsProfileVisibilityFragment.smali
+clips_original_audio_nux_sheet_content 0x7f0b0bf4 (1 files): smali_classes13/X/0IVe.smali
+clips_original_audio_nux_sheet_share_button 0x7f0b0bf5 (1 files): smali_classes13/X/0IVe.smali
+clips_original_audio_nux_sheet_turn_off_and_share_button 0x7f0b0bf7 (1 files): smali_classes13/X/0IVe.smali
+clips_pause_and_mute_component 0x7f0b0bf8 (2 files): smali_classes10/X/0258.smali, smali_classes5/X/0Ku2.smali
+clips_pause_button 0x7f0b0bf9 (2 files): smali_classes21/X/0ra8.smali, smali_classes5/X/0Ku2.smali
+clips_pause_controls_footer_stub 0x7f0b0bfa (1 files): smali_classes5/X/0LVA.smali
+clips_people_tagging_done_button 0x7f0b0bfb (1 files): smali_classes13/X/0IYc.smali
+clips_play_button 0x7f0b0bfd (2 files): smali_classes19/X/0X0S.smali, smali_classes8/X/033Q.smali
+clips_post_capture_controls 0x7f0b0bff (1 files): smali_classes7/X/0MBT.smali
+clips_post_capture_controls_constraintlayout 0x7f0b0c00 (1 files): smali_classes8/instagram/features/creation/capture/quickcapture/sundial/ClipsPostCaptureController.smali
+clips_post_capture_controls_stub 0x7f0b0c01 (1 files): smali_classes7/X/0LJV.smali
+clips_post_capture_floating_vvp_debug_compose_view 0x7f0b0c02 (1 files): smali_classes20/X/0Rz4.smali
+clips_post_capture_overlay_viewstub 0x7f0b0c03 (1 files): smali_classes22/X/0SSR.smali
+clips_post_capture_single_tap_icon 0x7f0b0c04 (1 files): smali_classes8/instagram/features/creation/capture/quickcapture/sundial/ClipsPostCaptureController.smali
+clips_pre_capture_container_stub 0x7f0b0c05 (3 files): smali_classes7/X/0LPH.smali, smali_classes8/X/033Q.smali, smali_classes8/X/026O.smali
+clips_preview_author_name 0x7f0b0c07 (1 files): smali_classes13/X/0IXY.smali
+clips_preview_author_profile_picture 0x7f0b0c08 (1 files): smali_classes13/X/0IXY.smali
+clips_prism_tooltip_subtitle_text 0x7f0b0c0a (1 files): smali_classes5/X/0FQn.smali
+clips_prism_tooltip_title_text 0x7f0b0c0b (1 files): smali_classes5/X/0FQn.smali
+clips_profile_tab_empty_view 0x7f0b0c0c (4 files): smali_classes16/X/0Xg6.smali, smali_classes7/X/0MPm.smali, smali_classes7/X/0AkU.smali, smali_classes7/X/090R.smali
+clips_profile_tab_empty_view_stub 0x7f0b0c0d (3 files): smali_classes16/X/0Xg6.smali, smali_classes7/X/0AkU.smali, smali_classes7/X/090R.smali
+clips_ptr_spinner 0x7f0b0c10 (1 files): smali_classes24/X/0U34.smali
+clips_ptr_spinner_container 0x7f0b0c11 (1 files): smali_classes20/X/0Rz4.smali
+clips_ptr_spinner_overlay_stub 0x7f0b0c12 (1 files): smali_classes24/X/0U34.smali
+clips_pull_to_tya_subtitle 0x7f0b0c13 (1 files): smali_classes20/X/0Rz4.smali
+clips_pull_to_tya_subtitle_stub 0x7f0b0c14 (1 files): smali_classes20/X/0Rz4.smali
+clips_read_only_reply_bar_stub 0x7f0b0c16 (1 files): smali_classes5/X/0Cfx.smali
+clips_read_only_reply_bar_text 0x7f0b0c17 (1 files): smali_classes5/X/0Cfx.smali
+clips_refresh_container_view_stub 0x7f0b0c18 (1 files): smali_classes5/X/09FX.smali
+clips_refreshable_container 0x7f0b0c19 (1 files): smali_classes5/X/09FX.smali
+clips_remix_extend 0x7f0b0c1a (1 files): smali_classes8/X/0IvI.smali
+clips_remix_options_description 0x7f0b0c21 (1 files): smali_classes8/X/0IvI.smali
+clips_remix_options_header 0x7f0b0c22 (1 files): smali_classes8/X/0IvI.smali
+clips_remix_together 0x7f0b0c23 (1 files): smali_classes8/X/0IvI.smali
+clips_reply_bar_stub 0x7f0b0c27 (2 files): smali_classes22/X/0iJX.smali, smali_classes22/X/0U1Q.smali
+clips_repost_button 0x7f0b0c28 (1 files): smali_classes23/X/0eJD.smali
+clips_review_container 0x7f0b0c29 (2 files): smali_classes7/X/0MRH.smali, smali_classes8/X/033Q.smali
+clips_review_delete_button 0x7f0b0c2a (1 files): smali_classes22/X/0UVT.smali
+clips_review_filmstrip_view 0x7f0b0c2b (2 files): smali_classes8/X/0717.smali, smali_classes8/X/033Q.smali
+clips_review_loading_thumbnail 0x7f0b0c2c (2 files): smali_classes19/X/0X0S.smali, smali_classes8/X/033Q.smali
+clips_review_parent_container 0x7f0b0c2d (1 files): smali_classes19/X/0X0S.smali
+clips_review_play_mode 0x7f0b0c2e (2 files): smali_classes19/X/0X0S.smali, smali_classes8/X/033Q.smali
+clips_review_progress_bar 0x7f0b0c2f (2 files): smali_classes19/X/0X0S.smali, smali_classes8/X/033Q.smali
+clips_review_spinner 0x7f0b0c30 (2 files): smali_classes19/X/0X0S.smali, smali_classes8/X/033Q.smali
+clips_review_trim_button 0x7f0b0c31 (1 files): smali_classes22/X/0UVT.smali
+clips_right_action_button 0x7f0b0c32 (1 files): smali_classes8/instagram/features/creation/capture/quickcapture/sundial/ClipsPostCaptureController.smali
+clips_scrolling_refresh_container_view_stub 0x7f0b0c33 (1 files): smali_classes5/X/0CuQ.smali
+clips_self_view_footer_navbar_button_container 0x7f0b0c35 (1 files): smali_classes5/X/0LVA.smali
+clips_self_view_footer_navbar_stub 0x7f0b0c37 (1 files): smali_classes5/X/0LVA.smali
+clips_self_view_right_side_buttons_container 0x7f0b0c38 (1 files): smali_classes5/X/0LVA.smali
+clips_separate_remix_option 0x7f0b0c3a (1 files): smali_classes8/X/0IvI.smali
+clips_separate_sequence_option 0x7f0b0c3b (1 files): smali_classes8/X/0IvI.smali
+clips_setting_row_stub 0x7f0b0c3e (1 files): smali_classes9/X/0D3L.smali
+clips_sfplt_menu_click_handler 0x7f0b0c3f (1 files): smali_classes6/X/04H2.smali
+clips_sfplt_menu_dismiss_handler 0x7f0b0c40 (1 files): smali_classes6/X/04H2.smali
+clips_single_image_ads_media_content 0x7f0b0c41 (5 files): smali_classes13/X/0BSG.smali, smali_classes23/X/0c3I.smali, smali_classes5/X/0LTa.smali, smali_classes5/X/09WS.smali, smali_classes7/X/0Cn3.smali
+clips_single_image_media_content 0x7f0b0c42 (2 files): smali_classes5/X/0KyR.smali, smali_classes7/X/0Cn3.smali
+clips_single_media_component 0x7f0b0c43 (1 files): smali_classes5/X/0KyR.smali
+clips_sound_sync_audition 0x7f0b0c45 (1 files): smali_classes15/X/0RLR.smali
+clips_spin_text_sticker_stub 0x7f0b0c47 (1 files): smali_classes8/X/0GPj.smali
+clips_sponsored_label 0x7f0b0c48 (1 files): smali_classes16/X/0XJp.smali
+clips_sponsored_pool_debug_overlay 0x7f0b0c49 (1 files): smali_classes16/X/0C49.smali
+clips_stacked_timeline_bottom_sheet_list_view 0x7f0b0c4a (1 files): smali_classes19/X/0Y8B.smali
+clips_stacked_timeline_bottom_sheet_list_view_category_tab 0x7f0b0c4b (1 files): smali_classes13/X/0CR7.smali
+clips_stacked_timeline_editing_single_tap_icon 0x7f0b0c4c (1 files): smali_classes8/X/0Hff.smali
+clips_stacked_timeline_editing_single_tap_icon_stub 0x7f0b0c4d (1 files): smali_classes8/X/0Hff.smali
+clips_stacked_timeline_swipe_up_helper_text 0x7f0b0c4e (1 files): smali_classes8/instagram/features/creation/capture/quickcapture/sundial/ClipsPostCaptureController.smali
+clips_stacked_timeline_swipe_up_icon 0x7f0b0c4f (1 files): smali_classes8/instagram/features/creation/capture/quickcapture/sundial/ClipsPostCaptureController.smali
+clips_stacked_timeline_swipe_up_icon_container 0x7f0b0c50 (1 files): smali_classes8/instagram/features/creation/capture/quickcapture/sundial/ClipsPostCaptureController.smali
+clips_stacked_timeline_volume_controls 0x7f0b0c51 (1 files): smali_classes19/X/0Y8o.smali
+clips_stacked_timeline_volume_controls_apply_all 0x7f0b0c52 (1 files): smali_classes19/X/0Y8o.smali
+clips_stacks_shortcut_stub 0x7f0b0c54 (1 files): smali_classes24/X/0U3v.smali
+clips_stories_tray_container 0x7f0b0c55 (2 files): smali_classes21/X/0SYr.smali, smali_classes5/X/0Co2.smali
+clips_stories_tray_container_overlay 0x7f0b0c56 (1 files): smali_classes5/X/0Co2.smali
+clips_su_paused_mute_button 0x7f0b0c57 (2 files): smali_classes16/X/0hai.smali, smali_classes16/X/0XMp.smali
+clips_su_paused_play_button 0x7f0b0c58 (2 files): smali_classes16/X/0hai.smali, smali_classes16/X/0XMp.smali
+clips_swipe_refresh_container 0x7f0b0c59 (1 files): smali_classes5/X/09FX.smali
+clips_tab 0x7f0b0c5a (2 files): smali/X/03cq.smali, smali_classes3/X/01uL.smali
+clips_tab_grid_recyclerview 0x7f0b0c5b (1 files): smali_classes16/X/0Xbw.smali
+clips_tab_grid_shimmer_container 0x7f0b0c5c (1 files): smali_classes16/X/0Xbw.smali
+clips_tab_view_pager 0x7f0b0c5d (1 files): smali_classes5/X/0Acw.smali
+clips_teen_projects_question_prompt_stub 0x7f0b0c5e (1 files): smali_classes15/X/0SII.smali
+clips_template_browser_fragment_holder 0x7f0b0c5f (1 files): smali_classes15/X/0F8g.smali
+clips_template_browser_layout 0x7f0b0c61 (1 files): smali_classes16/X/0XfZ.smali
+clips_template_browser_section_content 0x7f0b0c62 (1 files): smali_classes16/X/0RVv.smali
+clips_template_browser_section_header 0x7f0b0c63 (1 files): smali_classes16/X/0RVv.smali
+clips_template_browser_tabbed_layout 0x7f0b0c64 (1 files): smali_classes13/X/0IYf.smali
+clips_template_browser_vertical_recycler_view 0x7f0b0c65 (1 files): smali_classes16/X/0XfZ.smali
+clips_timeline_compose_redo_button 0x7f0b0c66 (1 files): smali_classes21/X/0SSV.smali
+clips_timeline_editor_single_tap_icon 0x7f0b0c68 (1 files): smali_classes8/instagram/features/creation/capture/quickcapture/sundial/ClipsTimelineEditorDrawerController.smali
+clips_timeline_transcript_edit_recycler_view 0x7f0b0c69 (1 files): smali_classes24/X/0qn5.smali
+clips_tooltip_chevron_icon 0x7f0b0c6a (2 files): smali_classes22/X/0nqL.smali, smali_classes28/X/0rXC.smali
+clips_tooltip_subtitle_text 0x7f0b0c6b (1 files): smali_classes22/X/0nqL.smali
+clips_tooltip_title_text 0x7f0b0c6c (2 files): smali_classes22/X/0nqL.smali, smali_classes28/X/0rXC.smali
+clips_top_level_container 0x7f0b0c6d (1 files): smali_classes7/X/0LPH.smali
+clips_top_of_feed_container 0x7f0b0c6e (1 files): smali_classes5/X/0Co2.smali
+clips_touchable_background 0x7f0b0c6f (1 files): smali_classes5/X/0Kt6.smali
+clips_trial_non_follower_headline 0x7f0b0c70 (2 files): smali_classes11/X/0GI5.smali, smali_classes11/X/0GLG.smali
+clips_trial_settings_button_layout 0x7f0b0c71 (2 files): smali_classes11/X/0GI5.smali, smali_classes11/X/0GLG.smali
+clips_trim_filmstrip_time_indicator 0x7f0b0c72 (1 files): smali_classes8/com/instagram/creation/capture/quickcapture/sundial/widget/filmstrip/ClipsTrimFilmstrip.smali
+clips_trim_filmstrip_view 0x7f0b0c73 (1 files): smali_classes8/com/instagram/creation/capture/quickcapture/sundial/widget/filmstrip/ClipsTrimFilmstrip.smali
+clips_ufi_component 0x7f0b0c75 (8 files): smali_classes10/X/0258.smali, smali_classes16/X/0dgQ.smali, smali_classes21/X/0VYS.smali, smali_classes23/X/0eLG.smali, smali_classes23/X/0e6j.smali, smali_classes24/X/0rZt.smali
+clips_ufi_more_button_component 0x7f0b0c78 (3 files): smali_classes16/X/0OK3.smali, smali_classes5/X/0BUo.smali, smali_classes5/X/0KwF.smali
+clips_video_container 0x7f0b0c7a (4 files): smali_classes13/X/0BV3.smali, smali_classes21/X/0ra8.smali, smali_classes5/X/0LB8.smali, smali_classes5/X/0GsQ.smali
+clips_video_layout 0x7f0b0c7b (1 files): smali_classes21/X/0hOs.smali
+clips_video_player 0x7f0b0c7c (1 files): smali_classes21/X/0ohv.smali
+clips_video_remix_camera_background 0x7f0b0c7d (3 files): smali_classes7/X/0LPH.smali, smali_classes7/X/0HcH.smali, smali_classes8/X/033Q.smali
+clips_viewer_action_bar 0x7f0b0c7e (6 files): smali_classes16/X/0gjx.smali, smali_classes20/X/0Rz4.smali, smali_classes23/X/0U9H.smali, smali_classes23/X/0VW7.smali, smali_classes5/X/0GQn.smali, smali_classes5/X/09MR.smali
+clips_viewer_action_bar_accessory_icon 0x7f0b0c7f (1 files): smali_classes15/X/0E33.smali
+clips_viewer_action_bar_pool_session 0x7f0b0c80 (3 files): smali_classes10/X/042X.smali, smali_classes10/X/0571.smali, smali_classes5/X/06FX.smali
+clips_viewer_action_bar_title 0x7f0b0c81 (2 files): smali_classes15/X/0E33.smali, smali_classes5/instagram/features/clips/viewer/actionbar/ClipsViewerActionBar.smali
+clips_viewer_action_bar_title_container 0x7f0b0c82 (5 files): smali_classes15/X/0E33.smali, smali_classes23/X/0VW7.smali, smali_classes5/X/09MR.smali, smali_classes5/X/0Tcn.smali, smali_classes5/instagram/features/clips/viewer/actionbar/ClipsViewerActionBar.smali
+clips_viewer_action_bar_wordmark_title_stub 0x7f0b0c84 (2 files): smali_classes15/X/0E33.smali, smali_classes5/instagram/features/clips/viewer/actionbar/ClipsViewerActionBar.smali
+clips_viewer_blend_settings_button 0x7f0b0c85 (1 files): smali_classes5/X/0LMc.smali
+clips_viewer_blend_social_context_pill 0x7f0b0c86 (1 files): smali_classes16/X/0XKq.smali
+clips_viewer_camera_button 0x7f0b0c87 (1 files): smali_classes5/X/0DZp.smali
+clips_viewer_common_currency_debug_overlay 0x7f0b0c89 (1 files): smali_classes5/X/0LVA.smali
+clips_viewer_container 0x7f0b0c8b (4 files): smali_classes21/X/0VSs.smali, smali_classes5/X/0LLc.smali, smali_classes5/X/09FX.smali, smali_classes5/X/0LVA.smali
+clips_viewer_content_notes_button 0x7f0b0c8c (1 files): smali_classes5/X/0Day.smali
+clips_viewer_cta_button 0x7f0b0c8d (1 files): smali_classes16/X/0QLQ.smali
+clips_viewer_cta_button_stub 0x7f0b0c8e (1 files): smali_classes16/X/0IVD.smali
+clips_viewer_debug_center_metadata_stub 0x7f0b0c90 (1 files): smali_classes16/X/0YfC.smali
+clips_viewer_debug_container_stub 0x7f0b0c92 (3 files): smali_classes16/X/0YfB.smali, smali_classes16/X/0YfC.smali, smali_classes5/X/09FX.smali
+clips_viewer_debug_delivery_infra_stub 0x7f0b0c94 (1 files): smali_classes16/X/0YfC.smali
+clips_viewer_debug_overlay 0x7f0b0c95 (1 files): smali_classes16/X/0YfC.smali
+clips_viewer_empty_state_container 0x7f0b0c97 (1 files): smali_classes5/X/0LVA.smali
+clips_viewer_empty_state_friending_unit_litho_container 0x7f0b0c98 (1 files): smali_classes5/X/0LVA.smali
+clips_viewer_high_intent_discovery_header_entrypoint_id 0x7f0b0c9c (1 files): smali_classes5/X/0DZN.smali
+clips_viewer_homecoming_opt_in_button 0x7f0b0c9e (1 files): smali_classes5/X/0LMc.smali
+clips_viewer_homecoming_opt_out_replace_button 0x7f0b0c9f (1 files): smali_classes5/X/0LMc.smali
+clips_viewer_insights_pill 0x7f0b0ca1 (1 files): smali_classes16/X/0XKq.smali
+clips_viewer_media_info 0x7f0b0ca3 (2 files): smali_classes13/X/0J72.smali, smali_classes13/X/0UpZ.smali
+clips_viewer_media_info_container 0x7f0b0ca4 (2 files): smali_classes13/X/0J72.smali, smali_classes13/instagram/features/creation/sharesheet/preview/ClipsViewerPreviewView.smali
+clips_viewer_pae_debug_overlay_stub 0x7f0b0ca6 (1 files): smali_classes16/X/0YfB.smali
+clips_viewer_search_button 0x7f0b0ca8 (1 files): smali_classes9/X/0234.smali
+clips_viewer_sfd_free_nav_debug_overlay_stub 0x7f0b0cac (1 files): smali_classes13/X/0PV2.smali
+clips_viewer_video_layout 0x7f0b0cad (5 files): smali_classes10/X/0258.smali, smali_classes16/X/0aiu.smali, smali_classes5/X/0FQn.smali, smali_classes5/X/0LB8.smali, smali_classes5/X/0Rae.smali
+clips_viewer_view_pager 0x7f0b0cae (3 files): smali_classes16/X/0gAG.smali, smali_classes24/X/0pw8.smali, smali_classes5/X/09FX.smali
+clips_voice_instructions_stub 0x7f0b0caf (1 files): smali_classes22/X/0U1Q.smali
+clips_voice_lock_stub 0x7f0b0cb1 (1 files): smali_classes22/X/0U1Q.smali
+clips_voice_recording_stub 0x7f0b0cb2 (1 files): smali_classes22/X/0U1Q.smali
+clips_your_algo_chip_fly_overlay_stub 0x7f0b0cb3 (1 files): smali_classes11/X/068w.smali
+close_reply_bar_icon 0x7f0b0cc8 (1 files): smali_classes4/X/03PB.smali
+closed_caption_item_radio 0x7f0b0cca (1 files): smali_classes19/X/0XYe.smali
+closed_caption_option_item 0x7f0b0ccb (1 files): smali_classes19/X/0XYe.smali
+comment_action_button_stub 0x7f0b0d7a (1 files): smali_classes12/X/0CWa.smali
+comment_author_imageview 0x7f0b0d7b (1 files): smali_classes11/X/0CEF.smali
+comment_background 0x7f0b0d7c (2 files): smali_classes21/X/0T1r.smali, smali_classes8/X/065X.smali
+comment_button 0x7f0b0d7e (2 files): smali_classes18/X/0Su7.smali, smali_classes5/X/0KxU.smali
+comment_button_container 0x7f0b0d7f (1 files): smali_classes13/X/0Yo0.smali
+comment_composer 0x7f0b0d80 (1 files): smali_classes12/X/0SlX.smali
+comment_composer_animated_image_picker_button 0x7f0b0d81 (1 files): smali_classes7/X/0E5m.smali
+comment_composer_appreciation_gift_button 0x7f0b0d82 (2 files): smali_classes7/X/0E5m.smali, smali_classes7/X/0Edg.smali
+comment_composer_container_updated_stub 0x7f0b0d84 (1 files): smali_classes7/X/0E5m.smali
+comment_composer_edit_text 0x7f0b0d85 (3 files): smali_classes12/X/0R3G.smali, smali_classes12/X/0SlX.smali, smali_classes12/X/0QwF.smali
+comment_composer_gift_button 0x7f0b0d87 (1 files): smali_classes20/X/0Rz4.smali
+comment_composer_gift_hint 0x7f0b0d88 (2 files): smali_classes20/X/0Rz4.smali, smali_classes7/X/079D.smali
+comment_composer_inner_layout 0x7f0b0d89 (2 files): smali_classes16/X/0IVD.smali, smali_classes16/X/0bho.smali
+comment_composer_left_image_view 0x7f0b0d8a (2 files): smali_classes7/X/0E5m.smali, smali_classes7/X/0Edg.smali
+comment_composer_media_picker_button 0x7f0b0d8b (1 files): smali_classes7/X/0E5m.smali
+comment_composer_options_button 0x7f0b0d8c (1 files): smali_classes20/X/0Rz4.smali
+comment_composer_parent_updated 0x7f0b0d8d (1 files): smali_classes7/X/0E5m.smali
+comment_composer_post_button 0x7f0b0d8e (1 files): smali_classes20/X/0Rz4.smali
+comment_composer_read_only_footer_stub 0x7f0b0d90 (1 files): smali_classes7/X/0E5m.smali
+comment_composer_sticker_suggestion 0x7f0b0d91 (1 files): smali_classes7/X/0E5m.smali
+comment_composer_text_parent 0x7f0b0d92 (2 files): smali_classes7/X/0E5m.smali, smali_classes7/X/0Edg.smali
+comment_composer_text_view 0x7f0b0d93 (2 files): smali_classes16/X/0IVD.smali, smali_classes16/X/0YgA.smali
+comment_composer_timestamp_button 0x7f0b0d94 (1 files): smali_classes7/X/0E5m.smali
+comment_container 0x7f0b0d95 (3 files): smali_classes12/X/0D0s.smali, smali_classes12/X/0CWa.smali, smali_classes21/X/0T1r.smali
+comment_container_stub 0x7f0b0d96 (2 files): smali_classes3/X/00gV.smali, smali_classes3/X/00k2.smali
+comment_count 0x7f0b0d97 (4 files): smali_classes13/instagram/features/creation/sharesheet/preview/ClipsViewerPreviewView.smali, smali_classes18/X/0Su7.smali, smali_classes19/X/0ceS.smali, smali_classes5/X/0KwF.smali
+comment_cta_header_cta_button 0x7f0b0d98 (1 files): smali_classes16/X/0I9J.smali
+comment_cta_header_cta_main_title 0x7f0b0d99 (1 files): smali_classes16/X/0I9J.smali
+comment_cta_header_cta_subtitle 0x7f0b0d9a (1 files): smali_classes16/X/0I9J.smali
+comment_cta_header_cta_verified_badge 0x7f0b0d9b (1 files): smali_classes16/X/0I9J.smali
+comment_cta_header_imageview 0x7f0b0d9c (1 files): smali_classes16/X/0I9J.smali
+comment_cta_header_main_layout 0x7f0b0d9d (1 files): smali_classes16/X/0I9J.smali
+comment_cta_header_stub 0x7f0b0d9f (1 files): smali_classes7/X/0E5m.smali
+comment_destination_card_self_anchored 0x7f0b0da1 (2 files): smali_classes16/X/0R2n.smali, smali_classes24/X/0T36.smali
+comment_edit_text_stub 0x7f0b0da2 (1 files): smali_classes27/X/0p4C.smali
+comment_emoji_picker_v1_emoji_container 0x7f0b0da3 (2 files): smali_classes22/X/0dp7.smali, smali_classes22/X/0lZG.smali
+comment_emoji_picker_v1_parent 0x7f0b0da4 (2 files): smali_classes18/X/0WBw.smali, smali_classes22/X/0lZG.smali
+comment_empty_state_view 0x7f0b0da5 (1 files): smali_classes21/X/0nsc.smali
+comment_face_1 0x7f0b0da6 (1 files): smali_classes21/X/0T1r.smali
+comment_face_2 0x7f0b0da7 (1 files): smali_classes21/X/0T1r.smali
+comment_face_3 0x7f0b0da8 (1 files): smali_classes21/X/0T1r.smali
+comment_face_swarm 0x7f0b0da9 (1 files): smali_classes13/X/0Yo0.smali
+comment_facepile_gif_stub 0x7f0b0dad (1 files): smali_classes18/X/0Sqc.smali
+comment_facepile_stub 0x7f0b0dae (1 files): smali_classes18/X/0Sqc.smali
+comment_featured_image_stub 0x7f0b0daf (1 files): smali_classes12/X/0CWa.smali
+comment_leaderboard_trophy_rank 0x7f0b0db3 (1 files): smali_classes12/X/0RlZ.smali
+comment_leaderboard_trophy_stub 0x7f0b0db4 (1 files): smali_classes12/X/0D0s.smali
+comment_message 0x7f0b0db6 (1 files): smali_classes12/X/0CWa.smali
+comment_overswipe_affordance 0x7f0b0db7 (1 files): smali_classes7/X/0E5m.smali
+comment_overswipe_dismiss_container 0x7f0b0db8 (1 files): smali_classes7/X/0E5m.smali
+comment_pin_icon 0x7f0b0db9 (1 files): smali_classes12/X/0D0s.smali
+comment_poll_divider 0x7f0b0dbb (1 files): smali_classes13/instagram/features/clips/edit/ClipsEditMetadataController.smali
+comment_previews_compose_view 0x7f0b0dbd (1 files): smali_classes18/X/0RTZ.smali
+comment_profile_emoji_anchor_overlay_stub 0x7f0b0dbe (1 files): smali_classes12/X/0CWa.smali
+comment_profile_emoji_overlay_stub 0x7f0b0dbf (1 files): smali_classes12/X/0CWa.smali
+comment_profile_imageview 0x7f0b0dc1 (3 files): smali_classes21/X/0T1r.smali, smali_classes22/X/0SWC.smali, smali_classes8/X/065X.smali
+comment_profile_imageview_1 0x7f0b0dc2 (1 files): smali_classes21/X/0T1r.smali
+comment_profile_imageview_2 0x7f0b0dc3 (1 files): smali_classes21/X/0T1r.smali
+comment_profile_imageview_3 0x7f0b0dc4 (1 files): smali_classes21/X/0T1r.smali
+comment_profile_imageview_container_1 0x7f0b0dc5 (1 files): smali_classes21/X/0T1r.smali
+comment_profile_imageview_container_2 0x7f0b0dc6 (1 files): smali_classes21/X/0T1r.smali
+comment_profile_imageview_container_3 0x7f0b0dc7 (1 files): smali_classes21/X/0T1r.smali
+comment_prompt_footnote_stub 0x7f0b0dc9 (1 files): smali_classes13/instagram/features/clips/edit/ClipsEditMetadataController.smali
+comment_prompt_input_text_view 0x7f0b0dca (1 files): smali_classes13/X/0J2y.smali
+comment_prompt_stub 0x7f0b0dcb (1 files): smali_classes13/instagram/features/creation/fragment/EditMediaInfoFragment.smali
+comment_reply_button 0x7f0b0dcd (1 files): smali_classes11/X/0CEF.smali
+comment_row_overflow_button 0x7f0b0dce (1 files): smali_classes11/X/0CEF.smali
+comment_row_view 0x7f0b0dcf (1 files): smali_classes7/X/0Dcb.smali
+comment_row_view_container 0x7f0b0dd0 (1 files): smali_classes7/X/0Dcb.smali
+comment_social_context_header_litho 0x7f0b0dd1 (1 files): smali_classes7/X/0E5m.smali
+comment_text_container 0x7f0b0dd2 (1 files): smali_classes12/X/0D0s.smali
+comment_text_posting 0x7f0b0dd3 (1 files): smali_classes12/X/0D0s.smali
+comment_text_subtitle 0x7f0b0dd4 (1 files): smali_classes12/X/0D0s.smali
+comment_text_subtitle_container 0x7f0b0dd5 (1 files): smali_classes12/X/0D0s.smali
+comment_text_title 0x7f0b0dd6 (1 files): smali_classes12/X/0D0s.smali
+comment_text_title_container 0x7f0b0dd7 (1 files): smali_classes12/X/0D0s.smali
+comment_textview 0x7f0b0dd8 (3 files): smali_classes11/X/0CEF.smali, smali_classes21/X/0T1r.smali, smali_classes8/X/065X.smali
+comment_timestamp 0x7f0b0dd9 (1 files): smali_classes11/X/0CEF.smali
+comment_title 0x7f0b0dda (1 files): smali_classes11/X/0CEF.smali
+comment_xar_disclosure_banner 0x7f0b0ddc (2 files): smali_classes16/X/0WMQ.smali, smali_classes23/X/0Y2H.smali
+comments_composer_bottom_padding 0x7f0b0ddd (1 files): smali_classes7/X/0Edg.smali
+comments_container 0x7f0b0dde (6 files): smali_classes16/X/0C49.smali, smali_classes23/X/0nr0.smali, smali_classes23/X/0XTI.smali, smali_classes5/X/0Pxv.smali, smali_classes5/X/0Pxy.smali, smali_classes5/com/instagram/comments/twopane/CommentsTwoPaneLayout.smali
+comments_divider 0x7f0b0ddf (1 files): smali_classes5/com/instagram/comments/twopane/CommentsTwoPaneLayout.smali
+comments_iab_card_fragment_container_view 0x7f0b0de0 (1 files): smali_classes21/X/0lp8.smali
+comments_number 0x7f0b0de1 (2 files): smali_classes25/X/0X83.smali, smali_classes7/X/0MQt.smali
+comments_number_counter 0x7f0b0de2 (1 files): smali_classes25/X/0X83.smali
+comments_pane 0x7f0b0de3 (1 files): smali_classes5/com/instagram/comments/twopane/CommentsTwoPaneLayout.smali
+comments_title 0x7f0b0de4 (1 files): smali_classes5/com/instagram/comments/twopane/CommentsTwoPaneLayout.smali
+comments_view_audience_text 0x7f0b0de5 (1 files): smali_classes18/X/0RTZ.smali
+comments_view_back_button_compose 0x7f0b0de6 (1 files): smali_classes18/X/0RTZ.smali
+comments_view_header_stub 0x7f0b0de8 (1 files): smali_classes18/X/0Rx6.smali
+community_chat_composer_buttons_horizontal_stub 0x7f0b0dfe (1 files): smali_classes4/X/02CB.smali
+community_chat_composer_buttons_vertical_stub 0x7f0b0e00 (1 files): smali_classes4/X/02CB.smali
+community_chat_composer_context_avatar 0x7f0b0e02 (1 files): smali_classes4/X/02CB.smali
+community_chat_composer_context_body 0x7f0b0e03 (1 files): smali_classes4/X/02CB.smali
+community_chat_composer_context_headline 0x7f0b0e04 (1 files): smali_classes4/X/02CB.smali
+compose_view_saveable_id_tag 0x7f0b0e3c (4 files): smali_classes2/androidx/compose/ui/platform/AndroidComposeView.smali, smali_classes23/X/0cS4.smali, smali_classes23/androidx/compose/ui/window/PopupLayout.smali, smali_classes31/X/0vn1.smali
+composer_ai_animation_stub 0x7f0b0e3d (1 files): smali_classes5/X/0Ift.smali
+composer_camera_button_stub 0x7f0b0e40 (1 files): smali_classes5/X/0Ift.smali
+composer_container 0x7f0b0e41 (2 files): smali_classes13/X/0IZX.smali, smali_classes18/X/0W5O.smali
+composer_content_container 0x7f0b0e42 (3 files): smali_classes4/X/03Kv.smali, smali_classes4/X/03Jo.smali, smali_classes7/X/0MIZ.smali
+composer_divider 0x7f0b0e43 (2 files): smali_classes4/X/05Aq.smali, smali_classes8/X/0GnD.smali
+composer_media_thumbnail 0x7f0b0e44 (1 files): smali_classes7/X/0E5m.smali
+composer_music_editor_stub 0x7f0b0e45 (1 files): smali_classes15/X/0R7R.smali
+composer_music_remove_song_stub 0x7f0b0e46 (1 files): smali_classes15/X/0R7R.smali
+composer_overlay_top 0x7f0b0e47 (1 files): smali_classes4/X/03FD.smali
+composer_profile_picture 0x7f0b0e48 (1 files): smali_classes22/X/0dq4.smali
+composer_start_guideline 0x7f0b0e49 (1 files): smali_classes11/X/0454.smali
+composer_text 0x7f0b0e4a (2 files): smali_classes5/X/0Ift.smali, smali_classes8/X/0Gna.smali
+cowatch_audio_button 0x7f0b0f7d (1 files): smali_classes20/X/0SQ3.smali
+cowatch_bottom_audio_button 0x7f0b0f7e (1 files): smali_classes20/X/0SQ3.smali
+creator_inspiration_hub_audio_fragment_container 0x7f0b0fd5 (1 files): smali_classes11/X/0GYt.smali
+creator_inspiration_hub_audio_recycler_view 0x7f0b0fd6 (1 files): smali_classes11/X/0G5L.smali
+creator_inspiration_hub_clips_fragment_container 0x7f0b0fd7 (1 files): smali_classes11/X/0GYt.smali
+creator_inspiration_hub_top_audio_pills 0x7f0b0fdf (1 files): smali_classes11/X/0GSR.smali
+custom_action_bar 0x7f0b1054 (1 files): smali_classes13/X/0Q0Q.smali
+cutout_sticker_save_button 0x7f0b10a8 (1 files): smali_classes7/com/instagram/creation/capture/assetpicker/cutout/CutoutStickerCreationController.smali
+dialog_action_bar 0x7f0b1195 (1 files): smali_classes6/X/0IvR.smali
+dictionary_manager_action_bar 0x7f0b11a6 (1 files): smali_classes15/X/0R6T.smali
+direct_ai_voice_top_composer_content_view_stub 0x7f0b11c0 (1 files): smali_classes4/X/09KB.smali
+direct_blast_send_button_stub 0x7f0b11c4 (1 files): smali_classes7/X/0H8m.smali
+direct_channel_action_bar 0x7f0b11d1 (1 files): smali_classes11/X/0GoF.smali
+direct_clips_preview_video 0x7f0b11d8 (1 files): smali_classes13/X/0IXY.smali
+direct_composer_ai_suggested_replies 0x7f0b11dd (1 files): smali_classes4/X/03PY.smali
+direct_composer_igds_banner_stub 0x7f0b11df (3 files): smali_classes4/X/05Dq.smali, smali_classes4/X/05Ds.smali, smali_classes4/X/05Dt.smali
+direct_composer_igds_banner_upsell 0x7f0b11e0 (3 files): smali_classes4/X/05Dq.smali, smali_classes4/X/05Ds.smali, smali_classes4/X/05Dt.smali
+direct_composer_style_view_stub 0x7f0b11e1 (2 files): smali_classes21/X/0gDJ.smali, smali_classes4/X/03FD.smali
+direct_composer_voice_bottom_controls 0x7f0b11e2 (1 files): smali_classes4/X/03PY.smali
+direct_composer_voice_bottom_controls_stub 0x7f0b11e3 (1 files): smali_classes4/X/09KB.smali
+direct_composer_voice_lock_stub 0x7f0b11e4 (1 files): smali_classes4/X/03FD.smali
+direct_composer_voice_recording_stub_in_composer 0x7f0b11e5 (1 files): smali_classes4/X/03FD.smali
+direct_expiring_media_blur_image_stub 0x7f0b11f5 (1 files): smali_classes22/X/0dYL.smali
+direct_expiring_media_text_send_button 0x7f0b11f6 (1 files): smali_classes22/X/0dYL.smali
+direct_expiring_media_view_once_pause_sparkler_stub 0x7f0b11f7 (1 files): smali_classes22/X/0dYL.smali
+direct_expiring_media_viewer_composer_camera_button 0x7f0b11f8 (1 files): smali_classes22/X/0dYL.smali
+direct_expiring_media_viewer_composer_edit_text 0x7f0b11f9 (1 files): smali_classes22/X/0dYL.smali
+direct_expiring_media_viewer_container 0x7f0b11fa (1 files): smali_classes22/X/0dYL.smali
+direct_expiring_media_viewer_content 0x7f0b11fb (1 files): smali_classes22/X/0dYL.smali
+direct_expiring_media_viewer_volume_indicator 0x7f0b11fc (1 files): smali_classes22/X/0dYL.smali
+direct_group_photo_faceswarm 0x7f0b120a (1 files): smali_classes13/X/0UON.smali
+direct_group_photo_faceswarm_stub 0x7f0b120b (2 files): smali_classes11/X/0G2z.smali, smali_classes15/X/0Rhi.smali
+direct_inbox_action_bar 0x7f0b1210 (2 files): smali_classes11/X/0767.smali, smali_classes4/X/06Ss.smali
+direct_inbox_bulk_reply_composer_container 0x7f0b1211 (1 files): smali_classes11/X/0ONV.smali
+direct_inbox_null_state_send_button 0x7f0b122c (1 files): smali_classes4/X/06Ss.smali
+direct_interest_channel_action_bar 0x7f0b1243 (1 files): smali_classes11/X/0Gq7.smali
+direct_media_picker_root_container 0x7f0b1246 (2 files): smali_classes15/X/0R80.smali, smali_classes15/X/0R8O.smali
+direct_media_send_button 0x7f0b1247 (2 files): smali_classes15/X/0R8O.smali, smali_classes7/X/0H8m.smali
+direct_media_view_stub 0x7f0b1248 (1 files): smali_classes22/X/0dYL.smali
+direct_multi_media_hd_icon_view_stub 0x7f0b124a (1 files): smali_classes7/X/0PvC.smali
+direct_multi_media_play_icon_view_stub 0x7f0b124b (1 files): smali_classes7/X/0PvC.smali
+direct_multi_select_message_composer 0x7f0b124d (1 files): smali_classes6/X/01V8.smali
+direct_private_share_action_bar_container_view 0x7f0b1262 (1 files): smali_classes11/instagram/features/direct/fragment/sharesheet/DirectShareSheetFragment.smali
+direct_private_share_media_container_stub 0x7f0b126f (1 files): smali_classes6/X/01V8.smali
+direct_private_share_voice_button 0x7f0b127f (1 files): smali_classes21/X/0nQk.smali
+direct_recipient_picker_action_bar 0x7f0b128f (1 files): smali_classes11/X/0GBv.smali
+direct_send_button_multi_select 0x7f0b12b3 (1 files): smali_classes21/X/0nQk.smali
+direct_share_draft_saved_message_container 0x7f0b12bd (1 files): smali_classes11/instagram/features/direct/fragment/sharesheet/DirectShareSheetFragment.smali
+direct_share_media_container_recycler_view 0x7f0b12cf (1 files): smali_classes6/X/01V8.smali
+direct_share_media_icon_stub 0x7f0b12d0 (1 files): smali_classes21/X/0Y50.smali
+direct_story_reply_original_media_attribution_stub 0x7f0b12f3 (1 files): smali_classes22/X/0dYL.smali
+direct_story_reply_original_media_attribution_text 0x7f0b12f4 (1 files): smali_classes22/instagram/features/direct/visual/internal/DirectVisualMessageViewerController.smali
+direct_suggested_media_overlay_stub 0x7f0b12f7 (1 files): smali_classes15/X/0S2x.smali
+direct_thread_business_chat_action_bar 0x7f0b1302 (3 files): smali_classes2/X/08vU.smali, smali_classes4/X/02Ls.smali, smali_classes6/X/0Ky1.smali
+direct_thread_content_below_action_bar 0x7f0b1304 (9 files): smali_classes16/X/0H1V.smali, smali_classes17/X/0axY.smali, smali_classes28/X/0ryE.smali, smali_classes4/X/02Ls.smali, smali_classes4/X/02CB.smali, smali_classes4/X/08Sn.smali
+direct_thread_toggle_action_bar 0x7f0b131c (2 files): smali_classes4/X/02CB.smali, smali_classes4/X/02Bo.smali
+direct_thread_view_layout_tag_key 0x7f0b131e (4 files): smali_classes4/X/0Ck1.smali, smali_classes4/instagram/features/direct/messagethread/DirectMessageListLinearLayoutManager.smali, smali_classes7/X/0GCI.smali, smali_classes7/X/0MOL.smali
+direct_visual_message_blur_image_view 0x7f0b1322 (1 files): smali_classes22/instagram/features/direct/visual/internal/DirectVisualMessageViewerController.smali
+direct_visual_message_digest 0x7f0b1323 (1 files): smali_classes7/X/0FzJ.smali
+direct_visual_message_icon 0x7f0b1324 (1 files): smali_classes7/X/0FzJ.smali
+direct_visual_message_progress 0x7f0b1325 (1 files): smali_classes7/X/0FzJ.smali
+direct_visual_message_viewer_action_button 0x7f0b1326 (1 files): smali_classes22/X/0dYL.smali
+direct_visual_message_viewer_action_button_container 0x7f0b1327 (1 files): smali_classes22/X/0dYL.smali
+direct_visual_message_viewer_composer 0x7f0b1328 (1 files): smali_classes22/X/0dYL.smali
+direct_visual_message_viewer_composer_container 0x7f0b1329 (2 files): smali_classes22/X/0ohX.smali, smali_classes22/X/0dYL.smali
+direct_visual_message_viewer_emoji_animation_stub 0x7f0b132b (1 files): smali_classes22/X/0dYL.smali
+direct_visual_message_viewer_fragment_image_view_id 0x7f0b132c (2 files): smali_classes22/X/0dYL.smali, smali_classes22/instagram/features/direct/visual/internal/DirectVisualMessageViewerController.smali
+direct_visual_message_viewer_new_compose_container 0x7f0b132d (1 files): smali_classes22/X/0dYL.smali
+direct_visual_message_viewer_quick_reactions_container 0x7f0b132e (1 files): smali_classes22/X/0dYL.smali
+direct_visual_message_viewer_reaction_sheet_button 0x7f0b132f (1 files): smali_classes22/X/0dYL.smali
+direct_visual_message_viewer_root_container 0x7f0b1330 (1 files): smali_classes22/X/0dYL.smali
+direct_visual_message_viewer_self_view_footer_container 0x7f0b1331 (1 files): smali_classes22/X/0ohX.smali
+direct_voice_messaging_composer_background 0x7f0b1336 (2 files): smali_classes22/X/0ooG.smali, smali_classes4/X/09KB.smali
+direct_voice_messaging_composer_chronometer 0x7f0b1337 (1 files): smali_classes4/X/09KB.smali
+direct_voice_messaging_composer_send 0x7f0b1338 (1 files): smali_classes4/X/09KB.smali
+direct_voice_messaging_composer_start_stop_stub 0x7f0b1339 (1 files): smali_classes4/X/09KB.smali
+direct_voice_messaging_composer_trash_can 0x7f0b133a (1 files): smali_classes4/X/09KB.smali
+direct_voice_messaging_instructions_stub 0x7f0b133c (4 files): smali_classes11/X/0GMg.smali, smali_classes4/X/03FD.smali, smali_classes4/com/instagram/direct/fragment/permanentmedia/DirectAggregatedMediaViewerController.smali, smali_classes7/X/0Fig.smali
+direct_voice_messaging_instructions_text_view 0x7f0b133d (2 files): smali_classes22/X/0ooG.smali, smali_classes4/X/09KB.smali
+direct_voice_messaging_visualizer 0x7f0b133f (1 files): smali_classes4/X/09KB.smali
+direct_voice_messaging_visualizer_container 0x7f0b1340 (1 files): smali_classes4/X/09KB.smali
+disabled_composer_text_container 0x7f0b1347 (1 files): smali_classes13/X/0WwP.smali
+discard_clips_button 0x7f0b134e (1 files): smali_classes8/X/033Q.smali
+dmm_composer_block_divider 0x7f0b13a8 (1 files): smali_classes4/X/05B8.smali
+dmm_composer_block_first_button 0x7f0b13a9 (1 files): smali_classes4/X/08Pp.smali
+dmm_composer_block_message 0x7f0b13aa (1 files): smali_classes4/X/08Pp.smali
+dmm_composer_block_second_button 0x7f0b13ab (1 files): smali_classes4/X/08Pp.smali
+dmm_composer_block_title 0x7f0b13ac (1 files): smali_classes4/X/08Pp.smali
+doodles_send_button 0x7f0b13cb (1 files): smali_classes20/X/0Rz6.smali
+draft_rename_save_button 0x7f0b1414 (1 files): smali_classes13/X/0J1a.smali
+draft_rename_save_nav_button 0x7f0b1415 (1 files): smali_classes13/X/0J1a.smali
+drawer_save_button 0x7f0b143b (1 files): smali_classes8/instagram/features/creation/capture/quickcapture/sundial/ClipsTimelineEditorDrawerController.smali
+dynamic_fragment_container 0x7f0b1464 (2 files): smali_classes11/X/0GBv.smali, smali_classes11/X/0Rmw.smali
+dynamic_overlay_end_bar 0x7f0b1465 (1 files): smali_classes15/X/0G6b.smali
+dynamic_overlay_start_bar 0x7f0b1466 (1 files): smali_classes15/X/0G6b.smali
+dynamic_tab 0x7f0b1467 (1 files): smali/X/03cq.smali
+dynamic_tab_host_pager 0x7f0b1468 (1 files): smali_classes15/X/0RMU.smali
+dynamic_tab_pane_container 0x7f0b1469 (1 files): smali_classes15/X/0RJT.smali
+dynamic_tab_pane_content 0x7f0b146a (1 files): smali_classes15/X/0RJT.smali
+dynamic_tab_pane_loading_spinner 0x7f0b146b (1 files): smali_classes15/X/0RJT.smali
+dynamic_tab_pane_preview_overlay_stub 0x7f0b146d (1 files): smali_classes15/X/0RJT.smali
+dynamic_tab_switcher_action_bar 0x7f0b146e (1 files): smali_classes15/X/0RMU.smali
+dynamic_tab_switcher_background 0x7f0b146f (1 files): smali_classes15/X/0RMU.smali
+dynamic_tab_switcher_header 0x7f0b1470 (1 files): smali_classes15/X/0RMU.smali
+dynamic_tab_switcher_page_indicator 0x7f0b1471 (1 files): smali_classes15/X/0RMU.smali
+dynamic_tab_switcher_stub 0x7f0b1472 (1 files): smali_classes15/X/0RMU.smali
+dynamic_text_view 0x7f0b1473 (2 files): smali_classes22/X/0oAS.smali, smali_classes6/X/0AZW.smali
+edit_media_caption 0x7f0b14a4 (1 files): smali_classes13/instagram/features/creation/fragment/EditMediaInfoFragment.smali
+edit_media_multiple_caption_label 0x7f0b14aa (1 files): smali_classes13/instagram/features/creation/fragment/EditMediaInfoFragment.smali
+emoji_reaction_bar 0x7f0b1526 (1 files): smali_classes22/X/0U1R.smali
+emoji_reaction_bar_title 0x7f0b1527 (1 files): smali_classes22/X/0U1R.smali
+empty_saved_and_audio_view 0x7f0b154e (1 files): smali_classes16/X/0XfZ.smali
+empty_saved_and_audio_view_button 0x7f0b154f (1 files): smali_classes16/X/0XfZ.smali
+enable_crossposting_composer_banner_viewstub 0x7f0b1572 (1 files): smali_classes4/X/04y9.smali
+exo_audio_track 0x7f0b160e (1 files): smali_classes27/fb/androidx/media3/ui/PlayerView.smali
+explore_action_bar 0x7f0b1656 (1 files): smali_classes6/X/0J3l.smali
+explore_action_bar_container 0x7f0b1657 (1 files): smali_classes21/com/instagram/discovery/actionbar/ExploreActionBar.smali
+explore_action_bar_plus_button_stub 0x7f0b1659 (1 files): smali_classes21/com/instagram/discovery/actionbar/ExploreActionBar.smali
+explore_action_bar_right_button_stub 0x7f0b165a (1 files): smali_classes21/com/instagram/discovery/actionbar/ExploreActionBar.smali
+explore_action_bar_secondary_button_stub 0x7f0b165b (1 files): smali_classes21/com/instagram/discovery/actionbar/ExploreActionBar.smali
+explore_action_bar_sports_button_stub 0x7f0b165c (1 files): smali_classes21/com/instagram/discovery/actionbar/ExploreActionBar.smali
+explore_action_bar_stub 0x7f0b165d (4 files): smali_classes15/X/0D58.smali, smali_classes18/X/0dEG.smali, smali_classes18/X/0cd7.smali, smali_classes6/X/0J3l.smali
+explore_multi_hide_action_bar_container 0x7f0b1663 (1 files): smali_classes21/com/instagram/discovery/actionbar/ExploreActionBar.smali
+explore_multi_hide_action_bar_stub 0x7f0b1664 (1 files): smali_classes21/com/instagram/discovery/actionbar/ExploreActionBar.smali
+fade_in_follow_action_bar_view_stub 0x7f0b16bf (1 files): smali_classes16/com/instagram/profile/ui/fadeinfollowbutton/FadeInFollowButton.smali
+fake_action_bar 0x7f0b16c7 (1 files): smali_classes11/X/0Gs8.smali
+fake_action_bar_action_button 0x7f0b16c8 (1 files): smali_classes11/X/0Gs8.smali
+fake_action_bar_back_button 0x7f0b16c9 (1 files): smali_classes11/X/0Gs8.smali
+fake_action_bar_title 0x7f0b16ca (1 files): smali_classes11/X/0Gs8.smali
+faq_and_composer_card 0x7f0b16df (1 files): smali_classes6/X/0L4A.smali
+faq_and_composer_card_avatar_image 0x7f0b16e1 (1 files): smali_classes6/X/0L4A.smali
+faq_and_composer_card_container 0x7f0b16e2 (1 files): smali_classes6/X/0L4A.smali
+faq_and_composer_card_cta_button 0x7f0b16e3 (1 files): smali_classes6/X/0L4A.smali
+faq_and_composer_card_cta_layout 0x7f0b16e4 (1 files): smali_classes6/X/0L4A.smali
+faq_and_composer_card_dimmer_overlay 0x7f0b16e5 (1 files): smali_classes6/X/0L4A.smali
+faq_and_composer_card_disclaimer 0x7f0b16e6 (1 files): smali_classes6/X/0L4A.smali
+faq_and_composer_card_image_background 0x7f0b16e7 (1 files): smali_classes6/X/0L4A.smali
+faq_and_composer_card_stub 0x7f0b16e8 (1 files): smali_classes7/X/081w.smali
+faq_and_composer_card_without_cta 0x7f0b16ea (1 files): smali_classes6/X/0L4A.smali
+faq_and_composer_question_sticker_answer 0x7f0b16eb (1 files): smali_classes6/X/0L4A.smali
+feed_audio_pill 0x7f0b1750 (2 files): smali_classes19/X/0WxS.smali, smali_classes8/X/054V.smali
+feed_replace_audio_music_editor_stub 0x7f0b1796 (1 files): smali_classes15/X/0R7P.smali
+feed_replace_audio_music_remove_song_stub 0x7f0b1797 (1 files): smali_classes15/X/0R7P.smali
+feed_reshare_caption_container_stub 0x7f0b1799 (1 files): smali_classes6/X/0Gbq.smali
+feed_reshare_caption_text 0x7f0b179a (1 files): smali_classes6/X/0Gbw.smali
+feed_tab 0x7f0b17a6 (1 files): smali/X/03cq.smali
+feedback_composer_buttons_with_record_video_stub 0x7f0b17ab (1 files): smali_classes15/com/instagram/bugreporter/BugReportComposerFragment.smali
+fixed_media_header_audio_icon_stub 0x7f0b181a (1 files): smali_classes21/X/0g7z.smali
+floating_save_audio_button 0x7f0b184d (1 files): smali_classes22/X/0oKA.smali
+floating_save_audio_icon 0x7f0b184e (1 files): smali_classes22/X/0UY4.smali
+floating_save_audio_text 0x7f0b184f (1 files): smali_classes22/X/0UY4.smali
+footer_caption_button 0x7f0b18c2 (1 files): smali_classes13/X/0IYZ.smali
+full_filter_processing_audio_overlay_stub 0x7f0b199c (1 files): smali_classes8/X/0HeB.smali
+fullscreen_media_comment_image_view 0x7f0b19b1 (1 files): smali_classes15/X/0Wri.smali
+gallery_button_save_popout_image_stub 0x7f0b1a21 (1 files): smali_classes8/X/0ATC.smali
+ghost_writer_composer_edittext 0x7f0b1b2d (1 files): smali_classes8/com/instagram/creator/ghostwriter/ui/GhostWriterView.smali
+ghost_writer_composer_generate_button 0x7f0b1b2e (1 files): smali_classes8/com/instagram/creator/ghostwriter/ui/GhostWriterView.smali
+giphy_clips_error_text 0x7f0b1b4d (1 files): smali_classes22/instagram/features/creation/capture/quickcapture/thirdpartymedia/GiphyClipsBrowserFragment.smali
+giphy_clips_recyclerview 0x7f0b1b4e (1 files): smali_classes22/instagram/features/creation/capture/quickcapture/thirdpartymedia/GiphyClipsBrowserFragment.smali
+giphy_clips_tabs_recyclerview 0x7f0b1b50 (1 files): smali_classes13/instagram/features/creation/capture/quickcapture/thirdpartymedia/GiphyClipsBrowserCategoriesViewController.smali
+hall_pass_composer 0x7f0b1bf8 (1 files): smali_classes8/X/0HG2.smali
+hidden_thread_banner_composer_stub 0x7f0b1cb4 (2 files): smali_classes11/X/079T.smali, smali_classes4/X/08Pp.smali
+hide_comment_nux_bottom_button_layout 0x7f0b1cbc (1 files): smali_classes11/X/0Gqc.smali
+hide_comment_nux_bottom_sheet_scrollview 0x7f0b1cbe (1 files): smali_classes11/X/0Gqc.smali
+hide_comment_nux_headline_component 0x7f0b1cbf (1 files): smali_classes11/X/0Gqc.smali
+hide_more_comments_cell 0x7f0b1cc8 (2 files): smali_classes9/X/0CtY.smali, smali_classes9/X/0CyY.smali
+homecoming_feed_action_bar_title_view_stub 0x7f0b1cfb (1 files): smali_classes2/instagram/features/feed/mainfeed/actionbar/MainFeedActionBar.smali
+honolulu_camera_recording_timer 0x7f0b1d00 (1 files): smali_classes23/X/0p9z.smali
+igds_action_bar_divider_stub 0x7f0b1def (1 files): smali_classes22/X/0dZw.smali
+igds_action_bar_stub 0x7f0b1df0 (1 files): smali_classes22/X/0dZw.smali
+igds_action_bar_title 0x7f0b1df1 (1 files): smali_classes4/com/instagram/igds/components/actionbar/IgdsActionBar.smali
+igds_action_bar_title_icon 0x7f0b1df2 (1 files): smali_classes4/com/instagram/igds/components/actionbar/IgdsActionBar.smali
+iglive_audio_button 0x7f0b1ed6 (1 files): smali_classes21/X/0ra8.smali
+iglive_clips_chat_composer 0x7f0b1f15 (1 files): smali_classes12/X/0GtH.smali
+iglive_clips_chat_composer_avatar 0x7f0b1f16 (1 files): smali_classes12/X/0GtH.smali
+iglive_clips_chat_list 0x7f0b1f17 (1 files): smali_classes12/X/0GtH.smali
+iglive_clips_chat_pinned_comment 0x7f0b1f18 (1 files): smali_classes12/X/0GtH.smali
+iglive_clips_chat_pinned_comment_divider 0x7f0b1f19 (1 files): smali_classes12/X/0GtH.smali
+iglive_clips_chat_post 0x7f0b1f1a (1 files): smali_classes12/X/0GtH.smali
+iglive_clips_chat_row_author 0x7f0b1f1b (1 files): smali_classes12/X/0D0q.smali
+iglive_clips_chat_row_author_separator 0x7f0b1f1c (1 files): smali_classes12/X/0D0q.smali
+iglive_clips_chat_row_avatar 0x7f0b1f1d (1 files): smali_classes12/X/0D0q.smali
+iglive_clips_chat_row_header 0x7f0b1f1e (1 files): smali_classes12/X/0D0q.smali
+iglive_clips_chat_row_pin 0x7f0b1f1f (1 files): smali_classes12/X/0D0q.smali
+iglive_clips_chat_row_text 0x7f0b1f20 (1 files): smali_classes12/X/0D0q.smali
+iglive_clips_chat_row_time 0x7f0b1f21 (1 files): smali_classes12/X/0D0q.smali
+iglive_clips_chat_row_username 0x7f0b1f22 (1 files): smali_classes12/X/0D0q.smali
+iglive_clips_inline_heart_button 0x7f0b1f23 (1 files): smali_classes16/X/0elr.smali
+iglive_clips_inline_more_button 0x7f0b1f24 (1 files): smali_classes16/X/0elr.smali
+iglive_clips_inline_share_button 0x7f0b1f25 (1 files): smali_classes16/X/0elr.smali
+iglive_clips_inline_ufi_column 0x7f0b1f26 (1 files): smali_classes16/X/0elr.smali
+iglive_clips_inline_ufi_column_stub 0x7f0b1f27 (1 files): smali_classes16/X/0elr.smali
+iglive_comment_composer_container 0x7f0b1f2a (2 files): smali_classes12/X/0SlX.smali, smali_classes16/X/0elr.smali
+iglive_comment_list 0x7f0b1f2b (2 files): smali_classes12/X/0N5K.smali, smali_classes12/X/0C82.smali
+iglive_comment_pill_layout 0x7f0b1f2c (1 files): smali_classes7/X/079D.smali
+iglive_comment_wave_back_button 0x7f0b1f31 (1 files): smali_classes12/X/0996.smali
+iglive_comment_wave_back_button_stub 0x7f0b1f32 (1 files): smali_classes12/X/0996.smali
+iglive_comment_wave_button_stub 0x7f0b1f34 (1 files): smali_classes12/X/0CWa.smali
+iglive_comments_view_pager 0x7f0b1f35 (1 files): smali_classes7/X/079D.smali
+iglive_default_gift_quick_send_button 0x7f0b1f39 (1 files): smali_classes20/X/0ls3.smali
+iglive_gift_goal_quick_send_button 0x7f0b1f62 (1 files): smali_classes20/X/0ls3.smali
+iglive_pinned_comment_stub 0x7f0b1fc6 (1 files): smali_classes20/X/0Rz4.smali
+iglive_reactions_comments 0x7f0b1fd6 (8 files): smali_classes12/X/0N5K.smali, smali_classes12/X/0R3G.smali, smali_classes12/X/0Ugu.smali, smali_classes16/X/0elr.smali, smali_classes24/X/0V3T.smali, smali_classes5/X/0Lmz.smali
+iglive_reactions_comments_view_stub 0x7f0b1fd7 (2 files): smali_classes16/X/0elr.smali, smali_classes7/X/068N.smali
+iglive_reactions_composer 0x7f0b1fd8 (11 files): smali_classes12/X/0N6G.smali, smali_classes12/X/0N5K.smali, smali_classes12/X/0RlI.smali, smali_classes12/X/0R3G.smali, smali_classes12/X/0Ugu.smali, smali_classes12/X/0SlX.smali
+inline_gallery_send_button 0x7f0b2112 (1 files): smali_classes15/com/instagram/ui/widget/gallery/GalleryView.smali
+instant_experiences_save_autofill_dialog 0x7f0b2161 (1 files): smali_classes17/X/0krl.smali
+instant_reply_bar 0x7f0b2163 (2 files): smali_classes15/X/0XBp.smali, smali_classes20/X/0Rz4.smali
+instant_reply_welcome_message_content 0x7f0b2170 (1 files): smali_classes15/X/0XBp.smali
+intent_aware_ad_grid_profile_header_gradient 0x7f0b2187 (1 files): smali_classes2/X/0IaV.smali
+intent_aware_ad_grid_profile_header_gradient_non_clickable_area 0x7f0b2188 (1 files): smali_classes2/X/0IaV.smali
+intent_aware_ad_grid_profile_header_image_view 0x7f0b2189 (1 files): smali_classes2/X/0IaV.smali
+intent_aware_ad_grid_profile_header_image_view_container 0x7f0b218a (1 files): smali_classes2/X/0IaV.smali
+intent_aware_ad_pivot_card_profile_header_row 0x7f0b219a (1 files): smali_classes12/X/0CX3.smali
+intent_aware_ad_pivot_profile_header_image_view 0x7f0b21a3 (1 files): smali_classes12/X/0CX3.smali
+intent_aware_ad_pivot_profile_header_row_media_options 0x7f0b21a5 (1 files): smali_classes12/X/0CX3.smali
+intent_aware_ad_rifu_profile_header_image_view 0x7f0b21bb (1 files): smali_classes12/X/0CWe.smali
+interest_banner_reply_bar_stub 0x7f0b21df (1 files): smali_classes21/X/0ixz.smali
+interest_banner_send_button_container 0x7f0b21e1 (1 files): smali_classes21/X/0ixz.smali
+intermediate_viewer_action_bar 0x7f0b21f1 (2 files): smali_classes11/X/0GUj.smali, smali_classes4/com/instagram/direct/fragment/permanentmedia/DirectAggregatedMediaViewerController.smali
+intermediate_viewer_reply_bar 0x7f0b21f4 (3 files): smali_classes11/X/0GUj.smali, smali_classes11/X/0GLY.smali, smali_classes4/com/instagram/direct/fragment/permanentmedia/DirectAggregatedMediaViewerController.smali
+jobscheduler_analytics2_micro_batch 0x7f0b2253 (1 files): smali_classes5/X/092m.smali
+large_screen_action_bar 0x7f0b228d (1 files): smali_classes2/instagram/features/feed/mainfeed/actionbar/MainFeedActionBar.smali
+layout_bubble_comment_preview 0x7f0b22a5 (1 files): smali_classes8/X/065t.smali
+layout_captured_preview_audio_toggle_button 0x7f0b22ab (1 files): smali_classes15/X/0G1G.smali
+layout_comment_composer_avatar 0x7f0b22af (1 files): smali_classes7/X/0Put.smali
+layout_comment_composer_callout 0x7f0b22b0 (1 files): smali_classes7/X/0Put.smali
+layout_comment_composer_container 0x7f0b22b1 (1 files): smali_classes7/X/0Put.smali
+layout_comment_composer_edittext_container 0x7f0b22b2 (1 files): smali_classes7/X/0Put.smali
+layout_comment_composer_emoji_picker_v1_stub 0x7f0b22b3 (1 files): smali_classes7/X/0Put.smali
+layout_comment_thread_animated_image_picker_button 0x7f0b22b8 (1 files): smali_classes7/X/0Put.smali
+layout_comment_thread_edittext 0x7f0b22b9 (2 files): smali_classes7/X/0E5m.smali, smali_classes7/X/0Put.smali
+layout_comment_thread_edittext_multiline 0x7f0b22ba (1 files): smali_classes7/X/0E5m.smali
+layout_comment_thread_gift_button 0x7f0b22bb (1 files): smali_classes7/X/0Put.smali
+layout_comment_thread_mention_button 0x7f0b22bc (1 files): smali_classes7/X/0Put.smali
+layout_comment_thread_parent 0x7f0b22bd (1 files): smali_classes12/X/0GYR.smali
+layout_comment_thread_post_button_click_area 0x7f0b22be (1 files): smali_classes7/X/0Put.smali
+layout_comment_thread_post_button_icon 0x7f0b22bf (2 files): smali_classes7/X/0E5m.smali, smali_classes7/X/0Put.smali
+layout_direct_reply_composer 0x7f0b22d0 (1 files): smali_classes22/X/0dp7.smali
+layout_direct_reply_composer_emoji_picker_stub 0x7f0b22d1 (1 files): smali_classes22/X/0dp7.smali
+layout_location_detail_action_bar 0x7f0b22e8 (1 files): smali_classes16/com/instagram/discovery/mediamap/fragment/LocationDetailFragment.smali
+layout_meta_ai_voice_session_notification 0x7f0b22ea (2 files): smali_classes17/X/0E55.smali, smali_classes4/X/02CB.smali
+layout_meta_ai_voice_session_notification_stub 0x7f0b22eb (2 files): smali_classes17/X/0E55.smali, smali_classes4/X/02CB.smali
+layout_story_comments_as_caption_entrypoint 0x7f0b22fe (2 files): smali_classes8/X/065t.smali, smali_classes8/X/0GnD.smali
+layout_story_comments_as_caption_preview 0x7f0b22ff (1 files): smali_classes8/X/065t.smali
+layout_voice_message_bar_stub 0x7f0b2313 (2 files): smali_classes2/X/01zG.smali, smali_classes2/com/instagram/mainactivity/InstagramMainActivity.smali
+left_action_bar_buttons 0x7f0b23a8 (1 files): smali_classes7/com/instagram/profile/actionbar/ProfileActionBar.smali
+limited_comment_row 0x7f0b23e4 (1 files): smali_classes12/X/0PBW.smali
+listener_id_for_direct_visual_message_item_viewer_image_binding 0x7f0b244d (2 files): smali_classes22/X/0dYL.smali, smali_classes22/instagram/features/direct/visual/internal/DirectVisualMessageViewerController.smali
+ll_download_failed_container 0x7f0b2496 (1 files): smali_classes23/X/0fEH.smali
+location_detail_action_bar_sub_title 0x7f0b24c4 (1 files): smali_classes16/com/instagram/discovery/mediamap/fragment/LocationDetailFragment.smali
+location_detail_action_bar_sub_title_2 0x7f0b24c5 (1 files): smali_classes16/com/instagram/discovery/mediamap/fragment/LocationDetailFragment.smali
+location_detail_action_bar_title 0x7f0b24c6 (1 files): smali_classes16/com/instagram/discovery/mediamap/fragment/LocationDetailFragment.smali
+location_detail_action_bar_title_layout 0x7f0b24c7 (1 files): smali_classes16/com/instagram/discovery/mediamap/fragment/LocationDetailFragment.smali
+long_form_caption 0x7f0b2528 (1 files): smali_classes20/X/0Rz4.smali
+m2_audio_chevron 0x7f0b2566 (1 files): smali_classes13/instagram/features/creation/fragment/EditMediaInfoFragment.smali
+m2_audio_icon 0x7f0b2567 (1 files): smali_classes13/instagram/features/creation/fragment/EditMediaInfoFragment.smali
+m2_audio_primary_text 0x7f0b2568 (1 files): smali_classes13/instagram/features/creation/fragment/EditMediaInfoFragment.smali
+m2_audio_row 0x7f0b2569 (1 files): smali_classes13/instagram/features/creation/fragment/EditMediaInfoFragment.smali
+m2_audio_secondary_text 0x7f0b256a (1 files): smali_classes13/instagram/features/creation/fragment/EditMediaInfoFragment.smali
+madrid_composer_block_avatar 0x7f0b2588 (1 files): smali_classes4/X/08TN.smali
+madrid_composer_block_avatar_badge 0x7f0b2589 (1 files): smali_classes4/X/08TN.smali
+madrid_composer_block_body 0x7f0b258a (1 files): smali_classes4/X/08TN.smali
+madrid_composer_block_button 0x7f0b258b (1 files): smali_classes4/X/08TN.smali
+madrid_composer_block_stub 0x7f0b258c (1 files): smali_classes4/X/08Pp.smali
+madrid_composer_block_title 0x7f0b258d (1 files): smali_classes4/X/08TN.smali
+main_feed_action_bar 0x7f0b259d (4 files): smali_classes2/X/04eg.smali, smali_classes2/X/04kN.smali, smali_classes2/X/02pW.smali, smali_classes20/X/0Rz4.smali
+main_feed_action_bar_container 0x7f0b259e (1 files): smali_classes2/X/04kN.smali
+media_caption_component 0x7f0b2610 (1 files): smali_classes3/X/01Oh.smali
+media_edit_action_bar 0x7f0b2623 (1 files): smali_classes7/instagram/features/creation/activity/MediaCaptureActivity.smali
+media_edit_action_bar_wrapper 0x7f0b2624 (1 files): smali_classes7/instagram/features/creation/activity/MediaCaptureActivity.smali
+media_gallery_composer_command_picker_container 0x7f0b262d (1 files): smali_classes8/X/0AsT.smali
+media_gallery_composer_layout 0x7f0b262e (1 files): smali_classes8/X/0AsT.smali
+media_gallery_composer_send_stub 0x7f0b262f (1 files): smali_classes8/X/0AsT.smali
+media_gallery_composer_stub 0x7f0b2630 (1 files): smali_classes8/X/0AsT.smali
+media_info_expanded_caption_background 0x7f0b2643 (1 files): smali_classes8/X/0HN0.smali
+media_thumbnail_tray_save_button 0x7f0b269b (1 files): smali_classes8/X/0AsT.smali
+media_viewer_bg 0x7f0b26a7 (1 files): smali_classes4/com/instagram/direct/fragment/permanentmedia/DirectAggregatedMediaViewerController.smali
+media_viewer_child_fragment_container 0x7f0b26a8 (1 files): smali_classes4/com/instagram/direct/fragment/permanentmedia/DirectAggregatedMediaViewerController.smali
+media_viewer_container 0x7f0b26a9 (2 files): smali_classes4/X/0AHR.smali, smali_classes4/com/instagram/direct/fragment/permanentmedia/DirectAggregatedMediaViewerController.smali
+media_viewer_content_view 0x7f0b26aa (2 files): smali_classes11/X/0ROD.smali, smali_classes11/X/0GUj.smali
+media_viewer_emoji_picker_button 0x7f0b26ab (1 files): smali_classes22/X/0nJb.smali
+media_viewer_emoji_reaction_animation_stub 0x7f0b26ac (1 files): smali_classes4/com/instagram/direct/fragment/permanentmedia/DirectAggregatedMediaViewerController.smali
+media_viewer_quick_reactions_container 0x7f0b26ad (1 files): smali_classes22/X/0nJb.smali
+media_viewer_scalable_container 0x7f0b26af (1 files): smali_classes4/com/instagram/direct/fragment/permanentmedia/DirectAggregatedMediaViewerController.smali
+media_viewer_snack_bar_stub 0x7f0b26b0 (1 files): smali_classes4/com/instagram/direct/fragment/permanentmedia/DirectAggregatedMediaViewerController.smali
+media_viewer_voice_lock_stub 0x7f0b26b1 (1 files): smali_classes4/com/instagram/direct/fragment/permanentmedia/DirectAggregatedMediaViewerController.smali
+media_viewer_voice_recording_stub 0x7f0b26b2 (1 files): smali_classes4/com/instagram/direct/fragment/permanentmedia/DirectAggregatedMediaViewerController.smali
+media_viewer_zoom_container 0x7f0b26b3 (1 files): smali_classes4/com/instagram/direct/fragment/permanentmedia/DirectAggregatedMediaViewerController.smali
+mention_composer 0x7f0b26d9 (1 files): smali_classes8/X/0OKZ.smali
+merged_feed_tab_host_container 0x7f0b2706 (1 files): smali_classes3/X/07d5.smali
+merged_feed_tab_shimmer_stub 0x7f0b2708 (1 files): smali_classes3/X/07d5.smali
+merged_feeds_action_bar 0x7f0b270a (3 files): smali_classes16/X/0C83.smali, smali_classes2/X/03vB.smali, smali_classes5/X/0LKq.smali
+merged_feeds_action_bar_tab_stub 0x7f0b270b (1 files): smali_classes16/X/0C9B.smali
+message_comments_pill_container 0x7f0b2719 (3 files): smali_classes13/X/0Xga.smali, smali_classes25/X/0X83.smali, smali_classes7/X/0MQt.smali
+message_composer_bar 0x7f0b271a (5 files): smali_classes22/X/0nbE.smali, smali_classes23/X/0mZQ.smali, smali_classes28/X/0ryE.smali, smali_classes4/X/08Sn.smali, smali_classes4/X/03FD.smali
+message_composer_container 0x7f0b271c (2 files): smali_classes13/X/0BKd.smali, smali_classes5/X/0Ift.smali
+message_composer_reply_bar_container 0x7f0b271d (3 files): smali_classes4/X/03Lr.smali, smali_classes4/X/02IF.smali, smali_classes4/X/03FD.smali
+message_composer_tray_container 0x7f0b271e (4 files): smali_classes22/X/0UT6.smali, smali_classes4/X/08Tt.smali, smali_classes4/X/09Ro.smali, smali_classes4/X/02EI.smali
+message_content 0x7f0b2721 (2 files): smali_classes15/X/0YiT.smali, smali_classes15/X/0Wi0.smali
+message_content_action_icon_stub 0x7f0b2722 (1 files): smali_classes24/X/0Z8f.smali
+message_content_generic_xma_container 0x7f0b2723 (2 files): smali_classes15/X/0Wi0.smali, smali_classes7/X/0FyY.smali
+message_content_horizontal_linear_layout 0x7f0b2724 (3 files): smali_classes13/X/0XkH.smali, smali_classes7/X/0PUh.smali, smali_classes7/X/0Fsq.smali
+message_content_horizontal_placeholder_container 0x7f0b2725 (2 files): smali_classes7/X/0Ftj.smali, smali_classes7/X/0Fsq.smali
+message_content_media_share_bubble_container 0x7f0b2726 (1 files): smali_classes15/X/0Yhy.smali
+message_content_multi_media_container 0x7f0b2727 (1 files): smali_classes7/X/0G5M.smali
+message_content_portrait_xma_container 0x7f0b2728 (1 files): smali_classes7/X/0G1N.smali
+message_content_shortcut_buttons_container 0x7f0b2729 (3 files): smali_classes7/X/0MOo.smali, smali_classes7/X/0G4N.smali, smali_classes7/X/0Fsq.smali
+message_content_shortcut_buttons_container_stub 0x7f0b272a (1 files): smali_classes7/X/0MOo.smali
+message_content_shortcut_stubs 0x7f0b272b (1 files): smali_classes7/X/0Fsq.smali
+message_content_shortcut_stubs_stub 0x7f0b272c (1 files): smali_classes7/X/0MOL.smali
+message_content_thumbnail_grid 0x7f0b272d (1 files): smali_classes7/X/0FyY.smali
+message_content_vertical_linear_layout 0x7f0b272e (1 files): smali_classes7/X/0Fsq.smali
+message_content_view_tag 0x7f0b272f (9 files): smali_classes15/X/0Yj0.smali, smali_classes16/X/0XDF.smali, smali_classes4/X/09RF.smali, smali_classes4/X/09Bs.smali, smali_classes4/X/02MN.smali, smali_classes4/X/09Dq.smali
+message_content_visual_bubble_container 0x7f0b2730 (1 files): smali_classes7/X/0FzJ.smali
+message_content_visual_thumbnail_bubble_container 0x7f0b2731 (1 files): smali_classes7/X/0G0k.smali
+message_content_voice_bubble_container 0x7f0b2732 (2 files): smali_classes15/X/0Wi0.smali, smali_classes7/X/0Fst.smali
+message_content_voice_playback_timer 0x7f0b2733 (1 files): smali_classes24/instagram/features/direct/messagethread/voice/internal/VoiceMessageControlsView.smali
+message_content_voice_visualizer 0x7f0b2734 (1 files): smali_classes7/X/0Fst.smali
+message_reply_bar 0x7f0b2756 (1 files): smali_classes4/X/08Tt.smali
+messaging_ad_suggested_post_caption 0x7f0b2771 (1 files): smali_classes27/X/0cvf.smali
+meta_ai_voice_container 0x7f0b27ab (1 files): smali_classes4/X/03ZD.smali
+meta_ai_voice_end_session_button 0x7f0b27ac (2 files): smali_classes17/X/0E55.smali, smali_classes17/com/instagram/direct/rtc/ongoingcallbar/metaaivoice/OngoingMetaAiVoiceBannerView.smali
+meta_ai_voice_mute_button 0x7f0b27ad (2 files): smali_classes17/X/0E55.smali, smali_classes17/com/instagram/direct/rtc/ongoingcallbar/metaaivoice/OngoingMetaAiVoiceBannerView.smali
+meta_ai_voice_session_hint 0x7f0b27af (2 files): smali_classes17/X/0E55.smali, smali_classes17/com/instagram/direct/rtc/ongoingcallbar/metaaivoice/OngoingMetaAiVoiceBannerView.smali
+meta_ai_voice_thread_name 0x7f0b27b0 (1 files): smali_classes17/com/instagram/direct/rtc/ongoingcallbar/metaaivoice/OngoingMetaAiVoiceBannerView.smali
+mimicry_banner 0x7f0b27f6 (1 files): smali_classes16/instagram/features/feed/contextualfeed/ContextualFeedFragment.smali
+mimicry_menu_bottom_sheet_header 0x7f0b27f7 (1 files): smali_classes15/X/0R5p.smali
+mimicry_menu_bottom_sheet_list 0x7f0b27f8 (1 files): smali_classes15/X/0R5p.smali
+mimicry_menu_bottom_sheet_trend_card 0x7f0b27f9 (1 files): smali_classes15/X/0R5p.smali
+mimicry_menu_bottom_sheet_trend_card_story_count 0x7f0b27fa (1 files): smali_classes15/X/0R5p.smali
+mimicry_menu_bottom_sheet_trend_card_summary 0x7f0b27fb (1 files): smali_classes15/X/0R5p.smali
+mimicry_menu_bottom_sheet_trend_card_title 0x7f0b27fc (1 files): smali_classes15/X/0R5p.smali
+mimicry_menu_row_bookmark 0x7f0b27fd (1 files): smali_classes15/X/0HUf.smali
+mimicry_menu_row_icon 0x7f0b27fe (1 files): smali_classes15/X/0HUf.smali
+mimicry_menu_row_subtitle 0x7f0b27ff (1 files): smali_classes15/X/0HUf.smali
+mimicry_menu_row_thumbnail 0x7f0b2800 (1 files): smali_classes15/X/0HUf.smali
+mimicry_menu_row_title 0x7f0b2801 (1 files): smali_classes15/X/0HUf.smali
+mimicry_menu_row_top_divider 0x7f0b2802 (1 files): smali_classes15/X/0HUf.smali
+mimicry_menu_row_trailing_icon 0x7f0b2803 (1 files): smali_classes15/X/0HUf.smali
+mimicry_menu_row_try_it 0x7f0b2804 (1 files): smali_classes15/X/0HUf.smali
+mimicry_top_right_hamburger 0x7f0b2805 (1 files): smali_classes6/X/0JC9.smali
+mimicry_top_right_hamburger_stub 0x7f0b2807 (1 files): smali_classes5/X/0If2.smali
+mimicry_top_right_hamburger_thumbnail_stub 0x7f0b2809 (1 files): smali_classes7/X/0MGu.smali
+mimicry_top_right_hamburger_trend_icon 0x7f0b280a (1 files): smali_classes6/X/0JC9.smali
+mini_pdp_dynamic_carousel_refs 0x7f0b2836 (7 files): smali_classes24/X/0d1f.smali, smali_classes24/X/0qBS.smali, smali_classes24/X/0T42.smali, smali_classes24/X/0cqH.smali, smali_classes24/X/0pVg.smali, smali_classes24/X/0d28.smali
+mini_pdp_lightbox_action_bar 0x7f0b2843 (1 files): smali_classes24/X/0hLH.smali
+mini_pdp_lightbox_audio_icon 0x7f0b2844 (1 files): smali_classes23/X/0c7W.smali
+mini_pdp_save_button 0x7f0b286b (1 files): smali_classes24/X/0cqH.smali
+mini_pdp_signal_info_action_bar 0x7f0b2876 (1 files): smali_classes24/X/0hM5.smali
+mk_action_bar 0x7f0b2892 (3 files): smali_classes12/X/0GrF.smali, smali_classes12/X/0K4o.smali, smali_classes12/X/0GsF.smali
+mk_action_bar_dimmer 0x7f0b2893 (1 files): smali_classes12/X/0GrF.smali
+mk_audio_icon_view_stub 0x7f0b2898 (1 files): smali_classes12/X/0K06.smali
+mk_header_audio_icon_view_stub 0x7f0b28a0 (1 files): smali_classes12/X/0GXi.smali
+multi_dest_clips_container 0x7f0b2972 (2 files): smali_classes15/X/0E6q.smali, smali_classes15/X/0ZlK.smali
+muse_saved_save_sheet_banner_stub 0x7f0b29a6 (1 files): smali_classes13/X/0IZC.smali
+music_editor_action_bar_container 0x7f0b29bf (4 files): smali_classes11/X/0G60.smali, smali_classes15/X/0RH8.smali, smali_classes15/X/0R7Y.smali, smali_classes15/X/0RHC.smali
+music_note_spotify_saves_subtitle_stub 0x7f0b29e8 (1 files): smali_classes18/X/0Rx6.smali
+music_search_clips_landing_page_container 0x7f0b29f9 (1 files): smali_classes7/X/0KWK.smali
+music_search_clips_search_results_container 0x7f0b29fa (1 files): smali_classes7/X/0KWK.smali
+nearby_venues_action_bar 0x7f0b2a5c (1 files): smali_classes19/X/0X0f.smali
+newsfeed_action_bar_container 0x7f0b2ac7 (1 files): smali_classes21/com/instagram/newsfeed/fragment/NewsfeedFragment.smali
+note_comments_section_stub 0x7f0b2b0f (1 files): smali_classes18/X/0Rx6.smali
+notes_suggested_audio_stub 0x7f0b2b31 (1 files): smali_classes18/X/0hhT.smali
+on_feed_composer_row 0x7f0b2bc1 (1 files): smali_classes22/X/0dq4.smali
+on_feed_unified_composer_stub 0x7f0b2bd2 (1 files): smali_classes22/X/0dq4.smali
+one_tap_send_button_container 0x7f0b2bea (1 files): smali_classes17/X/0djk.smali
+one_tap_send_button_spinning_gradient_border 0x7f0b2beb (1 files): smali_classes17/X/0djk.smali
+open_carousel_send_button 0x7f0b2c07 (1 files): smali_classes8/X/0PFN.smali
+open_carousel_send_button_container 0x7f0b2c08 (1 files): smali_classes7/X/0LJV.smali
+page_voice 0x7f0b2cab (1 files): smali_classes17/X/0XVp.smali
+pb_downloading 0x7f0b2cf3 (1 files): smali_classes23/X/0fEH.smali
+pbia_profile_header_bio_stub 0x7f0b2cfb (1 files): smali_classes22/X/0T8u.smali
+pbia_profile_header_business_category_stub 0x7f0b2cfd (1 files): smali_classes22/X/0T8u.smali
+pbia_profile_header_phone_number_stub 0x7f0b2cff (1 files): smali_classes22/X/0T8u.smali
+pbia_profile_header_scme_label_stub 0x7f0b2d01 (1 files): smali_classes22/X/0T8u.smali
+pbia_profile_header_textview_business_address_stub 0x7f0b2d03 (1 files): smali_classes22/X/0T8u.smali
+pbia_profile_header_textview_name 0x7f0b2d04 (1 files): smali_classes16/X/0Xm4.smali
+pbia_profile_header_textview_website_craft_update_stub 0x7f0b2d07 (1 files): smali_classes22/X/0T8u.smali
+pbia_profile_header_textview_website_stub 0x7f0b2d08 (1 files): smali_classes22/X/0T8u.smali
+pbia_proxy_profile_header_imageview 0x7f0b2d09 (1 files): smali_classes16/X/0Xm4.smali
+pinned_save_row 0x7f0b2dcd (1 files): smali_classes13/X/0IZC.smali
+pinned_save_row_new_collection_cta 0x7f0b2dce (1 files): smali_classes13/X/0L80.smali
+pinned_save_row_title_text 0x7f0b2dcf (2 files): smali_classes13/X/0IZC.smali, smali_classes13/X/0L80.smali
+polaroid_sticker_caption 0x7f0b2e4b (1 files): smali_classes13/X/0Ujq.smali
+post_capture_horizontal_creation_action_bar_stub 0x7f0b2ee2 (1 files): smali_classes8/X/0GdH.smali
+post_capture_story_comment_as_caption_bubble_preview_stub 0x7f0b2eec (1 files): smali_classes8/X/065t.smali
+post_capture_story_comment_as_caption_entrypoint_stub 0x7f0b2eed (1 files): smali_classes8/X/0GnD.smali
+post_capture_story_comment_as_caption_preview_stub 0x7f0b2eee (1 files): smali_classes8/X/065t.smali
+precomposer_standalone_item 0x7f0b2f39 (1 files): smali_classes3/X/05Ka.smali
+preview_filter_processing_audio_overlay_stub 0x7f0b2f61 (1 files): smali_classes8/X/0HeB.smali
+product_pivot_list_action_bar 0x7f0b2fff (1 files): smali_classes24/com/instagram/commercepage/fragment/ProductPivotListFragment.smali
+professional_hmps_limited_composer_content 0x7f0b3023 (1 files): smali_classes11/X/0O9l.smali
+professional_hmps_limited_composer_stub 0x7f0b3024 (2 files): smali_classes11/X/079T.smali, smali_classes4/X/08TN.smali
+profile_action_bar_stub 0x7f0b3029 (1 files): smali_classes7/com/instagram/profile/fragment/UserDetailFragment.smali
+profile_header_actions_top_row 0x7f0b3084 (3 files): smali_classes7/X/0MHp.smali, smali_classes7/X/0Ci9.smali, smali_classes7/com/instagram/profile/fragment/UserDetailFragment.smali
+profile_header_avatar_container_top_left_stub 0x7f0b3086 (3 files): smali_classes7/X/0MIn.smali, smali_classes7/X/0CKz.smali, smali_classes7/X/0Bg8.smali
+profile_header_banner_item_icon 0x7f0b3087 (1 files): smali_classes24/X/0ht4.smali
+profile_header_banner_item_meta_one_subtitle 0x7f0b3088 (2 files): smali_classes24/X/0ht5.smali, smali_classes24/X/0ht3.smali
+profile_header_banner_item_subtitle 0x7f0b3089 (3 files): smali_classes24/X/0ht4.smali, smali_classes24/X/0ht5.smali, smali_classes24/X/0ht3.smali
+profile_header_banner_item_title 0x7f0b308a (3 files): smali_classes24/X/0ht4.smali, smali_classes24/X/0ht5.smali, smali_classes24/X/0ht3.smali
+profile_header_barcelona_app_switcher_button 0x7f0b308b (1 files): smali_classes7/X/0Blf.smali
+profile_header_business_address 0x7f0b308d (1 files): smali_classes7/X/0CKz.smali
+profile_header_container 0x7f0b308e (2 files): smali_classes7/X/0Bo7.smali, smali_classes7/X/0AkU.smali
+profile_header_create_button 0x7f0b308f (2 files): smali_classes7/X/0Blf.smali, smali_classes7/X/0Bui.smali
+profile_header_familiar_followers_label 0x7f0b3090 (1 files): smali_classes15/X/0C1b.smali
+profile_header_familiar_followers_value 0x7f0b3091 (1 files): smali_classes15/X/0C1b.smali
+profile_header_familiar_following_label 0x7f0b3092 (1 files): smali_classes15/X/0C1b.smali
+profile_header_familiar_following_value 0x7f0b3093 (1 files): smali_classes15/X/0C1b.smali
+profile_header_familiar_post_count_label 0x7f0b3094 (1 files): smali_classes15/X/0C1b.smali
+profile_header_familiar_post_count_value 0x7f0b3095 (1 files): smali_classes15/X/0C1b.smali
+profile_header_fixed_list 0x7f0b3096 (1 files): smali_classes7/X/0Bo7.smali
+profile_header_follow_button 0x7f0b3097 (1 files): smali_classes7/X/0Ci8.smali
+profile_header_follow_context 0x7f0b3098 (1 files): smali_classes7/X/0CKz.smali
+profile_header_follow_context_bind_record 0x7f0b3099 (1 files): smali_classes7/X/0BeK.smali
+profile_header_follow_context_facepile 0x7f0b309a (1 files): smali_classes7/X/0BeK.smali
+profile_header_follow_context_text 0x7f0b309b (1 files): smali_classes7/X/0BeK.smali
+profile_header_followers_stacked_familiar 0x7f0b309c (1 files): smali_classes15/X/0C1b.smali
+profile_header_following_stacked_familiar 0x7f0b309d (1 files): smali_classes15/X/0C1b.smali
+profile_header_full_name_above_vanity 0x7f0b309f (2 files): smali_classes7/X/0BeK.smali, smali_classes7/X/0CKz.smali
+profile_header_metrics_full_width 0x7f0b30a0 (3 files): smali_classes7/X/0BeK.smali, smali_classes7/X/0CKz.smali, smali_classes7/X/0CL1.smali
+profile_header_name_and_bio_upsell 0x7f0b30a4 (1 files): smali_classes7/X/0CKz.smali
+profile_header_name_and_bio_upsell_bottom_barrier 0x7f0b30a5 (1 files): smali_classes7/X/0CKz.smali
+profile_header_post_count_front_familiar 0x7f0b30a6 (1 files): smali_classes15/X/0C1b.smali
+profile_header_prominent_name 0x7f0b30a8 (2 files): smali_classes7/X/0Bi3.smali, smali_classes7/X/0CKz.smali
+profile_header_prominent_name_chevron 0x7f0b30a9 (1 files): smali_classes7/X/0CKz.smali
+profile_header_prominent_name_red_dot 0x7f0b30aa (1 files): smali_classes7/X/0CKz.smali
+profile_header_pronouns_above_vanity 0x7f0b30ac (2 files): smali_classes13/X/0Umr.smali, smali_classes7/X/0CKz.smali
+profile_header_request_button_container 0x7f0b30ad (1 files): smali_classes24/X/0c8C.smali
+profile_header_request_confirm_button 0x7f0b30ae (1 files): smali_classes24/X/0c8C.smali
+profile_header_request_deny_button 0x7f0b30af (1 files): smali_classes24/X/0c8C.smali
+profile_header_request_icon_stub 0x7f0b30b0 (1 files): smali_classes24/X/0c8C.smali
+profile_header_request_label_container 0x7f0b30b1 (1 files): smali_classes24/X/0c8C.smali
+profile_header_request_text 0x7f0b30b2 (1 files): smali_classes24/X/0c8C.smali
+profile_header_request_text_container 0x7f0b30b3 (1 files): smali_classes24/X/0c8C.smali
+profile_header_restrict_indicator 0x7f0b30b4 (1 files): smali_classes7/X/0CKz.smali
+profile_header_ring_creator_badge 0x7f0b30b5 (1 files): smali_classes7/X/0CKz.smali
+profile_header_user_action_follow_button 0x7f0b30b7 (1 files): smali_classes7/X/0Ci8.smali
+profile_saved_icon 0x7f0b30e4 (1 files): smali_classes7/X/0PVj.smali
+profile_share_card_download_button 0x7f0b30ea (1 files): smali_classes21/X/0gJc.smali
+profile_share_card_download_button_spacer 0x7f0b30eb (1 files): smali_classes21/X/0gJc.smali
+promote_edit_caption_guidance_bottom_sheet 0x7f0b314c (1 files): smali_classes13/X/0J1S.smali
+promote_edit_caption_guidance_button 0x7f0b314d (1 files): smali_classes13/instagram/features/creation/fragment/EditMediaInfoFragment.smali
+push_upsell_composer_banner 0x7f0b322f (1 files): smali_classes4/X/03PM.smali
+question_sticker_refresh_send_button 0x7f0b32a8 (2 files): smali_classes13/X/0M9s.smali, smali_classes5/X/0Dkz.smali
+question_sticker_send_button 0x7f0b32aa (2 files): smali_classes13/X/0M9s.smali, smali_classes5/X/0Dkz.smali
+quick_snap_archive_preview_action_bar 0x7f0b32ec (1 files): smali_classes21/X/0gHR.smali
+quick_snap_archive_preview_caption_editor_stub 0x7f0b32f3 (1 files): smali_classes21/X/0gHR.smali
+quick_snap_archive_preview_mood_mimicry_chip_stub 0x7f0b32fd (1 files): smali_classes21/X/0gHR.smali
+quick_snap_download_button 0x7f0b331d (1 files): smali_classes21/X/0gI4.smali
+quicksnap_voice_composer_stub 0x7f0b334b (1 files): smali_classes18/X/0W5K.smali
+quicksnap_voice_instructions_stub 0x7f0b334c (1 files): smali_classes18/X/0W5K.smali
+quicksnap_voice_lock_button_stub 0x7f0b334d (1 files): smali_classes18/X/0W5K.smali
+quoted_caption_body 0x7f0b3363 (1 files): smali_classes25/X/0V9t.smali
+quoted_voice_message_indicator 0x7f0b336d (1 files): smali_classes4/X/03PB.smali
+raven_voice_instructions_stub 0x7f0b3399 (1 files): smali_classes22/X/0dYL.smali
+raven_voice_lock_stub 0x7f0b339b (1 files): smali_classes22/X/0dYL.smali
+raven_voice_recording_stub 0x7f0b339c (1 files): smali_classes22/X/0dYL.smali
+reachable_user_banner_composer_stub 0x7f0b33b1 (2 files): smali_classes11/X/079T.smali, smali_classes4/X/08Pp.smali
+record_video_button 0x7f0b3416 (1 files): smali_classes15/com/instagram/bugreporter/BugReportComposerFragment.smali
+reel_netego_share_comment_to_story_clip_item 0x7f0b349e (1 files): smali_classes22/X/0U7H.smali
+reel_netego_share_comment_to_story_comment_sticker 0x7f0b349f (1 files): smali_classes22/X/0U7H.smali
+reel_netego_share_comment_to_story_feed_item 0x7f0b34a0 (1 files): smali_classes22/X/0U7H.smali
+reel_netego_share_comment_to_story_header 0x7f0b34a1 (1 files): smali_classes22/X/0U7H.smali
+reel_netego_share_comment_to_story_stub 0x7f0b34a2 (1 files): smali_classes22/X/0U7H.smali
+reel_netego_share_comment_to_story_subtitle 0x7f0b34a3 (1 files): smali_classes22/X/0U7H.smali
+reel_netego_share_comment_to_story_title 0x7f0b34a4 (1 files): smali_classes22/X/0U7H.smali
+reel_netego_share_comment_to_story_video_header_icon 0x7f0b34a5 (1 files): smali_classes22/X/0U7H.smali
+reel_netego_suggested_clips_end_bottom 0x7f0b34ab (1 files): smali_classes22/X/0U7H.smali
+reel_netego_suggested_clips_end_top 0x7f0b34ac (1 files): smali_classes22/X/0U7H.smali
+reel_netego_suggested_clips_start_bottom 0x7f0b34ad (1 files): smali_classes22/X/0U7H.smali
+reel_netego_suggested_clips_start_top 0x7f0b34ae (1 files): smali_classes22/X/0U7H.smali
+reel_netego_suggested_clips_stub 0x7f0b34af (1 files): smali_classes22/X/0U7H.smali
+reel_netego_suggested_clips_title 0x7f0b34b0 (1 files): smali_classes22/X/0U7H.smali
+reel_question_text_photo_music_response_composer_stub 0x7f0b34e5 (1 files): smali_classes13/X/0BIC.smali
+reel_question_text_response_composer_stub 0x7f0b34e6 (2 files): smali_classes13/X/0BIC.smali, smali_classes5/X/09FX.smali
+reel_selling_points_caption_line_primary 0x7f0b34f6 (1 files): smali_classes6/X/0L0M.smali
+reel_selling_points_caption_line_secondary 0x7f0b34f7 (1 files): smali_classes6/X/0L0M.smali
+reel_viewer_animator 0x7f0b3512 (1 files): smali_classes2/X/04xJ.smali
+reel_viewer_attribution 0x7f0b3513 (1 files): smali_classes20/X/0Rz4.smali
+reel_viewer_attribution_frame_layout 0x7f0b3514 (3 files): smali_classes22/X/0dYL.smali, smali_classes4/X/08ON.smali, smali_classes5/X/0Ihv.smali
+reel_viewer_auto_advance_nux_stub 0x7f0b3515 (1 files): smali_classes7/X/075D.smali
+reel_viewer_back_avatar_stub 0x7f0b3519 (1 files): smali_classes5/com/instagram/reels/ui/views/reelavatar/view/shared/ReelAvatarWithBadgeView.smali
+reel_viewer_birthday_highlight_end_card_stub 0x7f0b351a (1 files): smali_classes5/X/0If2.smali
+reel_viewer_birthday_highlight_next_button 0x7f0b351b (1 files): smali_classes7/X/044p.smali
+reel_viewer_bottom_shadow 0x7f0b351c (2 files): smali_classes5/X/0If2.smali, smali_classes7/X/081w.smali
+reel_viewer_broadcast_cover 0x7f0b351d (2 files): smali_classes12/X/0Rle.smali, smali_classes20/X/0Rz4.smali
+reel_viewer_composer_bottom_guideline 0x7f0b3520 (1 files): smali_classes6/X/0JwI.smali
+reel_viewer_composer_top_message 0x7f0b3521 (2 files): smali_classes11/X/0454.smali, smali_classes22/X/0T6r.smali
+reel_viewer_effect_icon_stub 0x7f0b3524 (1 files): smali_classes5/X/0If2.smali
+reel_viewer_empty_stories_state_fb_linking 0x7f0b3525 (1 files): smali_classes5/X/0If2.smali
+reel_viewer_front_avatar 0x7f0b3526 (1 files): smali_classes5/com/instagram/reels/ui/views/reelavatar/view/shared/ReelAvatarWithBadgeView.smali
+reel_viewer_gestures_nux_stub 0x7f0b3527 (1 files): smali_classes7/X/074v.smali
+reel_viewer_gestures_zoom_nux_stub 0x7f0b3528 (1 files): smali_classes7/X/074v.smali
+reel_viewer_header 0x7f0b3529 (5 files): smali_classes21/X/0T1r.smali, smali_classes5/X/0Ihv.smali, smali_classes5/X/0If2.smali, smali_classes7/X/04GT.smali, smali_classes7/X/081w.smali
+reel_viewer_header_container 0x7f0b352b (3 files): smali_classes23/X/0nK6.smali, smali_classes5/X/0If2.smali, smali_classes7/X/081w.smali
+reel_viewer_icon_image_view 0x7f0b352c (1 files): smali_classes6/X/0Gbg.smali
+reel_viewer_image_view 0x7f0b352d (9 files): smali_classes12/X/0Rle.smali, smali_classes20/X/0Rz4.smali, smali_classes22/X/0U7H.smali, smali_classes5/X/0If2.smali, smali_classes5/com/instagram/reels/viewer/common/ReelViewGroup.smali, smali_classes6/X/0DfW.smali
+reel_viewer_image_view_transition_stub 0x7f0b352f (1 files): smali_classes5/X/0If2.smali
+reel_viewer_item_emoji_reaction_tray_background_dimmer_stub 0x7f0b3530 (1 files): smali_classes5/X/0If2.smali
+reel_viewer_loading_spinner_stub 0x7f0b3531 (1 files): smali_classes5/X/0If2.smali
+reel_viewer_media_container 0x7f0b3532 (5 files): smali_classes22/X/0U7H.smali, smali_classes5/X/0If2.smali, smali_classes6/X/0DfW.smali, smali_classes7/X/081w.smali, smali_classes7/X/048o.smali
+reel_viewer_media_container_layout 0x7f0b3533 (1 files): smali_classes22/X/0U7H.smali
+reel_viewer_media_elements_container 0x7f0b3534 (1 files): smali_classes7/X/081w.smali
+reel_viewer_media_layout 0x7f0b3535 (13 files): smali_classes13/X/0BQh.smali, smali_classes13/X/0M9s.smali, smali_classes13/X/0Ygt.smali, smali_classes16/X/0I8h.smali, smali_classes16/X/0ga2.smali, smali_classes18/X/0fv0.smali
+reel_viewer_media_layout_stub 0x7f0b3536 (1 files): smali_classes22/X/0U7H.smali
+reel_viewer_media_rounded_frame_layout 0x7f0b3537 (1 files): smali_classes22/X/0U7H.smali
+reel_viewer_message_composer 0x7f0b3538 (4 files): smali_classes11/X/0454.smali, smali_classes22/X/0iJX.smali, smali_classes22/X/0U1Q.smali, smali_classes6/X/0JwI.smali
+reel_viewer_message_composer_container 0x7f0b353b (1 files): smali_classes6/X/0JwI.smali
+reel_viewer_message_composer_gallery_button_stub 0x7f0b353e (1 files): smali_classes6/X/0JwI.smali
+reel_viewer_message_composer_gif_button_stub 0x7f0b3540 (1 files): smali_classes6/X/0JwI.smali
+reel_viewer_message_composer_mic_button_stub 0x7f0b3543 (1 files): smali_classes6/X/0JwI.smali
+reel_viewer_message_composer_rewrite_button_stub 0x7f0b3545 (1 files): smali_classes6/X/0JwI.smali
+reel_viewer_message_composer_rewrite_button_stub_left 0x7f0b3546 (1 files): smali_classes6/X/0JwI.smali
+reel_viewer_message_composer_stub 0x7f0b3548 (1 files): smali_classes7/instagram/features/stories/fragment/ReelViewerFragment.smali
+reel_viewer_message_composer_text 0x7f0b3549 (1 files): smali_classes6/X/0JwI.smali
+reel_viewer_multi_ad_carousel_additional_text 0x7f0b354b (1 files): smali_classes6/X/0Gbg.smali
+reel_viewer_playback_time 0x7f0b354d (1 files): smali_classes23/X/0T35.smali
+reel_viewer_profile_facepile_stub 0x7f0b354e (1 files): smali_classes6/X/0Gbg.smali
+reel_viewer_profile_picture 0x7f0b354f (11 files): smali_classes12/X/0SlV.smali, smali_classes13/X/0WbT.smali, smali_classes13/X/0C3w.smali, smali_classes20/X/0ls3.smali, smali_classes20/X/0Rz4.smali, smali_classes22/X/0ozO.smali
+reel_viewer_progress_anchor 0x7f0b3550 (1 files): smali_classes20/X/0Rz4.smali
+reel_viewer_progress_bar 0x7f0b3551 (4 files): smali_classes22/X/0U7H.smali, smali_classes22/X/0dYL.smali, smali_classes24/X/0Z7U.smali, smali_classes8/X/0HN0.smali
+reel_viewer_root 0x7f0b3552 (4 files): smali_classes18/X/0ims.smali, smali_classes22/X/0nNU.smali, smali_classes6/X/0GgK.smali, smali_classes7/instagram/features/stories/fragment/ReelViewerFragment.smali
+reel_viewer_school_story_add_yours 0x7f0b3553 (1 files): smali_classes5/X/0If2.smali
+reel_viewer_school_story_nux_intro 0x7f0b3554 (1 files): smali_classes5/X/0If2.smali
+reel_viewer_secondary_subtitle 0x7f0b3555 (1 files): smali_classes6/X/0Gbg.smali
+reel_viewer_sponsored_timestamp 0x7f0b3556 (1 files): smali_classes6/X/0Gbg.smali
+reel_viewer_subtitle 0x7f0b3557 (2 files): smali_classes20/X/0Rz4.smali, smali_classes6/X/0Gbg.smali
+reel_viewer_tall_android_top_bar_stub 0x7f0b3558 (4 files): smali_classes20/X/0Rz4.smali, smali_classes22/X/0U7H.smali, smali_classes5/X/0If2.smali, smali_classes7/X/081w.smali
+reel_viewer_text_container 0x7f0b3559 (3 files): smali_classes20/X/0Rz4.smali, smali_classes5/X/0If2.smali, smali_classes6/X/0Gbg.smali
+reel_viewer_text_container_stub 0x7f0b355a (1 files): smali_classes5/X/0If2.smali
+reel_viewer_timestamp 0x7f0b355b (1 files): smali_classes4/X/08ON.smali
+reel_viewer_timestamp_stub 0x7f0b355c (1 files): smali_classes4/X/08ON.smali
+reel_viewer_title 0x7f0b355d (6 files): smali_classes20/X/0Rz4.smali, smali_classes22/X/0U7H.smali, smali_classes4/X/08ON.smali, smali_classes6/X/0Gbg.smali, smali_classes7/X/0MJG.smali, smali_classes7/X/045N.smali
+reel_viewer_title_brand_survey_stub 0x7f0b355e (1 files): smali_classes6/X/0Gbg.smali
+reel_viewer_title_row 0x7f0b355f (1 files): smali_classes4/X/08ON.smali
+reel_viewer_title_row_compose 0x7f0b3560 (2 files): smali_classes2/X/04xJ.smali, smali_classes4/X/08ON.smali
+reel_viewer_title_row_compose_stub 0x7f0b3561 (3 files): smali_classes2/X/04xJ.smali, smali_classes4/X/08ON.smali, smali_classes7/X/04GT.smali
+reel_viewer_title_row_stub 0x7f0b3562 (1 files): smali_classes4/X/08ON.smali
+reel_viewer_top_shadow 0x7f0b3564 (5 files): smali_classes12/X/0Rle.smali, smali_classes20/X/0Rz4.smali, smali_classes22/X/0U7H.smali, smali_classes5/X/0If2.smali, smali_classes7/X/081w.smali
+reel_viewer_voice_composer_stub 0x7f0b3565 (1 files): smali_classes6/X/0JwI.smali
+reel_viewer_voice_instructions_stub 0x7f0b3566 (1 files): smali_classes6/X/0JwI.smali
+reel_viewer_voice_lock_button_stub 0x7f0b3567 (1 files): smali_classes6/X/0JwI.smali
+reel_viewer_zero_rating_data_banner_stub 0x7f0b3568 (4 files): smali_classes12/X/0Rle.smali, smali_classes13/X/0BRe.smali, smali_classes5/X/0If2.smali, smali_classes7/X/081w.smali
+remix_audio_button 0x7f0b35b5 (1 files): smali_classes8/X/026O.smali
+remove_action_bar 0x7f0b35ba (2 files): smali_classes9/com/instagram/business/fragment/SupportProfileDisplayOptionsFragment.smali, smali_classes9/com/instagram/business/fragment/SupportServiceEditUrlFragment.smali
+remove_composer_media_button 0x7f0b35bd (1 files): smali_classes7/X/0E5m.smali
+replace_audio 0x7f0b35d7 (1 files): smali_classes13/instagram/features/clips/edit/ClipsEditMetadataController.smali
+replace_audio_divider 0x7f0b35d8 (1 files): smali_classes13/instagram/features/clips/edit/ClipsEditMetadataController.smali
+replace_audio_group 0x7f0b35d9 (1 files): smali_classes13/instagram/features/clips/edit/ClipsEditMetadataController.smali
+replace_audio_label_stub 0x7f0b35da (1 files): smali_classes13/instagram/features/creation/fragment/EditMediaInfoFragment.smali
+reply_bar_action_pill 0x7f0b35dd (1 files): smali_classes22/X/0iJX.smali
+reply_bar_container 0x7f0b35de (2 files): smali_classes22/X/0iJX.smali, smali_classes22/X/0U1Q.smali
+reply_bar_container_and_title 0x7f0b35df (1 files): smali_classes16/X/0OEO.smali
+reply_bar_container_scroll_view 0x7f0b35e0 (1 files): smali_classes22/X/0U1Q.smali
+reply_bar_divider 0x7f0b35e1 (1 files): smali_classes4/X/03PB.smali
+reply_bar_edittext 0x7f0b35e2 (3 files): smali_classes22/X/0iJX.smali, smali_classes22/X/0U1Q.smali, smali_classes5/X/09FX.smali
+reply_bar_emoji_button 0x7f0b35e3 (2 files): smali_classes22/X/0iJX.smali, smali_classes22/X/0U1Q.smali
+reply_bar_facepile 0x7f0b35e6 (1 files): smali_classes22/X/0U1Q.smali
+reply_bar_improved_reactions_additional_emoji_button 0x7f0b35e7 (1 files): smali_classes22/X/0U1Q.smali
+reply_bar_improved_reactions_tray 0x7f0b35e8 (1 files): smali_classes22/X/0U1Q.smali
+reply_bar_reaction_sheet_button 0x7f0b35e9 (1 files): smali_classes22/X/0U1Q.smali
+reply_bar_send_button 0x7f0b35ea (2 files): smali_classes22/X/0iJX.smali, smali_classes22/X/0U1Q.smali
+reply_bar_smashable_send_button_stub 0x7f0b35eb (1 files): smali_classes22/X/0U1Q.smali
+reply_bar_title 0x7f0b35ec (2 files): smali_classes22/X/0iJX.smali, smali_classes22/X/0U1Q.smali
+reply_bar_voice_message_icon 0x7f0b35ed (1 files): smali_classes4/X/03PB.smali
+reply_composer 0x7f0b35f5 (1 files): smali_classes18/X/0WBw.smali
+reply_composer_bar 0x7f0b35f6 (1 files): smali_classes11/X/0GMg.smali
+reply_composer_bar_frame 0x7f0b35f7 (1 files): smali_classes11/X/0GMg.smali
+reply_composer_container 0x7f0b35f8 (2 files): smali_classes13/X/0Uhi.smali, smali_classes18/X/0Su7.smali
+reply_composer_description 0x7f0b35f9 (1 files): smali_classes11/X/0GMg.smali
+reply_composer_edit_text 0x7f0b35fa (1 files): smali_classes11/X/0GMg.smali
+reply_composer_gallery_icon 0x7f0b35fb (1 files): smali_classes11/X/0GMg.smali
+reply_composer_quick_reply_icon 0x7f0b35fc (1 files): smali_classes11/X/0GMg.smali
+reply_composer_send 0x7f0b35fd (1 files): smali_classes11/X/0GMg.smali
+reply_composer_title 0x7f0b35fe (1 files): smali_classes11/X/0GMg.smali
+reply_composer_voice_icon 0x7f0b35ff (1 files): smali_classes11/X/0GMg.smali
+reply_composer_voice_lock_stub 0x7f0b3600 (2 files): smali_classes11/X/0GMg.smali, smali_classes22/X/0dq4.smali
+reply_composer_voice_recording_container_stub 0x7f0b3601 (2 files): smali_classes11/X/0GMg.smali, smali_classes22/X/0dq4.smali
+reply_modal_comment_content_scroll_view 0x7f0b360e (1 files): smali_classes22/X/0nhm.smali
+reply_modal_comment_context_container 0x7f0b360f (1 files): smali_classes22/X/0dp7.smali
+reply_modal_comment_text 0x7f0b3610 (1 files): smali_classes22/X/0nhm.smali
+reply_modal_comment_timeago 0x7f0b3612 (1 files): smali_classes22/X/0nhm.smali
+reply_modal_commenter_profile 0x7f0b3613 (1 files): smali_classes22/X/0nhm.smali
+reply_send_button_stub 0x7f0b361e (1 files): smali_classes22/X/0drR.smali
+right_action_bar_buttons 0x7f0b36a2 (1 files): smali_classes7/com/instagram/profile/actionbar/ProfileActionBar.smali
+root_clips_layout 0x7f0b36e6 (12 files): smali_classes20/X/0Rz4.smali, smali_classes21/X/0SYr.smali, smali_classes23/X/0U9S.smali, smali_classes27/X/0p1j.smali, smali_classes5/X/09Nu.smali, smali_classes5/X/0A5d.smali
+row_comment_imageview 0x7f0b3713 (2 files): smali_classes12/X/0Qsp.smali, smali_classes12/X/0PBW.smali
+row_comment_indent 0x7f0b3714 (1 files): smali_classes12/X/0PBW.smali
+row_comment_textview_approve_button 0x7f0b3715 (1 files): smali_classes12/X/0PBW.smali
+row_comment_textview_comment 0x7f0b3716 (1 files): smali_classes12/X/0PBW.smali
+row_comment_textview_delete_button 0x7f0b3717 (1 files): smali_classes12/X/0PBW.smali
+row_comment_textview_time_ago 0x7f0b3718 (1 files): smali_classes12/X/0PBW.smali
+row_comment_textview_username 0x7f0b3719 (1 files): smali_classes12/X/0PBW.smali
+row_feed_button_comment 0x7f0b372b (5 files): smali_classes21/X/0fO7.smali, smali_classes3/X/01Of.smali, smali_classes3/X/09B0.smali, smali_classes3/X/01Zb.smali, smali_classes6/X/0Ivv.smali
+row_feed_button_insights 0x7f0b372c (1 files): smali_classes6/X/0Ivv.smali
+row_feed_button_like 0x7f0b372d (5 files): smali_classes21/X/0fO7.smali, smali_classes3/X/01Qg.smali, smali_classes3/X/08z9.smali, smali_classes3/X/01Zb.smali, smali_classes6/X/0Ivv.smali
+row_feed_button_options 0x7f0b372e (1 files): smali_classes6/X/0Ivv.smali
+row_feed_button_profile 0x7f0b372f (1 files): smali_classes6/X/0Ivv.smali
+row_feed_button_repost 0x7f0b3730 (1 files): smali_classes6/X/0Ivv.smali
+row_feed_button_save 0x7f0b3731 (2 files): smali_classes3/X/01Of.smali, smali_classes3/X/01Zb.smali
+row_feed_button_share 0x7f0b3732 (5 files): smali_classes21/X/0fO7.smali, smali_classes3/X/01Of.smali, smali_classes3/X/08z9.smali, smali_classes3/X/01Zb.smali, smali_classes6/X/0Ivv.smali
+row_feed_carousel_edit_tags_indicator_stub 0x7f0b3733 (1 files): smali_classes3/X/06Xa.smali
+row_feed_carousel_indicator_stub 0x7f0b3735 (1 files): smali_classes3/X/01Zb.smali
+row_feed_collaborative_profile_facepile_stub 0x7f0b3738 (1 files): smali_classes6/X/0Ivv.smali
+row_feed_comment_count 0x7f0b3739 (1 files): smali_classes3/X/01Zb.smali
+row_feed_comment_textview_layout 0x7f0b373a (1 files): smali_classes13/X/0Um9.smali
+row_feed_cta_container 0x7f0b373c (1 files): smali_classes13/com/instagram/tagging/activity/TaggingActivity.smali
+row_feed_cta_overlay 0x7f0b373d (1 files): smali_classes25/X/0kYt.smali
+row_feed_cta_redesign 0x7f0b373e (1 files): smali_classes5/X/02No.smali
+row_feed_hidden_products_text 0x7f0b3748 (1 files): smali_classes4/X/01En.smali
+row_feed_interactive_sticker_stub 0x7f0b3749 (2 files): smali_classes3/X/01Hk.smali, smali_classes3/X/05e1.smali
+row_feed_like_count 0x7f0b374a (1 files): smali_classes3/X/01Zb.smali
+row_feed_media_actions 0x7f0b374b (5 files): smali_classes16/X/0XZM.smali, smali_classes21/X/0fSj.smali, smali_classes3/X/01Hk.smali, smali_classes6/X/0Ivv.smali, smali_classes7/X/0Bl4.smali
+row_feed_media_bwp_indicator_stub 0x7f0b374c (1 files): smali_classes5/X/02QX.smali
+row_feed_media_notice 0x7f0b374d (1 files): smali_classes27/X/0oLV.smali
+row_feed_media_notice_chevron 0x7f0b374e (1 files): smali_classes27/X/0oLV.smali
+row_feed_media_notice_icon 0x7f0b374f (1 files): smali_classes27/X/0oLV.smali
+row_feed_media_notice_sub_text 0x7f0b3750 (1 files): smali_classes27/X/0oLV.smali
+row_feed_media_notice_text 0x7f0b3751 (1 files): smali_classes27/X/0oLV.smali
+row_feed_media_per_media_like_button 0x7f0b3753 (3 files): smali_classes3/X/01Hk.smali, smali_classes3/X/06Vd.smali, smali_classes5/X/02PR.smali
+row_feed_media_secondary_tag_indicator_stub 0x7f0b3754 (3 files): smali_classes3/X/01Hk.smali, smali_classes3/X/06Vd.smali, smali_classes5/X/02PR.smali
+row_feed_media_tag_indicator 0x7f0b3755 (1 files): smali_classes4/X/01ND.smali
+row_feed_media_tag_indicator_stub 0x7f0b3756 (4 files): smali_classes3/X/01Hk.smali, smali_classes3/X/0FwM.smali, smali_classes3/X/06Vd.smali, smali_classes5/X/02PR.smali
+row_feed_notice_icon 0x7f0b3758 (1 files): smali_classes7/X/0B80.smali
+row_feed_notice_sub_text 0x7f0b375a (1 files): smali_classes7/X/0B80.smali
+row_feed_notice_text 0x7f0b375b (1 files): smali_classes7/X/0B80.smali
+row_feed_notice_thumbnail 0x7f0b375c (1 files): smali_classes7/X/0B80.smali
+row_feed_notice_with_thumbnail 0x7f0b375d (1 files): smali_classes7/X/0B80.smali
+row_feed_photo_imageview 0x7f0b375f (8 files): smali_classes16/X/0XZM.smali, smali_classes2/X/06tZ.smali, smali_classes3/X/01Hk.smali, smali_classes3/X/0FwM.smali, smali_classes3/X/05e1.smali, smali_classes4/X/01ND.smali
+row_feed_photo_location 0x7f0b3760 (1 files): smali_classes6/X/0Ivv.smali
+row_feed_photo_media_tag_hints 0x7f0b3761 (3 files): smali_classes3/X/01Hk.smali, smali_classes3/X/06Vd.smali, smali_classes5/X/02PR.smali
+row_feed_photo_profile_imageview 0x7f0b3763 (2 files): smali_classes2/X/07qe.smali, smali_classes6/X/0Ivv.smali
+row_feed_photo_profile_name 0x7f0b3764 (5 files): smali_classes2/X/07nM.smali, smali_classes27/X/0p5f.smali, smali_classes3/X/09BH.smali, smali_classes6/X/0KJZ.smali, smali_classes6/X/0Ivv.smali
+row_feed_photo_tags 0x7f0b3765 (3 files): smali_classes3/X/01Hk.smali, smali_classes3/X/06Vd.smali, smali_classes5/X/02PR.smali
+row_feed_profile_header 0x7f0b3766 (1 files): smali_classes2/X/07gI.smali
+row_feed_scheduled_publish_time 0x7f0b3767 (1 files): smali_classes2/X/0Gjl.smali
+row_feed_scheduled_publish_time_icon 0x7f0b3769 (1 files): smali_classes2/X/0Gjl.smali
+row_feed_share_count 0x7f0b376a (1 files): smali_classes3/X/01Zb.smali
+row_feed_survey_header_image 0x7f0b376b (1 files): smali_classes2/X/04Lz.smali
+row_feed_survey_subtitle 0x7f0b376d (1 files): smali_classes2/X/04Lz.smali
+row_feed_survey_title 0x7f0b376e (1 files): smali_classes2/X/04Lz.smali
+row_feed_view_group_buttons 0x7f0b376f (2 files): smali_classes3/X/01Of.smali, smali_classes3/X/01Zb.smali
+row_feed_view_group_social_ufi_buttons 0x7f0b3770 (1 files): smali_classes3/X/01Zb.smali
+row_newsfeed_textview_send_button 0x7f0b37b9 (1 files): smali_classes27/X/0qB3.smali
+row_pending_media_add_audio_button 0x7f0b37cb (3 files): smali_classes19/X/0gOp.smali, smali_classes2/X/04AU.smali, smali_classes8/X/0OHn.smali
+row_profile_header 0x7f0b37ee (2 files): smali_classes7/com/instagram/profile/fragment/UserDetailFragment.smali, smali_classes9/X/0IFU.smali
+row_profile_header_empty_profile_notice_icon 0x7f0b37f2 (1 files): smali_classes9/X/0EQJ.smali
+row_profile_header_empty_profile_notice_subtitle 0x7f0b37f3 (1 files): smali_classes9/X/0EQJ.smali
+row_profile_header_empty_profile_notice_title 0x7f0b37f4 (1 files): smali_classes9/X/0EQJ.smali
+row_profile_header_imageview 0x7f0b37f5 (6 files): smali_classes22/X/0nfE.smali, smali_classes7/X/0CNy.smali, smali_classes7/X/0PAw.smali, smali_classes7/X/0CNz.smali, smali_classes7/X/0CMx.smali, smali_classes7/X/0Pr0.smali
+row_profile_header_imageview_cross_fade_animation_alt 0x7f0b37f6 (1 files): smali_classes7/X/0CNy.smali
+row_profile_header_imageview_frame_layout 0x7f0b37f7 (2 files): smali_classes7/X/0CMx.smali, smali_classes7/X/0Pr0.smali
+row_reel_viewer_inline_icon_follow_button_stub 0x7f0b3808 (1 files): smali_classes22/X/0TY3.smali
+row_reel_viewer_message_button_stub 0x7f0b3809 (1 files): smali_classes22/X/0TY3.smali
+row_reel_viewer_open_direct_reply_modal_button_stub 0x7f0b380b (1 files): smali_classes22/X/0TY3.smali
+row_reel_viewer_open_messenger_chat_button_stub 0x7f0b380c (1 files): smali_classes22/X/0TY3.smali
+row_reel_viewer_overflow_button 0x7f0b380d (1 files): smali_classes23/X/0X6q.smali
+row_reel_viewer_overflow_button_stub 0x7f0b380e (1 files): smali_classes22/X/0TY3.smali
+row_reel_viewer_regular_follow_button_stub 0x7f0b380f (1 files): smali_classes22/X/0TY3.smali
+row_thread_composer_button_camera 0x7f0b3874 (1 files): smali_classes22/X/0nJb.smali
+row_thread_composer_button_gallery 0x7f0b3875 (5 files): smali_classes11/X/0ONV.smali, smali_classes22/X/0nJb.smali, smali_classes22/X/0VF8.smali, smali_classes4/X/03Jo.smali, smali_classes4/X/03KM.smali
+row_thread_composer_button_music 0x7f0b3876 (1 files): smali_classes8/X/0GeE.smali
+row_thread_composer_button_overflow 0x7f0b3877 (2 files): smali_classes11/X/0BQS.smali, smali_classes4/X/08To.smali
+row_thread_composer_button_overflow_left_aligned 0x7f0b3878 (3 files): smali_classes21/X/0hqq.smali, smali_classes4/X/08To.smali, smali_classes7/X/0MIZ.smali
+row_thread_composer_button_plus 0x7f0b3879 (1 files): smali_classes22/X/0VF8.smali
+row_thread_composer_button_saved_reply 0x7f0b387a (1 files): smali_classes11/X/0ONV.smali
+row_thread_composer_button_send 0x7f0b387b (5 files): smali_classes21/X/0gDJ.smali, smali_classes22/X/0nJb.smali, smali_classes22/X/0nBv.smali, smali_classes4/X/08Vs.smali, smali_classes4/X/03Ju.smali
+row_thread_composer_button_send_prism 0x7f0b387c (1 files): smali_classes22/X/0nBv.smali
+row_thread_composer_button_shortcut_camera 0x7f0b387d (2 files): smali_classes22/X/0VF8.smali, smali_classes4/X/08To.smali
+row_thread_composer_button_sticker 0x7f0b387f (5 files): smali_classes22/X/0nJb.smali, smali_classes22/X/0VF8.smali, smali_classes4/X/03Jo.smali, smali_classes4/X/03KM.smali, smali_classes4/X/03FD.smali
+row_thread_composer_button_sticker_shortcut 0x7f0b3880 (1 files): smali_classes4/X/08QF.smali
+row_thread_composer_buttons_container 0x7f0b3882 (5 files): smali_classes11/X/0ONV.smali, smali_classes21/X/0hqq.smali, smali_classes4/X/03Kv.smali, smali_classes4/X/03Jo.smali, smali_classes7/X/0MIZ.smali
+row_thread_composer_container 0x7f0b3883 (4 files): smali_classes21/X/0nea.smali, smali_classes4/X/03Lr.smali, smali_classes4/X/03FD.smali, smali_classes4/X/0HB6.smali
+row_thread_composer_controls_container 0x7f0b3884 (5 files): smali_classes11/X/0ONV.smali, smali_classes22/X/0lYq.smali, smali_classes22/X/0dq4.smali, smali_classes22/X/0nBv.smali, smali_classes22/X/0dp7.smali
+row_thread_composer_daily_prompt 0x7f0b3885 (1 files): smali_classes4/X/03Jo.smali
+row_thread_composer_direct_send_button 0x7f0b3886 (2 files): smali_classes11/X/0ONV.smali, smali_classes22/X/0nBv.smali
+row_thread_composer_edittext 0x7f0b3887 (19 files): smali_classes11/X/0GUj.smali, smali_classes11/X/0GLY.smali, smali_classes11/X/0ONV.smali, smali_classes21/X/0gF9.smali, smali_classes21/X/0hqq.smali, smali_classes21/X/0gDJ.smali
+row_thread_composer_imagine_canvas 0x7f0b3888 (2 files): smali_classes4/X/03Jo.smali, smali_classes8/X/0GeE.smali
+row_thread_composer_imagine_intent 0x7f0b3889 (1 files): smali_classes8/X/0GeE.smali
+row_thread_composer_meta_ai_discover 0x7f0b388a (1 files): smali_classes8/X/0GeE.smali
+row_thread_composer_meta_ai_invocation 0x7f0b388b (1 files): smali_classes8/X/0GeE.smali
+row_thread_composer_meta_ai_voice 0x7f0b388c (1 files): smali_classes8/X/0GeE.smali
+row_thread_composer_mode_selector 0x7f0b388d (1 files): smali_classes8/X/0GeE.smali
+row_thread_composer_mode_selector_icon 0x7f0b388e (1 files): smali_classes4/X/03Kv.smali
+row_thread_composer_product_picker 0x7f0b388f (1 files): smali_classes4/X/03Jo.smali
+row_thread_composer_prompts_questions 0x7f0b3890 (1 files): smali_classes4/X/03Jo.smali
+row_thread_composer_quick_reply_upranking 0x7f0b3891 (1 files): smali_classes8/X/0GeE.smali
+row_thread_composer_send_button_background 0x7f0b3892 (7 files): smali_classes12/X/0AkE.smali, smali_classes21/X/0hqq.smali, smali_classes22/X/0nJb.smali, smali_classes22/X/0U1Q.smali, smali_classes4/X/03JK.smali, smali_classes4/X/03FD.smali
+row_thread_composer_send_button_container 0x7f0b3893 (14 files): smali_classes11/X/0B7C.smali, smali_classes12/X/0AkE.smali, smali_classes13/X/0Yiy.smali, smali_classes18/X/0Su7.smali, smali_classes18/X/0WBw.smali, smali_classes21/X/0hqq.smali
+row_thread_composer_send_button_icon 0x7f0b3894 (8 files): smali_classes18/X/0WBw.smali, smali_classes21/X/0hqq.smali, smali_classes22/X/0nJb.smali, smali_classes22/X/0U1Q.smali, smali_classes4/X/03JK.smali, smali_classes4/X/03Ju.smali
+row_thread_composer_shortcut_viewgroup 0x7f0b3896 (4 files): smali_classes21/X/0hqq.smali, smali_classes4/X/03Kv.smali, smali_classes4/X/03Jo.smali, smali_classes4/X/03KL.smali
+row_thread_composer_stop_generation 0x7f0b3897 (1 files): smali_classes8/X/0GeE.smali
+row_thread_composer_textarea_container 0x7f0b3898 (9 files): smali_classes21/X/0gF9.smali, smali_classes21/X/0gDJ.smali, smali_classes21/X/0nea.smali, smali_classes22/X/0nJb.smali, smali_classes22/X/0nlW.smali, smali_classes4/X/03Jo.smali
+row_thread_composer_voice 0x7f0b3899 (6 files): smali_classes22/X/0dq4.smali, smali_classes22/X/0nJb.smali, smali_classes22/X/0VF8.smali, smali_classes4/X/03Jo.smali, smali_classes4/X/03KM.smali, smali_classes4/X/03FD.smali
+row_thread_right_composer_button_write_with_ai 0x7f0b389a (2 files): smali_classes4/X/03Jo.smali, smali_classes8/X/0GeE.smali
+rs_composer_block_stub 0x7f0b38da (1 files): smali_classes4/X/08Pp.smali
+save 0x7f0b38ec (1 files): smali_classes15/X/0R6s.smali
+save_and_browse_show_all_collections_button 0x7f0b38ed (1 files): smali_classes13/X/0IZC.smali
+save_and_browse_show_all_collections_row_stub 0x7f0b38ef (1 files): smali_classes13/X/0IZC.smali
+save_browse_iab_fragment_container 0x7f0b38f0 (1 files): smali_classes13/X/0LY9.smali
+save_button 0x7f0b38f1 (10 files): smali_classes11/X/0JPD.smali, smali_classes13/X/0IZX.smali, smali_classes15/X/0SII.smali, smali_classes16/X/0YAW.smali, smali_classes21/X/0gyR.smali, smali_classes22/X/0T8u.smali
+save_button_icon_stub 0x7f0b38f3 (1 files): smali_classes13/X/0SvL.smali
+save_button_inline 0x7f0b38f4 (1 files): smali_classes7/X/0L1k.smali
+save_button_row 0x7f0b38f5 (1 files): smali_classes21/X/0g3M.smali
+save_button_stub 0x7f0b38f6 (1 files): smali_classes22/X/0W3h.smali
+save_button_view_stub 0x7f0b38f7 (2 files): smali_classes8/X/0PCK.smali, smali_classes8/X/0PCJ.smali
+save_collection_bookmark_button 0x7f0b38f8 (1 files): smali_classes16/X/0Xf6.smali
+save_collection_edit_button 0x7f0b38f9 (1 files): smali_classes16/X/0Xf6.smali
+save_collection_header_actions 0x7f0b38fa (1 files): smali_classes16/X/0Xf6.smali
+save_collection_header_collaborators_control 0x7f0b38fb (1 files): smali_classes16/X/0Xf6.smali
+save_collection_header_facepile 0x7f0b38fc (1 files): smali_classes16/X/0Xf6.smali
+save_collection_header_primary_subtitle 0x7f0b38fd (1 files): smali_classes16/X/0Xf6.smali
+save_collection_header_privacy_badge 0x7f0b38fe (1 files): smali_classes16/X/0Xf6.smali
+save_collection_header_secondary_subtitle 0x7f0b38ff (1 files): smali_classes16/X/0Xf6.smali
+save_collection_header_stub 0x7f0b3900 (1 files): smali_classes16/X/0Xf6.smali
+save_collection_header_title 0x7f0b3901 (1 files): smali_classes16/X/0Xf6.smali
+save_collection_map_button 0x7f0b3902 (1 files): smali_classes16/X/0Xf6.smali
+save_collection_share_button 0x7f0b3903 (1 files): smali_classes16/X/0Xf6.smali
+save_collection_tab_layout 0x7f0b3904 (1 files): smali_classes16/X/0Xf6.smali
+save_collection_tabs_bottom_divider 0x7f0b3905 (1 files): smali_classes16/X/0Xf6.smali
+save_collection_viewpager 0x7f0b3906 (1 files): smali_classes16/X/0Xf6.smali
+save_count 0x7f0b3907 (2 files): smali_classes13/X/0IZC.smali, smali_classes5/X/0KwF.smali
+save_draft_bottom_sheet_body 0x7f0b3908 (1 files): smali_classes21/X/0g3M.smali
+save_draft_bottom_sheet_title 0x7f0b3909 (1 files): smali_classes21/X/0g3M.smali
+save_draft_button 0x7f0b390a (2 files): smali_classes13/X/0J72.smali, smali_classes13/X/0IYZ.smali
+save_draft_footer_button 0x7f0b390b (1 files): smali_classes13/instagram/features/creation/publishscreen/fragment/feed/FollowersShareFragment.smali
+save_fragment_container 0x7f0b390c (1 files): smali_classes16/X/0Xg3.smali
+save_icon 0x7f0b390d (4 files): smali_classes15/X/0SII.smali, smali_classes16/X/0RTw.smali, smali_classes16/X/0YAW.smali, smali_classes22/X/0nkY.smali
+save_label 0x7f0b390e (1 files): smali_classes15/X/0SII.smali
+save_media_shortcut_stub 0x7f0b3910 (1 files): smali_classes7/X/0Fqr.smali
+save_overlay_view 0x7f0b3911 (2 files): smali_classes23/X/0Z8Y.smali, smali_classes23/X/0pe1.smali
+save_password_button 0x7f0b3912 (1 files): smali_classes17/X/0XOK.smali
+save_password_checkbox 0x7f0b3913 (2 files): smali_classes17/X/0XNu.smali, smali_classes17/X/0XOq.smali
+save_popout_image_stub 0x7f0b3914 (1 files): smali_classes2/X/04gD.smali
+save_popout_imageview 0x7f0b3915 (1 files): smali_classes21/X/0oaD.smali
+save_qr_code_button 0x7f0b3916 (1 files): smali_classes13/X/0J1d.smali
+save_to_collection_action_bar_title 0x7f0b3918 (1 files): smali_classes13/X/0J0s.smali
+save_to_collection_action_button 0x7f0b3919 (1 files): smali_classes13/X/0J0s.smali
+save_to_collection_back_button_stub 0x7f0b391a (1 files): smali_classes13/X/0J0s.smali
+save_to_collection_new_collection_button 0x7f0b391b (1 files): smali_classes13/X/0J0s.smali
+save_to_collection_shortcut_button 0x7f0b391c (1 files): smali_classes21/X/0WsH.smali
+save_to_collection_shortcut_stub 0x7f0b391d (1 files): smali_classes23/X/0U4S.smali
+save_to_collection_upsell_view_stub 0x7f0b391e (2 files): smali_classes3/X/01Hk.smali, smali_classes3/X/01Yx.smali
+save_to_collections_new_collection 0x7f0b3920 (1 files): smali_classes22/X/0T8u.smali
+save_to_collections_new_collection_stub 0x7f0b3921 (1 files): smali_classes13/X/0J0s.smali
+save_to_collections_recycler_view 0x7f0b3922 (1 files): smali_classes13/X/0J0s.smali
+save_toggle_button 0x7f0b3923 (2 files): smali_classes13/X/0L90.smali, smali_classes13/X/0IZC.smali
+saved_all_posts_page 0x7f0b3924 (2 files): smali_classes16/X/0Xaw.smali, smali_classes16/X/0XZp.smali
+saved_all_posts_pager 0x7f0b3925 (1 files): smali_classes16/X/0Xaw.smali
+saved_block_placeholder_row_images 0x7f0b3926 (2 files): smali_classes19/X/0gmV.smali, smali_classes19/X/0UXI.smali
+saved_collection_context_image 0x7f0b3928 (2 files): smali_classes13/X/0ER6.smali, smali_classes13/X/0Vcu.smali
+saved_collection_context_stub 0x7f0b3929 (1 files): smali_classes13/X/0K0h.smali
+saved_collection_context_text 0x7f0b392a (2 files): smali_classes13/X/0ER6.smali, smali_classes13/X/0Vcu.smali
+saved_collection_glyph_stub 0x7f0b392b (1 files): smali_classes13/X/0K0h.smali
+saved_collection_grid_caption_row 0x7f0b392c (1 files): smali_classes13/X/0UGe.smali
+saved_collection_grid_cover 0x7f0b392d (1 files): smali_classes13/X/0UGe.smali
+saved_collection_grid_cover_container 0x7f0b392e (1 files): smali_classes13/X/0UGe.smali
+saved_collection_grid_empty_icon 0x7f0b392f (1 files): smali_classes13/X/0UGe.smali
+saved_collection_grid_item_count 0x7f0b3930 (1 files): smali_classes13/X/0UGe.smali
+saved_collection_grid_map_container 0x7f0b3931 (1 files): smali_classes13/X/0UGe.smali
+saved_collection_grid_title 0x7f0b3932 (1 files): smali_classes13/X/0UGe.smali
+saved_collection_icon 0x7f0b3933 (1 files): smali_classes13/X/0K0h.smali
+saved_collection_name 0x7f0b3934 (5 files): smali_classes13/X/0J8j.smali, smali_classes13/X/0J8i.smali, smali_classes13/X/0K0h.smali, smali_classes13/X/0ER6.smali, smali_classes13/X/0IYe.smali
+saved_collection_preview_images 0x7f0b3936 (1 files): smali_classes13/X/0Vop.smali
+saved_collection_preview_subtitle 0x7f0b3937 (1 files): smali_classes13/X/0Vop.smali
+saved_collection_preview_title 0x7f0b3938 (1 files): smali_classes13/X/0Vop.smali
+saved_collection_thumbnail 0x7f0b393a (2 files): smali_classes13/X/0K0h.smali, smali_classes13/X/0ER6.smali
+saved_collection_tile_collaborator_avatar 0x7f0b393b (1 files): smali_classes13/X/0EPD.smali
+saved_collection_tile_cover 0x7f0b393c (1 files): smali_classes13/X/0EPD.smali
+saved_collection_tile_empty_icon 0x7f0b393d (1 files): smali_classes13/X/0EPD.smali
+saved_collection_tile_identity_icon 0x7f0b393e (1 files): smali_classes13/X/0EPD.smali
+saved_collection_tile_item_count 0x7f0b393f (1 files): smali_classes13/X/0EPD.smali
+saved_collection_tile_map_container 0x7f0b3940 (1 files): smali_classes13/X/0EPD.smali
+saved_collection_tile_title 0x7f0b3941 (1 files): smali_classes13/X/0EPD.smali
+saved_collections_carousel_list 0x7f0b3942 (1 files): smali_classes13/X/0LX1.smali
+saved_collections_carousel_see_all 0x7f0b3943 (1 files): smali_classes13/X/0LX1.smali
+saved_collections_carousel_title 0x7f0b3944 (1 files): smali_classes13/X/0LX1.smali
+saved_content_container 0x7f0b3945 (1 files): smali_classes16/X/0Xcv.smali
+saved_cutout_sticker_picker_grid_stub 0x7f0b3947 (1 files): smali_classes7/X/0It8.smali
+saved_empty_state 0x7f0b3949 (1 files): smali_classes21/X/0gJP.smali
+saved_media_button_indicator 0x7f0b394b (1 files): smali_classes18/X/0W1h.smali
+saved_reply_back_thumbnail 0x7f0b394d (5 files): smali_classes12/X/0D0g.smali, smali_classes12/X/0GWv.smali, smali_classes23/X/0Z1u.smali, smali_classes4/X/03PG.smali, smali_classes4/X/03PB.smali
+saved_reply_double_image_view 0x7f0b394e (2 files): smali_classes12/X/0D0g.smali, smali_classes12/X/0GWv.smali
+saved_reply_front_thumbnail 0x7f0b394f (5 files): smali_classes12/X/0D0g.smali, smali_classes12/X/0GWv.smali, smali_classes23/X/0Z1u.smali, smali_classes4/X/03PG.smali, smali_classes4/X/03PB.smali
+saved_reply_single_thumbnail 0x7f0b3950 (5 files): smali_classes12/X/0D0g.smali, smali_classes12/X/0GWv.smali, smali_classes23/X/0Z1u.smali, smali_classes4/X/03PG.smali, smali_classes4/X/03PB.smali
+saved_scoped_posts_empty 0x7f0b3951 (1 files): smali_classes16/X/0Xb3.smali
+saved_scoped_posts_error 0x7f0b3952 (1 files): smali_classes16/X/0Xb3.smali
+saved_scoped_posts_grid 0x7f0b3953 (1 files): smali_classes16/X/0Xb3.smali
+saved_scoped_posts_progress 0x7f0b3954 (1 files): smali_classes16/X/0Xb3.smali
+saved_search_cancel 0x7f0b3955 (1 files): smali_classes16/X/0Xay.smali
+saved_search_empty 0x7f0b3956 (1 files): smali_classes16/X/0Xay.smali
+saved_search_input 0x7f0b3957 (1 files): smali_classes16/X/0Xay.smali
+saved_search_progress 0x7f0b3958 (1 files): smali_classes16/X/0Xay.smali
+saved_search_results 0x7f0b3959 (1 files): smali_classes16/X/0Xay.smali
+saved_search_status 0x7f0b395a (1 files): smali_classes16/X/0Xay.smali
+saved_search_status_container 0x7f0b395b (1 files): smali_classes16/X/0Xay.smali
+saved_tab_empty_state 0x7f0b395d (3 files): smali_classes16/X/0Xf6.smali, smali_classes16/X/0agH.smali, smali_classes16/com/instagram/discovery/mediamap/fragment/LocationListFragment.smali
+saved_tab_layout 0x7f0b395e (1 files): smali_classes16/X/0Xcv.smali
+saved_view_pager 0x7f0b3960 (1 files): smali_classes16/X/0Xcv.smali
+scheduled_content_caption 0x7f0b3971 (1 files): smali_classes11/X/0Btg.smali
+search_in_chat_scrim_action_bar 0x7f0b39ff (1 files): smali_classes11/X/0GTU.smali
+secondary_bar_save_button 0x7f0b3a27 (1 files): smali_classes22/X/0UY4.smali
+selectable_user_row_send_button_text_view 0x7f0b3aa5 (1 files): smali_classes17/X/0djk.smali
+selling_points_caption_on_media_stub 0x7f0b3b0b (1 files): smali_classes6/X/0GhJ.smali
+send_button 0x7f0b3b0e (10 files): smali_classes11/X/0GDF.smali, smali_classes11/X/0GMZ.smali, smali_classes11/X/0G1O.smali, smali_classes11/X/0Gqe.smali, smali_classes11/X/0Fs6.smali, smali_classes13/X/0COf.smali
+send_button_caption 0x7f0b3b10 (1 files): smali_classes11/X/0GDF.smali
+set_audio_button 0x7f0b3b66 (1 files): smali_classes25/X/0gZe.smali
+share_audio_icon 0x7f0b3b85 (1 files): smali_classes22/X/0oKA.smali
+share_by_voice_text 0x7f0b3b90 (1 files): smali_classes15/X/0R9W.smali
+showcase_hero_audio_button 0x7f0b3c56 (1 files): smali_classes5/X/02RY.smali
+split_action_bar 0x7f0b3d69 (1 files): smali_classes23/androidx/appcompat/widget/ActionBarContainer.smali
+sponsored_reel_viewer_loading_spinner_stub 0x7f0b3d73 (1 files): smali_classes7/X/081w.smali
+sponsored_story_comments_bubble 0x7f0b3d74 (1 files): smali_classes7/X/081w.smali
+sponsored_story_comments_face_swarm 0x7f0b3d75 (1 files): smali_classes7/X/081w.smali
+spotify_save_count_subtitle_icon 0x7f0b3d86 (1 files): smali_classes18/X/0Rx6.smali
+spotify_save_count_subtitle_text 0x7f0b3d87 (1 files): smali_classes18/X/0Rx6.smali
+stacked_timeline_speed_action_bar_stub 0x7f0b3dc5 (1 files): smali_classes19/instagram/features/creation/capture/quickcapture/sundial/edit/stacked/view/ClipsStackedTimelineViewController.smali
+stacked_timeline_voiceover_shutter_button 0x7f0b3dce (1 files): smali_classes19/X/0ixQ.smali
+standard_dxma_caption 0x7f0b3ddf (1 files): smali_classes15/X/0YKc.smali
+standard_dxma_space_below_caption 0x7f0b3de8 (1 files): smali_classes15/X/0YKc.smali
+static_action_bar_button_back 0x7f0b3e0b (1 files): smali_classes2/X/00sT.smali
+static_action_bar_button_back_view_stub 0x7f0b3e0c (1 files): smali_classes2/X/00sT.smali
+story_caption_bottom_barrier 0x7f0b3e98 (1 files): smali_classes5/X/0Iei.smali
+story_caption_container 0x7f0b3e99 (1 files): smali_classes5/X/0Iei.smali
+story_caption_legibility_background 0x7f0b3e9b (2 files): smali_classes7/X/0Iw7.smali, smali_classes8/X/065X.smali
+story_caption_legibility_background_stub 0x7f0b3e9d (2 files): smali_classes5/X/0If2.smali, smali_classes7/X/081w.smali
+story_caption_top_barrier 0x7f0b3e9f (1 files): smali_classes5/X/0Iei.smali
+story_comment_avatar 0x7f0b3ea1 (1 files): smali_classes8/X/0GnD.smali
+story_comment_caption_editor_stub 0x7f0b3ea2 (1 files): smali_classes8/X/0GnD.smali
+story_comment_character_indicator 0x7f0b3ea3 (1 files): smali_classes8/X/0GnD.smali
+story_comment_composer_background 0x7f0b3ea4 (1 files): smali_classes8/X/0GnD.smali
+story_comment_composer_divider 0x7f0b3ea6 (1 files): smali_classes7/X/0E5m.smali
+story_comment_composer_group 0x7f0b3ea7 (1 files): smali_classes8/X/0GnD.smali
+story_comment_creation_container_stub 0x7f0b3ea8 (1 files): smali_classes7/instagram/features/stories/fragment/ReelViewerFragment.smali
+story_comment_overlay 0x7f0b3eaa (1 files): smali_classes8/X/0GnD.smali
+story_comment_post_button 0x7f0b3eab (1 files): smali_classes8/X/0GnD.smali
+story_comment_text 0x7f0b3eaf (1 files): smali_classes8/X/0GnD.smali
+story_comments_add_comment_text 0x7f0b3eb1 (1 files): smali_classes5/X/0If2.smali
+story_comments_bubbles 0x7f0b3eb2 (1 files): smali_classes5/X/0If2.smali
+story_comments_face_swarm 0x7f0b3eb3 (1 files): smali_classes5/X/0If2.smali
+story_comments_preview 0x7f0b3eb4 (2 files): smali_classes5/X/0If2.smali, smali_classes7/X/081w.smali
+story_music_midcard_song_save_button 0x7f0b3f0e (1 files): smali_classes20/X/0Rz4.smali
+story_share_controls_action_bar 0x7f0b3f26 (1 files): smali_classes7/com/instagram/creation/capture/quickcapture/postcapture/impl/StoriesPostCaptureActionBarHelper.smali
+story_template_browser_saved_fragment_container 0x7f0b3f34 (1 files): smali_classes21/instagram/features/stories/storiestemplate/discovery/view/StoryTemplateDiscoverySurfaceFragment.smali
+story_template_browser_saved_tab 0x7f0b3f35 (1 files): smali_classes21/instagram/features/stories/storiestemplate/discovery/view/StoryTemplateDiscoverySurfaceFragment.smali
+story_template_clips_creation_menu 0x7f0b3f3a (1 files): smali_classes21/instagram/features/stories/storiestemplate/discovery/view/StoryTemplateDiscoverySurfaceFragment.smali
+subscriptions_welcome_story_share_controls_action_bar 0x7f0b3f9e (1 files): smali_classes8/X/0PCL.smali
+suggested_media_send_button 0x7f0b3fe8 (1 files): smali_classes15/X/0C6R.smali
+suggested_reply_bar 0x7f0b3ffd (1 files): smali_classes4/X/08Tt.smali
+template_browser_clips_item_container 0x7f0b4150 (1 files): smali_classes16/X/0RTw.smali
+template_browser_clips_item_shimmer_view 0x7f0b4151 (1 files): smali_classes16/X/0RTw.smali
+text_composer_edit_text 0x7f0b41a3 (1 files): smali_classes22/com/instagram/basel/text/composer/TextComposerFragment.smali
+text_composer_fragment_container 0x7f0b41a4 (4 files): smali_classes8/X/0OYD.smali, smali_classes8/X/054V.smali, smali_classes8/X/01H3.smali, smali_classes8/X/0Oy0.smali
+text_composer_header_view 0x7f0b41a5 (2 files): smali_classes22/X/0ovD.smali, smali_classes22/com/instagram/basel/text/composer/TextComposerFragment.smali
+text_composer_preview_controls_bottom_bar 0x7f0b41a6 (2 files): smali_classes22/X/0UVt.smali, smali_classes22/com/instagram/basel/text/composer/TextComposerFragment.smali
+text_composer_text_size_slider 0x7f0b41a7 (1 files): smali_classes22/com/instagram/basel/text/composer/TextComposerFragment.smali
+text_composer_tools_container 0x7f0b41a8 (2 files): smali_classes15/X/0VLb.smali, smali_classes22/com/instagram/basel/text/composer/TextComposerFragment.smali
+text_composer_viewport_container 0x7f0b41a9 (1 files): smali_classes22/com/instagram/basel/text/composer/TextComposerFragment.smali
+text_to_cam_composer_next_button 0x7f0b41d6 (1 files): smali_classes8/X/055W.smali
+thread_composer_emoji_picker_button 0x7f0b4223 (1 files): smali_classes21/X/0S2R.smali
+thread_composer_external_end_voice_button 0x7f0b4224 (1 files): smali_classes4/X/08Tq.smali
+thread_composer_external_right_buttons 0x7f0b4225 (3 files): smali_classes21/X/0hqq.smali, smali_classes4/X/03Kv.smali, smali_classes4/X/08To.smali
+thread_composer_external_send_button 0x7f0b4226 (2 files): smali_classes21/X/0hqq.smali, smali_classes4/X/08Tq.smali
+thread_composer_external_stop_generation 0x7f0b4227 (1 files): smali_classes4/X/08Tq.smali
+thread_composer_external_voice_button 0x7f0b4228 (1 files): smali_classes4/X/08Tu.smali
+thread_composer_quick_reactions_container 0x7f0b4229 (1 files): smali_classes21/X/0S2R.smali
+thread_composer_v2_voice_mode_buttons 0x7f0b422a (2 files): smali_classes4/X/03Kv.smali, smali_classes4/X/08To.smali
+thread_composer_v2_voice_redesign_buttons_stub 0x7f0b422c (1 files): smali_classes4/X/08TN.smali
+thread_composer_voice_mute_button 0x7f0b422d (1 files): smali_classes4/X/08Tq.smali
+thread_view_root 0x7f0b4263 (1 files): smali_classes15/X/0S2f.smali
+title_logo 0x7f0b432d (4 files): smali_classes2/X/04sX.smali, smali_classes2/com/instagram/actionbar/ActionBarTitleViewSwitcher.smali, smali_classes2/instagram/features/feed/mainfeed/actionbar/MainFeedActionBar.smali, smali_classes27/X/0r0i.smali
+title_logo_chevron_container 0x7f0b432e (4 files): smali_classes2/X/04sX.smali, smali_classes2/com/instagram/actionbar/ActionBarTitleViewSwitcher.smali, smali_classes2/instagram/features/feed/mainfeed/actionbar/MainFeedActionBar.smali, smali_classes27/X/0r0i.smali
+toggle_saved_media_button 0x7f0b435e (1 files): smali_classes18/X/0W1h.smali
+toggle_saved_media_button_container 0x7f0b435f (1 files): smali_classes18/X/0W1h.smali
+toolbar_comment_button 0x7f0b4397 (1 files): smali_classes5/X/0Ift.smali
+toolbar_comment_button_container 0x7f0b4398 (1 files): smali_classes7/X/081w.smali
+toolbar_comment_button_mimic_ads 0x7f0b4399 (1 files): smali_classes5/X/0Ift.smali
+toolbar_comment_button_stub 0x7f0b439a (1 files): smali_classes7/X/081w.smali
+toolbar_comment_count_stub 0x7f0b439b (1 files): smali_classes7/X/081w.smali
+toolbar_save_button_stub 0x7f0b43b6 (2 files): smali_classes5/X/0Ift.smali, smali_classes6/X/0GYk.smali
+toolkit_audio_tool_container 0x7f0b43cb (1 files): smali_classes24/X/0hPs.smali
+top_serp_clips_recyclerview 0x7f0b4414 (1 files): smali_classes21/X/0hOe.smali
+translated_captions_stickers_container 0x7f0b446a (1 files): smali_classes5/com/instagram/interactive/translations/TranslatedCaptionsStickersViewBinder$Holder.smali
+translated_captions_stickers_stub 0x7f0b446b (2 files): smali_classes5/X/0KvP.smali, smali_classes6/X/0KJh.smali
+trending_audio_container 0x7f0b449b (1 files): smali_classes9/X/0Cy8.smali
+trial_insight_comments 0x7f0b44ac (1 files): smali_classes12/X/0Uie.smali
+tts_voice_image_view 0x7f0b44e0 (1 files): smali_classes23/X/0X4r.smali
+tts_voice_name_text 0x7f0b44e1 (1 files): smali_classes23/X/0X4r.smali
+unified_composer_container 0x7f0b4561 (1 files): smali_classes22/X/0dq4.smali
+upcoming_event_action_bar 0x7f0b458f (1 files): smali_classes12/X/0GXa.smali
+use_audio_bar_compose 0x7f0b45cf (1 files): smali_classes22/X/0dZw.smali
+vic_action_bar 0x7f0b467c (1 files): smali_classes22/X/0dVy.smali
+video_caption 0x7f0b468b (2 files): smali_classes13/instagram/features/creation/sharesheet/preview/ClipsViewerPreviewView.smali, smali_classes8/X/0HN0.smali
+video_caption_container 0x7f0b468c (2 files): smali_classes13/instagram/features/creation/sharesheet/preview/ClipsViewerPreviewView.smali, smali_classes8/X/0HN0.smali
+view_tree_saved_state_registry_owner 0x7f0b471f (3 files): smali_classes2/X/07fM.smali, smali_classes2/X/00bY.smali, smali_classes6/X/0Kx9.smali
+visual_comment_reply_sticker 0x7f0b4745 (1 files): smali_classes21/X/0rhs.smali
+visual_comment_reply_sticker_container 0x7f0b4746 (1 files): smali_classes21/X/0rhs.smali
+visual_comment_reply_sticker_stub 0x7f0b4747 (1 files): smali_classes21/X/0nsz.smali
+voice_content 0x7f0b475e (1 files): smali_classes11/X/0GMh.smali
+voice_effect_audio_lines_animation 0x7f0b4760 (2 files): smali_classes7/X/0Fst.smali, smali_classes7/X/0MOv.smali
+voice_effect_illustration_animation 0x7f0b4762 (2 files): smali_classes7/X/0Fst.smali, smali_classes7/X/0MOv.smali
+voice_loading_spinner 0x7f0b4763 (1 files): smali_classes23/X/0X4r.smali
+voice_message_bar 0x7f0b4764 (1 files): smali_classes2/X/01zG.smali
+voice_message_bar_cancel 0x7f0b4765 (2 files): smali_classes2/X/01zM.smali, smali_classes4/X/03YF.smali
+voice_message_bar_play 0x7f0b4769 (1 files): smali_classes4/X/05Ba.smali
+voice_message_bar_reply 0x7f0b476a (1 files): smali_classes4/X/05Ba.smali
+voice_message_bar_reply_link 0x7f0b476b (2 files): smali_classes2/X/01zM.smali, smali_classes4/X/03YF.smali
+voice_message_bar_stub 0x7f0b476d (2 files): smali_classes3/X/0Jgy.smali, smali_classes3/X/08x7.smali
+voice_message_bar_timer 0x7f0b476e (3 files): smali_classes2/X/01zM.smali, smali_classes4/X/03YF.smali, smali_classes4/X/05Ba.smali
+voice_message_bar_title 0x7f0b476f (1 files): smali_classes2/X/01zM.smali
+voice_message_composer 0x7f0b4770 (1 files): smali_classes22/X/0ooG.smali
+voice_message_composer_bar 0x7f0b4771 (2 files): smali_classes22/X/0ooG.smali, smali_classes4/X/09KB.smali
+voice_message_container 0x7f0b4772 (1 files): smali_classes7/X/0Fst.smali
+voice_message_controls 0x7f0b4773 (1 files): smali_classes7/X/0Fst.smali
+voice_message_controls_button_container 0x7f0b4774 (1 files): smali_classes24/instagram/features/direct/messagethread/voice/internal/VoiceMessageControlsView.smali
+voice_message_effect_animation_stub 0x7f0b4775 (1 files): smali_classes7/X/0Fst.smali
+voice_message_effect_icon_stub 0x7f0b4776 (1 files): smali_classes7/X/0Fst.smali
+voice_message_playback_speed_button 0x7f0b4777 (1 files): smali_classes24/instagram/features/direct/messagethread/voice/internal/VoiceMessageControlsView.smali
+voice_message_transcription 0x7f0b4778 (1 files): smali_classes7/X/0Fst.smali
+voice_redesign_close_button 0x7f0b4779 (1 files): smali_classes4/X/03Kp.smali
+voice_redesign_mic_button 0x7f0b477a (1 files): smali_classes4/X/03Kp.smali
+voice_redesign_volume_button 0x7f0b477b (1 files): smali_classes4/X/03Kp.smali
+voice_repair_slider 0x7f0b477f (1 files): smali_classes19/X/0Y8a.smali
+voice_repair_slider_title 0x7f0b4780 (1 files): smali_classes19/X/0Y8a.smali
+voice_repair_slider_value 0x7f0b4781 (1 files): smali_classes19/X/0Y8a.smali
+watch_and_comment_audio_toggle_component 0x7f0b47a4 (3 files): smali_classes24/X/0rZt.smali, smali_classes5/X/0Ku7.smali, smali_classes7/X/0MKH.smali
+wearables_toolkit_audio_button 0x7f0b47c3 (2 files): smali_classes7/X/0IgT.smali, smali_classes8/X/0HGP.smali
+wearables_toolkit_audio_label 0x7f0b47c4 (1 files): smali_classes7/X/0IgT.smali
+wearables_toolkit_consumption_nux_caption 0x7f0b47cc (1 files): smali_classes13/X/0J90.smali
+xac_thread_read_only_composer_stub 0x7f0b484f (2 files): smali_classes4/X/08Pp.smali, smali_classes7/X/0GNk.smali

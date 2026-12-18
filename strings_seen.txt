@@ -1,0 +1,159 @@
+'/direct_v2/threads/:direct_v2_thread_id/typing_indicator' (1): smali/X/06ge.smali
+'/seen' (1): smali_classes10/X/032U.smali
+'ACTIVITY_FEED_INBOX_MARK_SEEN' (1): smali_classes8/X/0NZN.smali
+'APPLICATION_SEEN_STATE_NOTIF' (1): smali_classes29/com/crossapp/graphql/facebook/enums/stringdefs/GraphQLJobSearchSurfaceEnumSet.smali
+'APPLICATION_SEEN_STATE_NOTIF_PUSH' (1): smali_classes29/com/crossapp/graphql/facebook/enums/stringdefs/GraphQLJobSearchSurfaceEnumSet.smali
+'ASYNC_SET_CUTOUT_ANYTHING_SEEN_STATE' (1): smali_classes8/X/0NZN.smali
+'ASYNC_SET_CUTOUT_STICKER_CLIPS_STICKER_TRAY_NUX_SEEN_STATE' (1): smali_classes8/X/0NZN.smali
+'CHANGE_TYPING_INDICATOR' (1): smali_classes6/X/046Y.smali
+'CLIENT_SEEN_STATE_EXPIRED_COUNT' (1): smali_classes2/X/05eX.smali
+'COMPRESSED_FEED_SEEN_STATE_STORE' (1): smali/X/02oh.smali
+'CREATE TABLE IF NOT EXISTS `ads_cache` (`surface` TEXT NOT NULL, `data` BLOB NOT NULL, `stored_time` INTEGER NOT NULL, `' (1): smali_classes19/X/0Uy4.smali
+'CUSTOM_TYPING_INDICATOR' (1): smali_classes11/X/0BK9.smali
+'DIRECT_MESSAGE_STORY_SEEN' (1): smali_classes8/com/facebook/notifications/constants/push/NotificationType.smali
+'DIRECT_MESSAGE_STORY_SEEN_MILESTONE' (1): smali_classes8/com/facebook/notifications/constants/push/NotificationType.smali
+'FAN_CLUB_STORIES_TEASER_MARK_AS_SEEN' (1): smali_classes8/X/0NZN.smali
+'IGD__TYPING_INDICATOR' (1): smali_classes20/X/0aqG.smali
+'INSERT OR REPLACE INTO `ads_cache` (`surface`,`data`,`stored_time`,`column_inventory_source`,`column_seen`,`column_seen_' (1): smali_classes15/X/0I4h.smali
+'Invalid typing_indicator payload' (1): smali_classes4/X/02RI.smali
+'MARK_AS_READ' (2): smali_classes29/com/crossapp/graphql/facebook/enums/stringdefs/GraphQLNotifOptionClientActionTypeSet.smali, smali_classes4/X/07JN.smali
+'MARK_AS_READ_BUTTON' (1): smali_classes31/X/0tJg.smali
+'MSGR__TYPING_INDICATOR' (1): smali_classes20/X/0aqG.smali
+'READ_RECEIPTS' (3): smali_classes2/X/03jC.smali, smali_classes2/X/0Dai.smali, smali_classes26/X/0Y5S.smali
+'READ_RECEIPTS_TOGGLE' (2): smali_classes11/X/0BK9.smali, smali_classes4/X/01PJ.smali
+'REEL_SEEN_STATE_PRELOAD' (1): smali_classes8/X/0NZN.smali
+'Read receipt payload is missing read_receipt' (1): smali_classes2/X/01yS.smali
+'SAVE_SEEN_STATE' (1): smali_classes8/X/0NZN.smali
+'SEEN_STATE' (5): smali/X/04vl.smali, smali/com/instagram/sponsored/asyncads/igquantumsignals/types/IGQuantumSignalsType.smali, smali_classes2/X/0GAD.smali, smali_classes29/X/0tnZ.smali, smali_classes29/X/0dRD.smali
+'SEEN_STATE_ITEM_COUNT_FOR_E2E' (1): smali_classes2/X/04gR.smali
+'SEEN_STATE_PERSISTENT' (1): smali/X/04vl.smali
+'STORIES_SEEN_STATE_FLUSH' (1): smali_classes7/X/054E.smali
+'STORY_PEEK_SEEN_STATE_REPOSITORY' (1): smali_classes8/X/0NZN.smali
+'STORY_SEEN' (1): smali_classes25/X/0i3K.smali
+'SponsoredContentController_X_SURFACE_SEEN_STATE_COLLIDING' (1): smali_classes2/X/03eJ.smali
+'THREADS__DM__TYPING_INDICATOR' (1): smali_classes20/X/0aqG.smali
+'THREAD_SEEN_STATE_CHANGED' (1): smali_classes4/X/05EI.smali
+'TIXU_SEEN_STATE_SAVE' (1): smali_classes8/X/0NZN.smali
+'TOGGLE_READ_RECEIPTS' (1): smali_classes29/com/crossapp/graphql/facebook/enums/stringdefs/GraphQLExtensibleMessageAdminTextTypeSet.smali
+'TYPING_INDICATOR_TAB' (1): smali_classes11/X/0BK9.smali
+'TYPING_INDICATOR_TOGGLE' (1): smali_classes11/X/0BK9.smali
+'UNKNOWN_SEEN_STATE' (1): smali_classes29/X/0d4F.smali
+'WA__TYPING_INDICATOR' (1): smali_classes20/X/0aqG.smali
+'X_SURFACE_SEEN_STATE_COLLIDING' (2): smali_classes5/X/0CJo.smali, smali_classes5/X/0Pek.smali
+'\\n        DELETE FROM ads_cache\\n        WHERE surface = ?\\n        AND column_seen_state_id IN (' (1): smali_classes15/X/0RlF.smali
+'account_disable_read_receipt' (1): smali_classes4/X/06Yu.smali
+'account_read_receipts_status' (1): smali_classes4/X/02Cs.smali
+'android_igapps_direct_story_mark_seen_task_store' (1): smali/X/02ov.smali
+'android_igapps_pending_clips_seen_states' (1): smali/X/02ov.smali
+'android_igapps_pending_felix_seen_states' (1): smali/X/02ov.smali
+'android_igapps_pending_reel_seen_states' (1): smali/X/02ov.smali
+'android_igapps_pending_reel_tray_seen_states' (1): smali/X/02ov.smali
+'android_instagram_tixu_shared_seen_state_cache' (1): smali/X/02ov.smali
+'bundle_extra_suppress_seen_state' (2): smali_classes4/X/0Jfv.smali, smali_classes4/X/02YF.smali
+'cache/direct_story_mark_seen_task_store' (1): smali/X/02pz.smali
+'cache/pending_clips_seen_states' (1): smali/X/02pz.smali
+'cache/pending_felix_seen_states' (1): smali/X/02pz.smali
+'cache/pending_reel_seen_states' (1): smali/X/02pz.smali
+'cache/pending_reel_tray_seen_states' (1): smali/X/02pz.smali
+'cache/tixu_shared_seen_state_cache' (1): smali/X/02pz.smali
+'cache_seen_state' (1): smali_classes5/X/05Iy.smali
+'change_typing_indicator' (3): smali_classes3/X/02Il.smali, smali_classes3/X/02Yy.smali, smali_classes6/X/046Y.smali
+'clips/write_mid_card_seen_state_v2/' (1): smali/X/0000.smali
+'clips/write_seen_state/' (1): smali_classes2/X/01hO.smali
+'collect_seen_state' (1): smali_classes6/X/072m.smali
+'collect_seen_state_threw' (1): smali/X/08fy.smali
+'column_seen_state_id' (1): smali/X/0000.smali
+'compressed_feed_seen_state_store' (1): smali/X/02oh.smali
+'custom_typing_indicator' (1): smali_classes11/X/0BK9.smali
+'direct_raven_mark_seen' (1): smali_classes2/X/00NM.smali
+'direct_read_receipt_control' (2): smali/X/09qA.smali, smali/X/0000.smali
+'direct_read_receipts_control_qp_reply_reminder' (1): smali_classes6/X/05M0.smali
+'direct_thread_typing_indicator' (1): smali/X/0000.smali
+'direct_thread_typing_indicator_update_failed' (2): smali_classes4/X/0027.smali, smali_classes4/X/08YH.smali
+'direct_typing_indicator_subscribe' (1): smali/X/07vu.smali
+'direct_v2/threads/%s/toggle_read_receipts/' (1): smali/X/06ac.smali
+'direct_v2/threads/%s/toggle_typing_indicator_control/' (1): smali/X/06cx.smali
+'disable_read_receipts' (1): smali_classes4/X/06Yu.smali
+'disappearing_messages_seen_state' (3): smali_classes2/X/01yT.smali, smali_classes2/X/01yS.smali, smali_classes2/X/04qG.smali
+'enable_feed_seen_state_logging' (1): smali_classes4/X/0101.smali
+'enable_read_receipt' (1): smali_classes2/X/01yS.smali
+'fan_club/mark_seen_stories_teaser/' (1): smali_classes7/com/instagram/fanclub/api/FanClubApi.smali
+'feed_seen_state' (1): smali/X/02yj.smali
+'ig_fb_xposting/xposting/disclosures/mark_seen/' (1): smali_classes9/X/022v.smali
+'ig_meta_ai_content_deep_dive_prompt_seen_state' (1): smali_classes2/X/06uH.smali
+'ig_read_receipt_control_setting' (1): smali_classes11/X/0Rzf.smali
+'igd__typing_indicator' (1): smali_classes20/X/0aqG.smali
+'invalid_typing_indicator_payload' (1): smali_classes4/X/02RI.smali
+'is_read_receipts_disabled' (3): smali/X/06ac.smali, smali_classes11/X/0HJI.smali, smali_classes11/X/0388.smali
+'is_typing_indicator_disabled' (4): smali/X/06cx.smali, smali_classes11/X/0HJu.smali, smali_classes11/X/0388.smali, smali_classes11/X/0Fw9.smali
+'is_typing_indicator_enabled' (1): smali_classes4/X/03Yu.smali
+'lane_early_build_request_seen_states_past_observer_cap' (2): smali/X/06wx.smali, smali_classes2/X/02wS.smali
+'mark_as_read_button' (1): smali_classes31/X/0tJg.smali
+'mark_as_seen' (1): smali_classes2/X/06sG.smali
+'mark_seen_calls_per_open' (1): smali_classes4/X/02Us.smali
+'mark_seen_thread_data' (2): smali_classes11/X/0355.smali, smali_classes11/X/0HH3.smali
+'media/seen/' (1): smali_classes5/X/0Cbq.smali
+'media/seen/?reel=%s&live_vod=0' (1): smali_classes2/X/01ga.smali
+'media_seen_state_keys' (1): smali/X/02ug.smali
+'missing_seen_state' (1): smali_classes2/X/06qT.smali
+'msgr__typing_indicator' (1): smali_classes20/X/0aqG.smali
+'peek_seen_state' (1): smali_classes6/X/072m.smali
+'peek_seen_state_payload_threw' (1): smali_classes6/X/0KVx.smali
+'pending_clips_seen_states' (1): smali_classes5/X/064e.smali
+'pending_clips_seen_states_' (1): smali_classes2/X/01hO.smali
+'pending_reel_seen_states' (1): smali_classes28/X/0i4j.smali
+'pending_reel_seen_states_' (1): smali_classes2/X/01gZ.smali
+'qs_seen_state_impression_start_gate_read_failed' (1): smali_classes6/X/0KOn.smali
+'quicksnap_debug_disable_seen_state' (1): smali_classes2/X/07pJ.smali
+'quicksnap_seen_state_async_write_error' (2): smali_classes11/X/055Q.smali, smali_classes11/X/0BQT.smali
+'read_receipt' (1): smali_classes2/X/01yS.smali
+'read_receipt_count' (1): smali_classes32/X/14Zs.smali
+'read_receipt_state' (1): smali_classes4/X/02Cs.smali
+'read_receipts' (3): smali_classes11/X/0QDV.smali, smali_classes2/X/03jC.smali, smali_classes2/X/0Dai.smali
+'read_receipts_disabled' (2): smali_classes2/X/04pw.smali, smali_classes5/X/03TN.smali
+'read_receipts_toggle' (1): smali_classes11/X/0BK9.smali
+'reel_media_seen_timestamp' (3): smali/X/02fj.smali, smali/X/08uA.smali, smali_classes31/X/10kk.smali
+'seen_state' (8): smali/X/04vl.smali, smali/X/02qy.smali, smali/X/03ch.smali, smali/com/instagram/sponsored/asyncads/igquantumsignals/types/IGQuantumSignalsFields$SeenState$$serializer.smali, smali_classes2/X/07nV.smali
+'seen_state_' (1): smali_classes21/X/0W8g.smali
+'seen_state_default_parser' (2): smali_classes2/X/08mT.smali, smali_classes5/X/08GW.smali
+'seen_state_exists' (1): smali_classes3/X/05Pe.smali
+'seen_state_persistent' (1): smali/X/04vl.smali
+'seen_state_ring' (2): smali_classes3/X/01j1.smali, smali_classes7/X/0Bw2.smali
+'seen_state_viewport' (1): smali_classes6/X/072m.smali
+'seen_state_viewport_dwell_threw' (1): smali/X/08fy.smali
+'seen_states' (3): smali/X/07xA.smali, smali_classes2/X/0Ha4.smali, smali_classes5/X/07VT.smali
+'set_typing_indicator' (1): smali_classes22/X/0dYq.smali
+'set_typing_indicator failed' (1): smali_classes22/X/0nWE.smali
+'set_typing_indicator returned an invalid response' (1): smali_classes22/X/0nWm.smali
+'story_prefetch_peek_ad_seen_state_threw' (1): smali_classes5/X/0LHs.smali
+'thread_read_receipts_status' (1): smali_classes4/X/02Cs.smali
+'thread_row_typing_indicator' (3): smali_classes18/X/0Sx6.smali, smali_classes18/X/0WZy.smali, smali_classes18/X/0H69.smali
+'thread_seen_state_changed' (1): smali_classes2/X/08mM.smali
+'thread_toggle_read_receipts_disabled' (3): smali/X/06ab.smali, smali/X/05lc.smali, smali_classes11/X/0N7L.smali
+'thread_toggle_typing_indicator_control' (2): smali/X/05lc.smali, smali/X/06cw.smali
+'threads__dm__typing_indicator' (1): smali_classes20/X/0aqG.smali
+'tixu_seen_state_json' (1): smali_classes6/X/04G8.smali
+'toggleSeenIndicatorExpandState(Lcom/instagram/direct/thread/feature/messagelist/message/seenindicator/contract/SeenIndic' (2): smali_classes15/X/0C2b.smali, smali_classes15/X/0dAD.smali
+'typing_indicator' (2): smali_classes4/X/0027.smali, smali_classes4/X/02RI.smali
+'typing_indicator_admin_cta_clicked' (1): smali_classes4/X/0HAW.smali
+'typing_indicator_ai_ring' (1): smali_classes14/X/0D5X.smali
+'typing_indicator_avatar' (1): smali_classes14/X/0D5X.smali
+'typing_indicator_disabled' (2): smali_classes2/X/04pw.smali, smali_classes5/X/03TN.smali
+'typing_indicator_draft' (3): smali_classes15/X/0RcJ.smali, smali_classes15/X/0RQu.smali, smali_classes15/X/0C54.smali
+'typing_indicator_initial_type' (1): smali_classes21/X/0ST9.smali
+'typing_indicator_picker' (1): smali/X/0000.smali
+'typing_indicator_row' (1): smali_classes14/X/0D5X.smali
+'typing_indicator_tab' (1): smali_classes11/X/0BK9.smali
+'typing_indicator_thread_level_toggle' (1): smali_classes11/X/0Fw9.smali
+'typing_indicator_toggle' (1): smali_classes11/X/0BK9.smali
+'typing_indicator_type' (1): smali_classes2/X/04pw.smali
+'use_eager_typing_indicator' (1): smali_classes17/X/0jdn.smali
+'users/set_cutout_anything_nux_seen_state/' (1): smali_classes9/X/022v.smali
+'users/set_cutout_sticker_clips_sticker_tray_nux_seen_state/' (1): smali_classes21/X/0TUR.smali
+'wa__typing_indicator' (1): smali_classes20/X/0aqG.smali
+'xfb_ai_character_bump_prompt_to_create_seen_state' (1): smali_classes11/X/078U.smali
+'xfb_ig_location_transparency_mark_as_seen' (1): smali_classes4/X/08Ts.smali
+'xig_auto_clip_suggestions_mark_seen' (1): smali_classes29/com/instagram/longformvideo/autoclip/LongformAutoClipGraphQLRepository.smali
+'xig_ig_live_write_seen_state' (5): smali_classes12/X/0P8J.smali, smali_classes12/X/0P8q.smali, smali_classes12/X/0P8L.smali, smali_classes12/X/0Rja.smali, smali_classes12/X/0P8Z.smali
+'xig_mark_seen_universal_consumer_disclosure' (1): smali_classes9/X/0EGY.smali
+'xig_set_read_receipt_disabled' (1): smali_classes9/X/0FD8.smali
