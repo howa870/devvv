@@ -1,5 +1,0 @@
-User-agent: *
-Allow: /
-
-# Sitemap URL
-Sitemap: https://instafel.mamii.dev/sitemap.xml
