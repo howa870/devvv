@@ -25,10 +25,7 @@ public class HomeSheetHandler implements View.OnLongClickListener {
 
     @Override
     public boolean onLongClick(View view) {
-        if (mainAppActivity == null) return false;
-
-        AppHomeSheet venistaHomeSheet = new AppHomeSheet(mainAppActivity);
-        venistaHomeSheet.buildAndShowDialog();
-        return true;
+        // Home popup and "Restart Instagram" dialog are intentionally disabled.
+        return false;
     }
 }

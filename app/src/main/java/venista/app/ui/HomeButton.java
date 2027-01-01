@@ -3,41 +3,37 @@ package venista.app.ui;
 import android.app.Activity;
 import android.app.Application;
 import android.app.Dialog;
-import android.app.UiModeManager;
-import android.content.Context;
-import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.graphics.Rect;
 import android.graphics.Typeface;
 import android.graphics.drawable.ColorDrawable;
-import android.graphics.drawable.GradientDrawable;
-import android.os.Build;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.Switch;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import java.util.List;
-import java.util.Locale;
+import java.util.WeakHashMap;
 
 import venista.app.R;
-import venista.app.activity.ifl_a_look;
 import venista.app.features.Features;
 import venista.app.ghost.GhostMode;
 import venista.app.utils.AppInit;
 
 /**
- * Dedicated INSTAVION V button anchored strictly beside the Instagram logo in the home header.
- * Never attaches to usernames, messages, or chat titles. Opens a sleek quick menu with:
- * (1) INSTAVION settings, (2) personal privacy toggles, and (3) Dark/Light/System theme toggle.
+ * Manages the INSTAVION home header:
+ * 1) Replaces the Instagram logo (`title_logo`) with a sleek static "INSTAVION" wordmark,
+ *    hides the dropdown chevron (`title_logo_chevron_container`), and disables tapping on
+ *    the title so the old Following/Favorites/Picker menu never opens.
+ * 2) Places the dedicated INSTAVION V badge button cleanly at the opposite side of the title
+ *    opening an iOS-styled quick sheet with Settings, "👻 وضع الشبح", and Dark/Light/System.
  */
 public final class HomeButton extends Overlay {
     private static final HomeButton INSTANCE = new HomeButton();
+    private static final WeakHashMap<Activity, TextView> WORDMARKS = new WeakHashMap<>();
 
     private HomeButton() {}
 
@@ -46,14 +42,88 @@ public final class HomeButton extends Overlay {
     }
 
     @Override protected int sizeDp() {
-        return 30;
+        return 28;
     }
 
     @Override protected void anchors(Screen screen, List<View> out) {
-        View logo = screen.first("title_logo", "title_logo_chevron_container");
-        if (logo != null && logo.isShown()) {
-            out.add(logo);
+        // Hide the dropdown chevron next to the old Instagram logo permanently.
+        View chevron = screen.first("title_logo_chevron_container");
+        if (chevron != null) {
+            chevron.setVisibility(View.GONE);
+            chevron.setClickable(false);
+            chevron.setLongClickable(false);
+            chevron.setOnClickListener(null);
+            chevron.setOnLongClickListener(null);
         }
+
+        View logo = screen.first("title_logo");
+        if (logo != null) {
+            // Make the old logo invisible and completely non-interactive (no dropdown menu).
+            logo.setAlpha(0f);
+            logo.setClickable(false);
+            logo.setLongClickable(false);
+            logo.setOnClickListener(null);
+            logo.setOnLongClickListener(null);
+            if (logo.getParent() instanceof ViewGroup) {
+                ViewGroup parent = (ViewGroup) logo.getParent();
+                parent.setClickable(false);
+                parent.setLongClickable(false);
+                parent.setOnClickListener(null);
+                parent.setOnLongClickListener(null);
+            }
+            if (logo.isShown()) {
+                syncWordmark(screen, logo);
+                out.add(logo);
+            } else {
+                hideWordmark(screen.activity);
+            }
+        } else {
+            hideWordmark(screen.activity);
+        }
+    }
+
+    private static void hideWordmark(Activity a) {
+        TextView w = WORDMARKS.get(a);
+        if (w != null) w.setVisibility(View.GONE);
+    }
+
+    private static void syncWordmark(Screen screen, View logo) {
+        Rect visible = new Rect();
+        if (!logo.getGlobalVisibleRect(visible) || visible.height() < logo.getHeight() / 2) {
+            hideWordmark(screen.activity);
+            return;
+        }
+        TextView w = WORDMARKS.get(screen.activity);
+        if (w == null || w.getParent() != screen.layer) {
+            w = new TextView(screen.activity);
+            w.setText("INSTAVION");
+            w.setTextSize(21);
+            w.setTypeface(Typeface.create("sans-serif-black", Typeface.BOLD));
+            w.setLetterSpacing(0.08f);
+            w.setSingleLine(true);
+            w.setGravity(Gravity.CENTER_VERTICAL);
+            // Strictly static and non-interactive: never opens any dropdown menu.
+            w.setClickable(false);
+            w.setFocusable(false);
+            w.setLongClickable(false);
+            screen.layer.addView(w, new ViewGroup.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            WORDMARKS.put(screen.activity, w);
+        }
+        boolean dark = IosUi.isDark(screen.activity);
+        w.setTextColor(dark ? 0xFFFFFFFF : 0xFF1C1C1E);
+        w.measure(View.MeasureSpec.UNSPECIFIED, View.MeasureSpec.UNSPECIFIED);
+
+        int[] at = new int[2];
+        screen.locate(logo, at);
+        boolean rtl = screen.decor.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL;
+        int ww = w.getMeasuredWidth();
+        int wh = w.getMeasuredHeight();
+        int x = rtl ? at[0] + logo.getWidth() - ww : at[0];
+        int y = at[1] + (logo.getHeight() - wh) / 2;
+        w.setTranslationX(x);
+        w.setTranslationY(y);
+        w.setVisibility(View.VISIBLE);
     }
 
     @Override protected ImageView create(Screen screen, View anchor) {
@@ -71,104 +141,81 @@ public final class HomeButton extends Overlay {
         screen.locate(anchor, out);
         Rect visible = new Rect();
         if (!anchor.getGlobalVisibleRect(visible) || visible.height() < anchor.getHeight() * 3 / 4) return false;
+        TextView w = WORDMARKS.get(screen.activity);
+        int titleW = (w != null && w.getVisibility() == View.VISIBLE && w.getMeasuredWidth() > 0)
+                ? w.getMeasuredWidth() : anchor.getWidth();
         boolean rtl = screen.decor.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL;
-        out[0] = rtl ? out[0] - size - screen.dp(8) : out[0] + anchor.getWidth() + screen.dp(8);
+        int x = rtl ? (out[0] + anchor.getWidth() - titleW - size - screen.dp(8))
+                : (out[0] + titleW + screen.dp(8));
+        out[0] = Math.max(screen.dp(6), Math.min(x, screen.layer.getWidth() - size - screen.dp(6)));
         out[1] += (anchor.getHeight() - size) / 2;
         return true;
     }
 
     private static void showQuickMenu(Activity a) {
-        boolean ar = "ar".equals(Locale.getDefault().getLanguage());
-        boolean dark = (a.getResources().getConfiguration().uiMode & 0x30) == 0x20;
-        int bg = dark ? 0xFF151821 : 0xFFFFFFFF;
-        int border = dark ? 0xFF282E40 : 0xFFE5E7EB;
-        int text = dark ? 0xFFF4F5F8 : 0xFF14161D;
-        int sub = dark ? 0xFF9AA3B2 : 0xFF64748B;
-        int accent = 0xFF8B5CF6;
+        IosUi.Palette p = IosUi.palette(a);
+        boolean ar = IosUi.isArabic(a);
 
         Dialog d = new Dialog(a);
         d.requestWindowFeature(Window.FEATURE_NO_TITLE);
         d.setCancelable(true);
 
-        LinearLayout card = new LinearLayout(a);
-        card.setOrientation(LinearLayout.VERTICAL);
-        card.setPadding(dp(a, 18), dp(a, 18), dp(a, 18), dp(a, 18));
-        GradientDrawable shape = new GradientDrawable();
-        shape.setColor(bg);
-        shape.setStroke(Math.max(1, dp(a, 1)), border);
-        shape.setCornerRadius(dp(a, 24));
-        card.setBackground(shape);
+        LinearLayout sheet = new LinearLayout(a);
+        sheet.setOrientation(LinearLayout.VERTICAL);
+        sheet.setPadding(dp(a, 16), dp(a, 16), dp(a, 16), dp(a, 24));
+        sheet.setBackground(IosUi.rounded(p.bg, dp(a, 22)));
 
-        // Header
+        // Subtle iOS grabber handle
+        View grab = new View(a);
+        grab.setBackground(IosUi.rounded(p.dark ? 0xFF48484A : 0xFFC7C7CC, dp(a, 99)));
+        LinearLayout.LayoutParams glp = new LinearLayout.LayoutParams(dp(a, 36), dp(a, 5));
+        glp.gravity = Gravity.CENTER_HORIZONTAL;
+        glp.bottomMargin = dp(a, 14);
+        sheet.addView(grab, glp);
+
+        // Header identity
         LinearLayout header = new LinearLayout(a);
         header.setOrientation(LinearLayout.HORIZONTAL);
         header.setGravity(Gravity.CENTER_VERTICAL);
+        header.setPadding(dp(a, 4), 0, dp(a, 4), dp(a, 14));
         ImageView badge = new ImageView(a);
         badge.setImageDrawable(Icons.instavionV());
-        header.addView(badge, new LinearLayout.LayoutParams(dp(a, 38), dp(a, 38)));
+        header.addView(badge, new LinearLayout.LayoutParams(dp(a, 36), dp(a, 36)));
 
         LinearLayout hTexts = new LinearLayout(a);
         hTexts.setOrientation(LinearLayout.VERTICAL);
         hTexts.setPadding(dp(a, 12), 0, dp(a, 12), 0);
-        TextView title = tv(a, "INSTAVION", 18, text, true);
-        title.setLetterSpacing(0.08f);
+        TextView title = tv(a, "INSTAVION", 19, p.text, true);
+        title.setLetterSpacing(0.06f);
         hTexts.addView(title);
-        hTexts.addView(tv(a, ar ? "هَٰذَا مِن فَضْلِ رَبِّي" : "Quick Control", 11, 0xFFF5B749, false));
+        hTexts.addView(tv(a, ar ? "هَٰذَا مِن فَضْلِ رَبِّي" : "Quick Control", 11.5f, IosUi.GOLD, false));
         header.addView(hTexts, new LinearLayout.LayoutParams(0, -2, 1f));
-        card.addView(header);
+        sheet.addView(header);
 
-        card.addView(divider(a, border, 14));
-
-        // 1. INSTAVION Settings
-        card.addView(menuRow(a, Icons.instavionV(),
+        // Grouped options card (iOS style)
+        LinearLayout group = IosUi.groupedCard(a, p);
+        group.addView(menuRow(a, p, Icons.instavionV(),
                 ar ? "إعدادات INSTAVION" : "INSTAVION Settings",
                 ar ? "التحكم الكامل والميزات والتخصيص" : "Full settings & customization",
-                text, sub, () -> {
+                () -> {
                     d.dismiss();
                     AppInit.startVenista();
                 }));
-
-        // 2. Personal Privacy Toggles
-        card.addView(menuRow(a, Icons.of(a, R.string.ifl_section_privacy),
-                ar ? "الخصوصية الشخصية" : "Personal Privacy",
-                ar ? "تبديل سريع لإعدادات خصوصيتك" : "Quick toggles for your privacy",
-                text, sub, () -> {
+        group.addView(IosUi.hairline(a, p, 56, 0));
+        group.addView(menuRow(a, p, Icons.of(a, R.string.ifl_section_privacy),
+                ar ? "👻 وضع الشبح" : "👻 Ghost Mode",
+                ar ? "تبديل سريع لإعدادات الخصوصية" : "Quick toggles for your privacy",
+                () -> {
                     d.dismiss();
-                    showPrivacySheet(a, ar, dark);
+                    showGhostSheet(a);
                 }));
+        sheet.addView(group);
 
-        // 3. Theme Toggle (Dark / Light / System)
-        card.addView(divider(a, border, 8));
-        TextView themeLabel = tv(a, ar ? "المظهر" : "Theme", 12, accent, true);
-        themeLabel.setPadding(dp(a, 4), dp(a, 4), dp(a, 4), dp(a, 8));
-        card.addView(themeLabel);
+        // Segmented theme selector
+        sheet.addView(IosUi.sectionHeader(a, ar ? "المظهر" : "Theme", p));
+        sheet.addView(IosUi.segmentedTheme(a, p, d::dismiss));
 
-        LinearLayout themeRow = new LinearLayout(a);
-        themeRow.setOrientation(LinearLayout.HORIZONTAL);
-        int chosen = a.getSharedPreferences(ifl_a_look.PREFS, Context.MODE_PRIVATE)
-                .getInt(ifl_a_look.THEME, 2);
-        String[] labels = ar ? new String[]{"داكن", "فاتح", "النظام"} : new String[]{"Dark", "Light", "System"};
-        for (int i = 0; i < 3; i++) {
-            final int modeIdx = i;
-            boolean active = modeIdx == chosen;
-            TextView pill = tv(a, labels[i], 13, active ? Color.WHITE : text, true);
-            pill.setGravity(Gravity.CENTER);
-            pill.setPadding(dp(a, 8), dp(a, 10), dp(a, 8), dp(a, 10));
-            GradientDrawable pg = new GradientDrawable();
-            pg.setCornerRadius(dp(a, 14));
-            pg.setColor(active ? accent : (dark ? 0xFF202534 : 0xFFF1F5F9));
-            pill.setBackground(pg);
-            pill.setOnClickListener(v -> {
-                applyTheme(a, modeIdx);
-                d.dismiss();
-            });
-            LinearLayout.LayoutParams plp = new LinearLayout.LayoutParams(0, -2, 1f);
-            if (i > 0) plp.setMarginStart(dp(a, 8));
-            themeRow.addView(pill, plp);
-        }
-        card.addView(themeRow);
-
-        d.setContentView(card);
+        d.setContentView(sheet);
         Window w = d.getWindow();
         if (w != null) {
             w.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
@@ -178,51 +225,47 @@ public final class HomeButton extends Overlay {
         try { d.show(); } catch (Throwable ignored) { }
     }
 
-    private static void showPrivacySheet(Activity a, boolean ar, boolean dark) {
-        int bg = dark ? 0xFF151821 : 0xFFFFFFFF;
-        int border = dark ? 0xFF282E40 : 0xFFE5E7EB;
-        int text = dark ? 0xFFF4F5F8 : 0xFF14161D;
-        int sub = dark ? 0xFF9AA3B2 : 0xFF64748B;
-        int accent = 0xFF8B5CF6;
+    private static void showGhostSheet(Activity a) {
+        IosUi.Palette p = IosUi.palette(a);
+        boolean ar = IosUi.isArabic(a);
 
         Dialog d = new Dialog(a);
         d.requestWindowFeature(Window.FEATURE_NO_TITLE);
         d.setCancelable(true);
 
-        LinearLayout card = new LinearLayout(a);
-        card.setOrientation(LinearLayout.VERTICAL);
-        card.setPadding(dp(a, 18), dp(a, 18), dp(a, 18), dp(a, 18));
-        GradientDrawable shape = new GradientDrawable();
-        shape.setColor(bg);
-        shape.setStroke(Math.max(1, dp(a, 1)), border);
-        shape.setCornerRadius(dp(a, 24));
-        card.setBackground(shape);
+        LinearLayout sheet = new LinearLayout(a);
+        sheet.setOrientation(LinearLayout.VERTICAL);
+        sheet.setPadding(dp(a, 16), dp(a, 16), dp(a, 16), dp(a, 24));
+        sheet.setBackground(IosUi.rounded(p.bg, dp(a, 22)));
 
-        card.addView(tv(a, ar ? "الخصوصية الشخصية" : "Personal Privacy", 17, text, true));
-        card.addView(divider(a, border, 10));
+        TextView head = tv(a, ar ? "👻 وضع الشبح" : "👻 Ghost Mode", 19, p.text, true);
+        head.setPadding(dp(a, 6), dp(a, 4), dp(a, 6), dp(a, 12));
+        sheet.addView(head);
 
-        card.addView(switchRow(a, ar ? "وضع الشبح للقصص" : "Story ghost mode", text, sub, accent,
+        LinearLayout card = IosUi.groupedCard(a, p);
+        card.addView(switchRow(a, p, ar ? "وضع الشبح للقصص" : "Story ghost mode",
                 GhostMode.isStoryGhost(), on -> GhostMode.setStoryGhost(a, on)));
-        card.addView(switchRow(a, ar ? "إخفاء قراءة الرسائل" : "Hide seen status", text, sub, accent,
+        card.addView(IosUi.hairline(a, p, 16, 0));
+        card.addView(switchRow(a, p, ar ? "إخفاء قراءة الرسائل" : "Hide seen status",
                 Features.get(a, Features.HIDE_SEEN), on -> Features.set(a, Features.HIDE_SEEN, on)));
-        card.addView(switchRow(a, ar ? "إخفاء جاري الكتابة" : "Hide typing indicator", text, sub, accent,
+        card.addView(IosUi.hairline(a, p, 16, 0));
+        card.addView(switchRow(a, p, ar ? "إخفاء جاري الكتابة" : "Hide typing indicator",
                 Features.get(a, Features.HIDE_TYPING), on -> Features.set(a, Features.HIDE_TYPING, on)));
-        card.addView(switchRow(a, ar ? "حماية لقطة الشاشة" : "Screenshot shield", text, sub, accent,
+        card.addView(IosUi.hairline(a, p, 16, 0));
+        card.addView(switchRow(a, p, ar ? "حماية لقطة الشاشة" : "Screenshot shield",
                 Features.get(a, Features.SCREENSHOT_SHIELD), on -> Features.set(a, Features.SCREENSHOT_SHIELD, on)));
+        sheet.addView(card);
 
-        TextView close = tv(a, ar ? "تم" : "Done", 14, Color.WHITE, true);
+        TextView close = tv(a, ar ? "تم" : "Done", 16, Color.WHITE, true);
         close.setGravity(Gravity.CENTER);
-        close.setPadding(dp(a, 14), dp(a, 11), dp(a, 14), dp(a, 11));
-        GradientDrawable cg = new GradientDrawable();
-        cg.setColor(accent);
-        cg.setCornerRadius(dp(a, 14));
-        close.setBackground(cg);
+        close.setPadding(dp(a, 14), dp(a, 12), dp(a, 14), dp(a, 12));
+        close.setBackground(IosUi.rounded(IosUi.ACCENT, dp(a, 12)));
         close.setOnClickListener(v -> d.dismiss());
         LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(-1, -2);
         clp.topMargin = dp(a, 14);
-        card.addView(close, clp);
+        sheet.addView(close, clp);
 
-        d.setContentView(card);
+        d.setContentView(sheet);
         Window w = d.getWindow();
         if (w != null) {
             w.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
@@ -232,81 +275,48 @@ public final class HomeButton extends Overlay {
         try { d.show(); } catch (Throwable ignored) { }
     }
 
-    private static void applyTheme(Activity a, int which) {
-        try {
-            a.getSharedPreferences(ifl_a_look.PREFS, Context.MODE_PRIVATE)
-                    .edit().putInt(ifl_a_look.THEME, which).apply();
-            if (Build.VERSION.SDK_INT >= 31) {
-                UiModeManager ui = (UiModeManager) a.getSystemService(Context.UI_MODE_SERVICE);
-                if (ui != null) {
-                    int mode = which == 0 ? UiModeManager.MODE_NIGHT_YES
-                            : which == 1 ? UiModeManager.MODE_NIGHT_NO
-                            : UiModeManager.MODE_NIGHT_AUTO;
-                    ui.setApplicationNightMode(mode);
-                }
-            }
-            Toast.makeText(a, Txt.s(R.string.ifl_theme_done), Toast.LENGTH_SHORT).show();
-        } catch (Throwable ignored) { }
-    }
-
-    private static View menuRow(Activity a, android.graphics.drawable.Drawable icon,
-                                String title, String subtitle, int text, int sub, Runnable onClick) {
+    private static View menuRow(Activity a, IosUi.Palette p, android.graphics.drawable.Drawable icon,
+                                String title, String subtitle, Runnable onClick) {
         LinearLayout row = new LinearLayout(a);
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
-        row.setPadding(dp(a, 6), dp(a, 12), dp(a, 6), dp(a, 12));
+        row.setPadding(dp(a, 14), dp(a, 11), dp(a, 14), dp(a, 11));
         ImageView iv = new ImageView(a);
         iv.setImageDrawable(icon != null ? icon : Icons.defaultTile());
-        row.addView(iv, new LinearLayout.LayoutParams(dp(a, 34), dp(a, 34)));
+        row.addView(iv, new LinearLayout.LayoutParams(dp(a, 30), dp(a, 30)));
 
         LinearLayout texts = new LinearLayout(a);
         texts.setOrientation(LinearLayout.VERTICAL);
-        texts.setPadding(dp(a, 12), 0, dp(a, 12), 0);
-        texts.addView(tv(a, title, 15, text, true));
-        texts.addView(tv(a, subtitle, 12, sub, false));
+        texts.setPadding(dp(a, 12), 0, dp(a, 10), 0);
+        texts.addView(tv(a, title, 15.5f, p.text, true));
+        texts.addView(tv(a, subtitle, 12, p.sub, false));
         row.addView(texts, new LinearLayout.LayoutParams(0, -2, 1f));
+        row.addView(IosUi.chevron(a, p));
         row.setOnClickListener(v -> onClick.run());
         return row;
     }
 
     private interface BoolSetter { void set(boolean on); }
 
-    private static View switchRow(Activity a, String label, int text, int sub, int accent,
+    private static View switchRow(Activity a, IosUi.Palette p, String label,
                                   boolean initial, BoolSetter setter) {
         LinearLayout row = new LinearLayout(a);
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
-        row.setPadding(dp(a, 4), dp(a, 10), dp(a, 4), dp(a, 10));
-        row.addView(tv(a, label, 14, text, false), new LinearLayout.LayoutParams(0, -2, 1f));
-
-        Switch sw = new Switch(a);
-        sw.setChecked(initial);
-        sw.setClickable(false);
-        sw.setFocusable(false);
-        int[][] states = {{android.R.attr.state_checked}, {}};
-        sw.setThumbTintList(new ColorStateList(states, new int[]{accent, Color.parseColor("#CBD5E1")}));
-        sw.setTrackTintList(new ColorStateList(states, new int[]{0x808B5CF6, 0x6064748B}));
+        row.setPadding(dp(a, 16), dp(a, 10), dp(a, 14), dp(a, 10));
+        row.addView(tv(a, label, 15, p.text, false), new LinearLayout.LayoutParams(0, -2, 1f));
+        IosUi.IosSwitch sw = new IosUi.IosSwitch(a, p.dark);
+        sw.setChecked(initial, false);
         row.addView(sw);
-
         row.setOnClickListener(v -> {
             boolean next = !sw.isChecked();
-            sw.setChecked(next);
+            sw.setChecked(next, true);
             setter.set(next);
         });
         return row;
     }
 
-    private static View divider(Activity a, int color, int marginV) {
-        View v = new View(a);
-        v.setBackgroundColor(color);
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, Math.max(1, dp(a, 1)));
-        lp.topMargin = dp(a, marginV);
-        lp.bottomMargin = dp(a, marginV);
-        v.setLayoutParams(lp);
-        return v;
-    }
-
-    private static TextView tv(Activity a, String s, int sp, int color, boolean bold) {
+    private static TextView tv(Activity a, String s, float sp, int color, boolean bold) {
         TextView t = new TextView(a);
         t.setText(s);
         t.setTextSize(sp);
@@ -317,6 +327,6 @@ public final class HomeButton extends Overlay {
     }
 
     private static int dp(Activity a, int v) {
-        return Math.round(v * a.getResources().getDisplayMetrics().density);
+        return IosUi.dp(a, v);
     }
 }

@@ -1,0 +1,11 @@
+{
+  "name": "instavion-workspace-preview",
+  "private": true,
+  "description": "Thin launcher for the existing website/ documentation app on port 3000. All native Android/Gradle/Patcher files remain untouched.",
+  "scripts": {
+    "dev": "sh -c 'if [ ! -d website/node_modules/next ]; then npm --prefix website install --legacy-peer-deps --no-audit --no-fund; fi && exec npm --prefix website run dev -- -H 0.0.0.0 -p 3000'",
+    "build": "npm --prefix website run build",
+    "start": "npm --prefix website run start -- -H 0.0.0.0 -p 3000",
+    "lint": "npm --prefix website run lint"
+  }
+}

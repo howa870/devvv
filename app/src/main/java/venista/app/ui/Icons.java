@@ -105,7 +105,6 @@ public final class Icons {
         put(m, c, spec(GRID, "#5E35B1", "#B39DDB"), R.string.ifl_ui_tabs, 0);
         put(m, c, spec(EYE_OFF, "#D81B60", "#F48FB1"), R.string.ifl_hidden_title, 0);
         put(m, c, spec(SAVE, "#3949AB", "#9FA8DA"), R.string.ifl_archive_title, 0);
-        put(m, c, spec(PALETTE, "#8E24AA", "#CE93D8"), R.string.ifl_look_title, 0);
         put(m, c, spec(CHART, "#00ACC1", "#80DEEA"), R.string.ifl_usage_title, 0);
         put(m, c, spec(GEAR, "#455A64", "#B0BEC5"), R.string.ifl_mc_title, 0);
         put(m, c, spec(GHOST, "#7C4DFF", "#B388FF"), R.string.ifl_section_privacy, 0);
@@ -221,7 +220,7 @@ public final class Icons {
         @Override public void draw(Canvas canvas) {
             RectF r = new RectF(getBounds());
             bg.setShader(new LinearGradient(r.left, r.top, r.right, r.bottom, spec.c1, spec.c2, Shader.TileMode.CLAMP));
-            float rad = r.width() * 0.3f;
+            float rad = r.width() * 0.225f;
             canvas.drawRoundRect(r, rad, rad, bg);
             canvas.save();
             float inset = r.width() * 0.2f;

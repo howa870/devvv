@@ -19,9 +19,9 @@ import android.widget.ImageView;
 import venista.app.trace.Trace;
 
 /**
- * A download button at the top of a reel's action column (above the like button). It is placed
- * again before every frame from where the like button is, so it slides, fades and scrolls
- * together with Instagram's own buttons. A tap saves the reel straight away, with its sound.
+ * Places a single monochrome outline download button beside the Reel's Share button
+ * (matching Instagram's native icon style and alpha, with no duplicates).
+ * Falls back to the Like button row only if a build renames the share button id.
  */
 public final class ReelDownloadButton {
     private static boolean installed;
@@ -51,7 +51,7 @@ public final class ReelDownloadButton {
 
     private static final class Watcher implements ViewTreeObserver.OnPreDrawListener {
         final Activity a;
-        final int ufi, like;
+        final int ufi, share, clipsShare, shareAlt, like;
         ImageView button;
         boolean shownOnce;
         final Rect r = new Rect();
@@ -59,40 +59,49 @@ public final class ReelDownloadButton {
 
         Watcher(Activity a) {
             this.a = a;
-            ufi = a.getResources().getIdentifier("clips_ufi_component", "id", a.getPackageName());
-            like = a.getResources().getIdentifier("like_button", "id", a.getPackageName());
+            String pkg = a.getPackageName();
+            ufi = a.getResources().getIdentifier("clips_ufi_component", "id", pkg);
+            share = a.getResources().getIdentifier("direct_share_button", "id", pkg);
+            clipsShare = a.getResources().getIdentifier("clips_share_button", "id", pkg);
+            shareAlt = a.getResources().getIdentifier("share_button", "id", pkg);
+            like = a.getResources().getIdentifier("like_button", "id", pkg);
         }
 
         @Override public boolean onPreDraw() {
             try {
-                if (ufi == 0 || like == 0) return true;
+                if (ufi == 0) return true;
                 ViewGroup decor = (ViewGroup) a.getWindow().getDecorView();
-                View target = visibleLike(decor);
+                View target = visibleAnchor(decor);
                 if (target == null) { hide(); return true; }
-                if (!shownOnce) { shownOnce = true; Trace.step("reel.button", "shown above the like button"); }
+                if (!shownOnce) { shownOnce = true; Trace.step("reel.button", "shown beside reel share button"); }
                 target.getLocationOnScreen(at);
                 decor.getLocationOnScreen(origin);
-                // match the like button's footprint so it reads as part of the same stack and is
-                // as easy to hit as Instagram's own buttons
-                int size = Math.round(target.getWidth() * 0.9f);
+                int size = Math.max(dp(34), Math.round(target.getWidth() * 0.85f));
                 if (button == null || button.getParent() == null) {
                     button = new ImageView(a);
-                    button.setImageDrawable(new Icon());
-                    button.setLayerType(View.LAYER_TYPE_SOFTWARE, null); // for the icon's shadow
+                    button.setImageDrawable(new Icon(0xFFFFFFFF, true));
+                    button.setLayerType(View.LAYER_TYPE_SOFTWARE, null);
+                    int pad = dp(5);
+                    button.setPadding(pad, pad, pad, pad);
                     button.setContentDescription(venista.app.ui.Txt.s(venista.app.R.string.ifl_reel_save));
                     button.setOnClickListener(v -> {
-                        Trace.event("ACT", "INSTAVION button: reel download (Arabic side)");
+                        Trace.event("ACT", "INSTAVION button: reel download");
                         MediaGrab.chooseVideo(a, "CLIPS");
                     });
                     decor.addView(button, new FrameLayout.LayoutParams(size, size));
                 }
                 ViewGroup.LayoutParams lp = button.getLayoutParams();
                 if (lp.width != size) { lp.width = size; lp.height = size; button.setLayoutParams(lp); }
-                // place it on the Arabic (right) side of the screen, level with the like button
-                float margin = 8 * a.getResources().getDisplayMetrics().density;
-                button.setTranslationX(decor.getWidth() - size - margin);
-                button.setTranslationY(at[1] - origin[1]);
-                // follow the column's own fading (e.g. while the caption is open)
+                boolean rtl = a.getResources().getConfiguration().getLayoutDirection() == View.LAYOUT_DIRECTION_RTL;
+                int gap = dp(6);
+                float x = rtl
+                        ? (at[0] - origin[0]) + target.getWidth() + gap
+                        : (at[0] - origin[0]) - size - gap;
+                // Keep comfortably within screen bounds.
+                x = Math.max(dp(6), Math.min(x, decor.getWidth() - size - dp(6)));
+                float y = (at[1] - origin[1]) + (target.getHeight() - size) / 2f;
+                button.setTranslationX(x);
+                button.setTranslationY(y);
                 View column = (View) target.getParent();
                 if (column != null && column.getParent() instanceof View) column = (View) column.getParent();
                 button.setAlpha(column == null ? 1f : column.getAlpha() * target.getAlpha());
@@ -103,28 +112,37 @@ public final class ReelDownloadButton {
             return true;
         }
 
-        /** The like button of the reel that is on screen (others in the pager are off to a side). */
         private View last;
         private long lastWalk;
 
-        private View visibleLike(View root) {
-            if (root.findViewById(ufi) == null) { last = null; return null; } // no reels on screen
+        private View visibleAnchor(View root) {
+            if (root.findViewById(ufi) == null) { last = null; return null; }
             long now = android.os.SystemClock.uptimeMillis();
             if (last != null && last.isAttachedToWindow() && last.isShown() && last.getGlobalVisibleRect(r)
-                    && r.width() >= last.getWidth() * 0.9f && (now - lastWalk < 300)) return last;
+                    && r.width() >= last.getWidth() * 0.85f && (now - lastWalk < 300)) return last;
             lastWalk = now;
-            last = find(root, 0);
+            last = find(root, 0, true);
+            if (last == null && like != 0) last = find(root, 0, false);
             return last;
         }
 
-        private View find(View v, int depth) {
+        private boolean matches(View v, boolean preferShare) {
+            int id = v.getId();
+            if (id == View.NO_ID || id == 0) return false;
+            if (preferShare) return id == share || id == clipsShare || id == shareAlt;
+            return id == like;
+        }
+
+        private View find(View v, int depth, boolean preferShare) {
             if (depth > 90 || v.getVisibility() != View.VISIBLE || v == button) return null;
-            if (v.getId() == like && underUfi(v)
-                    && v.getGlobalVisibleRect(r) && r.width() >= v.getWidth() * 0.9f && r.height() >= v.getHeight() * 0.9f) return v;
+            if (matches(v, preferShare) && underUfi(v)
+                    && v.getGlobalVisibleRect(r) && r.width() >= v.getWidth() * 0.85f && r.height() >= v.getHeight() * 0.85f) {
+                return v;
+            }
             if (v instanceof ViewGroup) {
                 ViewGroup g = (ViewGroup) v;
                 for (int i = 0; i < g.getChildCount(); i++) {
-                    View f = find(g.getChildAt(i), depth + 1);
+                    View f = find(g.getChildAt(i), depth + 1, preferShare);
                     if (f != null) return f;
                 }
             }
@@ -135,23 +153,32 @@ public final class ReelDownloadButton {
             if (button != null) button.setVisibility(View.GONE);
         }
 
-        /** The reel's action column holds it, a few levels up. */
         private boolean underUfi(View v) {
             Object p = v.getParent();
-            for (int i = 0; i < 5 && p instanceof View; i++, p = ((View) p).getParent()) {
+            for (int i = 0; i < 6 && p instanceof View; i++, p = ((View) p).getParent()) {
                 if (((View) p).getId() == ufi) return true;
             }
             return false;
         }
+
+        private int dp(int v) {
+            return Math.round(v * a.getResources().getDisplayMetrics().density);
+        }
     }
 
-    /** White download arrow over a tray, with a soft shadow like Instagram's own icons. */
+    /** Clean Instagram-native outline download arrow over a tray. */
     static final class Icon extends Drawable {
         private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final Path path = new Path();
+        private final boolean shadow;
 
         Icon() {
-            p.setColor(0xFFFFFFFF);
+            this(0xFFFFFFFF, true);
+        }
+
+        Icon(int color, boolean shadow) {
+            this.shadow = shadow;
+            p.setColor(color);
             p.setStyle(Paint.Style.STROKE);
             p.setStrokeCap(Paint.Cap.ROUND);
             p.setStrokeJoin(Paint.Join.ROUND);
@@ -162,7 +189,8 @@ public final class ReelDownloadButton {
             float s = Math.min(b.width(), b.height());
             float x = b.left + b.width() / 2f, y0 = b.top + (b.height() - s) / 2f;
             p.setStrokeWidth(s * 0.085f);
-            p.setShadowLayer(s * 0.06f, 0, s * 0.02f, 0x66000000);
+            if (shadow) p.setShadowLayer(s * 0.055f, 0, s * 0.018f, 0x66000000);
+            else p.clearShadowLayer();
             path.reset();
             path.moveTo(x, y0 + s * 0.14f);
             path.lineTo(x, y0 + s * 0.62f);
@@ -177,7 +205,7 @@ public final class ReelDownloadButton {
         }
 
         @Override public void setAlpha(int alpha) { p.setAlpha(alpha); }
-        @Override public void setColorFilter(ColorFilter cf) { }
+        @Override public void setColorFilter(ColorFilter cf) { p.setColorFilter(cf); }
         @Override public int getOpacity() { return PixelFormat.TRANSLUCENT; }
     }
 }

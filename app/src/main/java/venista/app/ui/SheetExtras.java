@@ -25,7 +25,7 @@ import venista.app.media.StoryTools;
 final class SheetExtras {
     private static final int TINT = 0xFF7B5CFA;
 
-    private enum Kind { STORY, REEL, AUDIO, POST }
+    private enum Kind { STORY, REEL, AUDIO }
 
     private static PopupWindow popup;
     private static Kind shownFor;
@@ -44,7 +44,6 @@ final class SheetExtras {
             } else if (find(a, roots, "action_sheet_container") != null) {
                 if (find(a, roots, "clips_pivot_page_fragment") != null) kind = Kind.AUDIO;
                 else if (find(a, roots, "clips_video_container") != null) kind = Kind.REEL;
-                else if (find(a, roots, "row_feed_photo_imageview") != null || find(a, roots, "media_option_button") != null) kind = Kind.POST;
             }
         }
         if (kind == null) {
@@ -103,12 +102,6 @@ final class SheetExtras {
             case AUDIO:
                 row.addView(pill(a, R.string.ifl_audio_save, () -> MediaGrab.saveLatestAudio(a)));
                 break;
-            case POST: {
-                final float tapY = venista.app.trace.Trace.lastDownY();
-                row.addView(pill(a, R.string.ifl_post_info, () -> venista.app.media.PostInfo.show(a, tapY)));
-                row.addView(pill(a, R.string.ifl_bulk_all_pages, () -> venista.app.media.BulkDownload.carousel(a, venista.app.media.PostInfo.author(a, tapY))));
-                break;
-            }
         }
         // more buttons than fit: the row scrolls sideways
         android.widget.HorizontalScrollView wrap = new android.widget.HorizontalScrollView(a);

@@ -36,8 +36,8 @@ import venista.app.ui.Icons;
 import venista.app.ui.MenuView;
 import venista.app.utils.GeneralFn;
 import venista.app.utils.AdminUser;
-import venista.app.utils.AppHomeSheet;
 import venista.app.utils.dialog.AppDialog;
+import venista.app.ui.IosUi;
 import venista.app.utils.types.PreferenceKeys;
 import venista.app.voice.VoiceBridge;
 
@@ -77,7 +77,8 @@ public class ifl_a_menu extends AppCompatActivity {
         updateIflLocale(this, true);
 
         PreferenceManager preferenceManager = new PreferenceManager(this);
-        boolean dark = AppEnv.IFL_THEME != 2;
+        boolean dark = IosUi.isDark(this);
+        setTheme(dark ? R.style.ifl_theme_dark : R.style.ifl_theme_light);
         menu = new MenuView(this, dark, "v" + AppEnv.IFL_VERSION + "  •  Instagram " + AppEnv.IG_VERSION);
         addPrivacy(menu);
         addMessages(menu);
@@ -187,8 +188,6 @@ public class ifl_a_menu extends AppCompatActivity {
                 () -> pickFont(REQ_EMOJI));
         s.action(Icons.of(this, R.string.ifl_font_tile), R.string.ifl_sf_title, R.string.ifl_sf_desc,
                 () -> startActivity(new Intent(ifl_a_menu.this, ifl_a_story_fonts.class)));
-        s.action(Icons.of(this, R.string.ifl_look_title), R.string.ifl_look_title, R.string.ifl_look_d,
-                () -> startActivity(new Intent(ifl_a_menu.this, ifl_a_look.class)));
         s.action(Icons.of(this, R.string.ifl_font_reset), R.string.ifl_font_reset, 0, () -> {
             FontManager.reset(ifl_a_menu.this);
             refreshFontRows();
@@ -209,7 +208,6 @@ public class ifl_a_menu extends AppCompatActivity {
 
     private void addTools(MenuView menu) {
         MenuView.Section s = menu.section(R.string.ifl_section_tools, Icons.of(this, R.string.ifl_section_tools));
-        feature(s, Features.EMPLOYEE, R.string.ifl_employee_on, R.string.ifl_ui_employee, R.string.ifl_ui_restart_d);
         screen(s, R.string.ifl_diag_tile, R.string.ifl_diag_title, 0, ifl_a_diag.class);
         // activity logging is locked behind a code: turning it on asks for the code first, then
         // records everything (taps, typing, links, screens) in deep mode so reports are complete
@@ -249,12 +247,8 @@ public class ifl_a_menu extends AppCompatActivity {
         link(s, menu, R.drawable.ifl_libraries, R.string.ifl_a0_04, ifl_a_library_menu.class);
         link(s, menu, R.drawable.ifl_crashlog, R.string.ifl_ui_crashes, ifl_a_crash_reports.class);
         link(s, menu, R.drawable.ifl_misc, R.string.ifl_a0_08, ifl_a_misc.class);
-        MenuView.Row language = s.action(menu.plain(R.drawable.ifl_language), R.string.ifl_a0_03, 0,
+        s.action(menu.plain(R.drawable.ifl_language), R.string.ifl_a0_03, 0,
                 () -> GeneralFn.startIntent(ifl_a_menu.this, ifl_a_language.class));
-        language.view.setOnLongClickListener(v -> {
-            new AppHomeSheet(ifl_a_menu.this).buildAndShowDialog();
-            return true;
-        });
         if (preferenceManager.getPreferenceBoolean(PreferenceKeys.ifl_show_admin_dash_as_tile, false)) {
             s.action(menu.plain(R.drawable.ifl_admin), R.string.ifl_ui_admin, 0, this::openAdminDashboard);
         }
@@ -405,17 +399,9 @@ public class ifl_a_menu extends AppCompatActivity {
         new android.app.AlertDialog.Builder(this)
                 .setTitle(Txt.s(R.string.ifl_theme_title))
                 .setItems(items, (d, which) -> {
-                    try {
-                        android.app.UiModeManager ui = (android.app.UiModeManager) getSystemService(UI_MODE_SERVICE);
-                        int mode = which == 0 ? android.app.UiModeManager.MODE_NIGHT_YES
-                                : which == 1 ? android.app.UiModeManager.MODE_NIGHT_NO : android.app.UiModeManager.MODE_NIGHT_AUTO;
-                        if (android.os.Build.VERSION.SDK_INT >= 31) ui.setApplicationNightMode(mode);
-                        getSharedPreferences(ifl_a_look.PREFS, MODE_PRIVATE).edit().putInt(ifl_a_look.THEME, which).apply();
-                        venista.app.trace.Trace.event("ACT", "theme set to " + items[which]);
-                        android.widget.Toast.makeText(this, Txt.s(R.string.ifl_theme_done), android.widget.Toast.LENGTH_LONG).show();
-                    } catch (Throwable t) {
-                        android.widget.Toast.makeText(this, String.valueOf(t), android.widget.Toast.LENGTH_LONG).show();
-                    }
+                    IosUi.applyTheme(this, which);
+                    venista.app.trace.Trace.event("ACT", "theme set to " + items[which]);
+                    recreate();
                 })
                 .show();
     }

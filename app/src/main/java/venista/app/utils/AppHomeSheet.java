@@ -186,22 +186,11 @@ public class AppHomeSheet {
                 LocalizedStringGetter.getDialogLocalizedString(act, iflLocale, "ifl_d5_05"),
                 mainText, v -> GeneralFn.openInWebBrowser(act, venista.app.sec.Vt.g(0))));
 
-        root.addView(menuItem(
-                R.drawable.ifl_sheet_reload,
-                LocalizedStringGetter.getDialogLocalizedString(act, iflLocale, "ifl_d5_06"),
-                mainText, v -> restartInstagram()));
-
         return root;
     }
 
     public void restartInstagram() {
-        Intent intent = act.getPackageManager().getLaunchIntentForPackage(act.getPackageName());
-        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP
-                | Intent.FLAG_ACTIVITY_NEW_TASK
-                | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-
-        act.startActivity(intent);
-        Runtime.getRuntime().exit(0);
+        // Intentionally disabled: Home button should never prompt or force app restart.
     }
 
     public void dismissSheetDialog() {

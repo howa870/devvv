@@ -9,7 +9,6 @@ import android.graphics.Path;
 import android.graphics.RectF;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
-import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
 import android.os.Bundle;
 import android.view.Gravity;
@@ -19,57 +18,107 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
+import venista.app.AppEnv;
 import venista.app.R;
+import venista.app.ui.GradientHeaderDrawable;
+import venista.app.ui.IosUi;
 import venista.app.ui.Txt;
 
-/** INSTAVION About page — clean and minimal: brand identity and official links. */
+/** INSTAVION About page redesigned in iOS Inset Grouped Settings style (Light/Dark/System). */
 public class ifl_a_about extends Activity {
-    private static final int BG = 0xFF0B0D12, CARD = 0xFF151821, LABEL = 0xFF9AA3B2;
+    private IosUi.Palette p;
 
     @Override protected void onCreate(Bundle b) {
-        setTheme(android.R.style.Theme_DeviceDefault_NoActionBar);
+        p = IosUi.palette(this);
+        setTheme(p.dark ? android.R.style.Theme_DeviceDefault_NoActionBar : android.R.style.Theme_DeviceDefault_Light_NoActionBar);
         super.onCreate(b);
+
         ScrollView sv = new ScrollView(this);
-        sv.setBackgroundColor(BG);
+        sv.setBackgroundColor(p.bg);
+        sv.setFitsSystemWindows(true);
         LinearLayout col = new LinearLayout(this);
         col.setOrientation(LinearLayout.VERTICAL);
-        col.setPadding(dp(16), dp(20), dp(16), dp(28));
+        col.setPadding(dp(16), dp(16), dp(16), dp(32));
         sv.addView(col);
         setContentView(sv);
 
+        col.addView(navHeader());
         col.addView(hero());
 
-        LinearLayout links = card(col, Txt.s(R.string.ifl_about_find));
+        col.addView(IosUi.sectionHeader(this, Txt.s(R.string.ifl_about_find), p));
+        LinearLayout links = IosUi.groupedCard(this, p);
         links.addView(linkRow(telegramIcon(), "Telegram", "@llllllz0", v -> openExternal(venista.app.sec.Vt.g(0))));
-        links.addView(divider());
+        links.addView(IosUi.hairline(this, p, 64, 0));
         links.addView(linkRow(instaIcon(), "Instagram", "@_eufx", v -> openInstagram()));
+        col.addView(links);
 
-        LinearLayout info = card(col, "معلومات الإصدار");
-        info.addView(infoRow("التطبيق", "INSTAVION"));
-        info.addView(divider());
-        info.addView(infoRow("إصدار INSTAVION", cleanVer(venista.app.AppEnv.IFL_VERSION, "v1.0")));
-        info.addView(divider());
-        info.addView(infoRow("إصدار Instagram الأساسي", cleanVer(venista.app.AppEnv.IG_VERSION, "غير مدمج")));
-        info.addView(divider());
-        info.addView(infoRow("المعرّف", getPackageName()));
+        col.addView(IosUi.sectionHeader(this, IosUi.isArabic(this) ? "معلومات الإصدار" : "Version Info", p));
+        LinearLayout info = IosUi.groupedCard(this, p);
+        info.addView(infoRow(IosUi.isArabic(this) ? "التطبيق" : "App", "INSTAVION"));
+        info.addView(IosUi.hairline(this, p, 16, 0));
+        info.addView(infoRow(IosUi.isArabic(this) ? "إصدار INSTAVION" : "INSTAVION Version", cleanVer(AppEnv.IFL_VERSION, "v1.0")));
+        info.addView(IosUi.hairline(this, p, 16, 0));
+        info.addView(infoRow(IosUi.isArabic(this) ? "إصدار Instagram الأساسي" : "Base Instagram", cleanVer(AppEnv.IG_VERSION, IosUi.isArabic(this) ? "غير مدمج" : "Standalone")));
+        info.addView(IosUi.hairline(this, p, 16, 0));
+        info.addView(infoRow(IosUi.isArabic(this) ? "المعرّف" : "Package", getPackageName()));
+        col.addView(info);
 
-        TextView salawat = text("اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَآلِ مُحَمَّد", 16, 0xFFC4B5FD, true);
+        TextView salawat = text("اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَآلِ مُحَمَّد", 16, p.dark ? 0xFFC4B5FD : 0xFF6D28D9, true);
         salawat.setGravity(Gravity.CENTER);
-        salawat.setPadding(0, dp(26), 0, dp(6));
+        salawat.setPadding(0, dp(26), 0, dp(4));
         try {
             Typeface mapped = venista.app.font.FontManager.map(salawat.getTypeface());
             if (mapped != null) salawat.setTypeface(mapped);
         } catch (Throwable ignored) { }
         col.addView(salawat);
 
-        TextView motto = text("هَٰذَا مِن فَضْلِ رَبِّي", 14, 0xFFF5B749, true);
+        TextView motto = text("هَٰذَا مِن فَضْلِ رَبِّي", 14, IosUi.GOLD, true);
         motto.setGravity(Gravity.CENTER);
-        motto.setPadding(0, 0, 0, dp(14));
+        motto.setPadding(0, 0, 0, dp(12));
         try {
             Typeface mapped = venista.app.font.FontManager.map(motto.getTypeface());
             if (mapped != null) motto.setTypeface(mapped);
         } catch (Throwable ignored) { }
         col.addView(motto);
+    }
+
+    private View navHeader() {
+        LinearLayout bar = new LinearLayout(this);
+        bar.setOrientation(LinearLayout.HORIZONTAL);
+        bar.setGravity(Gravity.CENTER_VERTICAL);
+        bar.setPadding(0, dp(4), 0, dp(12));
+        boolean rtl = getResources().getConfiguration().getLayoutDirection() == View.LAYOUT_DIRECTION_RTL;
+        TextView back = text((rtl ? "› " : "‹ ") + Txt.s(R.string.ifl_back), 16, IosUi.ACCENT, true);
+        back.setOnClickListener(v -> finish());
+        bar.addView(back);
+        return bar;
+    }
+
+    private View hero() {
+        LinearLayout content = new LinearLayout(this);
+        content.setOrientation(LinearLayout.VERTICAL);
+        content.setGravity(Gravity.CENTER);
+        content.setPadding(dp(22), dp(30), dp(22), dp(26));
+        content.setBackground(new GradientHeaderDrawable(dp(18)));
+        content.setClipToOutline(true);
+
+        ImageView logo = new ImageView(this);
+        try { logo.setImageDrawable(getDrawable(R.mipmap.ifl_ic_launcher_round)); } catch (Throwable ignored) { }
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(dp(78), dp(78));
+        lp.bottomMargin = dp(10);
+        content.addView(logo, lp);
+
+        TextView name = text("INSTAVION", 28, Color.WHITE, true);
+        name.setLetterSpacing(0.10f);
+        name.setGravity(Gravity.CENTER);
+        content.addView(name);
+
+        TextView tag = text(Txt.s(R.string.ifl_about_tagline), 13.5f, 0xEEFFFFFF, false);
+        tag.setGravity(Gravity.CENTER);
+        tag.setPadding(0, dp(4), 0, 0);
+        content.addView(tag);
+
+        return content;
     }
 
     private String cleanVer(String raw, String fallback) {
@@ -87,41 +136,13 @@ public class ifl_a_about extends Activity {
         LinearLayout row = new LinearLayout(this);
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
-        row.setPadding(dp(4), dp(11), dp(4), dp(11));
-        TextView k = text(label, 14, LABEL, false);
+        row.setPadding(dp(16), dp(12), dp(16), dp(12));
+        TextView k = text(label, 15, p.text, false);
         row.addView(k, new LinearLayout.LayoutParams(0, -2, 1f));
-        TextView v = text(value, 14, Color.WHITE, true);
+        TextView v = text(value, 14.5f, p.sub, false);
         v.setGravity(Gravity.END);
         row.addView(v);
         return row;
-    }
-
-    /** Tidy banner: the real app icon, the name, a one-line tagline — nothing else. */
-    private View hero() {
-        LinearLayout content = new LinearLayout(this);
-        content.setOrientation(LinearLayout.VERTICAL);
-        content.setGravity(Gravity.CENTER);
-        content.setPadding(dp(22), dp(36), dp(22), dp(32));
-        content.setBackground(new venista.app.ui.GradientHeaderDrawable(dp(28)));
-        content.setClipToOutline(true);
-
-        ImageView logo = new ImageView(this);
-        try { logo.setImageDrawable(getDrawable(R.mipmap.ifl_ic_launcher_round)); } catch (Throwable ignored) { }
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(dp(84), dp(84));
-        lp.bottomMargin = dp(12);
-        content.addView(logo, lp);
-
-        TextView name = text("INSTAVION", 32, Color.WHITE, true);
-        name.setLetterSpacing(0.12f);
-        name.setGravity(Gravity.CENTER);
-        content.addView(name);
-
-        TextView tag = text(Txt.s(R.string.ifl_about_tagline), 14, 0xEEFFFFFF, false);
-        tag.setGravity(Gravity.CENTER);
-        tag.setPadding(0, dp(6), 0, 0);
-        content.addView(tag);
-
-        return content;
     }
 
     private interface Tap { void run(View v); }
@@ -130,21 +151,19 @@ public class ifl_a_about extends Activity {
         LinearLayout row = new LinearLayout(this);
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
-        row.setPadding(dp(6), dp(13), dp(6), dp(13));
+        row.setPadding(dp(16), dp(11), dp(14), dp(11));
         row.setBackground(new android.graphics.drawable.RippleDrawable(
-                android.content.res.ColorStateList.valueOf(0x338B5CF6), null, null));
+                android.content.res.ColorStateList.valueOf(IosUi.ACCENT_SOFT), null, null));
         ImageView iv = new ImageView(this);
         iv.setImageDrawable(icon);
-        row.addView(iv, new LinearLayout.LayoutParams(dp(44), dp(44)));
+        row.addView(iv, new LinearLayout.LayoutParams(dp(36), dp(36)));
         LinearLayout t = new LinearLayout(this);
         t.setOrientation(LinearLayout.VERTICAL);
-        t.setPadding(dp(14), 0, dp(10), 0);
-        t.addView(text(title, 15.5f, Color.WHITE, true));
-        t.addView(text(sub, 12.5f, LABEL, false));
+        t.setPadding(dp(12), 0, dp(10), 0);
+        t.addView(text(title, 15.5f, p.text, true));
+        t.addView(text(sub, 12.5f, p.sub, false));
         row.addView(t, new LinearLayout.LayoutParams(0, -2, 1f));
-        TextView arrow = text("›", 22, LABEL, false);
-        if (getResources().getConfiguration().getLayoutDirection() == View.LAYOUT_DIRECTION_RTL) arrow.setText("‹");
-        row.addView(arrow);
+        row.addView(IosUi.chevron(this, p));
         row.setOnClickListener(v -> tap.run(v));
         return row;
     }
@@ -153,30 +172,23 @@ public class ifl_a_about extends Activity {
         try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); } catch (Throwable ignored) { }
     }
 
-    /** Opens the Instagram profile inside this same app, not a web browser. */
     private void openInstagram() {
-        String url = venista.app.sec.Vt.g(1); // https://www.instagram.com/_eufx
+        String url = venista.app.sec.Vt.g(1);
         String pkg = getPackageName();
-        // 1) hand the profile URL to this very app so it opens in-app
         try {
             Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse(url)).setPackage(pkg).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             startActivity(i);
             return;
         } catch (Throwable ignored) { }
-        // 2) Instagram's own deep link, still inside this app
         try {
             String user = url.substring(url.lastIndexOf('/') + 1);
             Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse("instagram://user?username=" + user)).setPackage(pkg).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             startActivity(i);
             return;
         } catch (Throwable ignored) { }
-        // 3) last resort
         openExternal(url);
     }
 
-    // ---- real-looking brand icons, drawn as vectors ----
-
-    /** Telegram: white paper-plane on its blue circle. */
     private Drawable telegramIcon() {
         return new Drawable() {
             final Paint bg = new Paint(Paint.ANTI_ALIAS_FLAG), fg = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -184,13 +196,11 @@ public class ifl_a_about extends Activity {
             @Override public void draw(Canvas c) {
                 int w = getBounds().width(), h = getBounds().height();
                 float s = Math.min(w, h), cx = w / 2f, cy = h / 2f, r = s / 2f;
-                android.graphics.LinearGradient g = new android.graphics.LinearGradient(0, 0, 0, h,
-                        0xFF37BBFE, 0xFF007DBB, android.graphics.Shader.TileMode.CLAMP);
-                bg.setShader(g);
+                bg.setShader(new android.graphics.LinearGradient(0, 0, 0, h,
+                        0xFF37BBFE, 0xFF007DBB, android.graphics.Shader.TileMode.CLAMP));
                 c.drawCircle(cx, cy, r, bg);
-                // paper plane
                 Path p = new Path();
-                float L = s * 0.22f, T = s * 0.34f, R = s * 0.78f;
+                float T = s * 0.34f, R = s * 0.78f;
                 p.moveTo(R, T);
                 p.lineTo(s * 0.40f, s * 0.60f);
                 p.lineTo(s * 0.40f, s * 0.74f);
@@ -199,12 +209,6 @@ public class ifl_a_about extends Activity {
                 p.lineTo(R, T);
                 p.close();
                 c.drawPath(p, fg);
-                // under-wing shadow
-                Paint sh = new Paint(Paint.ANTI_ALIAS_FLAG);
-                sh.setColor(0x33000000);
-                Path p2 = new Path();
-                p2.moveTo(R, T); p2.lineTo(s * 0.40f, s * 0.60f); p2.lineTo(s * 0.50f, s * 0.66f); p2.close();
-                c.drawPath(p2, sh);
             }
             @Override public void setAlpha(int a) { }
             @Override public void setColorFilter(android.graphics.ColorFilter cf) { }
@@ -212,7 +216,6 @@ public class ifl_a_about extends Activity {
         };
     }
 
-    /** Instagram: the camera mark in its signature gradient rounded square. */
     private Drawable instaIcon() {
         return new Drawable() {
             final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG), stroke = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -220,13 +223,11 @@ public class ifl_a_about extends Activity {
             @Override public void draw(Canvas c) {
                 int w = getBounds().width(), h = getBounds().height();
                 float s = Math.min(w, h);
-                android.graphics.RadialGradient g = new android.graphics.RadialGradient(
+                p.setShader(new android.graphics.RadialGradient(
                         w * 0.3f, h * 0.82f, s * 0.95f,
                         new int[]{0xFFFEDA77, 0xFFF58529, 0xFFDD2A7B, 0xFF8134AF, 0xFF515BD4},
-                        new float[]{0f, 0.25f, 0.5f, 0.75f, 1f}, android.graphics.Shader.TileMode.CLAMP);
-                p.setShader(g);
-                RectF box = new RectF(w * 0.08f, h * 0.08f, w * 0.92f, h * 0.92f);
-                c.drawRoundRect(box, s * 0.3f, s * 0.3f, p);
+                        new float[]{0f, 0.25f, 0.5f, 0.75f, 1f}, android.graphics.Shader.TileMode.CLAMP));
+                c.drawRoundRect(new RectF(w * 0.08f, h * 0.08f, w * 0.92f, h * 0.92f), s * 0.25f, s * 0.25f, p);
                 stroke.setStrokeWidth(s * 0.075f);
                 c.drawRoundRect(new RectF(w * 0.26f, h * 0.26f, w * 0.74f, h * 0.74f), s * 0.16f, s * 0.16f, stroke);
                 c.drawCircle(w / 2f, h / 2f, s * 0.145f, stroke);
@@ -239,32 +240,6 @@ public class ifl_a_about extends Activity {
         };
     }
 
-    // ---- helpers ----
-
-    private LinearLayout card(LinearLayout parent, String title) {
-        LinearLayout c = new LinearLayout(this);
-        c.setOrientation(LinearLayout.VERTICAL);
-        c.setPadding(dp(16), dp(14), dp(16), dp(14));
-        GradientDrawable g = new GradientDrawable();
-        g.setColor(CARD);
-        g.setCornerRadius(dp(18));
-        c.setBackground(g);
-        TextView t = text(title, 12.5f, 0xFF8B5CF6, true);
-        t.setPadding(0, 0, 0, dp(6));
-        c.addView(t);
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
-        lp.topMargin = dp(16);
-        parent.addView(c, lp);
-        return c;
-    }
-
-    private View divider() {
-        View v = new View(this);
-        v.setBackgroundColor(0x14FFFFFF);
-        v.setLayoutParams(new LinearLayout.LayoutParams(-1, Math.max(1, dp(1) / 2)));
-        return v;
-    }
-
     private TextView text(String s, float sp, int color, boolean bold) {
         TextView t = new TextView(this);
         t.setText(s);
@@ -272,9 +247,9 @@ public class ifl_a_about extends Activity {
         t.setTextColor(color);
         t.setLineSpacing(0, 1.15f);
         if (bold) t.setTypeface(Typeface.DEFAULT_BOLD);
-        t.setGravity(Gravity.START);
+        t.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START);
         return t;
     }
 
-    private int dp(float v) { return Math.round(v * getResources().getDisplayMetrics().density); }
+    private int dp(float v) { return IosUi.dp(this, v); }
 }

@@ -254,7 +254,6 @@ public final class TxtTable {
         E.put(R.string.ifl_autoplay_on, new String[]{"xJmrLG114PgQBfyiaO3eBl9vjUKSfNKbVLLwNz17sQ6h4CsGYFiIJxAQ2vLZ/bX13XWUImlX2g7GBv1LEyD97e8XiMX0feESKsb0zIv3kd+mzoj+Fvf1D1nlQw==","NcyUO7TexpwUORo1plM+p4Fu+jPyEgprtbGq+3aMi1X4V0LjdikrovP1UTiycwof5yJtuOqUm32ZN2Thtxi0L38zS/ZdCNBfOBOa6G/EaAyMCqqgrVsUZM79R3Me6t/E4Pw3HOAIwMhRekPRfbbIKhZEFqSH1EzbicpWuKyFQZH2dTAS7A/+7JYzF7L10BcEgnjS3h79GWx93/1wm/3jcIUgrOqMlNWEH9DXap0="});
         E.put(R.string.ifl_back, new String[]{"fJAxhIZ3mh++Xq4oPfX5HmcpTEHbQWsygO43q/tTFzs=","g+hgDyhHxsPJ3G33EbrkxPEAVaf0wgzpIKZM/WkPqJs+2Obt"});
         E.put(R.string.ifl_bio_text, new String[]{"KNsqJGX7cbshL8rNWrwcdoXSOBFx5zCe1tp/QRiDZLkdGvHr/LfdtrKJfPlfithuXICpsZ2BeDo=","F7G0x68O3xBbntGSOpQhQKH8xQp4F1O2oSuCWcrULijaokzxGGcF/RMKNT4+u8asaLpE0a2pYQVsNhai2TJXCxJYmjIzksd19uQ="});
-        E.put(R.string.ifl_bulk_all_pages, new String[]{"I2cuFwqPGwch8+7ND1AfkWVQWcQQsFnN13gAPzf2Qw9nqzVqLzmCAaet","G27CcPSkQS38Ms4RoF8kWzLfpsrFd6xTaD7Kc28CHEr11CXphChM9ZCeoPWdwcqaXEUmK4cl"});
         E.put(R.string.ifl_bulk_all_stories, new String[]{"iSGwmqaOx/mxy6YRSqo74lP1KV5vOqqUIAX8GkPH3edtVBNFlwltYTLXf6Q=","rN7aDz0ebQqvA279Tpf6hLG8h5cgHBV0tkepHJzlrLBU4oPzmLwj8OCFc9jKXKHT8Zum/fU7uSicZWm+bNc="});
         E.put(R.string.ifl_bulk_carousel, new String[]{"TvjFilhSC7x9pzYy7ONMf+cCq0bBanqI4OS/Q5W450MDMOIbXjtj/t5NpSgxvG79/t6dIOBFbfCr","FnfSczaR+z3EZTOYUPX4ZRb9Ov1C6NUsSjWkOqUiYaAaQKmrU1/h3p0aVFT6/gAQrIOvH7EfPFY2/xmcJj7jWaAT8i2dT2zD7HGBrSta"});
         E.put(R.string.ifl_bulk_done, new String[]{"dYWHgXqllE9RSLyI82iXD8+x0tGCOvv4AN/wdc8AQ3SXfROE7Qw=","cbuYUrEeuOMgvki8C/5cj2QeQgpLLLhp6WmIiEJX31L8NRp91e3SON0K4+njdTaJfY4m4g=="});
@@ -411,28 +410,10 @@ public final class TxtTable {
         E.put(R.string.ifl_lock_off, new String[]{"q7lyY1h09J0gNhZweE0TBYMLF7TO5ihxwYUZKWIYogDmU2oz43rRpIM4/tJqz8um","AH1gPMGuLi67BNwNIYZ0iVeiDCj7n+ZFb8ZnQYrGHtSSbNjljpV4epXJ1wrm7wcpbW8jFt38htFAibo3iYk="});
         E.put(R.string.ifl_lock_on, new String[]{"L6DvvhLMsvvOiM5MNuqRiLuz7rFqzG/UTNZb2AxZZTLDiM50RQbqlkdzBBXUq+XpmlZrLx/XO/SaJgo=","cBjdPyo/g/hQ1nMZLK2cPyvoFZDaVljKK/gI4vYYzZZq8zW8OoZ98L37Y5JVG4mGdtHEvDF5wAlNxjEqUG3PIKg9"});
         E.put(R.string.ifl_lock_title, new String[]{"ecnUdOIJiYUCHQHR+5j43OWeOVx+F2L+6IASpVFEKmu5lVYMbISL","MvXZJ8aPljV76JHoiklhUT6EHwYMLkWiQJmpgjDuWddlQS/Eac1PMi7w3SUgKDrSpy0f"});
-        E.put(R.string.ifl_look_change, new String[]{"NBcJaTj80x5sLuGS+dTFiEn17geIz0uQRsJ5q6sKtyYHYg==","FX25nR3nplO8sHLnYlgApCHzaJbA2zxmg1BEm40jf0E7W7BWCPc="});
-        E.put(R.string.ifl_look_chosen, new String[]{"1NqXAeOEvrfNtBCdUZAeut/G/k6dXM2yOAqe0ylJ8MVCplNxqFWnaABTRsMStGsp","YcrMQYdl90iKXKyZ7yMHYileR3CKsc4+RtQh0EN38qwGtnUL0U2swNcVpLWRFt04hWqaBNbjZev4UpyCmvaH"});
-        E.put(R.string.ifl_look_count, new String[]{"TpPrZAO/Vnn2gzgN+nwnojAe3JkLGQTO2GptnK0V4LcRdFQW6BUn","XIPTFQ7wZi1d4wQrtCnchblJqSF2/jqAElik7vjE7bI8RE0VDZk3gs3I6fCKkRgsDOhwpPSSKw=="});
-        E.put(R.string.ifl_look_d, new String[]{"uXO7S6JLSJrUdlVNr2om31jczYfUC2HOxZ5dB+NECi79sKnBWlWZC8JLGicIUz4+ktcTsT/bBjzbYXmifEyxSP2l8C45OH6Rorxn+0jMi831XKLtEmaf2aqV0nMlJM0=","GUc6nushA/9P8HvauKKmozYekyyYVdQ64cmvLEhtPeITfoyhyWrSFw/Jn6uabaIDciGhgDPM5rZeHmAheCnx2qDPebbtdoBalagJruZGbItm8lZ/1JDdfaFZDC+gCexEY2Bx7HBlshbqBIXA6DfKfmKZjoK0CH4kMCtqrSzJEyDqIeQ="});
-        E.put(R.string.ifl_look_draws, new String[]{"pGWpCX9EQ42GIUoi3Hmy7Z3up5SvfheBw+zZL17TiLoVn4M4","UmQljnDeo0zEMrygHV41GBAlX4p3cPklQNMwZOU+yf3Y/qimV/I7b1MIXA=="});
-        E.put(R.string.ifl_look_effects, new String[]{"9Sp8HyZs9l5BIRsneDOP6sh5oxFoV1/ljpoUtzXUIisnvwfGjXuvnWYUlkJZrgzqYV9b","3O6Ujh7nq9dhdSge0D8WBV8JEyYzdDTMKnfmjBuCSCOooPyjsr1xcIKomNh8P+nMC8O8H1UiFjPu9I9TxjaKo7QRiEkJTQ8="});
-        E.put(R.string.ifl_look_effects_d, new String[]{"GHrK8HdnchmqmWyWj1za87QUWw5bnZvMNL3+dQvy4h+G3qGN+EnDwCBZUdLd24g22mI0HpDrnHNa29F0TCQCwfYK7EYN1iG9PArzyEnauLPnre82tBAZeN/9PDfng14u8+CnBGsMYxwBR5WIJE2klReP1DO4mZGq","Nhn/0sHhutxRZDVLibzhPrVQBlOJy5cur3fXFIXy2BqjeTxTr+vhJ+cVKozVoPoSlgXlAIEvJrRCifNgQQ8vor7r7wZsoEPadngre9CzCobhei+skzxZFTX/afHc6AlqqKfMMeJ9UlpCiISRCsw5s8/SsbHQqzyI32csRDxU36hDL6UDTsFhOXQxQN6pz2pWLLZk99jZCRCMiPRYuuiwQ1JqX7yCcsou1+dhocGE"});
-        E.put(R.string.ifl_look_emoji_mode, new String[]{"pks7S3I05pO7Evp+iOb0axGY4YOzMOusbQfve3D1xiMPjppGcoYRq+io","bJX16EU+mgm6+HsBIA+JMe7aQjULrBAg2RNmZOcwMImqQ2s6I18K/rTg/0wCa2u4sTO/pxmPGhQgMNuZOTPYRZ6SMRQ="});
-        E.put(R.string.ifl_look_emoji_phone, new String[]{"pjIyr87VDw0z3BSU7Gt9j49idPHQwtTA/vW7lC+8qf3WjYSFcoZZsyp+uFty","gm7xXZwel0g9cHddGKugpKX4srpj4g6aOsRE25seTmhchU8qOeXoLrW335+B/3ztulKg3DA="});
-        E.put(R.string.ifl_look_emoji_user, new String[]{"pvYSu+WEB0OkFyQaKzMtwQYGDx//RkgMXU7ek73ahG0q6dT0VJOLjmSVX34+kRXp7qrUoz8uBs1z6d4V0NrdClQhObrILPLO1aSWiCH9BMI=","rOwAbEZX7ZmY3Dkr/PtnRbebEd1cKsuZz0TaxA2Vjzm6EQBmAtbhSlEaT/CKR4pyswRqPhcw8wWLvJRVNQqsH9WvN/bTZ2fthEzp3U8K6YAC3Te1RunFGBVOVq3XTopF9YGjT9sMEG8Bqe3DFPXVK6mr6Dlb"});
         E.put(R.string.ifl_look_file, new String[]{"7di0tFUfJSnwp96LuwEnZdANbdYdSae1R21apdrGRvY=","MzdJxSjBgrIO0mjhkAUjrfRjlGYCy+Wsejmj2Jpn8vuXEcI4Pno="});
-        E.put(R.string.ifl_look_how, new String[]{"etUKMg7hgYWCK0yMyXb8rCWqI5DGDi9fVP9y6Y4x53MhVJuEhhk=","IC7ZpHPzxaWMU7uELGXilYFzs3ORyRq4AhTNxQfnQyZDVrOMxuamOWkRchxu"});
     }
     private static void r4() {
-        E.put(R.string.ifl_look_kind, new String[]{"wShVEPWdpHRzFoUi0hsvL79ZjgTphEXqogu1ZTdNq/0=","yrdJRH8jRQ2WjN7C+cSvmSm0WJyMTnQhSbHk/7hZFGRxF2Q5lVM="});
-        E.put(R.string.ifl_look_none, new String[]{"WVjbFW7JK8A/nekz9nSzM98lhBf76PqUgH+vrzrxwlDu9I3Jys4YRMLkaUhIUy+aWX6swvggFbQT","TDiG58ZaroCs1lA8i9PWIYhwNLbwt9dkvhmYYlmTsoJQGjZjTSXo0ZKp3ymjYy2aMZCsQEvMt303ipA2Fmaehr6Oiw=="});
-        E.put(R.string.ifl_look_now, new String[]{"eyRNQjrN1hZxY49rhj9oVlsvsywg1ysLsNwBf7glHDBCJsNxWJ4=","X6SXbVJpz3BFiRGhbroNq1P0f5NncSUpFpMyMpz8TzmUTlORjZ4XiUhv3WUz3gld/fxfYAQ+FA=="});
-        E.put(R.string.ifl_look_old_android, new String[]{"jqFn8ECeg8AKcNFBRj4rbO3nlARTNfXiT91E5byLVoBvaRatjPgrjLd9U00NwfZiCjv9bso=","QcVjge7pb9K/3TAoG1PSFce4dmOCoIj/TZzq6+DaxjBUgpPrqA0lL9UzjDlbB0pk85LyDgmbUsda5Lci/PCyD4hJmLEgnA=="});
-        E.put(R.string.ifl_look_open, new String[]{"6oewhbAM2g8Bd5MOfeOvUCDeBO636YmoSUowdF68hKM=","bujbGeWJJt0FsgKc0umcsrxs8J7dk6AqZiMF36gAiaudfg=="});
-        E.put(R.string.ifl_look_phone, new String[]{"sJiaYrfeBYWh2kubU5owj57acwa0zqlNCbdSzpXrEbIeoaA8B47k","3+UXZmb5StiNQaYYqoXmS1RYsg6h3mpV3q8SS9JpTAynGHnR0cY24K+XA/gAm+A="});
         E.put(R.string.ifl_look_size, new String[]{"a61iB/h+xauw8XQnewLQ56FDvkFFPoV6mVu0aCBW2wY=","To7si+eoy5kscx9JEPljinMf6v/HmdnCChqRMXid9mUq4Zh3nHY="});
-        E.put(R.string.ifl_look_title, new String[]{"5dP5qQ6amsl+CGKXnGgBrOvhs0ZCwqyn4Ht193KTcDvsb/oB0yj3tIs=","tiyoZCEkbs1j4XnrJ9cPsG6OClA0k2C3HktKW3NEls2C//NXO00ftnglAA0++R94DkJ+x8J7KA=="});
         E.put(R.string.ifl_mc_actions, new String[]{"OL6CPGECcTuL/env7RmEbK4R17vvsT0AfR1o39yDgaNspWY=","WZj9l6aJS7JsrJtDq2JHcL4VJPstiB8pejjis2fu7wCKV4njLZMdU3VC9kVucA=="});
         E.put(R.string.ifl_mc_backup, new String[]{"C+it9S4nLPLydLDZqVj+tXRLg8HmMYZh6guCSJ8paaEJ7XCQfket","X3HWyR5igu/uMPvuga7A6GtG1Nq/vKHpg7kammpH7g8k6tv/6bUmm1aWeOOQlrgqJYe492+cHOONHrkalXIR2tK7"});
         E.put(R.string.ifl_mc_bad, new String[]{"tGuU2CNQYivh79Wrb/BQAFqTLSCxjUCC+ThNBUglzQ1sdzfnqs/OXYqoRrgeA15hYg==","o3n3EO2fABOEIOouG1UHjMAUs6/0r0ohRz6y+40B6o2m8nvzlclMXczi4q0H4mrhvWX0jWOPbMHtpt+WO1cT"});
@@ -489,7 +470,6 @@ public final class TxtTable {
         E.put(R.string.ifl_png_white, new String[]{"5f+GV6Z7c11on/A9wXsgiJV+q8RkCPx2XtiFfaF87oByM1jtihQ=","Nc3gwWL/b61VbfCS6qoBqRKE5PulQcxibDLRBYf1UpNnHZrU2dxtLds="});
         E.put(R.string.ifl_post_author, new String[]{"EH0+XsvOPYzFKyxddO1ndAcWSQaI//iYenKWF8LwlbCpYg==","zZiCL4BYI7NTc5nGRudLeWUTNpIlM7um4LP656dJBn3vB6q2d92o5w=="});
         E.put(R.string.ifl_post_caption, new String[]{"SGgVJ/tN9a2abk3hfoP88pOdXAKra4upM06WSMTkdkU12gtUtQL8u0yaVFlfztr7QDNB0/4=","u6TK/zqy7KNNHHCwXXwf/wMijM/vR1nsp8GqZt05EijFWv55fglARzqPAqu0MivdN5VKq3We2VBaILrclA=="});
-        E.put(R.string.ifl_post_info, new String[]{"mxWR5EljDNk7Sa1xmVYvZPg4uucGOffb3SrTDY6pQze4gzEcgQ==","WG0hl+qT43Y4Bd4yqencBgD80VIQYTFxkfyuvsGOSjh4mJYlBOxiehA6IXVz56D5+gAK6IyllRWv"});
         E.put(R.string.ifl_post_media, new String[]{"17hbjF1hi9sBSoMsMZgoQWHHulEAQNmYXNiE8yU2Sz18fpU=","uR7KfGr3wRF2z/7MRq45GaW0ihqf2bCgIepqLAQNJ3BD4s8fgHqnHajN"});
         E.put(R.string.ifl_post_place, new String[]{"K+jx0cQkkRhOkDNbYhRHj738B7Jtsas6WF7tRn5F9d38u3kJ08HiB9c=","MK22ni0UwxfHFWEdA4IrG/Li0kwyfOwMjIneJBcvmXVvCH5n3Kxr1EsqsjYPl0BtEpDVpU5M6mIs"});
         E.put(R.string.ifl_post_save, new String[]{"Dgwh3Kgy0tjSC7iVtMYj2aGJWSDm0hJ9r0E6KS9R733KTqTkeO6JNpQ=","3ojEJcXR8R/nucGAOyYjQXuhy25gWjzNkEzhHjtu6idgpH+ByDIExh/R+9qy48c+/+hdLqE="});

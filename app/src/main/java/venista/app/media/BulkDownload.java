@@ -46,26 +46,6 @@ public final class BulkDownload {
         }, "ifl-bulk").start();
     }
 
-    /** Every page of the newest loaded carousel post of this account. */
-    public static void carousel(Activity a, String owner) {
-        new Thread(() -> {
-            List<Object> pages = null;
-            for (Object m : MediaIndex.live()) {
-                try {
-                    if (owner != null && !owner.equalsIgnoreCase(ownerOf(m))) continue;
-                    List<Object> kids = children(m);
-                    if (kids != null && kids.size() > 1) { pages = kids; break; }
-                } catch (Throwable ignored) { }
-            }
-            Trace.step("bulk.carousel", "@" + owner + ": " + (pages == null ? "no carousel found" : pages.size() + " pages"));
-            if (pages == null) {
-                a.runOnUiThread(() -> MediaGrab.toast(a, R.string.ifl_bulk_none));
-                return;
-            }
-            run(a, pages, Txt.s(R.string.ifl_bulk_carousel));
-        }, "ifl-bulk").start();
-    }
-
     private static void run(Activity a, List<Object> media, String what) {
         if (media.isEmpty()) {
             a.runOnUiThread(() -> MediaGrab.toast(a, R.string.ifl_bulk_none));

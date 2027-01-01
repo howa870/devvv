@@ -3,7 +3,6 @@ package venista.app.activity;
 import android.app.Activity;
 import android.graphics.Color;
 import android.graphics.Typeface;
-import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
 import android.text.format.DateFormat;
 import android.view.Gravity;
@@ -18,76 +17,82 @@ import android.widget.Toast;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
-import java.util.Locale;
 
 import venista.app.R;
 import venista.app.dm.DmHistory;
+import venista.app.ui.IosUi;
 import venista.app.ui.Txt;
 
 /**
- * Local-only message log for INSTAVION: displays events recorded locally on this device with
- * timestamps and before/after diffs. Does not retrieve other users' deleted data from servers.
+ * Local-only message log for INSTAVION styled in iOS Inset Grouped Settings style
+ * (Light/Dark/System). Does not retrieve deleted messages from remote servers.
  */
 public class ifl_a_dm_history extends Activity {
-
-    private static final int BG = 0xFF0B0D12, CARD = 0xFF151821, BORDER = 0xFF222736,
-            TEXT = 0xFFF4F5F8, SUB = 0xFF9AA3B2, ACCENT = 0xFF8B5CF6;
-
+    private IosUi.Palette p;
     private final List<DmHistory.Entry> items = new ArrayList<>();
     private BaseAdapter adapter;
     private int filter = 0;
     private TextView empty;
     private final TextView[] chips = new TextView[3];
 
-    private boolean ar() {
-        return "ar".equals(Locale.getDefault().getLanguage());
-    }
-
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        setTheme(android.R.style.Theme_DeviceDefault_NoActionBar);
+        p = IosUi.palette(this);
+        setTheme(p.dark ? android.R.style.Theme_DeviceDefault_NoActionBar : android.R.style.Theme_DeviceDefault_Light_NoActionBar);
         super.onCreate(savedInstanceState);
 
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
-        root.setBackgroundColor(BG);
-        root.setPadding(dp(16), dp(36), dp(16), dp(16));
+        root.setBackgroundColor(p.bg);
+        root.setFitsSystemWindows(true);
+        root.setPadding(dp(16), dp(14), dp(16), dp(16));
+
+        boolean rtl = getResources().getConfiguration().getLayoutDirection() == View.LAYOUT_DIRECTION_RTL;
+        TextView back = new TextView(this);
+        back.setText((rtl ? "› " : "‹ ") + Txt.s(R.string.ifl_back));
+        back.setTextColor(IosUi.ACCENT);
+        back.setTextSize(16);
+        back.setTypeface(Typeface.DEFAULT_BOLD);
+        back.setOnClickListener(v -> finish());
+        root.addView(back);
 
         TextView title = new TextView(this);
         title.setText(Txt.s(R.string.ifl_dmh_title));
-        title.setTextColor(TEXT);
-        title.setTextSize(22);
+        title.setTextColor(p.text);
+        title.setTextSize(26);
         title.setTypeface(Typeface.DEFAULT_BOLD);
+        title.setPadding(dp(4), dp(6), dp(4), dp(2));
         root.addView(title);
 
         TextView note = new TextView(this);
-        note.setText(ar()
+        note.setText(IosUi.isArabic(this)
                 ? "سجل محلي على هذا الجهاز فقط — لا يستعيد رسائل محذوفة من الخوادم."
                 : "Local log on this device only — does not recover server-deleted messages.");
-        note.setTextColor(SUB);
-        note.setTextSize(12);
-        note.setPadding(0, dp(4), 0, dp(12));
+        note.setTextColor(p.sub);
+        note.setTextSize(12.5f);
+        note.setPadding(dp(4), 0, dp(4), dp(12));
         root.addView(note);
+
+        LinearLayout seg = new LinearLayout(this);
+        seg.setOrientation(LinearLayout.HORIZONTAL);
+        seg.setPadding(dp(2), dp(2), dp(2), dp(2));
+        seg.setBackground(IosUi.rounded(p.segmentTrack, dp(10)));
+        chips[0] = chip(R.string.ifl_dmh_all, 0);
+        chips[1] = chip(R.string.ifl_dmh_deleted, 1);
+        chips[2] = chip(R.string.ifl_dmh_edited, 2);
+        for (TextView c : chips) seg.addView(c, new LinearLayout.LayoutParams(0, -2, 1f));
 
         LinearLayout bar = new LinearLayout(this);
         bar.setOrientation(LinearLayout.HORIZONTAL);
         bar.setGravity(Gravity.CENTER_VERTICAL);
-        chips[0] = chip(R.string.ifl_dmh_all, 0);
-        chips[1] = chip(R.string.ifl_dmh_deleted, 1);
-        chips[2] = chip(R.string.ifl_dmh_edited, 2);
-        for (TextView c : chips) {
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, -2, 1f);
-            lp.setMarginEnd(dp(6));
-            bar.addView(c, lp);
-        }
+        bar.addView(seg, new LinearLayout.LayoutParams(0, -2, 1f));
+
         TextView clear = new TextView(this);
         clear.setText(Txt.s(R.string.ifl_dmh_clear));
-        clear.setTextColor(0xFFEF4444);
-        clear.setTextSize(12);
+        clear.setTextColor(IosUi.IOS_RED);
+        clear.setTextSize(13.5f);
         clear.setTypeface(Typeface.DEFAULT_BOLD);
-        clear.setGravity(Gravity.CENTER);
-        clear.setPadding(dp(12), dp(8), dp(12), dp(8));
-        clear.setBackground(rounded(CARD, BORDER, 12));
+        clear.setPadding(dp(12), dp(8), dp(6), dp(8));
         clear.setOnClickListener(v -> {
             DmHistory.clear(getApplicationContext());
             Toast.makeText(this, Txt.s(R.string.ifl_dmh_cleared), Toast.LENGTH_SHORT).show();
@@ -98,9 +103,9 @@ public class ifl_a_dm_history extends Activity {
 
         empty = new TextView(this);
         empty.setText(Txt.s(R.string.ifl_dmh_empty));
-        empty.setTextColor(SUB);
+        empty.setTextColor(p.sub);
         empty.setGravity(Gravity.CENTER);
-        empty.setPadding(0, dp(36), 0, 0);
+        empty.setPadding(0, dp(40), 0, 0);
         root.addView(empty);
 
         ListView list = new ListView(this);
@@ -115,18 +120,18 @@ public class ifl_a_dm_history extends Activity {
             @Override public long getItemId(int i) { return i; }
             @Override public View getView(int i, View convert, ViewGroup parent) {
                 TextView t = convert instanceof TextView ? (TextView) convert : new TextView(ifl_a_dm_history.this);
-                t.setTextColor(TEXT);
-                t.setTextSize(14);
+                t.setTextColor(p.text);
+                t.setTextSize(14.5f);
                 t.setLineSpacing(0, 1.2f);
-                t.setPadding(dp(14), dp(12), dp(14), dp(12));
-                t.setBackground(rounded(CARD, BORDER, 14));
+                t.setPadding(dp(16), dp(12), dp(16), dp(12));
+                t.setBackground(IosUi.rounded(p.card, dp(12)));
                 t.setTextIsSelectable(false);
                 t.setText(Txt.s(describe(items.get(i))));
                 return t;
             }
         };
         list.setAdapter(adapter);
-        list.setOnItemClickListener((p, v, pos, id) -> {
+        list.setOnItemClickListener((pa, v, pos, id) -> {
             DmHistory.Entry e = items.get(pos);
             if (e.thread == null) return;
             android.content.Intent it = new android.content.Intent(this, ifl_a_dm_thread.class);
@@ -139,8 +144,7 @@ public class ifl_a_dm_history extends Activity {
         reload();
     }
 
-    @Override
-    protected void onResume() {
+    @Override protected void onResume() {
         super.onResume();
         if (adapter != null) reload();
     }
@@ -148,10 +152,9 @@ public class ifl_a_dm_history extends Activity {
     private TextView chip(int res, final int f) {
         TextView b = new TextView(this);
         b.setText(Txt.s(res));
-        b.setTextSize(12);
-        b.setTypeface(Typeface.DEFAULT_BOLD);
+        b.setTextSize(13);
         b.setGravity(Gravity.CENTER);
-        b.setPadding(dp(8), dp(8), dp(8), dp(8));
+        b.setPadding(dp(6), dp(7), dp(6), dp(7));
         b.setOnClickListener(v -> {
             filter = f;
             styleChips();
@@ -163,8 +166,9 @@ public class ifl_a_dm_history extends Activity {
     private void styleChips() {
         for (int i = 0; i < chips.length; i++) {
             boolean active = i == filter;
-            chips[i].setTextColor(active ? Color.WHITE : SUB);
-            chips[i].setBackground(rounded(active ? ACCENT : CARD, active ? ACCENT : BORDER, 12));
+            chips[i].setTypeface(active ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);
+            chips[i].setTextColor(active ? (p.dark ? Color.WHITE : Color.BLACK) : p.sub);
+            chips[i].setBackground(IosUi.rounded(active ? p.segmentActive : Color.TRANSPARENT, dp(8)));
         }
     }
 
@@ -199,20 +203,12 @@ public class ifl_a_dm_history extends Activity {
         return sb.toString();
     }
 
-    private GradientDrawable rounded(int fill, int stroke, int r) {
-        GradientDrawable g = new GradientDrawable();
-        g.setColor(fill);
-        g.setStroke(Math.max(1, dp(1)), stroke);
-        g.setCornerRadius(dp(r));
-        return g;
-    }
-
     private static String shorten(String s, int n) {
         if (s == null) return "?";
         return s.length() <= n ? s : s.substring(0, n);
     }
 
     private int dp(int v) {
-        return Math.round(v * getResources().getDisplayMetrics().density);
+        return IosUi.dp(this, v);
     }
 }

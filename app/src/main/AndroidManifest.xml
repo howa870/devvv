@@ -44,7 +44,6 @@
         <activity android:name="venista.app.activity.ifl_a_story_fonts" android:exported="false" android:theme="@android:style/Theme.DeviceDefault.NoActionBar" />
         <activity android:name="venista.app.activity.ifl_a_hidden_chats" android:exported="false" android:theme="@android:style/Theme.DeviceDefault.NoActionBar" />
         <activity android:name="venista.app.activity.ifl_a_archive" android:exported="false" android:theme="@android:style/Theme.DeviceDefault.NoActionBar" />
-        <activity android:name="venista.app.activity.ifl_a_look" android:exported="false" android:theme="@android:style/Theme.DeviceDefault.NoActionBar" />
         <activity android:name="venista.app.activity.ifl_a_metaconfig" android:exported="false" android:theme="@android:style/Theme.DeviceDefault.NoActionBar" />
         <activity android:name="venista.app.activity.ifl_a_usage" android:exported="false" android:theme="@android:style/Theme.DeviceDefault.NoActionBar" />
         <activity android:name="venista.app.activity.ifl_a_ota" android:exported="false" />

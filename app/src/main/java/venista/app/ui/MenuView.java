@@ -1,6 +1,6 @@
 package venista.app.ui;
 
-import android.app.UiModeManager;
+import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.content.res.ColorStateList;
@@ -11,30 +11,30 @@ import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.RippleDrawable;
 import android.net.Uri;
-import android.os.Build;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.Gravity;
 import android.view.View;
+import android.view.animation.DecelerateInterpolator;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
-import android.widget.Switch;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
 import venista.app.R;
-import venista.app.activity.ifl_a_look;
 
 /**
- * The INSTAVION settings screen: luxury obsidian/violet header with Islamic identity lines,
- * search bar, quick theme selector, and neatly grouped RTL-aware rounded cards with smooth
- * fade/slide transitions between categories.
+ * INSTAVION Settings styled after native iPhone / iOS Inset Grouped Settings:
+ * - Light gray (#F2F2F7) canvas with crisp white rounded cards in Light mode
+ * - Pure black (#000000) canvas with dark slate (#1C1C1E) cards in Dark mode
+ * - INSTAVION purple identity header card with Islamic motto lines
+ * - Capsule search bar, segmented Dark/Light/System control, colorful squircle icons,
+ *   thin inset hairline dividers, animated iOS capsule switches, and smooth push/pop transitions.
  */
 public final class MenuView extends ScrollView {
     public interface Toggle {
@@ -42,58 +42,55 @@ public final class MenuView extends ScrollView {
         void set(boolean on);
     }
 
-    private final boolean dark;
+    private final IosUi.Palette p;
     private final String version;
-    private final int textColor, subColor, cardColor, borderColor, dividerColor, accentColor, goldColor;
     private final LinearLayout column;
     private final List<Section> sections = new ArrayList<>();
     private final TextView empty;
     private EditText search;
+    private TextView clearBtn;
+    private View headerCard;
     private LinearLayout landing;
     private View themeBar;
     private View backRow;
+    private TextView backTitle;
     private boolean paginated;
 
-    public MenuView(Context c, boolean dark, String version) {
+    public MenuView(Context c, boolean darkIgnored, String version) {
         super(c);
-        this.dark = dark;
+        this.p = IosUi.palette(c);
         this.version = version == null ? "" : version;
-        textColor = Color.parseColor(dark ? "#F4F5F8" : "#14161D");
-        subColor = Color.parseColor(dark ? "#9AA3B2" : "#64748B");
-        cardColor = Color.parseColor(dark ? "#151821" : "#FFFFFF");
-        borderColor = Color.parseColor(dark ? "#222736" : "#E5E7EB");
-        dividerColor = Color.parseColor(dark ? "#1F2430" : "#ECEFF4");
-        accentColor = Color.parseColor("#8B5CF6");
-        goldColor = Color.parseColor("#F5B749");
 
-        setBackgroundColor(Color.parseColor(dark ? "#0B0D12" : "#F5F6FA"));
+        setBackgroundColor(p.bg);
         setFitsSystemWindows(true);
         setFillViewport(true);
         setVerticalScrollBarEnabled(false);
 
         column = new LinearLayout(c);
         column.setOrientation(LinearLayout.VERTICAL);
-        column.setPadding(dp(14), dp(14), dp(14), dp(30));
+        column.setPadding(dp(16), dp(12), dp(16), dp(36));
         addView(column, new LayoutParams(-1, -2));
 
-        column.addView(header());
+        headerCard = header();
+        column.addView(headerCard);
         column.addView(searchBox());
+
         themeBar = buildThemeBar();
         column.addView(themeBar);
 
-        empty = text(Txt.s(R.string.ifl_ui_no_results), 14, subColor);
+        empty = text(Txt.s(R.string.ifl_ui_no_results), 15, p.sub);
         empty.setGravity(Gravity.CENTER);
-        empty.setPadding(0, dp(36), 0, 0);
+        empty.setPadding(0, dp(42), 0, 0);
         empty.setVisibility(GONE);
         column.addView(empty);
     }
 
     private View header() {
         LinearLayout content = new LinearLayout(getContext());
-        content.setOrientation(LinearLayout.VERTICAL);
-        content.setGravity(Gravity.CENTER_HORIZONTAL);
-        content.setPadding(dp(22), dp(26), dp(22), dp(22));
-        content.setBackground(new GradientHeaderDrawable(dp(26)));
+        content.setOrientation(LinearLayout.HORIZONTAL);
+        content.setGravity(Gravity.CENTER_VERTICAL);
+        content.setPadding(dp(18), dp(18), dp(18), dp(18));
+        content.setBackground(new GradientHeaderDrawable(dp(16)));
         content.setClipToOutline(true);
 
         ImageView logo = new ImageView(getContext());
@@ -102,51 +99,39 @@ public final class MenuView extends ScrollView {
         } catch (Throwable ignored) {
             logo.setImageDrawable(Icons.instavionV());
         }
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(dp(64), dp(64));
-        lp.bottomMargin = dp(10);
-        content.addView(logo, lp);
+        content.addView(logo, new LinearLayout.LayoutParams(dp(58), dp(58)));
 
-        TextView title = text("INSTAVION", 28, Color.WHITE);
+        LinearLayout info = new LinearLayout(getContext());
+        info.setOrientation(LinearLayout.VERTICAL);
+        LinearLayout.LayoutParams ilp = new LinearLayout.LayoutParams(0, -2, 1f);
+        ilp.setMarginStart(dp(14));
+        ilp.setMarginEnd(dp(8));
+
+        TextView title = text("INSTAVION", 22, Color.WHITE);
         title.setTypeface(Typeface.DEFAULT_BOLD);
-        title.setLetterSpacing(0.12f);
-        title.setGravity(Gravity.CENTER);
+        title.setLetterSpacing(0.06f);
         title.setOnClickListener(v -> openUrl(venista.app.sec.Vt.g(0)));
-        content.addView(title);
+        info.addView(title);
 
         if (!version.isEmpty()) {
-            TextView badge = text(version, 11, 0xFFE9D5FF);
-            badge.setGravity(Gravity.CENTER);
-            badge.setPadding(dp(12), dp(4), dp(12), dp(4));
-            GradientDrawable pill = new GradientDrawable();
-            pill.setColor(0x33000000);
-            pill.setStroke(Math.max(1, dp(1)), 0x44FFFFFF);
-            pill.setCornerRadius(dp(99));
-            badge.setBackground(pill);
-            LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(-2, -2);
-            blp.topMargin = dp(6);
-            content.addView(badge, blp);
+            TextView ver = text(version, 11.5f, 0xFFE9D5FF);
+            ver.setPadding(0, dp(2), 0, 0);
+            info.addView(ver);
         }
 
-        View line = new View(getContext());
-        line.setBackgroundColor(0x38F5B749);
-        LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(dp(96), Math.max(1, dp(1)));
-        slp.topMargin = dp(12);
-        slp.bottomMargin = dp(10);
-        content.addView(line, slp);
-
-        TextView salawat = text("اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَآلِ مُحَمَّد", 14, Color.WHITE);
-        salawat.setGravity(Gravity.CENTER);
+        TextView salawat = text("اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَآلِ مُحَمَّد", 11.5f, 0xFFFFFFFF);
         salawat.setTextDirection(View.TEXT_DIRECTION_RTL);
+        salawat.setPadding(0, dp(5), 0, 0);
         applyFont(salawat);
-        content.addView(salawat);
+        info.addView(salawat);
 
-        TextView motto = text("هَٰذَا مِن فَضْلِ رَبِّي", 12, goldColor);
-        motto.setGravity(Gravity.CENTER);
+        TextView motto = text("هَٰذَا مِن فَضْلِ رَبِّي", 10.5f, IosUi.GOLD);
         motto.setTextDirection(View.TEXT_DIRECTION_RTL);
-        motto.setPadding(0, dp(4), 0, 0);
+        motto.setPadding(0, dp(1), 0, 0);
         applyFont(motto);
-        content.addView(motto);
+        info.addView(motto);
 
+        content.addView(info, ilp);
         return content;
     }
 
@@ -164,96 +149,60 @@ public final class MenuView extends ScrollView {
     }
 
     private View searchBox() {
+        LinearLayout wrap = new LinearLayout(getContext());
+        wrap.setOrientation(LinearLayout.HORIZONTAL);
+        wrap.setGravity(Gravity.CENTER_VERTICAL);
+        wrap.setPadding(dp(12), dp(0), dp(10), dp(0));
+        wrap.setBackground(IosUi.rounded(p.searchBg, dp(11)));
+        wrap.setMinimumHeight(dp(40));
+
+        TextView glass = text("⌕", 18, p.sub);
+        glass.setPadding(0, 0, dp(6), 0);
+        wrap.addView(glass);
+
         search = new EditText(getContext());
         search.setSingleLine(true);
         search.setHint(Txt.s(R.string.ifl_ui_search));
-        search.setHintTextColor(subColor);
-        search.setTextColor(textColor);
+        search.setHintTextColor(p.sub);
+        search.setTextColor(p.text);
         search.setTextSize(15);
-        search.setPadding(dp(18), dp(13), dp(18), dp(13));
-        search.setBackground(card(cardColor, borderColor, 18));
+        search.setBackground(null);
+        search.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START);
+        search.setPadding(dp(4), dp(8), dp(4), dp(8));
         search.addTextChangedListener(new TextWatcher() {
             @Override public void beforeTextChanged(CharSequence s, int a, int b, int c) { }
-            @Override public void onTextChanged(CharSequence s, int a, int b, int c) { onSearch(s.toString()); }
+            @Override public void onTextChanged(CharSequence s, int a, int b, int c) {
+                String str = s.toString();
+                if (clearBtn != null) clearBtn.setVisibility(str.isEmpty() ? GONE : VISIBLE);
+                onSearch(str);
+            }
             @Override public void afterTextChanged(Editable s) { }
         });
+        wrap.addView(search, new LinearLayout.LayoutParams(0, -2, 1f));
+
+        clearBtn = text("✕", 13, p.sub);
+        clearBtn.setGravity(Gravity.CENTER);
+        clearBtn.setPadding(dp(8), dp(4), dp(6), dp(4));
+        clearBtn.setVisibility(GONE);
+        clearBtn.setOnClickListener(v -> search.setText(""));
+        wrap.addView(clearBtn);
+
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
         lp.topMargin = dp(12);
-        search.setLayoutParams(lp);
-        return search;
+        wrap.setLayoutParams(lp);
+        return wrap;
     }
 
     private View buildThemeBar() {
-        LinearLayout bar = new LinearLayout(getContext());
-        bar.setOrientation(LinearLayout.HORIZONTAL);
-        bar.setPadding(dp(4), dp(4), dp(4), dp(4));
-        bar.setBackground(card(cardColor, borderColor, 16));
+        LinearLayout bar = IosUi.segmentedTheme(getContext(), p, () -> {
+            if (getContext() instanceof Activity) {
+                ((Activity) getContext()).recreate();
+            }
+        });
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
-        lp.topMargin = dp(10);
+        lp.topMargin = dp(12);
         bar.setLayoutParams(lp);
-
-        int chosen = getContext().getSharedPreferences(ifl_a_look.PREFS, Context.MODE_PRIVATE)
-                .getInt(ifl_a_look.THEME, 2);
-        if (chosen < 0 || chosen > 2) chosen = 2;
-
-        boolean arabic = "ar".equals(Locale.getDefault().getLanguage());
-        String[] labels = arabic
-                ? new String[]{"الداكن", "الفاتح", "النظام"}
-                : new String[]{"Dark", "Light", "System"};
-
-        final TextView[] buttons = new TextView[3];
-        for (int i = 0; i < 3; i++) {
-            final int modeIdx = i;
-            TextView pill = new TextView(getContext());
-            pill.setText(labels[i]);
-            pill.setGravity(Gravity.CENTER);
-            pill.setTextSize(12);
-            pill.setTypeface(Typeface.DEFAULT_BOLD);
-            pill.setPadding(dp(8), dp(9), dp(8), dp(9));
-            buttons[i] = pill;
-            bar.addView(pill, new LinearLayout.LayoutParams(0, -2, 1f));
-        }
-
-        final Runnable[] refresh = new Runnable[1];
-        final int[] current = {chosen};
-        refresh[0] = () -> {
-            for (int i = 0; i < 3; i++) {
-                boolean active = i == current[0];
-                GradientDrawable bg = new GradientDrawable();
-                bg.setCornerRadius(dp(12));
-                bg.setColor(active ? accentColor : Color.TRANSPARENT);
-                buttons[i].setBackground(bg);
-                buttons[i].setTextColor(active ? Color.WHITE : subColor);
-            }
-        };
-        refresh[0].run();
-
-        for (int i = 0; i < 3; i++) {
-            final int modeIdx = i;
-            buttons[i].setOnClickListener(v -> {
-                current[0] = modeIdx;
-                refresh[0].run();
-                applyThemeChoice(getContext(), modeIdx);
-            });
-        }
         return bar;
-    }
-
-    static void applyThemeChoice(Context ctx, int which) {
-        try {
-            ctx.getSharedPreferences(ifl_a_look.PREFS, Context.MODE_PRIVATE)
-                    .edit().putInt(ifl_a_look.THEME, which).apply();
-            if (Build.VERSION.SDK_INT >= 31) {
-                UiModeManager ui = (UiModeManager) ctx.getSystemService(Context.UI_MODE_SERVICE);
-                if (ui != null) {
-                    int mode = which == 0 ? UiModeManager.MODE_NIGHT_YES
-                            : which == 1 ? UiModeManager.MODE_NIGHT_NO
-                            : UiModeManager.MODE_NIGHT_AUTO;
-                    ui.setApplicationNightMode(mode);
-                }
-            }
-            Toast.makeText(ctx, Txt.s(R.string.ifl_theme_done), Toast.LENGTH_SHORT).show();
-        } catch (Throwable ignored) { }
     }
 
     public Section section(int titleRes) {
@@ -266,7 +215,7 @@ public final class MenuView extends ScrollView {
         return s;
     }
 
-    /** Turns the screen into a category list with smooth transitions. */
+    /** Turns the screen into an iOS-style grouped settings list with smooth page navigation. */
     public void paginate() {
         if (paginated) return;
         paginated = true;
@@ -275,18 +224,15 @@ public final class MenuView extends ScrollView {
         backRow.setVisibility(GONE);
         column.addView(backRow, column.indexOfChild(themeBar) + 1);
 
-        landing = new LinearLayout(getContext());
-        landing.setOrientation(LinearLayout.VERTICAL);
-        landing.setBackground(card(cardColor, borderColor, 20));
-        landing.setClipToOutline(true);
+        landing = IosUi.groupedCard(getContext(), p);
         LinearLayout.LayoutParams llp = new LinearLayout.LayoutParams(-1, -2);
-        llp.topMargin = dp(12);
+        llp.topMargin = dp(14);
         column.addView(landing, column.indexOfChild(backRow) + 1, llp);
 
         for (int i = 0; i < sections.size(); i++) {
             final Section s = sections.get(i);
             landing.addView(buildLandingEntry(s));
-            if (i < sections.size() - 1) landing.addView(hairline(dp(60)));
+            if (i < sections.size() - 1) landing.addView(IosUi.hairline(getContext(), p, 58, 0));
             s.show(false);
         }
         showLanding();
@@ -296,34 +242,30 @@ public final class MenuView extends ScrollView {
         LinearLayout row = new LinearLayout(getContext());
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
-        row.setPadding(dp(14), dp(14), dp(14), dp(14));
-        row.setMinimumHeight(dp(62));
-        row.setBackground(new RippleDrawable(ColorStateList.valueOf(0x338B5CF6), null, new ColorDrawable(Color.WHITE)));
+        row.setPadding(dp(16), dp(10), dp(14), dp(10));
+        row.setMinimumHeight(dp(50));
+        row.setBackground(new RippleDrawable(ColorStateList.valueOf(IosUi.ACCENT_SOFT), null, new ColorDrawable(Color.WHITE)));
 
         ImageView icon = new ImageView(getContext());
         icon.setImageDrawable(s.icon != null ? s.icon : Icons.defaultTile());
-        row.addView(icon, new LinearLayout.LayoutParams(dp(36), dp(36)));
+        row.addView(icon, new LinearLayout.LayoutParams(dp(30), dp(30)));
 
-        TextView t = text(s.title, 15, textColor);
-        t.setTypeface(Typeface.DEFAULT_BOLD);
+        TextView t = text(s.title, 16, p.text);
+        t.setTypeface(Typeface.DEFAULT);
         LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(0, -2, 1f);
-        tlp.setMarginStart(dp(14));
-        tlp.setMarginEnd(dp(10));
+        tlp.setMarginStart(dp(12));
+        tlp.setMarginEnd(dp(8));
         row.addView(t, tlp);
 
-        TextView count = text(String.valueOf(s.rows.size()), 12, subColor);
-        count.setPadding(dp(8), dp(2), dp(8), dp(2));
-        GradientDrawable pill = new GradientDrawable();
-        pill.setColor(dark ? 0xFF222736 : 0xFFEDE9FE);
-        pill.setCornerRadius(dp(99));
-        count.setBackground(pill);
+        TextView count = text(String.valueOf(s.rows.size()), 14, p.sub);
+        count.setPadding(0, 0, dp(6), 0);
         row.addView(count);
 
-        boolean rtl = getResources().getConfiguration().getLayoutDirection() == View.LAYOUT_DIRECTION_RTL;
-        TextView arrow = text(rtl ? "  ‹" : "  ›", 22, subColor);
-        row.addView(arrow);
-
-        row.setOnClickListener(v -> { Icons.pop(icon); showSection(s); });
+        row.addView(IosUi.chevron(getContext(), p));
+        row.setOnClickListener(v -> {
+            Icons.pop(icon);
+            showSection(s);
+        });
         return row;
     }
 
@@ -331,16 +273,33 @@ public final class MenuView extends ScrollView {
         LinearLayout row = new LinearLayout(getContext());
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
-        row.setPadding(dp(12), dp(10), dp(12), dp(10));
-        row.setBackground(card(cardColor, borderColor, 14));
-        boolean rtl = getResources().getConfiguration().getLayoutDirection() == View.LAYOUT_DIRECTION_RTL;
-        TextView t = text((rtl ? "›  " : "‹  ") + Txt.s(R.string.ifl_back), 15, accentColor);
-        t.setTypeface(Typeface.DEFAULT_BOLD);
-        row.addView(t);
+        row.setPadding(dp(4), dp(10), dp(4), dp(6));
+
+        boolean rtl = IosUi.isRtl(this);
+        TextView back = text((rtl ? "› " : "‹ ") + Txt.s(R.string.ifl_back), 16, IosUi.ACCENT);
+        back.setTypeface(Typeface.DEFAULT_BOLD);
+        back.setPadding(dp(6), dp(4), dp(10), dp(4));
+        row.addView(back);
+
+        backTitle = text("", 17, p.text);
+        backTitle.setTypeface(Typeface.DEFAULT_BOLD);
+        backTitle.setGravity(Gravity.CENTER);
+        row.addView(backTitle, new LinearLayout.LayoutParams(0, -2, 1f));
+
+        View spacer = new View(getContext());
+        row.addView(spacer, new LinearLayout.LayoutParams(dp(44), 1));
+
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
-        lp.topMargin = dp(10);
+        lp.topMargin = dp(8);
         row.setLayoutParams(lp);
-        row.setOnClickListener(v -> { search.setText(""); showLanding(); });
+        back.setOnClickListener(v -> {
+            search.setText("");
+            showLanding();
+        });
+        row.setOnClickListener(v -> {
+            search.setText("");
+            showLanding();
+        });
         return row;
     }
 
@@ -355,56 +314,64 @@ public final class MenuView extends ScrollView {
 
     private void showLanding() {
         if (!paginated) return;
+        headerCard.setVisibility(VISIBLE);
         themeBar.setVisibility(VISIBLE);
         landing.setVisibility(VISIBLE);
         backRow.setVisibility(GONE);
         empty.setVisibility(GONE);
         for (Section s : sections) s.show(false);
-        animateIn(landing);
+        animateSlide(landing, false);
         scrollTo(0, 0);
     }
 
     private void showSection(Section target) {
         if (!paginated) return;
+        headerCard.setVisibility(GONE);
         themeBar.setVisibility(GONE);
         landing.setVisibility(GONE);
         backRow.setVisibility(VISIBLE);
+        if (backTitle != null) backTitle.setText(target.title);
         empty.setVisibility(GONE);
         for (Section s : sections) {
             boolean show = s == target;
             s.show(show);
-            if (show) animateIn(s.card);
+            if (show) {
+                s.label.setVisibility(GONE); // title already shown in iOS nav header
+                animateSlide(s.card, true);
+            }
         }
         scrollTo(0, 0);
     }
 
-    private void animateIn(View v) {
+    private void animateSlide(View v, boolean forward) {
+        boolean rtl = IosUi.isRtl(this);
+        float offset = dp(forward ? 22 : -18) * (rtl ? -1f : 1f);
         v.setAlpha(0f);
-        v.setTranslationY(dp(10));
-        v.animate().alpha(1f).translationY(0f).setDuration(190).start();
+        v.setTranslationX(offset);
+        v.animate()
+                .alpha(1f)
+                .translationX(0f)
+                .setDuration(220)
+                .setInterpolator(new DecelerateInterpolator(1.6f))
+                .start();
     }
 
     private void onSearch(String query) {
         String q = query.trim().toLowerCase(Locale.getDefault());
-        if (paginated && q.isEmpty()) { showLanding(); return; }
+        if (paginated && q.isEmpty()) {
+            showLanding();
+            return;
+        }
         if (paginated) {
+            headerCard.setVisibility(GONE);
             themeBar.setVisibility(GONE);
             landing.setVisibility(GONE);
             backRow.setVisibility(VISIBLE);
+            if (backTitle != null) backTitle.setText(Txt.s(R.string.ifl_ui_search));
         }
         int shown = 0;
         for (Section s : sections) shown += s.filter(q);
         empty.setVisibility(shown == 0 ? VISIBLE : GONE);
-    }
-
-    private View hairline(int marginStartPx) {
-        View line = new View(getContext());
-        line.setBackgroundColor(dividerColor);
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, Math.max(1, dp(1)));
-        lp.setMarginStart(marginStartPx);
-        lp.setMarginEnd(dp(14));
-        line.setLayoutParams(lp);
-        return line;
     }
 
     public final class Section {
@@ -417,13 +384,8 @@ public final class MenuView extends ScrollView {
         private Section(String title, Drawable icon) {
             this.title = title;
             this.icon = icon;
-            label = text(title, 13, accentColor);
-            label.setTypeface(Typeface.DEFAULT_BOLD);
-            label.setPadding(dp(10), dp(18), dp(10), dp(8));
-            card = new LinearLayout(getContext());
-            card.setOrientation(LinearLayout.VERTICAL);
-            card.setBackground(MenuView.this.card(cardColor, borderColor, 20));
-            card.setClipToOutline(true);
+            label = IosUi.sectionHeader(getContext(), title, p);
+            card = IosUi.groupedCard(getContext(), p);
             column.addView(label);
             column.addView(card);
         }
@@ -439,32 +401,26 @@ public final class MenuView extends ScrollView {
                 Icons.pop(row.icon);
                 run.run();
             });
-            boolean rtl = getResources().getConfiguration().getLayoutDirection() == View.LAYOUT_DIRECTION_RTL;
-            TextView arrow = text(rtl ? "‹" : "›", 22, subColor);
-            row.view.addView(arrow);
+            row.view.addView(IosUi.chevron(getContext(), p));
             return add(row);
         }
 
         public Row toggle(Drawable icon, int titleRes, int descRes, Toggle toggle) {
             Row row = new Row(icon, titleRes, descRes);
-            Switch sw = new Switch(getContext());
-            sw.setChecked(toggle.get());
-            sw.setClickable(false);
-            sw.setFocusable(false);
-            int[][] states = {{android.R.attr.state_checked}, {}};
-            sw.setThumbTintList(new ColorStateList(states, new int[]{accentColor, Color.parseColor("#CBD5E1")}));
-            sw.setTrackTintList(new ColorStateList(states, new int[]{0x808B5CF6, 0x6064748B}));
+            IosUi.IosSwitch sw = new IosUi.IosSwitch(getContext(), p.dark);
+            sw.setChecked(toggle.get(), false);
             row.view.addView(sw);
             row.view.setOnClickListener(v -> {
-                toggle.set(!toggle.get());
-                sw.setChecked(toggle.get());
+                boolean next = !toggle.get();
+                toggle.set(next);
+                sw.setChecked(toggle.get(), true);
                 Icons.pop(row.icon);
             });
             return add(row);
         }
 
         private Row add(Row row) {
-            if (!rows.isEmpty()) card.addView(hairline(dp(64)));
+            if (!rows.isEmpty()) card.addView(IosUi.hairline(getContext(), p, 58, 0));
             rows.add(row);
             card.addView(row.view);
             return row;
@@ -493,25 +449,33 @@ public final class MenuView extends ScrollView {
             view = new LinearLayout(getContext());
             view.setOrientation(LinearLayout.HORIZONTAL);
             view.setGravity(Gravity.CENTER_VERTICAL);
-            view.setPadding(dp(14), dp(12), dp(14), dp(12));
-            view.setMinimumHeight(dp(64));
-            view.setBackground(new RippleDrawable(ColorStateList.valueOf(0x338B5CF6),
+            view.setPadding(dp(16), dp(11), dp(14), dp(11));
+            view.setMinimumHeight(dp(52));
+            view.setBackground(new RippleDrawable(ColorStateList.valueOf(IosUi.ACCENT_SOFT),
                     null, new ColorDrawable(Color.WHITE)));
 
             icon = new ImageView(getContext());
             icon.setImageDrawable(drawable != null ? drawable : Icons.defaultTile());
-            view.addView(icon, new LinearLayout.LayoutParams(dp(38), dp(38)));
+            view.addView(icon, new LinearLayout.LayoutParams(dp(30), dp(30)));
 
             LinearLayout texts = new LinearLayout(getContext());
             texts.setOrientation(LinearLayout.VERTICAL);
-            texts.setPadding(dp(14), 0, dp(10), 0);
-            title = text(Txt.s(titleRes), 15, textColor);
-            title.setTypeface(Typeface.DEFAULT_BOLD);
+            LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(0, -2, 1f);
+            tlp.setMarginStart(dp(12));
+            tlp.setMarginEnd(dp(10));
+
+            title = text(Txt.s(titleRes), 15.5f, p.text);
+            title.setTypeface(Typeface.DEFAULT);
+            title.setLineSpacing(0, 1.1f);
             texts.addView(title);
-            desc = text(descRes == 0 ? "" : Txt.s(descRes), 12, subColor);
+
+            desc = text(descRes == 0 ? "" : Txt.s(descRes), 12.5f, p.sub);
+            desc.setLineSpacing(0, 1.15f);
+            desc.setPadding(0, dp(2), 0, 0);
             if (descRes == 0) desc.setVisibility(GONE);
             texts.addView(desc);
-            view.addView(texts, new LinearLayout.LayoutParams(0, -2, 1f));
+
+            view.addView(texts, tlp);
         }
 
         public void setDescription(String value) {
@@ -530,11 +494,11 @@ public final class MenuView extends ScrollView {
 
     public Drawable plain(int res) {
         Drawable d = getContext().getDrawable(res).mutate();
-        d.setTint(Color.parseColor(dark ? "#C4B5FD" : "#6D28D9"));
+        d.setTint(p.dark ? 0xFFC4B5FD : 0xFF6D28D9);
         return d;
     }
 
-    private TextView text(String value, int sp, int color) {
+    private TextView text(String value, float sp, int color) {
         TextView t = new TextView(getContext());
         t.setText(value);
         t.setTextSize(sp);
@@ -543,15 +507,7 @@ public final class MenuView extends ScrollView {
         return t;
     }
 
-    private GradientDrawable card(int fill, int stroke, int radius) {
-        GradientDrawable g = new GradientDrawable();
-        g.setColor(fill);
-        g.setCornerRadius(dp(radius));
-        g.setStroke(Math.max(1, dp(1)), stroke);
-        return g;
-    }
-
-    private int dp(int v) {
-        return Math.round(v * getResources().getDisplayMetrics().density);
+    private int dp(float v) {
+        return IosUi.dp(getContext(), v);
     }
 }
