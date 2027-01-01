@@ -9,7 +9,7 @@ import {
   Upload,
 } from 'lucide-react';
 import { tr } from '../../data/i18n';
-import type { InstafionState } from '../../types';
+import type { VenistaState } from '../../types';
 import {
   countJsonEntries,
   downloadTextFile,
@@ -24,8 +24,8 @@ export function MetaConfigScreen({
   onBack,
   onToast,
 }: {
-  state: InstafionState;
-  onUpdateState: (fn: (prev: InstafionState) => InstafionState) => void;
+  state: VenistaState;
+  onUpdateState: (fn: (prev: VenistaState) => VenistaState) => void;
   onBack: () => void;
   onToast: (msg: string) => void;
 }) {
@@ -244,12 +244,12 @@ export function MetaConfigScreen({
           <FolderOpen className="mt-0.5 h-4 w-4 shrink-0 text-[var(--v-sub)]" />
           <div className="space-y-1 text-[12.5px] text-[var(--v-sub)]">
             <div className="font-mono text-[var(--v-text)]">
-              localStorage / instafion_web_state_v1 / metaConfigRaw
+              localStorage / venista_web_state_v1 / metaConfigRaw
             </div>
             <p>
               {tr(
                 lang,
-                'On Android, Instafion writes directly to the app mobileconfig/mc_overrides.json folder. In the web companion, overrides stay locally in your browser storage.',
+                'On Android, Venista writes directly to the app mobileconfig/mc_overrides.json folder. In the web companion, overrides stay locally in your browser storage.',
                 'في نسخة أندرويد يُكتب الملف مباشرة داخل مجلد mobileconfig. في نسخة الويب يُحفظ محلياً في المتصفح.'
               )}
             </p>

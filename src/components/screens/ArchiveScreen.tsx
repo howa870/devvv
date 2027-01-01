@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Download } from 'lucide-react';
-import type { InstafionState } from '../../types';
+import type { VenistaState } from '../../types';
 import { tr } from '../../data/i18n';
 import { ActionButton, Card, Modal, ScreenShell } from '../ui';
 import { downloadTextFile, formatBytes, formatTimestamp } from '../../utils/fontUtils';
@@ -23,7 +23,7 @@ export function ArchiveScreen({
   onBack,
   onToast,
 }: {
-  state: InstafionState;
+  state: VenistaState;
   onBack: () => void;
   onToast: (msg: string) => void;
 }) {
@@ -89,13 +89,13 @@ export function ArchiveScreen({
   const handleExport = () => {
     const html = [
       `<!DOCTYPE html><html dir="auto"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">`,
-      `<title>Instafion ${tab}</title><style>`,
+      `<title>Venista ${tab}</title><style>`,
       `body{background:#0c1014;color:#f5f5f5;font-family:system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;margin:0;padding:24px}`,
       `h1{font-size:22px;margin:0 0 4px}.meta{color:#a8b0b8;font-size:13px;margin-bottom:18px}`,
       `.card{background:#1a1f24;border-radius:14px;padding:14px 16px;margin:10px 0}`,
       `.t{font-weight:700;font-size:15px;word-break:break-word}.s{color:#a8b0b8;font-size:12.5px;margin-top:4px;white-space:pre-wrap}`,
       `details{margin-top:8px}summary{color:#0095f6;cursor:pointer;font-size:13px}pre{white-space:pre-wrap;word-break:break-all;font-size:12px;color:#d7dde3}`,
-      `</style></head><body><h1>Instafion · ${escapeHtml(tabLabels[tab])}</h1>`,
+      `</style></head><body><h1>Venista · ${escapeHtml(tabLabels[tab])}</h1>`,
       `<div class="meta">${formatTimestamp(Date.now())} · ${items.length}</div>`,
       ...items.map(
         (i) =>
@@ -106,7 +106,7 @@ export function ArchiveScreen({
       `</body></html>`,
     ].join('');
 
-    const filename = `Instafion_${tab}_${Date.now()}.html`;
+    const filename = `Venista_${tab}_${Date.now()}.html`;
     downloadTextFile(filename, html, 'text/html');
     onToast(tr(lang, `Exported ${filename}`, `تم تصدير ${filename}`));
   };
@@ -114,7 +114,7 @@ export function ArchiveScreen({
   return (
     <ScreenShell
       lang={lang}
-      title={tr(lang, 'Instafion archive', 'أرشيف انستافيون')}
+      title={tr(lang, 'Venista archive', 'أرشيف Venista')}
       subtitle={tr(
         lang,
         'Downloads log, deleted and edited messages, accounts data; export as a styled HTML page.',

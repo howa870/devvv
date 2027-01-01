@@ -17,11 +17,11 @@ import { OTA_FREQUENCIES, tr } from '../../data/i18n';
 import type {
   AppLanguage,
   CrashReport,
-  InstafionState,
   RemoteConfigData,
   RemoteVersionInfo,
   ScreenId,
   ThemeMode,
+  VenistaState,
 } from '../../types';
 import {
   countJsonEntries,
@@ -31,10 +31,10 @@ import {
 import {
   ActionButton,
   Card,
-  InstafionHeroHeader,
   Modal,
   ScreenShell,
   ToggleSwitch,
+  VenistaHeroHeader,
 } from '../ui';
 
 /* ───────────────────────── About ───────────────────────── */
@@ -61,61 +61,54 @@ export function AboutScreen({
   state,
   onBack,
 }: {
-  state: InstafionState;
+  state: VenistaState;
   onBack: () => void;
 }) {
   const lang = state.language;
   return (
     <ScreenShell
       lang={lang}
-      title={tr(lang, 'About Instafion', 'حول انستافيون')}
+      title={tr(lang, 'About Venista', 'حول Venista')}
       onBack={onBack}
     >
-      <InstafionHeroHeader
-        lang={lang}
-        appIcon={state.appIcon}
+      <VenistaHeroHeader
         compact
-        tagline={tr(lang, 'Clean, customized & integrated.', 'مرتّب ومخصّص بالكامل.')}
+        tagline={tr(lang, 'Something tidy, from creativity.', 'شيء مرتّب، من إبداع.')}
       />
 
-      <Card title={tr(lang, 'OFFICIAL LINKS', 'الروابط الرسمية')}>
+      <Card title={tr(lang, 'FIND US', 'تجدنا على')}>
         <div className="divide-y divide-[var(--v-border)]">
           <a
-            href="https://t.me/llllllz0"
+            href="https://t.me/Venista"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex min-h-[64px] items-center gap-3.5 px-4 py-3.5 transition-colors hover:bg-[var(--v-card-hover)]"
+            className="flex min-h-[60px] items-center gap-3.5 px-4 py-3 transition-colors hover:bg-[var(--v-card-hover)]"
           >
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0EA5E9]/15 text-[#0EA5E9]">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0095F6]/15 text-[#0095F6]">
               <TelegramMark />
             </div>
             <div className="min-w-0 flex-1">
-              <div className="text-[15px] font-bold text-[var(--v-text)]">
-                {tr(lang, 'Telegram Channel', 'قناة تليجرام')}
+              <div className="text-[15px] font-semibold text-[var(--v-text)]">
+                Telegram
               </div>
-              <div className="font-mono text-xs text-[var(--v-sub)]" dir="ltr">
-                t.me/llllllz0
-              </div>
+              <div className="text-xs text-[var(--v-sub)]">@Venista</div>
             </div>
             <ExternalLink className="h-4 w-4 text-[var(--v-sub)]" />
           </a>
-
           <a
-            href="https://www.instagram.com/_eufx"
+            href="https://instagram.com/ni_7u"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex min-h-[64px] items-center gap-3.5 px-4 py-3.5 transition-colors hover:bg-[var(--v-card-hover)]"
+            className="flex min-h-[60px] items-center gap-3.5 px-4 py-3 transition-colors hover:bg-[var(--v-card-hover)]"
           >
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EC4899]/15 text-[#EC4899]">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#DB2777]/15 text-[#DB2777]">
               <InstagramMark />
             </div>
             <div className="min-w-0 flex-1">
-              <div className="text-[15px] font-bold text-[var(--v-text)]">
-                {tr(lang, 'Instagram Account', 'حساب الانستجرام')}
+              <div className="text-[15px] font-semibold text-[var(--v-text)]">
+                Instagram
               </div>
-              <div className="font-mono text-xs text-[var(--v-sub)]" dir="ltr">
-                @_eufx
-              </div>
+              <div className="text-xs text-[var(--v-sub)]">@ni_7u</div>
             </div>
             <ExternalLink className="h-4 w-4 text-[var(--v-sub)]" />
           </a>
@@ -124,11 +117,11 @@ export function AboutScreen({
 
       <Card>
         <div className="px-4 py-5 text-center">
-          <p className="text-[14px] font-bold text-[var(--v-text)]">
-            {tr(lang, 'Instafion (انستافيون)', 'انستافيون (Instafion)')}
+          <p dir="rtl" className="text-[16px] font-semibold text-[var(--v-text)]">
+            اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَآلِ مُحَمَّد
           </p>
-          <p className="mt-1 text-xs text-[var(--v-sub)]">
-            {tr(lang, 'Web Companion · v2.0', 'الإصدار 2.0')}
+          <p className="mt-1.5 text-xs text-[var(--v-sub)]">
+            Venista · Instagram Alpha Companion (Web)
           </p>
         </div>
       </Card>
@@ -145,7 +138,7 @@ export function CrashReportsScreen({
   onBack,
   onToast,
 }: {
-  state: InstafionState;
+  state: VenistaState;
   onAddCrashReport: (msg: string, trace?: string) => void;
   onClearCrashReports: () => void;
   onBack: () => void;
@@ -171,7 +164,7 @@ export function CrashReportsScreen({
           onClick={() => {
             onAddCrashReport(
               'Sample diagnostic test exception',
-              'Error: Sample diagnostic test exception\n    at CrashReportsScreen (instafion-web)\n    at triggerTestReport'
+              'Error: Sample diagnostic test exception\n    at CrashReportsScreen (venista-web)\n    at triggerTestReport'
             );
             onToast(tr(lang, 'Test crash report recorded.', 'تم تسجيل تقرير تجريبي.'));
           }}
@@ -209,7 +202,7 @@ export function CrashReportsScreen({
                 onClick={() => setSelected(rep)}
                 className="flex w-full items-center gap-3 px-4 py-3.5 text-start transition-colors hover:bg-[var(--v-card-hover)]"
               >
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#F43F5E]/15 text-[#F43F5E]">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#ED4956]/15 text-[#ED4956]">
                   <Bug className="h-4 w-4" />
                 </div>
                 <div className="min-w-0 flex-1">
@@ -233,19 +226,19 @@ export function CrashReportsScreen({
       >
         {selected && (
           <div className="space-y-3 text-xs">
-            <div className="space-y-1 rounded-xl border border-[var(--v-border)] bg-[var(--v-bg)] p-3">
+            <div className="rounded-xl border border-[var(--v-border)] bg-[var(--v-bg)] p-3 space-y-1">
               <div className="font-bold text-[var(--v-sub)]">APP DATA</div>
               <div className="font-mono text-[var(--v-text)]">
-                Instafion: {selected.appData.ifl_ver} · IG: {selected.appData.ig_ver} ({selected.appData.ig_ver_code}) · {selected.appData.ig_itype}
+                Venista: {selected.appData.ifl_ver} · IG: {selected.appData.ig_ver} ({selected.appData.ig_ver_code}) · {selected.appData.ig_itype}
               </div>
             </div>
-            <div className="space-y-1 rounded-xl border border-[var(--v-border)] bg-[var(--v-bg)] p-3">
+            <div className="rounded-xl border border-[var(--v-border)] bg-[var(--v-bg)] p-3 space-y-1">
               <div className="font-bold text-[var(--v-sub)]">DEVICE DATA</div>
               <div className="font-mono text-[var(--v-text)]">
                 {selected.deviceData.brand} · {selected.deviceData.model} · {selected.deviceData.aver}
               </div>
             </div>
-            <div className="space-y-1 rounded-xl border border-[var(--v-border)] bg-[var(--v-bg)] p-3">
+            <div className="rounded-xl border border-[var(--v-border)] bg-[var(--v-bg)] p-3 space-y-1">
               <div className="font-bold text-[var(--v-sub)]">REASON</div>
               <div className="text-[var(--v-text)]">{selected.crashData.msg}</div>
             </div>
@@ -296,8 +289,8 @@ export function DevModeScreen({
   onBack,
   onToast,
 }: {
-  state: InstafionState;
-  onUpdateState: (fn: (prev: InstafionState) => InstafionState) => void;
+  state: VenistaState;
+  onUpdateState: (fn: (prev: VenistaState) => VenistaState) => void;
   onBack: () => void;
   onToast: (msg: string) => void;
 }) {
@@ -433,7 +426,7 @@ export function DevModeScreen({
   return (
     <ScreenShell
       lang={lang}
-      title={tr(lang, 'Backup Options', 'خيارات النسخ الاحتياطي')}
+      title={tr(lang, 'Developer Mode', 'وضع المطوّر')}
       subtitle={tr(
         lang,
         'Export/import backups, merge overrides, analyze flags, and compare JSON diffs.',
@@ -448,8 +441,8 @@ export function DevModeScreen({
       <input ref={b2Ref} type="file" accept=".json" className="hidden" onChange={(e) => handleLoadBackup(e, 2)} />
 
       <Card title={tr(lang, 'OVERRIDES BACKUP', 'نسخ الإعدادات')}>
-        <div className="space-y-3 p-4">
-          <div className="font-mono text-xs tabular-nums text-[var(--v-sub)]">
+        <div className="space-y-3 p-4 pt-2">
+          <div className="text-xs font-mono tabular-nums text-[var(--v-sub)]">
             {tr(lang, 'Active entries', 'العناصر النشطة')}: {entryCount}
           </div>
           <div className="flex flex-wrap gap-2">
@@ -460,9 +453,9 @@ export function DevModeScreen({
                 if (!state.metaConfigRaw) return;
                 try {
                   const pretty = JSON.stringify(JSON.parse(state.metaConfigRaw), null, 2);
-                  downloadTextFile('instafion_backup.json', pretty, 'application/json');
+                  downloadTextFile('venista_backup.json', pretty, 'application/json');
                 } catch {
-                  downloadTextFile('instafion_backup.json', state.metaConfigRaw, 'application/json');
+                  downloadTextFile('venista_backup.json', state.metaConfigRaw, 'application/json');
                 }
                 onToast(tr(lang, 'Backup exported.', 'تم تصدير النسخة.'));
               }}
@@ -498,7 +491,7 @@ export function DevModeScreen({
       </Card>
 
       <Card title={tr(lang, 'FLAG ANALYZER', 'محلّل الأعلام')}>
-        <div className="space-y-3 p-4">
+        <div className="space-y-3 p-4 pt-2">
           <p className="text-[13px] text-[var(--v-sub)]">
             {tr(
               lang,
@@ -513,7 +506,7 @@ export function DevModeScreen({
           {analyzerResult && (
             <div className="grid grid-cols-2 gap-3 rounded-xl border border-[var(--v-border)] bg-[var(--v-bg)] p-3 text-xs">
               <div>
-                <div className="font-bold text-[#10B981] tabular-nums">
+                <div className="font-bold text-[#2ECC71] tabular-nums">
                   {tr(lang, 'Matched', 'متطابق')}: {analyzerResult.matched.length}
                 </div>
                 <div className="mt-1 max-h-28 overflow-y-auto font-mono text-[11px] text-[var(--v-sub)]">
@@ -521,7 +514,7 @@ export function DevModeScreen({
                 </div>
               </div>
               <div>
-                <div className="font-bold text-[#F43F5E] tabular-nums">
+                <div className="font-bold text-[#ED4956] tabular-nums">
                   {tr(lang, 'Mismatched', 'غير متطابق')}: {analyzerResult.mismatched.length}
                 </div>
                 <div className="mt-1 max-h-28 overflow-y-auto font-mono text-[11px] text-[var(--v-sub)]">
@@ -534,7 +527,7 @@ export function DevModeScreen({
       </Card>
 
       <Card title={tr(lang, 'BACKUP COMPARATOR', 'مقارن النسخ الاحتياطية')}>
-        <div className="space-y-3 p-4">
+        <div className="space-y-3 p-4 pt-2">
           <div className="flex flex-wrap gap-2">
             <ActionButton variant="secondary" onClick={() => b1Ref.current?.click()}>
               <Upload className="h-4 w-4" />
@@ -559,7 +552,7 @@ export function DevModeScreen({
                 Changed: {compareResult.changed.length} · Only B1: {compareResult.onlyB1.length} · Only B2: {compareResult.onlyB2.length}
               </div>
               {compareResult.changed.length > 0 && (
-                <div className="max-h-40 space-y-1 overflow-y-auto pt-1">
+                <div className="max-h-40 overflow-y-auto space-y-1 pt-1">
                   {compareResult.changed.slice(0, 50).map((d) => (
                     <div key={d.key} className="truncate text-[var(--v-sub)]">
                       <span className="text-[var(--v-text)]">{d.key}</span>: {d.a} → {d.b}
@@ -583,8 +576,8 @@ export function OtaScreen({
   onBack,
   onToast,
 }: {
-  state: InstafionState;
-  onUpdateState: (fn: (prev: InstafionState) => InstafionState) => void;
+  state: VenistaState;
+  onUpdateState: (fn: (prev: VenistaState) => VenistaState) => void;
   onBack: () => void;
   onToast: (msg: string) => void;
 }) {
@@ -611,7 +604,7 @@ export function OtaScreen({
   return (
     <ScreenShell
       lang={lang}
-      title={tr(lang, 'Update Settings', 'إعدادات التحديث')}
+      title={tr(lang, 'Updates (OTA)', 'التحديثات (OTA)')}
       subtitle={tr(
         lang,
         'Check bundled release metadata and configure update checks.',
@@ -624,7 +617,7 @@ export function OtaScreen({
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <div className="text-[15px] font-bold text-[var(--v-text)]">
-                {tr(lang, 'Instafion Web · v2.0', 'انستافيون · الإصدار 2.0')}
+                Venista Web · v1.0
               </div>
               <div className="mt-0.5 font-mono text-xs tabular-nums text-[var(--v-sub)]">
                 {tr(lang, 'Last check', 'آخر فحص')}:{' '}
@@ -721,10 +714,10 @@ export function OtaScreen({
                   href={versionInfo.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-[40px] items-center gap-2 rounded-[12px] bg-[#0095F6] px-4 text-[13.5px] font-bold text-white hover:bg-[#0081D6]"
+                  className="inline-flex min-h-[42px] items-center gap-2 rounded-[12px] bg-[#0095F6] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0081D6]"
                 >
                   <ExternalLink className="h-4 w-4" />
-                  {tr(lang, 'Open Telegram', 'فتح القناة')}
+                  {tr(lang, 'Open channel', 'فتح القناة')}
                 </a>
               )}
               <ActionButton variant="secondary" onClick={() => setResultOpen(false)}>
@@ -745,7 +738,7 @@ export function LibraryScreen({
   onNavigate,
   onBack,
 }: {
-  state: InstafionState;
+  state: VenistaState;
   onNavigate: (screen: ScreenId) => void;
   onBack: () => void;
 }) {
@@ -762,41 +755,41 @@ export function LibraryScreen({
   return (
     <ScreenShell
       lang={lang}
-      title={tr(lang, 'Library', 'المكتبة')}
+      title={tr(lang, 'Backup Library', 'مكتبة النسخ')}
       subtitle={tr(
         lang,
-        'Community channel and bundled remote configuration.',
-        'القناة الرسمية وملف الإعدادات المرفق.'
+        'Community resources and bundled remote configuration.',
+        'مصادر المجتمع وملف الإعدادات المرفق.'
       )}
       onBack={onBack}
     >
       <Card>
         <div className="space-y-3 p-4">
           <div className="text-[15px] font-bold text-[var(--v-text)]">
-            {tr(lang, 'Instafion Telegram Channel', 'قناة انستافيون على تليجرام')}
+            {tr(lang, 'Flag Library moved to Telegram', 'مكتبة الأعلام انتقلت إلى تليجرام')}
           </div>
           <p className="text-[13px] text-[var(--v-sub)]">
             {tr(
               lang,
-              'Follow our channel for updates and backup configs, then import or compare them in Backup Options.',
-              'تابع القناة للحصول على التحديثات وملفات النسخ الاحتياطي، ثم استوردها أو قارنها في خيارات النسخ الاحتياطي.'
+              'Browse curated backup configs on Telegram, then import or compare them locally in Developer Mode.',
+              'تصفح النسخ الاحتياطية على تليجرام ثم استوردها أو قارنها محلياً في وضع المطوّر.'
             )}
           </p>
           <div className="flex flex-wrap gap-2">
             <a
-              href="https://t.me/llllllz0"
+              href="https://t.me/instafel"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-[40px] items-center gap-2 rounded-[12px] bg-[#0095F6] px-4 text-[13.5px] font-bold text-white hover:bg-[#0081D6]"
+              className="inline-flex min-h-[42px] items-center gap-2 rounded-[12px] bg-[#0095F6] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0081D6]"
             >
               <ExternalLink className="h-4 w-4" />
-              t.me/llllllz0
+              t.me/instafel
             </a>
             <ActionButton variant="violet" onClick={() => onNavigate('devmode')}>
-              {tr(lang, 'Backup Options', 'خيارات النسخ الاحتياطي')}
+              {tr(lang, 'Open Developer Mode', 'فتح وضع المطوّر')}
             </ActionButton>
-            <ActionButton variant="secondary" onClick={() => onNavigate('app_icons')}>
-              {tr(lang, 'App Icons', 'أيقونات التطبيق')}
+            <ActionButton variant="secondary" onClick={() => onNavigate('fonts_repo')}>
+              {tr(lang, 'Open Font Store', 'فتح متجر الخطوط')}
             </ActionButton>
           </div>
         </div>
@@ -804,11 +797,11 @@ export function LibraryScreen({
 
       <Card title={tr(lang, 'BUNDLED REMOTE CONFIG', 'ملف الإعدادات المرفق')}>
         {remoteCfg ? (
-          <pre className="max-h-72 overflow-auto p-4 font-mono text-[11.5px] leading-relaxed text-[var(--v-text)]">
+          <pre className="max-h-72 overflow-auto p-4 pt-2 font-mono text-[11.5px] leading-relaxed text-[var(--v-text)]">
             {JSON.stringify(remoteCfg, null, 2)}
           </pre>
         ) : (
-          <div className="p-4 text-xs text-[var(--v-sub)]">
+          <div className="p-4 pt-2 text-xs text-[var(--v-sub)]">
             {tr(lang, 'Loading config.json…', 'جارٍ تحميل config.json…')}
           </div>
         )}
@@ -826,8 +819,8 @@ export function MiscScreen({
   onBack,
   onToast,
 }: {
-  state: InstafionState;
-  onUpdateState: (fn: (prev: InstafionState) => InstafionState) => void;
+  state: VenistaState;
+  onUpdateState: (fn: (prev: VenistaState) => VenistaState) => void;
   onResetAll: () => void;
   onBack: () => void;
   onToast: (msg: string) => void;
@@ -838,7 +831,7 @@ export function MiscScreen({
   return (
     <ScreenShell
       lang={lang}
-      title={tr(lang, 'Miscellaneous', 'أخرى')}
+      title={tr(lang, 'Misc', 'متنوع')}
       subtitle={tr(lang, 'Extra interface options and reset controls.', 'خيارات إضافية وإعادة الضبط.')}
       onBack={onBack}
     >
@@ -866,7 +859,7 @@ export function MiscScreen({
                 {tr(lang, 'Remove ads', 'إزالة الإعلانات')}
               </div>
               <div className="text-xs text-[var(--v-sub)]">
-                {tr(lang, 'Saved preference synced with Instafion profile', 'تفضيل محفوظ ضمن إعدادات انستافيون')}
+                {tr(lang, 'Saved preference synced with Venista profile', 'تفضيل محفوظ ضمن إعدادات Venista')}
               </div>
             </div>
             <ToggleSwitch
@@ -901,7 +894,7 @@ export function MiscScreen({
               {tr(lang, 'Reset all settings', 'إعادة ضبط جميع الإعدادات')}
             </div>
             <div className="text-xs text-[var(--v-sub)]">
-              {tr(lang, 'Restores all switches, icons, PIN, and local logs to defaults.', 'يعيد جميع المفاتيح والأيقونة والقفل والسجلات للحالة الافتراضية.')}
+              {tr(lang, 'Restores all switches, fonts, and local logs to defaults.', 'يعيد جميع المفاتيح والخطوط والسجلات للحالة الافتراضية.')}
             </div>
           </div>
           <ActionButton variant="danger" onClick={() => setConfirmOpen(true)}>
@@ -919,8 +912,8 @@ export function MiscScreen({
         <p className="mb-4 text-sm text-[var(--v-sub)]">
           {tr(
             lang,
-            'This clears your saved preferences, imported MetaConfig, fonts, PIN, and local history in this browser.',
-            'سيؤدي هذا إلى مسح الإعدادات المحفوظة والخطوط وملف MetaConfig والرمز السري والسجل المحلي في هذا المتصفح.'
+            'This clears your saved preferences, imported MetaConfig, fonts, and local history in this browser.',
+            'سيؤدي هذا إلى مسح الإعدادات المحفوظة والخطوط وملف MetaConfig والسجل المحلي في هذا المتصفح.'
           )}
         </p>
         <div className="flex justify-end gap-2">
@@ -952,7 +945,7 @@ export function LanguageScreen({
   onBack,
   onToast,
 }: {
-  state: InstafionState;
+  state: VenistaState;
   onSetLanguage: (lang: AppLanguage) => void;
   onSetThemeMode: (mode: ThemeMode) => void;
   onBack: () => void;
@@ -960,8 +953,8 @@ export function LanguageScreen({
 }) {
   const lang = state.language;
   const languages: { id: AppLanguage; label: string; sub: string }[] = [
-    { id: 'ar', label: 'العربية', sub: 'من اليمين إلى اليسار (RTL)' },
     { id: 'en', label: 'English', sub: 'Left-to-right (LTR)' },
+    { id: 'ar', label: 'العربية', sub: 'من اليمين إلى اليسار (RTL)' },
   ];
   const themes: { id: ThemeMode; en: string; ar: string }[] = [
     { id: 'dark', en: 'Dark', ar: 'داكن' },
@@ -972,7 +965,7 @@ export function LanguageScreen({
   return (
     <ScreenShell
       lang={lang}
-      title={tr(lang, 'Language & Theme', 'اللغة والمظهر')}
+      title={tr(lang, 'Language', 'اللغة')}
       subtitle={tr(lang, 'Switch interface language and theme mode.', 'بدّل لغة الواجهة ونمط المظهر.')}
       onBack={onBack}
     >
@@ -1015,7 +1008,7 @@ export function LanguageScreen({
                 key={t.id}
                 type="button"
                 onClick={() => onSetThemeMode(t.id)}
-                className={`h-10 rounded-xl border text-sm font-bold transition-colors ${
+                className={`rounded-xl border px-3 py-2.5 text-sm font-semibold transition-colors ${
                   active
                     ? 'border-[#8B5CF6] bg-[#8B5CF6]/15 text-[#8B5CF6]'
                     : 'border-[var(--v-border)] text-[var(--v-text)] hover:bg-[var(--v-card-hover)]'

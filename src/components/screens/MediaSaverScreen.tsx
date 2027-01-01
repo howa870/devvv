@@ -1,6 +1,6 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { Download, Play, RefreshCw, Square, Upload } from 'lucide-react';
-import type { InstafionState, MediaCatalogEntry } from '../../types';
+import type { MediaCatalogEntry, VenistaState } from '../../types';
 import { tr } from '../../data/i18n';
 import { ActionButton, Card, ScreenShell } from '../ui';
 import { formatBytes } from '../../utils/fontUtils';
@@ -18,9 +18,9 @@ export function MediaSaverScreen({
   onAddArchiveDownload,
   onToast,
 }: {
-  state: InstafionState;
+  state: VenistaState;
   onBack: () => void;
-  onAddArchiveDownload: (entry: InstafionState['archiveDownloads'][number]) => void;
+  onAddArchiveDownload: (entry: VenistaState['archiveDownloads'][number]) => void;
   onToast: (msg: string) => void;
 }) {
   const lang = state.language;
@@ -36,7 +36,7 @@ export function MediaSaverScreen({
       id: `dl_${Date.now()}`,
       title: entry.label || `${entry.kind.toUpperCase()} · ${entry.ext.toUpperCase()}`,
       result: 'Saved',
-      saved: `Downloads/Instafion/${entry.id}.${entry.ext}`,
+      saved: `Downloads/Venista/${entry.id}.${entry.ext}`,
       size: 0,
       url: entry.url,
       at: Date.now(),
@@ -129,7 +129,7 @@ export function VoicePickerScreen({
   onBack,
   onToast,
 }: {
-  state: InstafionState;
+  state: VenistaState;
   onBack: () => void;
   onToast: (msg: string) => void;
 }) {

@@ -30,7 +30,7 @@ export function fontKindLabel(kind: FontFileKind): string {
 }
 
 export function sanitizeFontFamily(name: string): string {
-  return `InstafionFont_${name.replace(/[^a-zA-Z0-9_-]/g, '_')}`;
+  return `VenistaFont_${name.replace(/[^a-zA-Z0-9_-]/g, '_')}`;
 }
 
 export async function loadFontFaceFromBuffer(

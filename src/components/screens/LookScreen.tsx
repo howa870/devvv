@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import type { InstafionState, ScreenId, ThemeMode } from '../../types';
+import type { ScreenId, ThemeMode, VenistaState } from '../../types';
 import { tr } from '../../data/i18n';
 import { ActionButton, Card, ScreenShell } from '../ui';
 import {
@@ -12,9 +12,9 @@ import {
 
 function InfoRow({ label, value }: { label: string; value: string }) {
   return (
-    <div className="py-2">
+    <div className="py-1.5">
       <div className="text-[12px] text-[var(--v-sub)]">{label}</div>
-      <div className="mt-0.5 break-words text-[14px] font-semibold text-[var(--v-text)]">
+      <div className="mt-0.5 text-[14px] text-[var(--v-text)] break-words">
         {value}
       </div>
     </div>
@@ -30,12 +30,12 @@ export function LookScreen({
   onSetEmojiFont,
   onToast,
 }: {
-  state: InstafionState;
+  state: VenistaState;
   onBack: () => void;
   onNavigate: (screen: ScreenId) => void;
   onSetThemeMode: (mode: ThemeMode) => void;
-  onSetTextFont: (font: InstafionState['textFont']) => void;
-  onSetEmojiFont: (font: InstafionState['emojiFont']) => void;
+  onSetTextFont: (font: VenistaState['textFont']) => void;
+  onSetEmojiFont: (font: VenistaState['emojiFont']) => void;
   onToast: (msg: string) => void;
 }) {
   const lang = state.language;
@@ -50,7 +50,7 @@ export function LookScreen({
   const themeLabels: Record<ThemeMode, string> = {
     dark: tr(lang, 'Dark', 'داكن'),
     light: tr(lang, 'Light', 'فاتح'),
-    system: tr(lang, 'System', 'حسب النظام'),
+    system: tr(lang, 'As the phone', 'حسب النظام'),
   };
 
   const handlePick = async (
@@ -73,17 +73,17 @@ export function LookScreen({
     };
     if (emoji) onSetEmojiFont(info);
     else onSetTextFont(info);
-    onToast(tr(lang, 'Applied.', 'تم التطبيق بنجاح.'));
+    onToast(tr(lang, 'Applied. It shows on every screen.', 'تم التطبيق.'));
   };
 
   return (
     <ScreenShell
       lang={lang}
-      title={tr(lang, 'Theme & local fonts', 'المظهر والخطوط المحلية')}
+      title={tr(lang, 'Theme & fonts', 'المظهر والخطوط')}
       subtitle={tr(
         lang,
-        'Switch theme, app icon, or pick local .ttf/.otf fonts from your device.',
-        'غيّر المظهر وأيقونة التطبيق أو اختر خطوط .ttf/.otf محلية من جهازك.'
+        'Theme, text font, emoji font and story fonts with all their details',
+        'المظهر، خط النص، خط الإيموجي وخطوط الستوري مع كامل التفاصيل'
       )}
       onBack={onBack}
     >
@@ -103,131 +103,143 @@ export function LookScreen({
       />
 
       {/* Theme Card */}
-      <Card title={tr(lang, 'APP THEME', 'مظهر التطبيق')}>
-        <div className="p-4">
-          <div className="divide-y divide-[var(--v-border)]">
-            <InfoRow
-              label={tr(lang, 'Selected mode', 'المظهر المختار')}
-              value={themeLabels[state.themeMode]}
-            />
-            <InfoRow
-              label={tr(lang, 'Active now', 'المستخدم الآن')}
-              value={isDarkNow ? themeLabels.dark : themeLabels.light}
-            />
-            <InfoRow
-              label={tr(lang, 'AMOLED true black', 'وضع AMOLED الأسود الكامل')}
-              value={state.amoled ? tr(lang, 'Enabled', 'مفعّل') : tr(lang, 'Disabled', 'معطّل')}
-            />
-          </div>
-          <div className="mt-3 grid grid-cols-3 gap-2">
-            {(['dark', 'light', 'system'] as ThemeMode[]).map((mode) => (
-              <button
-                key={mode}
-                type="button"
-                onClick={() => {
-                  onSetThemeMode(mode);
-                  onToast(`${tr(lang, 'Theme', 'المظهر')}: ${themeLabels[mode]}`);
-                }}
-                className={`h-10 rounded-xl border text-[13.5px] font-bold transition-colors ${
-                  state.themeMode === mode
-                    ? 'border-[#8B5CF6] bg-[#8B5CF6] text-white'
-                    : 'border-[var(--v-border-strong)] bg-[var(--v-card-elevated)] text-[var(--v-text)] hover:bg-[var(--v-card-hover)]'
-                }`}
-              >
-                {themeLabels[mode]}
-              </button>
-            ))}
-          </div>
+      <Card title={tr(lang, 'App theme', 'مظهر التطبيق')} className="p-4 pt-0">
+        <div className="divide-y divide-[var(--v-border)]">
+          <InfoRow
+            label={tr(lang, 'Chosen for Instagram', 'المظهر المختار')}
+            value={themeLabels[state.themeMode]}
+          />
+          <InfoRow
+            label={tr(lang, 'In use now', 'المستخدم الآن')}
+            value={isDarkNow ? themeLabels.dark : themeLabels.light}
+          />
+          <InfoRow
+            label={tr(lang, 'AMOLED true black', 'وضع AMOLED الأسود الحقيقي')}
+            value={state.amoled ? tr(lang, 'Enabled', 'مفعّل') : tr(lang, 'Disabled', 'معطّل')}
+          />
+        </div>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {(['dark', 'light', 'system'] as ThemeMode[]).map((mode) => (
+            <button
+              key={mode}
+              type="button"
+              onClick={() => {
+                onSetThemeMode(mode);
+                onToast(`${tr(lang, 'App theme', 'مظهر التطبيق')}: ${themeLabels[mode]}`);
+              }}
+              className={`min-h-[38px] rounded-[18px] px-4 py-1.5 text-[13.5px] font-semibold transition-colors ${
+                state.themeMode === mode
+                  ? 'bg-[#0095F6] text-white'
+                  : 'bg-[#2A3038] text-white hover:bg-[#343C46]'
+              }`}
+            >
+              {themeLabels[mode]}
+            </button>
+          ))}
         </div>
       </Card>
 
       {/* Text Font Card */}
-      <Card title={tr(lang, 'LOCAL APP FONT', 'خط التطبيق المحلي')}>
-        <div className="p-4">
-          {state.textFont ? (
-            <>
-              <InfoRow label={tr(lang, 'File', 'الملف')} value={state.textFont.name} />
-              <InfoRow
-                label={tr(lang, 'Size', 'الحجم')}
-                value={formatBytes(state.textFont.size)}
-              />
-              <InfoRow
-                label={tr(lang, 'Type', 'النوع')}
-                value={fontKindLabel(state.textFont.kind)}
-              />
-              <p
-                className="mt-2 rounded-xl border border-[var(--v-border)] bg-[var(--v-bg)] p-3 text-lg"
-                style={{ fontFamily: `"${state.textFont.family}", sans-serif` }}
-              >
-                أبجد هوز حطي كلمن ١٢٣ — Instafion 123
-              </p>
-            </>
-          ) : (
+      <Card title={tr(lang, 'App font', 'خط التطبيق')} className="p-4 pt-0">
+        {state.textFont ? (
+          <>
+            <InfoRow label={tr(lang, 'File', 'الملف')} value={state.textFont.name} />
             <InfoRow
-              label={tr(lang, 'File', 'الملف')}
-              value={tr(lang, 'Default system font', 'الخط الافتراضي للنظام')}
+              label={tr(lang, 'Size', 'الحجم')}
+              value={formatBytes(state.textFont.size)}
             />
-          )}
-          <div className="mt-3 flex flex-wrap gap-2">
-            <ActionButton variant="secondary" onClick={() => fontInputRef.current?.click()}>
-              {tr(lang, 'Choose .ttf / .otf', 'اختيار خط محلي')}
-            </ActionButton>
-            <ActionButton variant="violet" onClick={() => onNavigate('app_icons')}>
-              {tr(lang, 'App Icons (10)', 'أيقونات التطبيق (10)')}
-            </ActionButton>
-          </div>
+            <InfoRow
+              label={tr(lang, 'Type', 'النوع')}
+              value={fontKindLabel(state.textFont.kind)}
+            />
+            <p
+              className="mt-2 rounded-xl bg-black/10 p-3 text-lg dark:bg-white/[0.04]"
+              style={{ fontFamily: `"${state.textFont.family}", sans-serif` }}
+            >
+              أبجد هوز حطي كلمن ١٢٣ — Venista 123
+            </p>
+          </>
+        ) : (
+          <InfoRow
+            label={tr(lang, 'File', 'الملف')}
+            value={tr(lang, "Not chosen (Instagram's font)", 'غير محدد (الخط الافتراضي)')}
+          />
+        )}
+        <div className="mt-3 flex flex-wrap gap-2">
+          <ActionButton variant="secondary" onClick={() => fontInputRef.current?.click()}>
+            {tr(lang, 'Change', 'تغيير')}
+          </ActionButton>
+          <ActionButton variant="primary" onClick={() => onNavigate('fonts_repo')}>
+            {tr(lang, 'Fonts & emoji store', 'متجر الخطوط')}
+          </ActionButton>
         </div>
       </Card>
 
       {/* Emoji Font Card */}
-      <Card title={tr(lang, 'LOCAL EMOJI FONT', 'إيموجي التطبيق المحلي')}>
-        <div className="p-4">
-          {state.emojiFont ? (
-            <>
-              <InfoRow label={tr(lang, 'File', 'الملف')} value={state.emojiFont.name} />
-              <InfoRow
-                label={tr(lang, 'Size', 'الحجم')}
-                value={formatBytes(state.emojiFont.size)}
-              />
-              <p
-                className="mt-2 rounded-xl border border-[var(--v-border)] bg-[var(--v-bg)] p-3 text-2xl"
-                style={{ fontFamily: `"${state.emojiFont.family}", sans-serif` }}
-              >
-                😀 😂 ❤️ 🔥 👍🏽 🥺
-              </p>
-            </>
-          ) : (
+      <Card title={tr(lang, 'App emoji', 'إيموجي التطبيق')} className="p-4 pt-0">
+        {state.emojiFont ? (
+          <>
+            <InfoRow label={tr(lang, 'File', 'الملف')} value={state.emojiFont.name} />
             <InfoRow
-              label={tr(lang, 'File', 'الملف')}
-              value={tr(lang, 'Default device emoji', 'إيموجي الجهاز الافتراضي')}
+              label={tr(lang, 'Size', 'الحجم')}
+              value={formatBytes(state.emojiFont.size)}
             />
-          )}
-          <div className="mt-3">
-            <ActionButton variant="secondary" onClick={() => emojiInputRef.current?.click()}>
-              {tr(lang, 'Choose emoji font', 'اختيار ملف إيموجي')}
-            </ActionButton>
-          </div>
+            <InfoRow
+              label={tr(lang, 'Type', 'النوع')}
+              value={fontKindLabel(state.emojiFont.kind)}
+            />
+            <p
+              className="mt-2 rounded-xl bg-black/10 p-3 text-2xl dark:bg-white/[0.04]"
+              style={{ fontFamily: `"${state.emojiFont.family}", sans-serif` }}
+            >
+              😀 😂 ❤️ 🔥 👍🏽 🥺 🫨
+            </p>
+          </>
+        ) : (
+          <InfoRow
+            label={tr(lang, 'File', 'الملف')}
+            value={tr(lang, "Not chosen (device emoji)", 'غير محدد (إيموجي النظام)')}
+          />
+        )}
+        <InfoRow
+          label={tr(lang, 'Emoji drawn by', 'رسم الإيموجي بواسطة')}
+          value={
+            state.emojiFont
+              ? tr(lang, 'Your emoji font (everywhere)', 'خط الإيموجي المخصص')
+              : tr(lang, "The phone's emoji", 'إيموجي الجهاز')
+          }
+        />
+        <div className="mt-3">
+          <ActionButton variant="secondary" onClick={() => emojiInputRef.current?.click()}>
+            {tr(lang, 'Change', 'تغيير')}
+          </ActionButton>
         </div>
       </Card>
 
       {/* Story Fonts Card */}
-      <Card title={tr(lang, 'STORY FONTS', 'خطوط الستوري')}>
-        <div className="p-4">
-          <InfoRow
-            label={tr(lang, 'Fonts added', 'الخطوط المضافة')}
-            value={String(state.storyFonts.length)}
-          />
-          <div className="mt-3">
-            <ActionButton variant="secondary" onClick={() => onNavigate('story_fonts')}>
-              {tr(lang, 'Manage story fonts', 'إدارة خطوط الستوري')}
-            </ActionButton>
-          </div>
+      <Card title={tr(lang, 'Story fonts', 'خطوط الستوري')} className="p-4 pt-0">
+        <InfoRow
+          label={tr(lang, 'Fonts added', 'الخطوط المضافة')}
+          value={String(state.storyFonts.length)}
+        />
+        <InfoRow
+          label={tr(lang, 'Text effects in stories', 'تأثيرات النص في الستوري')}
+          value={tr(
+            lang,
+            'Shadow, outline, glow, neon, dark and light backgrounds, gradient, 3D',
+            'ظل، إطار، توهج، نيون، خلفيات داكنة وفاتحة، تدرج، ثلاثي الأبعاد'
+          )}
+        />
+        <div className="mt-3">
+          <ActionButton variant="secondary" onClick={() => onNavigate('story_fonts')}>
+            {tr(lang, 'Open', 'فتح')}
+          </ActionButton>
         </div>
       </Card>
 
       {/* Reset Card */}
-      <Card title={tr(lang, 'RESET', 'إعادة ضبط')}>
-        <div className="p-4">
+      <Card title={tr(lang, 'Reset', 'إعادة ضبط')} className="p-4 pt-0">
+        <div className="mt-2">
           <ActionButton
             variant="danger"
             onClick={() => {
@@ -236,7 +248,7 @@ export function LookScreen({
               onToast(tr(lang, 'Font and emoji reset.', 'تمت إعادة ضبط الخط والإيموجي.'));
             }}
           >
-            {tr(lang, 'Reset font & emoji to defaults', 'إعادة ضبط الخط والإيموجي للافتراضي')}
+            {tr(lang, 'Reset font and emoji to Instagram defaults', 'إعادة ضبط الخط والإيموجي للافتراضي')}
           </ActionButton>
         </div>
       </Card>

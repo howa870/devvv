@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { Copy, RefreshCw } from 'lucide-react';
 import { tr } from '../../data/i18n';
-import type { InstafionState } from '../../types';
+import type { VenistaState } from '../../types';
 import { countJsonEntries, formatTimestamp } from '../../utils/fontUtils';
 import { ActionButton, Card, ScreenShell } from '../ui';
 
@@ -10,7 +10,7 @@ export function DiagScreen({
   onBack,
   onToast,
 }: {
-  state: InstafionState;
+  state: VenistaState;
   onBack: () => void;
   onToast: (msg: string) => void;
 }) {
@@ -33,7 +33,7 @@ export function DiagScreen({
     }
 
     const lines: string[] = [
-      `Instafion Diagnostics Report`,
+      `Venista Diagnostics Report`,
       `Generated: ${formatTimestamp(Date.now())}`,
       `Refresh: #${refreshTick + 1}`,
       ``,

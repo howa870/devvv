@@ -1,5 +1,5 @@
 import React from 'react';
-import type { InstafionState } from '../../types';
+import type { VenistaState } from '../../types';
 import { tr } from '../../data/i18n';
 import { Card, ScreenShell } from '../ui';
 
@@ -26,7 +26,7 @@ export function UsageScreen({
   state,
   onBack,
 }: {
-  state: InstafionState;
+  state: VenistaState;
   onBack: () => void;
 }) {
   const lang = state.language;

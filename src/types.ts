@@ -1,23 +1,10 @@
 export type ThemeMode = 'dark' | 'light' | 'system';
 export type AppLanguage = 'en' | 'ar';
 
-export type AppIconId =
-  | 'aurora'
-  | 'obsidian'
-  | 'sunset'
-  | 'emerald'
-  | 'crimson'
-  | 'cyber'
-  | 'gold'
-  | 'ice'
-  | 'plum'
-  | 'minimal';
-
 export type ScreenId =
   | 'menu'
   | 'about'
-  | 'app_icons'
-  | 'ig_preview'
+  | 'fonts_repo'
   | 'look'
   | 'story_fonts'
   | 'hidden_chats'
@@ -44,6 +31,20 @@ export type SectionId =
   | 'appearance'
   | 'tools'
   | 'general';
+
+export interface FontCatalogItem {
+  name: string;
+  kind: 'font' | 'emoji';
+  size: number;
+  by: string;
+  url: string;
+  preview: string;
+}
+
+export interface FontCatalogManifest {
+  note?: string;
+  items: FontCatalogItem[];
+}
 
 export interface AppliedFontInfo {
   name: string;
@@ -170,7 +171,7 @@ export interface RemoteConfigData {
   min_ig_version: string;
 }
 
-export interface InstafionState {
+export interface VenistaState {
   features: Record<string, boolean>;
   ghostMode: boolean;
   callRecording: boolean;
@@ -181,11 +182,9 @@ export interface InstafionState {
   showAdminTile: boolean;
   language: AppLanguage;
   translateTo: string;
-  appIcon: AppIconId;
-  traceEnabled: boolean;
-  hiddenChatsPin: string | null;
-  hiddenChatsBiometric: boolean;
-  hiddenChatsBioCredentialId: string | null;
+  traceUnlocked: boolean;
+  traceCode: string;
+  hiddenChatsCode: string;
   hiddenChatsMute: boolean;
   chats: HiddenChatEntry[];
   dmHistory: DmHistoryEntry[];

@@ -1,34 +1,32 @@
 import { useCallback, useEffect, useState } from 'react';
 import { DEFAULT_FEATURES } from '../data/settingsSchema';
-import { applyFavicon } from '../data/appIcons';
 import type {
-  AppIconId,
   AppLanguage,
   AppliedFontInfo,
   ArchiveDownload,
   CrashReport,
   DmHistoryEntry,
   HiddenChatEntry,
-  InstafionState,
   StoryFontItem,
   ThemeMode,
+  VenistaState,
 } from '../types';
 import { formatTimestamp, loadFontFaceFromUrl } from '../utils/fontUtils';
 
-const STORAGE_KEY = 'instafion_web_state_v1';
+const STORAGE_KEY = 'venista_web_state_v1';
 
 function buildWeekLabels(): { label: string; seconds: number }[] {
   const now = Date.now();
   const out: { label: string; seconds: number }[] = [];
   for (let d = 6; d >= 0; d--) {
     const dt = new Date(now - d * 86_400_000);
-    const label = dt.toLocaleDateString('ar-EG', { weekday: 'short' });
+    const label = dt.toLocaleDateString('en-US', { weekday: 'short' });
     out.push({ label, seconds: 0 });
   }
   return out;
 }
 
-export function createInitialState(): InstafionState {
+export function createInitialState(): VenistaState {
   return {
     features: { ...DEFAULT_FEATURES },
     ghostMode: false,
@@ -38,13 +36,11 @@ export function createInitialState(): InstafionState {
     amoled: false,
     removeAds: true,
     showAdminTile: false,
-    language: 'ar',
+    language: 'en',
     translateTo: 'ar',
-    appIcon: 'aurora',
-    traceEnabled: false,
-    hiddenChatsPin: null,
-    hiddenChatsBiometric: false,
-    hiddenChatsBioCredentialId: null,
+    traceUnlocked: false,
+    traceCode: 'venista',
+    hiddenChatsCode: '0000',
     hiddenChatsMute: false,
     chats: [],
     dmHistory: [],
@@ -89,17 +85,17 @@ export function createInitialState(): InstafionState {
       'media.urls_seen': 0,
     },
     diagNotes: {
-      runtime: 'Instafion Web Companion (React)',
+      runtime: 'Web companion (React)',
     },
   };
 }
 
-function loadState(): InstafionState {
+function loadState(): VenistaState {
   const base = createInitialState();
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return base;
-    const parsed = JSON.parse(raw) as Partial<InstafionState>;
+    const parsed = JSON.parse(raw) as Partial<VenistaState>;
     return {
       ...base,
       ...parsed,
@@ -111,10 +107,6 @@ function loadState(): InstafionState {
           : base.usageWeek,
       diagCounters: { ...base.diagCounters, ...(parsed.diagCounters ?? {}) },
       diagNotes: { ...base.diagNotes, ...(parsed.diagNotes ?? {}) },
-      hiddenChatsPin:
-        typeof parsed.hiddenChatsPin === 'string' && /^\d{4}$/.test(parsed.hiddenChatsPin)
-          ? parsed.hiddenChatsPin
-          : null,
       usageOpens: (parsed.usageOpens ?? 0) + 1,
     };
   } catch {
@@ -122,8 +114,8 @@ function loadState(): InstafionState {
   }
 }
 
-export function useInstafionStore() {
-  const [state, setState] = useState<InstafionState>(loadState);
+export function useVenistaStore() {
+  const [state, setState] = useState<VenistaState>(loadState);
   const [toast, setToast] = useState<string | null>(null);
 
   const showToast = useCallback((message: string) => {
@@ -133,6 +125,7 @@ export function useInstafionStore() {
     }, 2800);
   }, []);
 
+  // Persist to localStorage
   useEffect(() => {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -141,6 +134,7 @@ export function useInstafionStore() {
     }
   }, [state]);
 
+  // Apply theme, AMOLED, language direction, and custom app font
   useEffect(() => {
     const root = document.documentElement;
     const media = window.matchMedia('(prefers-color-scheme: dark)');
@@ -164,23 +158,20 @@ export function useInstafionStore() {
   }, [state.language]);
 
   useEffect(() => {
-    applyFavicon(state.appIcon);
-  }, [state.appIcon]);
-
-  useEffect(() => {
     if (state.textFont?.family) {
       if (state.textFont.sourceUrl) {
         loadFontFaceFromUrl(state.textFont.family, state.textFont.sourceUrl);
       }
       document.documentElement.style.setProperty(
         '--v-app-font',
-        `"${state.textFont.family}", "Cairo", "Plus Jakarta Sans", -apple-system, sans-serif`
+        `"${state.textFont.family}", "Plus Jakarta Sans", -apple-system, sans-serif`
       );
     } else {
       document.documentElement.style.removeProperty('--v-app-font');
     }
   }, [state.textFont]);
 
+  // Track session time locally for Usage Statistics
   useEffect(() => {
     const timer = window.setInterval(() => {
       if (document.visibilityState !== 'visible') return;
@@ -211,7 +202,7 @@ export function useInstafionStore() {
   }, []);
 
   const updateState = useCallback(
-    (updater: (prev: InstafionState) => InstafionState) => {
+    (updater: (prev: VenistaState) => VenistaState) => {
       setState(updater);
     },
     []
@@ -223,10 +214,6 @@ export function useInstafionStore() {
 
   const setLanguage = useCallback((language: AppLanguage) => {
     setState((prev) => ({ ...prev, language }));
-  }, []);
-
-  const setAppIcon = useCallback((appIcon: AppIconId) => {
-    setState((prev) => ({ ...prev, appIcon }));
   }, []);
 
   const setTextFont = useCallback((font: AppliedFontInfo | null) => {
@@ -285,22 +272,22 @@ export function useInstafionStore() {
       id: `cr_${Date.now()}`,
       date: formatTimestamp(Date.now()),
       appData: {
-        ifl_ver: 'web-2.0',
+        ifl_ver: 'web-1.0',
         ig_ver: '459.1.0.56.68',
         ig_ver_code: '459010056',
-        ig_itype: 'Integrated',
+        ig_itype: 'Clone',
       },
       deviceData: {
         aver: 'Web',
         sdk: navigator.userAgent.slice(0, 64),
         model: navigator.platform || 'Browser',
-        brand: 'Instafion Web',
-        product: 'instafion-web',
+        brand: 'Venista Web',
+        product: 'venista-web',
       },
       crashData: {
         msg,
         trace: trace ?? new Error(msg).stack ?? 'No stack trace captured.',
-        className: 'instafion.web.App',
+        className: 'venista.web.App',
       },
     };
     setState((prev) => ({
@@ -362,7 +349,6 @@ export function useInstafionStore() {
     updateState,
     setThemeMode,
     setLanguage,
-    setAppIcon,
     setTextFont,
     setEmojiFont,
     addStoryFonts,

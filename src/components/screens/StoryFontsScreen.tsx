@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { Trash2, Upload } from 'lucide-react';
-import type { InstafionState, StoryFontItem } from '../../types';
+import type { StoryFontItem, VenistaState } from '../../types';
 import { tr } from '../../data/i18n';
 import { ActionButton, Card, ScreenShell } from '../ui';
 import {
@@ -18,7 +18,7 @@ export function StoryFontsScreen({
   onClearStoryFonts,
   onToast,
 }: {
-  state: InstafionState;
+  state: VenistaState;
   onBack: () => void;
   onAddStoryFonts: (items: StoryFontItem[]) => void;
   onRemoveStoryFont: (id: string) => void;
@@ -132,7 +132,7 @@ export function StoryFontsScreen({
                 className="flex h-[68px] items-center justify-center rounded-xl bg-black/15 px-3 text-[24px] text-[var(--v-text)] dark:bg-white/[0.05]"
                 style={{ fontFamily: `"${f.family}", sans-serif` }}
               >
-                Instafion · انستافيون
+                Venista · أبجد
               </div>
               <div className="mt-2.5 flex items-center justify-between gap-2">
                 <div className="min-w-0">

@@ -2,38 +2,34 @@ import React, { useMemo, useRef, useState } from 'react';
 import {
   Activity,
   Archive,
-  AtSign,
   BadgeCheck,
-  BarChart3,
   Bug,
   ChevronLeft,
   ChevronRight,
   Download,
-  ExternalLink,
   EyeOff,
-  FileJson,
   Film,
   FolderArchive,
-  HardDrive,
   Info,
   Languages,
-  Layers,
   Library,
   Lock,
   MessageSquare,
   Mic,
   Palette,
   RefreshCw,
-  RotateCcw,
   Search,
   Settings,
   Shield,
   Sliders,
-  Smartphone,
   Sparkles,
   Trash2,
   Type,
   Wrench,
+  BarChart3,
+  FileJson,
+  HardDrive,
+  RotateCcw,
 } from 'lucide-react';
 import {
   MENU_SECTIONS,
@@ -44,14 +40,14 @@ import {
   type MenuSectionDef,
 } from '../data/settingsSchema';
 import { BOTTOM_TABS, TRANSLATOR_LANGUAGES, tr } from '../data/i18n';
-import type { InstafionState, ScreenId, SectionId } from '../types';
+import type { ScreenId, SectionId, VenistaState } from '../types';
 import {
   ActionButton,
   BackBar,
   Card,
-  InstafionHeroHeader,
   Modal,
   ToggleSwitch,
+  VenistaHeroHeader,
 } from './ui';
 import {
   detectFontKind,
@@ -59,39 +55,21 @@ import {
   sanitizeFontFamily,
 } from '../utils/fontUtils';
 
-function TelegramMark() {
-  return (
-    <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" fill="currentColor" aria-hidden="true">
-      <path d="M21.9 4.6c.2-.9-.6-1.6-1.4-1.3L2.8 10.2c-.9.3-.8 1.6.1 1.9l4.5 1.4 1.7 5.3c.3.8 1.3 1 1.9.4l2.5-2.4 4.7 3.4c.7.5 1.7.1 1.9-.7l1.8-14.9ZM8.6 13.1l9.2-5.8-7.4 7.2-.3 3.1-1.5-4.5Z" />
-    </svg>
-  );
-}
-
-function InstagramMark() {
-  return (
-    <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-      <rect x="3" y="3" width="18" height="18" rx="5" />
-      <circle cx="12" cy="12" r="4" />
-      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
-    </svg>
-  );
-}
-
 function SectionIcon({ id, accent }: { id: SectionId; accent: string }) {
   const props = { className: 'h-5 w-5', style: { color: accent } };
   const map: Record<SectionId, React.ReactNode> = {
     privacy: <Shield {...props} />,
     messages: <MessageSquare {...props} />,
-    reels: <Film {...props} />,
     media: <Download {...props} />,
-    appearance: <Palette {...props} />,
+    reels: <Film {...props} />,
     hiding: <EyeOff {...props} />,
+    appearance: <Palette {...props} />,
     tools: <Wrench {...props} />,
     general: <Settings {...props} />,
   };
   return (
     <div
-      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px]"
+      className="flex h-[36px] w-[36px] shrink-0 items-center justify-center rounded-[11px]"
       style={{ backgroundColor: `${accent}1F` }}
     >
       {map[id]}
@@ -106,7 +84,6 @@ function ItemIcon({ item, accent }: { item: MenuItemDef; accent: string }) {
     case 'ghost':
     case 'hide_seen':
     case 'hide_typing':
-    case 'hide_chat_action_buttons':
       node = <EyeOff className={cls} style={{ color: accent }} />;
       break;
     case 'screenshot_shield':
@@ -127,26 +104,14 @@ function ItemIcon({ item, accent }: { item: MenuItemDef; accent: string }) {
       break;
     case 'media_saver':
     case 'post_buttons':
-    case 'story_download':
-    case 'reel_download':
-    case 'share_download_btn':
-    case 'dm_download_media':
       node = <Download className={cls} style={{ color: accent }} />;
-      break;
-    case 'story_mentions':
-      node = <AtSign className={cls} style={{ color: accent }} />;
-      break;
-    case 'ig_preview':
-      node = <Smartphone className={cls} style={{ color: accent }} />;
-      break;
-    case 'app_icons':
-      node = <Layers className={cls} style={{ color: accent }} />;
       break;
     case 'voice_picker':
       node = <Mic className={cls} style={{ color: accent }} />;
       break;
     case 'app_font':
     case 'story_fonts':
+    case 'fonts_repo':
       node = <Type className={cls} style={{ color: accent }} />;
       break;
     case 'app_emoji':
@@ -196,7 +161,7 @@ function ItemIcon({ item, accent }: { item: MenuItemDef; accent: string }) {
   }
   return (
     <div
-      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px]"
+      className="flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-[12px]"
       style={{ backgroundColor: `${accent}1A` }}
     >
       {node}
@@ -215,14 +180,14 @@ export function MainMenu({
   onSetEmojiFont,
   onToast,
 }: {
-  state: InstafionState;
+  state: VenistaState;
   activeSection: SectionId | null;
   onSelectSection: (id: SectionId | null) => void;
   onNavigate: (screen: ScreenId) => void;
   onSetFeature: (key: string, value: boolean) => void;
-  onUpdateState: (fn: (prev: InstafionState) => InstafionState) => void;
-  onSetTextFont: (font: InstafionState['textFont']) => void;
-  onSetEmojiFont: (font: InstafionState['emojiFont']) => void;
+  onUpdateState: (fn: (prev: VenistaState) => VenistaState) => void;
+  onSetTextFont: (font: VenistaState['textFont']) => void;
+  onSetEmojiFont: (font: VenistaState['emojiFont']) => void;
   onToast: (msg: string) => void;
 }) {
   const lang = state.language;
@@ -232,6 +197,8 @@ export function MainMenu({
   const [search, setSearch] = useState('');
   const [tabsModalOpen, setTabsModalOpen] = useState(false);
   const [langModalOpen, setLangModalOpen] = useState(false);
+  const [traceModalOpen, setTraceModalOpen] = useState(false);
+  const [traceInput, setTraceInput] = useState('');
   const [draftHiddenTabs, setDraftHiddenTabs] = useState<string[]>([]);
 
   const fontInputRef = useRef<HTMLInputElement>(null);
@@ -265,16 +232,18 @@ export function MainMenu({
     e.target.value = '';
     if (!file) return;
     if (file.size > 40 * 1024 * 1024) {
-      onToast(
-        tr(lang, 'Font file is too large (max 40 MB).', 'حجم الخط كبير جداً (الحد الأقصى 40 MB).')
-      );
+      onToast(tr(lang, 'This font file is too large (limit 40 MB).', 'حجم الخط كبير جداً (الحد الأقصى 40 MB).'));
       return;
     }
     const buffer = await file.arrayBuffer();
     const kind = detectFontKind(buffer);
     if (kind === 'unknown' && !/\.(ttf|otf|ttc)$/i.test(file.name)) {
       onToast(
-        tr(lang, 'Use a valid .ttf or .otf file.', 'استخدم ملف خط صالح بصيغة .ttf أو .otf.')
+        tr(
+          lang,
+          'This file is not a usable font. Use a .ttf or .otf file.',
+          'هذا الملف ليس خطاً صالحاً. استخدم ملف .ttf أو .otf.'
+        )
       );
       return;
     }
@@ -287,19 +256,24 @@ export function MainMenu({
       kind,
       appliedAt: Date.now(),
     };
-    if (isEmoji) onSetEmojiFont(info);
-    else onSetTextFont(info);
+    if (isEmoji) {
+      onSetEmojiFont(info);
+    } else {
+      onSetTextFont(info);
+    }
     onToast(
       ok
-        ? tr(lang, 'Font applied across Instafion.', 'تم تطبيق الخط بنجاح.')
-        : tr(lang, 'Font saved locally.', 'تم حفظ الخط محلياً.')
+        ? tr(lang, 'Applied. It shows on every screen.', 'تم التطبيق بنجاح.')
+        : tr(lang, 'Font saved, preview may require TTF/OTF support.', 'تم حفظ الخط.')
     );
   };
 
   const getToggleValue = (item: MenuItemDef): boolean => {
     if (item.specialToggle === 'ghostMode') return state.ghostMode;
     if (item.specialToggle === 'callRecording') return state.callRecording;
-    if (item.specialToggle === 'trace') return state.traceEnabled;
+    if (item.specialToggle === 'trace') {
+      return Boolean(state.features.trace && state.traceUnlocked);
+    }
     if (item.featureKey) return Boolean(state.features[item.featureKey]);
     return false;
   };
@@ -313,29 +287,35 @@ export function MainMenu({
       onUpdateState((prev) => ({ ...prev, callRecording: next }));
       onToast(
         next
-          ? tr(lang, 'Call recording preference: ON', 'تسجيل المكالمات: مفعّل')
-          : tr(lang, 'Call recording preference: OFF', 'تسجيل المكالمات: متوقف')
+          ? tr(lang, 'Call recording: ON (both sides)', 'تسجيل المكالمات: مفعّل')
+          : tr(lang, 'Call recording: OFF', 'تسجيل المكالمات: متوقف')
       );
       return;
     }
     if (item.specialToggle === 'trace') {
-      onUpdateState((prev) => ({
-        ...prev,
-        traceEnabled: next,
-        features: {
-          ...prev.features,
-          trace_taps: next ? prev.features.trace_taps : false,
-          trace_deep: next ? prev.features.trace_deep : false,
-        },
-      }));
-      onToast(
-        next
-          ? tr(lang, 'Trace logging enabled', 'تم تفعيل سجل التتبع')
-          : tr(lang, 'Trace logging disabled', 'تم إيقاف سجل التتبع')
-      );
+      if (!next) {
+        onSetFeature('trace', false);
+        return;
+      }
+      if (state.traceUnlocked) {
+        onUpdateState((prev) => ({
+          ...prev,
+          features: {
+            ...prev.features,
+            trace: true,
+            trace_taps: true,
+            trace_deep: true,
+          },
+        }));
+      } else {
+        setTraceInput('');
+        setTraceModalOpen(true);
+      }
       return;
     }
-    if (item.featureKey) onSetFeature(item.featureKey, next);
+    if (item.featureKey) {
+      onSetFeature(item.featureKey, next);
+    }
   };
 
   const handleAction = (item: MenuItemDef) => {
@@ -363,12 +343,17 @@ export function MainMenu({
         setLangModalOpen(true);
         break;
       case 'save_trace': {
+        if (!state.traceUnlocked) {
+          setTraceInput('');
+          setTraceModalOpen(true);
+          return;
+        }
         const report = [
-          `Instafion Trace Log — ${new Date().toISOString()}`,
+          `Venista Trace Log — ${new Date().toISOString()}`,
           `Language: ${state.language}`,
           `Theme: ${state.themeMode}${state.amoled ? ' (AMOLED)' : ''}`,
-          `App icon: ${state.appIcon}`,
-          `Trace enabled: ${state.traceEnabled}`,
+          `Trace taps: ${state.features.trace_taps}`,
+          `Deep trace: ${state.features.trace_deep}`,
           `Active features: ${Object.entries(state.features)
             .filter(([, v]) => v)
             .map(([k]) => k)
@@ -378,7 +363,7 @@ export function MainMenu({
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `instafion_trace_${Date.now()}.txt`;
+        a.download = `venista_trace_${Date.now()}.txt`;
         a.click();
         URL.revokeObjectURL(url);
         onToast(tr(lang, 'Trace log downloaded.', 'تم حفظ سجل التتبع.'));
@@ -393,7 +378,11 @@ export function MainMenu({
           },
         }));
         onToast(
-          tr(lang, 'Scan finished. Open Diagnostics.', 'تم الفحص. افتح التشخيص.')
+          tr(
+            lang,
+            'Done. Open Diagnostics and copy the report.',
+            'تم الفحص. افتح التشخيص لنسخ التقرير.'
+          )
         );
         break;
       default:
@@ -403,10 +392,10 @@ export function MainMenu({
 
   const getDynamicTitle = (item: MenuItemDef): string => {
     if (item.id === 'app_font' && state.textFont) {
-      return tr(lang, 'Local app font (custom)', 'خط التطبيق (مخصص)');
+      return tr(lang, 'App font (custom)', 'خط التطبيق (مخصص)');
     }
     if (item.id === 'app_emoji' && state.emojiFont) {
-      return tr(lang, 'Local emoji font (custom)', 'إيموجي التطبيق (مخصص)');
+      return tr(lang, 'App emoji (custom)', 'إيموجي التطبيق (مخصص)');
     }
     return itemTitle(item, lang);
   };
@@ -439,17 +428,17 @@ export function MainMenu({
             else handleAction(item);
           }
         }}
-        className={`flex min-h-[68px] cursor-pointer items-center gap-3.5 px-4 py-3.5 transition-colors hover:bg-[var(--v-card-hover)] focus-visible:outline-2 focus-visible:outline-[#8B5CF6] ${
+        className={`flex min-h-[64px] cursor-pointer items-center gap-3.5 px-3.5 py-3 transition-colors hover:bg-[var(--v-card-hover)] focus-visible:outline-2 focus-visible:outline-[#8B5CF6] ${
           idx < total - 1 ? 'border-b border-[var(--v-border)]' : ''
         }`}
       >
         <ItemIcon item={item} accent={sec.accent} />
         <div className="min-w-0 flex-1">
-          <div className="text-[14.5px] font-bold leading-snug text-[var(--v-text)]">
+          <div className="text-[15px] font-medium text-[var(--v-text)]">
             {getDynamicTitle(item)}
           </div>
           {desc && (
-            <div className="mt-0.5 text-[12px] leading-relaxed text-[var(--v-sub)]">
+            <div className="mt-0.5 text-[12px] leading-snug text-[var(--v-sub)]">
               {desc}
             </div>
           )}
@@ -461,16 +450,14 @@ export function MainMenu({
             label={getDynamicTitle(item)}
           />
         ) : (
-          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[var(--v-card-elevated)] text-[var(--v-sub)]">
-            <Arrow className="h-4 w-4" />
-          </div>
+          <Arrow className="h-5 w-5 shrink-0 text-[var(--v-sub)]" />
         )}
       </div>
     );
   };
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-3.5">
       <input
         ref={fontInputRef}
         type="file"
@@ -486,81 +473,23 @@ export function MainMenu({
         onChange={(e) => handlePickFont(e, true)}
       />
 
-      {/* Sleek Hero with App Icon + Uniform Quick Actions */}
-      <InstafionHeroHeader
-        lang={lang}
-        appIcon={state.appIcon}
-        onTitleClick={() => onNavigate('about')}
-        actions={
-          <>
-            <button
-              type="button"
-              onClick={() => onNavigate('ig_preview')}
-              className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-white px-4 text-[13px] font-bold text-[#18181B] shadow-sm transition-transform hover:bg-white/90 active:scale-[0.98] whitespace-nowrap"
-            >
-              <Smartphone className="h-4 w-4" />
-              <span>{tr(lang, 'Live Preview', 'معاينة مدمجة')}</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => onNavigate('app_icons')}
-              className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/10 px-4 text-[13px] font-bold text-white backdrop-blur-xs transition-colors hover:bg-white/20 active:scale-[0.98] whitespace-nowrap"
-            >
-              <Layers className="h-4 w-4" />
-              <span>{tr(lang, 'App Icons', 'أيقونات التطبيق')}</span>
-            </button>
-          </>
-        }
-      />
+      <VenistaHeroHeader onTitleClick={() => onNavigate('about')} />
 
-      {/* Clean Official Social Bar */}
-      <div className="grid grid-cols-2 gap-2.5">
-        <a
-          href="https://t.me/llllllz0"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex h-11 items-center justify-between gap-2 rounded-[14px] border border-[var(--v-border)] bg-[var(--v-card)] px-3.5 text-[13px] font-bold text-[var(--v-text)] transition-colors hover:border-[#0EA5E9]/45 hover:bg-[var(--v-card-hover)]"
-        >
-          <span className="flex min-w-0 items-center gap-2">
-            <span className="text-[#0EA5E9]">
-              <TelegramMark />
-            </span>
-            <span className="truncate">{tr(lang, 'Telegram Channel', 'قناة تليجرام')}</span>
-          </span>
-          <ExternalLink className="h-3.5 w-3.5 shrink-0 text-[var(--v-sub)]" />
-        </a>
-
-        <a
-          href="https://www.instagram.com/_eufx"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex h-11 items-center justify-between gap-2 rounded-[14px] border border-[var(--v-border)] bg-[var(--v-card)] px-3.5 text-[13px] font-bold text-[var(--v-text)] transition-colors hover:border-[#EC4899]/45 hover:bg-[var(--v-card-hover)]"
-        >
-          <span className="flex min-w-0 items-center gap-2">
-            <span className="text-[#EC4899]">
-              <InstagramMark />
-            </span>
-            <span className="truncate" dir="ltr">@_eufx</span>
-          </span>
-          <ExternalLink className="h-3.5 w-3.5 shrink-0 text-[var(--v-sub)]" />
-        </a>
-      </div>
-
-      {/* Search Bar */}
+      {/* Search Box */}
       <div className="relative">
         <Search className="pointer-events-none absolute start-4 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-[var(--v-sub)]" />
         <input
           type="text"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          placeholder={tr(lang, 'Search Instafion settings…', 'ابحث في إعدادات انستافيون…')}
-          className="h-12 w-full rounded-[16px] border border-[var(--v-border)] bg-[var(--v-card)] ps-11 pe-4 text-[14.5px] text-[var(--v-text)] placeholder:text-[var(--v-sub)] focus:border-[#8B5CF6] focus:outline-none"
+          placeholder={tr(lang, 'Search settings…', 'بحث في الإعدادات…')}
+          className="w-full rounded-[18px] border border-[var(--v-border)] bg-[var(--v-card)] py-3.5 ps-11 pe-4 text-[15px] text-[var(--v-text)] placeholder:text-[var(--v-sub)] focus:border-[#8B5CF6] focus:outline-none"
         />
       </div>
 
-      {/* Back Button when searching or inside a category */}
+      {/* Back row when inside a section or searching */}
       {(currentSection || q) && (
-        <div className="flex items-center justify-between">
+        <div className="pt-0.5">
           <BackBar
             lang={lang}
             onBack={() => {
@@ -568,64 +497,69 @@ export function MainMenu({
               onSelectSection(null);
             }}
           />
-          {currentSection && !q && (
-            <span className="font-mono text-xs font-semibold tabular-nums text-[var(--v-sub)]">
-              {currentSection.items.length} {tr(lang, 'items', 'خيار')}
-            </span>
-          )}
         </div>
       )}
 
       {/* Search Results */}
       {q ? (
         filteredSections.length === 0 ? (
-          <Card className="p-10 text-center text-sm text-[var(--v-sub)]">
-            {tr(lang, 'No matching settings found.', 'لا توجد نتائج مطابقة للبحث.')}
-          </Card>
+          <p className="py-10 text-center text-sm text-[var(--v-sub)]">
+            {tr(lang, 'Nothing matches', 'لا توجد نتائج مطابقة')}
+          </p>
         ) : (
           <div className="space-y-4">
             {filteredSections.map(({ section, items }) => (
-              <Card key={section.id} title={sectionTitle(section, lang)}>
-                {items.map((it, idx) => renderRow(section, it, idx, items.length))}
-              </Card>
+              <div key={section.id} className="space-y-2">
+                <div className="px-2.5 text-[12px] font-bold tracking-wider text-[var(--v-sub)]">
+                  {sectionTitle(section, lang)}
+                </div>
+                <Card>
+                  {items.map((it, idx) => renderRow(section, it, idx, items.length))}
+                </Card>
+              </div>
             ))}
           </div>
         )
       ) : currentSection ? (
-        /* Active Section View */
-        <Card title={sectionTitle(currentSection, lang)}>
-          {currentSection.items.map((it, idx) =>
-            renderRow(currentSection, it, idx, currentSection.items.length)
-          )}
-        </Card>
+        /* Active Category Items */
+        <div className="space-y-2">
+          <div className="flex items-center justify-between px-2.5">
+            <span className="text-[12px] font-bold tracking-wider text-[var(--v-sub)]">
+              {sectionTitle(currentSection, lang)}
+            </span>
+            <span className="font-mono text-xs tabular-nums text-[var(--v-sub)]">
+              {currentSection.items.length}
+            </span>
+          </div>
+          <Card>
+            {currentSection.items.map((it, idx) =>
+              renderRow(currentSection, it, idx, currentSection.items.length)
+            )}
+          </Card>
+        </div>
       ) : (
-        /* Organized Uniform 2x4 / 4x2 Category Grid */
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          {MENU_SECTIONS.map((sec) => (
+        /* Paginated Category Landing Card */
+        <Card className="mt-1">
+          {MENU_SECTIONS.map((sec, idx) => (
             <button
               key={sec.id}
               type="button"
               onClick={() => onSelectSection(sec.id)}
-              className="group flex min-h-[118px] flex-col items-start justify-between rounded-[20px] border border-[var(--v-border)] bg-[var(--v-card)] p-4 text-start transition-all hover:border-[var(--v-border-strong)] hover:bg-[var(--v-card-hover)] active:scale-[0.98]"
+              className={`flex min-h-[60px] w-full items-center gap-3.5 px-4 py-3.5 text-start transition-colors hover:bg-[var(--v-card-hover)] ${
+                idx < MENU_SECTIONS.length - 1 ? 'border-b border-[var(--v-border)]' : ''
+              }`}
             >
-              <div className="flex w-full items-center justify-between gap-2">
-                <SectionIcon id={sec.id} accent={sec.accent} />
-                <span className="font-mono text-xs font-bold tabular-nums text-[var(--v-sub)]">
-                  {sec.items.length}
-                </span>
-              </div>
-              <div className="mt-3 w-full">
-                <div className="text-[14.5px] font-extrabold text-[var(--v-text)]">
-                  {sectionTitle(sec, lang)}
-                </div>
-                <div className="mt-0.5 flex items-center justify-between text-[11.5px] text-[var(--v-sub)]">
-                  <span>{tr(lang, 'Open', 'فتح')}</span>
-                  <Arrow className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5" />
-                </div>
-              </div>
+              <SectionIcon id={sec.id} accent={sec.accent} />
+              <span className="flex-1 text-[16px] font-bold text-[var(--v-text)]">
+                {sectionTitle(sec, lang)}
+              </span>
+              <span className="font-mono text-[13px] tabular-nums text-[var(--v-sub)]">
+                {sec.items.length}
+              </span>
+              <Arrow className="h-5 w-5 shrink-0 text-[var(--v-sub)]" />
             </button>
           ))}
-        </div>
+        </Card>
       )}
 
       {/* Bottom Tabs Modal */}
@@ -647,7 +581,7 @@ export function MainMenu({
             return (
               <label
                 key={tab.id}
-                className="flex cursor-pointer items-center justify-between px-4 py-3 text-sm font-medium"
+                className="flex cursor-pointer items-center justify-between px-4 py-3 text-sm"
               >
                 <span>{tr(lang, tab.en, tab.ar)}</span>
                 <input
@@ -675,7 +609,7 @@ export function MainMenu({
             onClick={() => {
               onUpdateState((prev) => ({ ...prev, hiddenTabs: draftHiddenTabs }));
               setTabsModalOpen(false);
-              onToast(tr(lang, 'Saved', 'تم الحفظ'));
+              onToast(tr(lang, 'Done', 'تم'));
             }}
           >
             {tr(lang, 'Save', 'حفظ')}
@@ -683,7 +617,7 @@ export function MainMenu({
         </div>
       </Modal>
 
-      {/* Translator Language Modal */}
+      {/* Translator Target Language Modal */}
       <Modal
         open={langModalOpen}
         title={tr(lang, 'Translate to', 'الترجمة إلى')}
@@ -712,6 +646,56 @@ export function MainMenu({
               </button>
             );
           })}
+        </div>
+      </Modal>
+
+      {/* Trace Log Lock Modal */}
+      <Modal
+        open={traceModalOpen}
+        title={tr(lang, 'Unlock activity logging', 'فتح قفل سجل التتبع')}
+        onClose={() => setTraceModalOpen(false)}
+      >
+        <p className="mb-3 text-sm text-[var(--v-sub)]">
+          {tr(
+            lang,
+            'Enter the trace access code to enable activity logging. (Default: venista)',
+            'أدخل رمز التتبع لتفعيل تسجيل النشاط. (الافتراضي: venista)'
+          )}
+        </p>
+        <input
+          type="password"
+          value={traceInput}
+          onChange={(e) => setTraceInput(e.target.value)}
+          placeholder={tr(lang, 'Access code', 'رمز الوصول')}
+          className="w-full rounded-xl border border-[var(--v-border)] bg-[var(--v-bg)] px-4 py-2.5 text-sm text-[var(--v-text)] focus:border-[#8B5CF6] focus:outline-none"
+        />
+        <div className="mt-4 flex justify-end gap-2">
+          <ActionButton variant="secondary" onClick={() => setTraceModalOpen(false)}>
+            {tr(lang, 'Cancel', 'إلغاء')}
+          </ActionButton>
+          <ActionButton
+            variant="violet"
+            onClick={() => {
+              if (traceInput.trim().toLowerCase() === state.traceCode.toLowerCase()) {
+                onUpdateState((prev) => ({
+                  ...prev,
+                  traceUnlocked: true,
+                  features: {
+                    ...prev.features,
+                    trace: true,
+                    trace_taps: true,
+                    trace_deep: true,
+                  },
+                }));
+                setTraceModalOpen(false);
+                onToast(tr(lang, 'Activity logging unlocked', 'تم فتح سجل النشاط'));
+              } else {
+                onToast(tr(lang, 'Invalid code', 'رمز غير صحيح'));
+              }
+            }}
+          >
+            {tr(lang, 'Unlock', 'فتح')}
+          </ActionButton>
         </div>
       </Modal>
     </div>

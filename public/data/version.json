@@ -1,8 +1,8 @@
 {
-  "note": "Server-controlled forced update for Instafion. Edit this file in the repo to control the gate live: set force=true to block ALL installs immediately, or raise min_code above the builds you want to retire. title/message/link control exactly what the update screen shows. link is where the Update button goes (keep it a Telegram link).",
+  "note": "Server-controlled forced update for Venista. Edit this file in the repo to control the gate live: set force=true to block ALL installs immediately, or raise min_code above the builds you want to retire. title/message/link control exactly what the update screen shows. link is where the Update button goes (keep it a Telegram link).",
   "force": false,
   "min_code": 1,
-  "title": "تحديث انستافيون",
-  "message": "تابع آخر إصدارات انستافيون (Instafion) عبر قناة التليجرام الرسمية.",
-  "link": "https://t.me/llllllz0"
+  "title": "تحديث مطلوب",
+  "message": "نسختك من Venista قديمة. حدّث التطبيق عبر قناة التلجرام للاستمرار.",
+  "link": "https://t.me/Venista"
 }

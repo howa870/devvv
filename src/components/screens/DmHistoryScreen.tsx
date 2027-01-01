@@ -1,6 +1,6 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { Trash2, Upload } from 'lucide-react';
-import type { DmHistoryEntry, InstafionState } from '../../types';
+import type { DmHistoryEntry, VenistaState } from '../../types';
 import { tr } from '../../data/i18n';
 import { ActionButton, Card, Modal, ScreenShell } from '../ui';
 import { formatTimestamp } from '../../utils/fontUtils';
@@ -12,7 +12,7 @@ export function DmHistoryScreen({
   onClear,
   onToast,
 }: {
-  state: InstafionState;
+  state: VenistaState;
   onBack: () => void;
   onAddEntries: (entries: DmHistoryEntry[]) => void;
   onClear: () => void;
