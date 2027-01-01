@@ -29,7 +29,7 @@ a_constraintlayout = "2.2.2"
 a_navigationFragment = "2.9.8"
 a_navigationUi = "2.9.8"
 a_preference = "1.2.1"
-a_workManager = "2.11.2"
+a_workManager = "2.12.0"
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "a_agp" }
