@@ -16,13 +16,15 @@ const runsOnServerSide = typeof window === "undefined";
 i18next
   .use(initReactI18next)
   .use(
-    resourcesToBackend((language, namespace) =>
-      import(`../locales/${language}/${namespace}.json`)
-    )
+    resourcesToBackend((language, namespace) => {
+      const target = supportedLocales.includes(language) ? language : fallbackLng;
+      return import(`../locales/${target}/${namespace}.json`);
+    })
   )
   .init({
     debug: process.env.NODE_ENV === "development",
-    supportedLocales,
+    supportedLngs: supportedLocales,
+    load: "currentOnly",
     fallbackLng,
     defaultNS,
     ns: [defaultNS],
