@@ -47,6 +47,12 @@
         <vcategory name="styles">
             <style name="ifl_theme_dark" parent="@style/ifl_theme_light">
                         
+                <item name="android:windowBackground">@drawable/ifl_splash_bg</item>
+                        
+                <item name="android:statusBarColor">#090b12</item>
+                        
+                <item name="android:navigationBarColor">#090b12</item>
+                        
                 <item name="ifl_attr_background_color">@color/ifl_background_color</item>
                         
                 <item name="ifl_attr_iview_tint">@color/ifl_white</item>
@@ -68,6 +74,10 @@
                 <item name="igds_color_secondary_text_on_media">@color/ifl_black</item>
             </style>
             <style name="ifl_theme_light">
+                        
+                <item name="android:windowBackground">@color/ifl_background_color_light</item>
+                        
+                <item name="android:statusBarColor">@color/ifl_background_color_light</item>
                         
                 <item name="ifl_attr_background_color">@color/ifl_background_color_light</item>
                         
@@ -196,6 +206,7 @@
             <public name="ifl_social_instagram" type="drawable"/>
             <public name="ifl_social_medium" type="drawable"/>
             <public name="ifl_social_x" type="drawable"/>
+            <public name="ifl_splash_bg" type="drawable"/>
             <public name="ifl_tag" type="drawable"/>
             <public name="ifl_telegram" type="drawable"/>
             <public name="ifl_tick" type="drawable"/>
@@ -893,6 +904,7 @@
             <public name="ifl_story_downloading" type="string"/>
             <public name="ifl_story_failed" type="string"/>
             <public name="ifl_story_link" type="string"/>
+            <public name="ifl_story_mentions" type="string"/>
             <public name="ifl_story_no_mentions" type="string"/>
             <public name="ifl_story_none" type="string"/>
             <public name="ifl_story_photo" type="string"/>
@@ -1030,6 +1042,8 @@
             <public name="ifl_ui_shield" type="string"/>
             <public name="ifl_ui_shield_d" type="string"/>
             <public name="ifl_ui_source" type="string"/>
+            <public name="ifl_ui_story_mentions" type="string"/>
+            <public name="ifl_ui_story_mentions_d" type="string"/>
             <public name="ifl_ui_sugg_posts" type="string"/>
             <public name="ifl_ui_sugg_posts_d" type="string"/>
             <public name="ifl_ui_tabs" type="string"/>
@@ -1351,7 +1365,7 @@
             <string name="ifl_archive_messages">Deleted &amp; edited</string>
             <string name="ifl_archive_people">Accounts data</string>
             <string name="ifl_archive_seen">Seen</string>
-            <string name="ifl_archive_title">INSTAVION archive</string>
+            <string name="ifl_archive_title">INSTAVION Message Log (Local)</string>
             <string name="ifl_archive_visits">Visits &amp; searches</string>
             <string name="ifl_audio_save">Save sound</string>
             <string name="ifl_autoplay_off">Video autoplay: normal (tap to stop videos starting by themselves)</string>
@@ -1385,7 +1399,7 @@
             <string name="ifl_comment_no_text">No text found in this comment</string>
             <string name="ifl_comment_saved">Saved to the gallery</string>
             <string name="ifl_comment_scroll">Scroll until the whole comment is visible</string>
-            <string name="ifl_crash_toast">INSTAVION crashed, visit Crash Reports for more details.</string>
+            <string name="ifl_crash_toast">INSTAVION crashed, crash log saved.</string>
             <string name="ifl_d1_01">New Update</string>
             <string name="ifl_d1_02">INSTAVION will be upgraded to version v%1$d (Instagram v%2$s)</string>
             <string name="ifl_d1_03">Cancel</string>
@@ -1398,12 +1412,12 @@
             <string name="ifl_d3_01">Set Frequency</string>
             <string name="ifl_d3_02">Okay</string>
             <string name="ifl_d4_01">Welcome</string>
-            <string name="ifl_d4_02">INSTAVION is a set of patches that adds more features to the latest Instagram alpha builds\\n\\nThe menu can be accessed by pressing and holding the home tab.</string>
-            <string name="ifl_d5_01">INSTAVION Quick-menu</string>
+            <string name="ifl_d4_02">Show the dedicated INSTAVION V button beside the Instagram logo to open settings, privacy toggles, and theme switching.</string>
+            <string name="ifl_d5_01">INSTAVION</string>
             <string name="ifl_d5_02">IFL Version v%1$s (Base: v%2$s)</string>
-            <string name="ifl_d5_03">Open INSTAVION Menu</string>
+            <string name="ifl_d5_03">Open INSTAVION settings, privacy, and theme</string>
             <string name="ifl_d5_04">Open IG Experiment Options</string>
-            <string name="ifl_d5_05">Join INSTAVION Community</string>
+            <string name="ifl_d5_05">INSTAVION Menu</string>
             <string name="ifl_d5_06">Restart Instagram</string>
             <string name="ifl_diag_copied">Copied</string>
             <string name="ifl_diag_copy">Copy</string>
@@ -1506,7 +1520,7 @@
             <string name="ifl_hidden_unhidden">"'%1$s' is visible again"</string>
             <string name="ifl_hidden_unhide">Unhide</string>
             <string name="ifl_hidden_unhide_all">Unhide all (%1$d)</string>
-            <string name="ifl_home_button">INSTAVION settings</string>
+            <string name="ifl_home_button">INSTAVION V button</string>
             <string name="ifl_lock_cover">Locked chat — tap to unlock</string>
             <string name="ifl_lock_done_off">Chat lock removed</string>
             <string name="ifl_lock_done_on">Chat locked</string>
@@ -1643,6 +1657,7 @@
             <string name="ifl_story_downloading">Downloading…</string>
             <string name="ifl_story_failed">Could not save</string>
             <string name="ifl_story_link">Download link</string>
+            <string name="ifl_story_mentions">Mentioned accounts</string>
             <string name="ifl_story_no_mentions">No mentioned accounts in this story</string>
             <string name="ifl_story_none">No story link captured yet, let it play first</string>
             <string name="ifl_story_photo">Save photo</string>
@@ -1696,11 +1711,11 @@
             <string name="ifl_ui_counts">Hide numbers</string>
             <string name="ifl_ui_counts_d">Followers, following, posts and like counts</string>
             <string name="ifl_ui_crashes">Crash reports</string>
-            <string name="ifl_ui_credit">INSTAVION by mamiiblt</string>
+            <string name="ifl_ui_credit">INSTAVION — @llllllz0</string>
             <string name="ifl_ui_dates">Full dates in chats</string>
             <string name="ifl_ui_dates_d">Message times show the date: 2010/11/11 8:30</string>
             <string name="ifl_ui_dm_media">Keep media of deleted messages</string>
-            <string name="ifl_ui_dm_media_d">Keeps a copy of recent chat pictures, videos and voice notes; when one is unsent or vanishes it goes to the gallery (INSTAVION/Deleted)</string>
+            <string name="ifl_ui_dm_media_d">Keeps a local copy of recent chat media you receive; when removed it goes to the gallery (INSTAVION/Deleted)</string>
             <string name="ifl_ui_dmalerts">Deleted/edited message alerts</string>
             <string name="ifl_ui_dmalerts_d">A notification with the message when someone deletes or edits it; tap it to open the message</string>
             <string name="ifl_ui_dmsave">Keep deleted messages</string>
@@ -1780,6 +1795,8 @@
             <string name="ifl_ui_shield">Screenshot shield</string>
             <string name="ifl_ui_shield_d">No screenshot alerts are sent</string>
             <string name="ifl_ui_source">Source code</string>
+            <string name="ifl_ui_story_mentions">Story mentions mark</string>
+            <string name="ifl_ui_story_mentions_d">An @ mark with the number of mentioned accounts between the name and the time, also hidden ones; tap it for the list</string>
             <string name="ifl_ui_sugg_posts">Hide suggested posts</string>
             <string name="ifl_ui_sugg_posts_d">Only posts of accounts you follow in the home feed</string>
             <string name="ifl_ui_tabs">Bottom tabs</string>
@@ -3836,7 +3853,7 @@
             <string name="ifl_a0_06">Ta funkcja nie została jeszcze dodana</string>
             <string name="ifl_a0_07">Raporty o awariach</string>
             <string name="ifl_a0_08">Różne</string>
-            <string name="ifl_a0_10">Włącz motyw AMOLED dla okien, dialogów i innych elementów Venistaa.</string>
+            <string name="ifl_a0_10">Włącz motyw AMOLED dla okien, dialogów i innych elementów INSTAVIONa.</string>
             <string name="ifl_a0_11">Usuń reklamy</string>
             <string name="ifl_a0_12">Usuwa reklamy wyświetlane na stronie głównej, w rolkach lub innych sekcjach.</string>
             <string name="ifl_a0_13">Uruchom ponownie aplikację, aby zastosować zmiany.</string>
@@ -4490,7 +4507,7 @@ Menu można otworzyć, przytrzymując przycisk z trzema kreskami (hamburger) na 
             <string name="ifl_d5_05">Join INSTAVION Community</string>
             <string name="ifl_d5_06">Restart Instagram</string>
             <string name="ifl_t1_01">Došlo je do greške prilikom otvaranja apk-instalera.</string>
-            <string name="ifl_t1_03">Ažuriranje Venistaa nije uspelo.</string>
+            <string name="ifl_t1_03">Ažuriranje INSTAVIONa nije uspelo.</string>
         </vcategory>
         <vcategory name="strings-th-rTH">
             <string name="ifl_a0_01">Backup Options</string>
