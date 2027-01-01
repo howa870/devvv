@@ -179,6 +179,9 @@ class CopyInstafelSources: InstafelPatch() {
                 val lastResourceIds = ResourceHelper.getBiggestResourceID(categorizedIGPublics)
 
                 val iflPublic: Resources<RTypes.TPublic> = resDataParser.resourcesPublic
+                iflPublic.resources.removeIf {
+                    it.name in listOf("ifl_ic_launcher", "ifl_ic_launcher_round", "ifl_ic_launcher_art")
+                }
                 iflPublic.forEach { tPublic ->
                     val newId = lastResourceIds[tPublic.type] + 1
                     lastResourceIds[tPublic.type] = newId
