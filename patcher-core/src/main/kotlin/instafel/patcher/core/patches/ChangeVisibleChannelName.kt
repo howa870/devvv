@@ -70,7 +70,7 @@ class ChangeVisibleChannelName: InstafelPatch() {
                     searchConstStrings.forEach { searchConst ->
                         if (line.contains(searchConst)) {
                             val iflVer = Env.Project.iflVersion
-                            val changeToStr = if (iflVer == 0) "Instafel" else "Instafel v$iflVer "
+                            val changeToStr = if (iflVer == 0) "INSTAVION" else "INSTAVION v$iflVer "
                             sContent[i] = line.replace(searchConst, "\"$changeToStr\"")
                             Log.info("Constraint $searchConst found at line $i")
                         }

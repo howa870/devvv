@@ -9,15 +9,15 @@
 <resources>
     <!-- sa -->
     <string name="ifl_a5_10">Engedély megtagadva</string>
-    <string name="ifl_a5_11">"Az Venista értesítési engedélyét megtagadták. Ha ez a probléma továbbra is fennáll, ne felejtsd el bekapcsolni az értesítéseket az alkalmazás beállításaiban."</string>
+    <string name="ifl_a5_11">"Az INSTAVION értesítési engedélyét megtagadták. Ha ez a probléma továbbra is fennáll, ne felejtsd el bekapcsolni az értesítéseket az alkalmazás beállításaiban."</string>
     <string name="ifl_a0_08">Egyéb</string>
-    <string name="ifl_a0_10">Engedélyezi az amoled témát az Venista tevékenységek, párbeszédpanelek és egyéb részek számára.</string>
+    <string name="ifl_a0_10">Engedélyezi az amoled témát az INSTAVION tevékenységek, párbeszédpanelek és egyéb részek számára.</string>
     <string name="ifl_a0_11">Hirdetések eltávolítása</string>
     <string name="ifl_a0_12">Eltávolítja a hírfolyamban, a rövidvideóknál vagy más helyeken megjelenő hirdetéseket.</string>
     <string name="ifl_a0_13">Indítsd újra az appot a módosítások alkalmazásához.</string>
     <string name="ifl_a0_14">Alapértelmezés szerint engedélyezve, nem módosítható.</string>
-    <string name="ifl_a0_15">Venista telepítő</string>
-    <string name="ifl_a0_16">Használd az Venista telepítőt az automatikus frissítésekhez a Root / Shizuku segítségével.</string>
+    <string name="ifl_a0_15">INSTAVION telepítő</string>
+    <string name="ifl_a0_16">Használd az INSTAVION telepítőt az automatikus frissítésekhez a Root / Shizuku segítségével.</string>
     <!-- me.mamiiblt.venista.ifl_a_menu -->
     <string name="ifl_a0_02">Frissítés beállításai</string>
     <string name="ifl_a0_03">Nyelv</string>
@@ -26,8 +26,8 @@
     <string name="ifl_a0_06">Ez a funkció még nem került hozzáadásra</string>
     <string name="ifl_a0_07">Összeomlás jelentések</string>
     <!-- me.mamiiblt.venista.ifl_a_about_ifl -->
-    <string name="ifl_a1_01">Venista-ről</string>
-    <string name="ifl_a1_02">Venista Verzió</string>
+    <string name="ifl_a1_01">INSTAVION-ről</string>
+    <string name="ifl_a1_02">INSTAVION Verzió</string>
     <string name="ifl_a1_03">Telepítés típusa</string>
     <string name="ifl_a1_04">Projekt</string>
     <string name="ifl_a1_07">Klónozott</string>
@@ -218,18 +218,18 @@
     <!-- me.mamiiblt.venista.ifl_a_admin_login -->
     <!-- OTA FOUND DIALOG -->
     <string name="ifl_d1_01">Új frissítés</string>
-    <string name="ifl_d1_02">Venista frissítve lesz a következő verzióra v%1$d (Instagram v%2$s)</string>
+    <string name="ifl_d1_02">INSTAVION frissítve lesz a következő verzióra v%1$d (Instagram v%2$s)</string>
     <string name="ifl_d1_03">Mégsem</string>
     <string name="ifl_d1_04">Telepítés</string>
     <string name="ifl_d1_05">Elrejtés</string>
     <string name="ifl_d1_06">Csatlakozás a szerverhez</string>
     <!-- OTA UP-TO-DATE DIALOG -->
-    <string name="ifl_d2_02">Venista naprakész.</string>
+    <string name="ifl_d2_02">INSTAVION naprakész.</string>
     <string name="ifl_d2_01">Naprakész</string>
     <string name="ifl_d2_03">Oké</string>
     <!-- AUTOUPDATE TEXTS -->
     <string name="ifl_t1_01">Hiba történt az apk-telepítő megnyitásakor.</string>
-    <string name="ifl_t1_03">Venista frissítés sikertelen.</string>
+    <string name="ifl_t1_03">INSTAVION frissítés sikertelen.</string>
     <!-- GENERAL_FN CLASS -->
     <string name="ifl_c1_01">A web böngésző nem található az eszközön</string>
     <!--- DIALOG SET FREQ -->
@@ -237,13 +237,13 @@
     <string name="ifl_d3_02">Oké</string>
     <!-- WELCOME_DIALOG -->
     <string name="ifl_d4_01">Üdvözölünk</string>
-    <string name="ifl_d4_02">Üdvözölünk az Venista, ezt a modot azért fejlesztették, hogy mindenki számára a legújabb funkciókat az Instagram alfa buildeken\\n\\nA menü érhető el a hamburger gomb megnyomásával és lenyomva tartásával a profil fülön.</string>
+    <string name="ifl_d4_02">Üdvözölünk az INSTAVION, ezt a modot azért fejlesztették, hogy mindenki számára a legújabb funkciókat az Instagram alfa buildeken\\n\\nA menü érhető el a hamburger gomb megnyomásával és lenyomva tartásával a profil fülön.</string>
     <!-- HOME SHEETS -->
-    <string name="ifl_d5_01">Venista Quick-menu</string>
+    <string name="ifl_d5_01">INSTAVION Quick-menu</string>
     <string name="ifl_d5_02">IFL Version v%1$s (Base: v%2$s)</string>
-    <string name="ifl_d5_03">Open Venista Menu</string>
+    <string name="ifl_d5_03">Open INSTAVION Menu</string>
     <string name="ifl_d5_04">Open IG Experiment Options</string>
-    <string name="ifl_d5_05">Join Venista Community</string>
+    <string name="ifl_d5_05">Join INSTAVION Community</string>
     <string name="ifl_d5_06">Restart Instagram</string>
     <!-- CRASH TOAST -->
 </resources>

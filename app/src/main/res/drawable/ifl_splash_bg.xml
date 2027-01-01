@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Deep obsidian-indigo gradient canvas -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:type="linear"
+                android:angle="135"
+                android:startColor="#090B12"
+                android:centerColor="#140F26"
+                android:endColor="#251347" />
+        </shape>
+    </item>
+    <!-- Centered luxury INSTAVION V emblem -->
+    <item
+        android:width="112dp"
+        android:height="112dp"
+        android:gravity="center"
+        android:drawable="@drawable/ifl_venista" />
+</layer-list>

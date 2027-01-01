@@ -127,8 +127,7 @@ public class AppHomeSheet {
         ImageView icon = new ImageView(act);
         LinearLayout.LayoutParams iconLp = new LinearLayout.LayoutParams(dp(49), dp(49));
         icon.setLayoutParams(iconLp);
-        icon.setImageResource(R.drawable.ifl_venista);
-        icon.setColorFilter(mainText);
+        icon.setImageDrawable(venista.app.ui.Icons.instavionV());
         icon.setScaleType(ImageView.ScaleType.FIT_CENTER);
 
         View space = new View(act);

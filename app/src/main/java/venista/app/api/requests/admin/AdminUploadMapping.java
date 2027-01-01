@@ -98,7 +98,7 @@ public class AdminUploadMapping extends AsyncTask<String, Void, AppResponse> {
                 resp = response.toString();
                 venistaResponse = new AppResponse(response.toString());
             } else {
-                Log.v("Venista", "Request failed with code " + responseCode);
+                Log.v("INSTAVION", "Request failed with code " + responseCode);
             }
         } catch (Exception e) {
             e.printStackTrace();

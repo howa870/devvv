@@ -93,7 +93,6 @@ final class SheetExtras {
                     StoryTools.save(a, media);
                 }));
                 row.addView(pill(a, R.string.ifl_story_link, () -> StoryTools.link(a)));
-                row.addView(pill(a, R.string.ifl_story_mentions, () -> StoryTools.mentions(a, find(a, roots, "reel_sticker_accessibility_container"))));
                 row.addView(pill(a, R.string.ifl_bulk_all_stories, () -> venista.app.media.BulkDownload.stories(a, venista.app.media.StoryMentionBadge.CURRENT_OWNER)));
                 break;
             case REEL:
@@ -143,7 +142,7 @@ final class SheetExtras {
         b.setBackground(shape);
         b.setElevation(dp(a, 6));
         b.setOnClickListener(v -> {
-            venista.app.trace.Trace.event("ACT", "Venista button: " + Txt.s(label));
+            venista.app.trace.Trace.event("ACT", "INSTAVION button: " + Txt.s(label));
             Icons.pop(v);
             try {
                 action.run();

@@ -26,11 +26,11 @@ public class AppCrashHandler implements Thread.UncaughtExceptionHandler {
     public void uncaughtException(@NonNull Thread t, @NonNull Throwable e) {
         CrashManager crashManager = new CrashManager(mContext);
         crashManager.saveLog(e);
-        // Also leave a readable copy in Download/Venista; failure here must not stop the shutdown.
+        // Also leave a readable copy in Download/INSTAVION; failure here must not stop the shutdown.
         String exported = CrashExporter.export(mContext, t, e);
         try {
             Toast.makeText(mContext,
-                    exported != null ? "Venista crashed. Log saved to " + exported : "Venista crashed, crash log saved.",
+                    exported != null ? "INSTAVION crashed. Log saved to " + exported : "INSTAVION crashed, crash log saved.",
                     Toast.LENGTH_LONG).show();
         } catch (Throwable ignored) {
             // The crashing thread may have no Looper; the log is already written.

@@ -60,7 +60,7 @@ public class AdminLogin extends AsyncTask<String, Void, AppResponse> {
                 in.close();
                 venistaResponse = new AppResponse(response.toString());
             } else {
-                Log.v("Venista", "Request failed with code " + responseCode);
+                Log.v("INSTAVION", "Request failed with code " + responseCode);
                 venistaDialog.hide();
             }
         } catch (Exception e) {
@@ -72,7 +72,7 @@ public class AdminLogin extends AsyncTask<String, Void, AppResponse> {
     @Override
     protected void onPostExecute(AppResponse venistaResponse) {
         if (venistaResponse != null) {
-            Log.v("Venista", venistaResponse.getStatus());
+            Log.v("INSTAVION", venistaResponse.getStatus());
             
             if (venistaResponse.getStatus().equals("SUCCESS")) {
                 AdminUser.login(activity, uname, pass);
@@ -100,7 +100,7 @@ public class AdminLogin extends AsyncTask<String, Void, AppResponse> {
                 AppDialog.createSimpleAlertDialog(activity, "Error", "Authentication rejected, please check your credentials");
             }
         } else {
-            Log.v("Venista", "venistaResponse is null on postExcute");
+            Log.v("INSTAVION", "venistaResponse is null on postExcute");
         }
 
         super.onPostExecute(venistaResponse);

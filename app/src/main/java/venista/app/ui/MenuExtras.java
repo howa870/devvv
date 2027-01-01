@@ -152,7 +152,6 @@ public final class MenuExtras {
                     final String name = HiddenChatsUi.nameAt(a, (int) Trace.lastDownY());
                     Diag.note("hidden.menu", "name found=" + !name.isEmpty());
                     addRow(menu, options, R.string.ifl_hidden_hide, v -> HiddenChatsUi.hideFromMenu(a, name));
-                    addRow(menu, options, R.string.ifl_chat_info, v -> venista.app.dm.MessageInfo.showChat(a, name));
                 }
             }
         }
@@ -193,7 +192,7 @@ public final class MenuExtras {
         tint.setColor(TINT);
         row.setBackground(tint);
         row.setOnClickListener(v -> {
-            venista.app.trace.Trace.event("ACT", "Venista menu row: " + Txt.s(label));
+            venista.app.trace.Trace.event("ACT", "INSTAVION menu row: " + Txt.s(label));
             click.onClick(v);
         });
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(Math.max(options.getWidth(), dp(160)), dp(44));
@@ -214,7 +213,7 @@ public final class MenuExtras {
         shape.setCornerRadius(dp(22));
         b.setBackground(shape);
         b.setOnClickListener(v -> {
-            venista.app.trace.Trace.event("ACT", "Venista button: " + b.getText());
+            venista.app.trace.Trace.event("ACT", "INSTAVION button: " + b.getText());
             click.onClick(v);
         });
         popup = new PopupWindow(b, ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, false);

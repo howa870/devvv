@@ -1,3 +1,41 @@
-<bitmap xmlns:android="http://schemas.android.com/apk/res/android"
-    android:src="@drawable/ifl_ic_launcher_art"
-    android:gravity="fill" />
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Faceted luxury geometric V emblem for INSTAVION -->
+    <path android:pathData="M28,31 L41,31 L54,67 L47.5,79 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="28"
+                android:startY="31"
+                android:endX="54"
+                android:endY="79">
+                <item android:offset="0" android:color="#FFFFFF" />
+                <item android:offset="0.55" android:color="#DDD6FE" />
+                <item android:offset="1" android:color="#8B5CF6" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:pathData="M80,31 L67,31 L47.5,79 L54,79 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="80"
+                android:startY="31"
+                android:endX="50"
+                android:endY="79">
+                <item android:offset="0" android:color="#FDE68A" />
+                <item android:offset="0.45" android:color="#F5B749" />
+                <item android:offset="1" android:color="#A78BFA" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Crisp inner diamond accent -->
+    <path
+        android:fillColor="#F5B749"
+        android:pathData="M54,28 L58,34 L54,40 L50,34 Z" />
+</vector>

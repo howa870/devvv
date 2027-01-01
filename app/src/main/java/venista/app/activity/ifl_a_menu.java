@@ -136,7 +136,6 @@ public class ifl_a_menu extends AppCompatActivity {
 
     private void addReelsStories(MenuView menu) {
         MenuView.Section s = menu.section(R.string.ifl_section_reels, Icons.of(this, R.string.ifl_section_reels));
-        feature(s, Features.STORY_MENTIONS, R.string.ifl_notes_on, R.string.ifl_ui_story_mentions, R.string.ifl_ui_story_mentions_d);
         feature(s, Features.MAX_VIDEO_QUALITY, R.string.ifl_autoplay_on, R.string.ifl_ui_quality, R.string.ifl_ui_quality_d);
         feature(s, Features.NO_AUTOPLAY, R.string.ifl_autoplay_on, R.string.ifl_ui_autoplay, R.string.ifl_ui_restart_d);
     }
@@ -188,8 +187,6 @@ public class ifl_a_menu extends AppCompatActivity {
                 () -> pickFont(REQ_EMOJI));
         s.action(Icons.of(this, R.string.ifl_font_tile), R.string.ifl_sf_title, R.string.ifl_sf_desc,
                 () -> startActivity(new Intent(ifl_a_menu.this, ifl_a_story_fonts.class)));
-        s.action(Icons.of(this, R.string.ifl_fonts_repo_title), R.string.ifl_fonts_repo_title, R.string.ifl_fonts_repo_short,
-                () -> startActivity(new Intent(ifl_a_menu.this, ifl_a_fonts_repo.class)));
         s.action(Icons.of(this, R.string.ifl_look_title), R.string.ifl_look_title, R.string.ifl_look_d,
                 () -> startActivity(new Intent(ifl_a_menu.this, ifl_a_look.class)));
         s.action(Icons.of(this, R.string.ifl_font_reset), R.string.ifl_font_reset, 0, () -> {

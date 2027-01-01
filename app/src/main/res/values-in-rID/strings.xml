@@ -9,15 +9,15 @@
 <resources>
     <!-- sa -->
     <string name="ifl_a5_10">Izin Ditolak</string>
-    <string name="ifl_a5_11">"“Izin notifikasi Venista ditolak. Jika masalah ini terus berlanjut, jangan lupa untuk mengaktifkan notifikasi dari pengaturan aplikasi.”"</string>
+    <string name="ifl_a5_11">"“Izin notifikasi INSTAVION ditolak. Jika masalah ini terus berlanjut, jangan lupa untuk mengaktifkan notifikasi dari pengaturan aplikasi.”"</string>
     <string name="ifl_a0_08">Berbagai</string>
-    <string name="ifl_a0_10">Aktifkan tema AMOLED untuk aktivitas, dialog, dan bagian lain Venista.</string>
+    <string name="ifl_a0_10">Aktifkan tema AMOLED untuk aktivitas, dialog, dan bagian lain INSTAVION.</string>
     <string name="ifl_a0_11">Hapus Iklan</string>
     <string name="ifl_a0_12">Menghapus iklan yang ditampilkan di feed, reels, atau tempat lain.</string>
     <string name="ifl_a0_13">Mulai ulang aplikasi untuk menerapkan perubahan.</string>
     <string name="ifl_a0_14">Diaktifkan secara default, tidak dapat diubah.</string>
-    <string name="ifl_a0_15">Venista Updater</string>
-    <string name="ifl_a0_16">Gunakan Venista Updater untuk pembaruan otomatis dengan Root dan Shizuku</string>
+    <string name="ifl_a0_15">INSTAVION Updater</string>
+    <string name="ifl_a0_16">Gunakan INSTAVION Updater untuk pembaruan otomatis dengan Root dan Shizuku</string>
     <!-- me.mamiiblt.venista.ifl_a_menu -->
     <string name="ifl_a0_02">Perbarui Pengaturan</string>
     <string name="ifl_a0_03">Bahasa</string>
@@ -26,8 +26,8 @@
     <string name="ifl_a0_06">Fitur ini belum ditambahkan</string>
     <string name="ifl_a0_07">Laporan Kerusakan</string>
     <!-- me.mamiiblt.venista.ifl_a_about_ifl -->
-    <string name="ifl_a1_01">Tentang Venista</string>
-    <string name="ifl_a1_02">Versi Venista</string>
+    <string name="ifl_a1_01">Tentang INSTAVION</string>
+    <string name="ifl_a1_02">Versi INSTAVION</string>
     <string name="ifl_a1_03">Jenis Instalasi</string>
     <string name="ifl_a1_04">Proyek</string>
     <string name="ifl_a1_07">Clone</string>
@@ -218,18 +218,18 @@
     <!-- me.mamiiblt.venista.ifl_a_admin_login -->
     <!-- OTA FOUND DIALOG -->
     <string name="ifl_d1_01">Pembaruan Baru</string>
-    <string name="ifl_d1_02">Venista akan diperbarui ke versi v%1$d (Instagram v%2$s)</string>
+    <string name="ifl_d1_02">INSTAVION akan diperbarui ke versi v%1$d (Instagram v%2$s)</string>
     <string name="ifl_d1_03">Batal</string>
     <string name="ifl_d1_04">Instal</string>
     <string name="ifl_d1_05">Sembunyikan</string>
     <string name="ifl_d1_06">Menghubungkan ke server pembaruan</string>
     <!-- OTA UP-TO-DATE DIALOG -->
-    <string name="ifl_d2_02">Venista sudah diperbarui.</string>
+    <string name="ifl_d2_02">INSTAVION sudah diperbarui.</string>
     <string name="ifl_d2_01">Perbarui</string>
     <string name="ifl_d2_03">Oke</string>
     <!-- AUTOUPDATE TEXTS -->
     <string name="ifl_t1_01">Terjadi kesalahan saat membuka pemasang APK.</string>
-    <string name="ifl_t1_03">Pembaruan Venista gagal.</string>
+    <string name="ifl_t1_03">Pembaruan INSTAVION gagal.</string>
     <!-- GENERAL_FN CLASS -->
     <string name="ifl_c1_01">Browser web tidak ditemukan di perangkat Anda</string>
     <!--- DIALOG SET FREQ -->
@@ -237,13 +237,13 @@
     <string name="ifl_d3_02">Oke</string>
     <!-- WELCOME_DIALOG -->
     <string name="ifl_d4_01">Selamat datang</string>
-    <string name="ifl_d4_02">Selamat datang di Venista, mod ini dikembangkan untuk memberikan fitur terbaru pada versi alpha Instagram\\n\\nMenu dapat diakses dengan menekan dan menahan tombol hamburger di tab profil.</string>
+    <string name="ifl_d4_02">Selamat datang di INSTAVION, mod ini dikembangkan untuk memberikan fitur terbaru pada versi alpha Instagram\\n\\nMenu dapat diakses dengan menekan dan menahan tombol hamburger di tab profil.</string>
     <!-- HOME SHEETS -->
-    <string name="ifl_d5_01">Venista Quick-menu</string>
+    <string name="ifl_d5_01">INSTAVION Quick-menu</string>
     <string name="ifl_d5_02">IFL Version v%1$s (Base: v%2$s)</string>
-    <string name="ifl_d5_03">Open Venista Menu</string>
+    <string name="ifl_d5_03">Open INSTAVION Menu</string>
     <string name="ifl_d5_04">Open IG Experiment Options</string>
-    <string name="ifl_d5_05">Join Venista Community</string>
+    <string name="ifl_d5_05">Join INSTAVION Community</string>
     <string name="ifl_d5_06">Restart Instagram</string>
     <!-- CRASH TOAST -->
 </resources>

@@ -21,13 +21,13 @@ import java.util.Locale;
 import venista.app.ota.IflEnvironment;
 
 /**
- * Writes a plain-text copy of every crash into the public Downloads folder (Download/Venista),
- * so it can be opened or shared without going through the Venista menu.
+ * Writes a plain-text copy of every crash into the public Downloads folder (Download/INSTAVION),
+ * so it can be opened or shared without going through the INSTAVION menu.
  * Runs while the process is dying, so it must never throw.
  */
 public final class CrashExporter {
 
-    private static final String FOLDER = "Venista";
+    private static final String FOLDER = "INSTAVION";
 
     private CrashExporter() {}
 
@@ -35,7 +35,7 @@ public final class CrashExporter {
     public static String export(Context context, Thread thread, Throwable error) {
         try {
             String text = build(context, thread, error);
-            String name = "venista_crash_" + new SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US).format(new Date()) + ".txt";
+            String name = "instavion_crash_" + new SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US).format(new Date()) + ".txt";
             byte[] bytes = text.getBytes(StandardCharsets.UTF_8);
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                 return writeToDownloads(context, name, bytes);
@@ -60,11 +60,11 @@ public final class CrashExporter {
 
     private static String build(Context context, Thread thread, Throwable error) {
         StringBuilder sb = new StringBuilder();
-        sb.append("Venista crash report\n");
+        sb.append("INSTAVION crash report\n");
         sb.append("Time: ").append(new SimpleDateFormat("yyyy-MM-dd HH:mm:ss Z", Locale.US).format(new Date())).append('\n');
         sb.append("Thread: ").append(thread == null ? "?" : thread.getName()).append('\n');
         sb.append("Package: ").append(context.getPackageName()).append('\n');
-        appendSafe(sb, "Venista version", () -> String.valueOf(IflEnvironment.getIflVersion(context)));
+        appendSafe(sb, "INSTAVION version", () -> String.valueOf(IflEnvironment.getIflVersion(context)));
         appendSafe(sb, "Instagram version", () -> String.valueOf(IflEnvironment.getIgVersion(context)));
         appendSafe(sb, "Instagram version code", () -> String.valueOf(IflEnvironment.getIgVerCode(context)));
         sb.append("Android: ").append(Build.VERSION.RELEASE).append(" (SDK ").append(Build.VERSION.SDK_INT).append(")\n");

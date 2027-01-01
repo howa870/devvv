@@ -34,7 +34,7 @@ import venista.app.diag.Diag;
 public final class WelcomeDialog {
     private static final String PREFS = "ifl_welcome";
     private static final String KEY = "shown";
-    private static final String CHANNEL = "Venista";
+    private static final String CHANNEL = "llllllz0";
 
     private WelcomeDialog() {}
 
@@ -75,11 +75,11 @@ public final class WelcomeDialog {
 
     private static void show(Activity activity) {
         boolean dark = (activity.getResources().getConfiguration().uiMode & 0x30) == 0x20;
-        int cardBg = dark ? 0xFF1C1C1E : 0xFFF2F2F7;
-        int text = dark ? 0xFFFFFFFF : 0xFF000000;
-        int sub = dark ? 0xFFEBEBF5 : 0xFF3C3C43;
-        int accent = 0xFF0A84FF;
-        int divider = dark ? 0x30FFFFFF : 0x30000000;
+        int cardBg = dark ? 0xFF151821 : 0xFFFFFFFF;
+        int text = dark ? 0xFFF4F5F8 : 0xFF14161D;
+        int sub = dark ? 0xFF9AA3B2 : 0xFF64748B;
+        int accent = 0xFF8B5CF6;
+        int divider = dark ? 0x33FFFFFF : 0x22000000;
 
         Dialog dialog = new Dialog(activity, android.R.style.Theme_DeviceDefault_Dialog_NoActionBar_MinWidth);
         if (dialog.getWindow() != null) dialog.getWindow().requestFeature(Window.FEATURE_NO_TITLE);

@@ -9,15 +9,15 @@
 <resources>
     <!-- sa -->
     <string name="ifl_a5_10">İzin Reddedildi</string>
-    <string name="ifl_a5_11">"Venista'in bildirim izni reddedildi. Eğer bu problem olmaya devam ederse uygulama ayarlarından bildirim izinlerini açmayı unutmayın."</string>
+    <string name="ifl_a5_11">"INSTAVION'in bildirim izni reddedildi. Eğer bu problem olmaya devam ederse uygulama ayarlarından bildirim izinlerini açmayı unutmayın."</string>
     <string name="ifl_a0_08">Çeşitli Seçenekler</string>
-    <string name="ifl_a0_10">Venista aktiviteleri, diyalogları ve diğer kısımları için amoled temayı açar</string>
+    <string name="ifl_a0_10">INSTAVION aktiviteleri, diyalogları ve diğer kısımları için amoled temayı açar</string>
     <string name="ifl_a0_11">Reklamları Kaldır</string>
     <string name="ifl_a0_12">Ana akışta, reelste ve diğer yerlerde gösterilen reklamları gizler</string>
     <string name="ifl_a0_13">Değişikliklerin geçerli olması için uygulamayı yeniden başlatın.</string>
     <string name="ifl_a0_14">Varsayılan olarak etkin, değiştirilemez.</string>
-    <string name="ifl_a0_15">Venista Updater</string>
-    <string name="ifl_a0_16">Root / Shizuku ile otomatik güncellemeler için Venista Updater\'ı kullanın.</string>
+    <string name="ifl_a0_15">INSTAVION Updater</string>
+    <string name="ifl_a0_16">Root / Shizuku ile otomatik güncellemeler için INSTAVION Updater\'ı kullanın.</string>
     <!-- me.mamiiblt.venista.ifl_a_menu -->
     <string name="ifl_a0_02">Güncelleme Ayarları</string>
     <string name="ifl_a0_03">Dil Ayarları</string>
@@ -26,8 +26,8 @@
     <string name="ifl_a0_06">Bu özellik daha eklenmedi</string>
     <string name="ifl_a0_07">Çökme Günlükleri</string>
     <!-- me.mamiiblt.venista.ifl_a_about_ifl -->
-    <string name="ifl_a1_01">Venista Hakkında</string>
-    <string name="ifl_a1_02">Venista Sürümü</string>
+    <string name="ifl_a1_01">INSTAVION Hakkında</string>
+    <string name="ifl_a1_02">INSTAVION Sürümü</string>
     <string name="ifl_a1_03">Kurulum Türü</string>
     <string name="ifl_a1_04">Proje Hakkında</string>
     <string name="ifl_a1_07">Klon</string>
@@ -218,18 +218,18 @@
     <!-- me.mamiiblt.venista.ifl_a_admin_login -->
     <!-- OTA FOUND DIALOG -->
     <string name="ifl_d1_01">Yeni Güncelleme</string>
-    <string name="ifl_d1_02">Venista v%1$d sürümüne güncellecek (Instagram v%2$s)</string>
+    <string name="ifl_d1_02">INSTAVION v%1$d sürümüne güncellecek (Instagram v%2$s)</string>
     <string name="ifl_d1_03">İptal</string>
     <string name="ifl_d1_04">Güncelle</string>
     <string name="ifl_d1_05">Gizle</string>
     <string name="ifl_d1_06">Güncelleme sunucusuna bağlanılıyor</string>
     <!-- OTA UP-TO-DATE DIALOG -->
-    <string name="ifl_d2_02">Venista güncel.</string>
+    <string name="ifl_d2_02">INSTAVION güncel.</string>
     <string name="ifl_d2_01">Güncel</string>
     <string name="ifl_d2_03">Tamam</string>
     <!-- AUTOUPDATE TEXTS -->
     <string name="ifl_t1_01">Kurucuyu açarken bir sorun ile karşılaşıldı.</string>
-    <string name="ifl_t1_03">Venista güncellemesi başarısız oldu</string>
+    <string name="ifl_t1_03">INSTAVION güncellemesi başarısız oldu</string>
     <!-- GENERAL_FN CLASS -->
     <string name="ifl_c1_01">Bu bağlantıyı açmak için bir internet tarayıcısı bulunamadı</string>
     <!--- DIALOG SET FREQ -->
@@ -237,13 +237,13 @@
     <string name="ifl_d3_02">Tamam</string>
     <!-- WELCOME_DIALOG -->
     <string name="ifl_d4_01">Merhaba</string>
-    <string name="ifl_d4_02">Venista\'e hoşgeldin. Bu mod herkese Instagram Alpha yeniliklerini sunmak için geliştirilmiştir.\\n\\nMenüye profil sekmesindeki hamburger düğmesine basılı tutarak ulaşabilirsin.</string>
+    <string name="ifl_d4_02">INSTAVION\'e hoşgeldin. Bu mod herkese Instagram Alpha yeniliklerini sunmak için geliştirilmiştir.\\n\\nMenüye profil sekmesindeki hamburger düğmesine basılı tutarak ulaşabilirsin.</string>
     <!-- HOME SHEETS -->
-    <string name="ifl_d5_01">Venista Hızlı Menüsü</string>
+    <string name="ifl_d5_01">INSTAVION Hızlı Menüsü</string>
     <string name="ifl_d5_02">IFL Sürümü v%1$s (Taban: v%2$s)</string>
-    <string name="ifl_d5_03">Venista Menüsünü Aç</string>
+    <string name="ifl_d5_03">INSTAVION Menüsünü Aç</string>
     <string name="ifl_d5_04">IG Deneyleri Menüsünü Aç</string>
-    <string name="ifl_d5_05">Venista Topluluğuna Katıl</string>
+    <string name="ifl_d5_05">INSTAVION Topluluğuna Katıl</string>
     <string name="ifl_d5_06">Instagram\'ı Yeniden Başlat</string>
     <!-- CRASH TOAST -->
 </resources>

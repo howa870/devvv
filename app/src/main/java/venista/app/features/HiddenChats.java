@@ -24,14 +24,15 @@ import venista.app.diag.Diag;
  */
 public final class HiddenChats {
     private static final String PREFS = "ifl_hidden_chats";
-    public static final String DEFAULT_CODE = "..سيف";
 
     private static volatile Set<String> names;
 
     private HiddenChats() {}
 
     private static SharedPreferences prefs(Context c) {
-        return c.getApplicationContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+        SharedPreferences p = c.getApplicationContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+        if (p.contains("code")) p.edit().remove("code").apply(); // purge legacy plaintext code
+        return p;
     }
 
     private static Context app() {
@@ -93,14 +94,6 @@ public final class HiddenChats {
     public static void unhideAll(Context c) {
         prefs(c).edit().putStringSet("names", new HashSet<String>()).apply();
         names = Collections.emptySet();
-    }
-
-    public static String code(Context c) {
-        return prefs(c).getString("code", DEFAULT_CODE);
-    }
-
-    public static void setCode(Context c, String code) {
-        prefs(c).edit().putString("code", code.trim()).apply();
     }
 
     /** True: hidden chats' notifications are dropped. False: shown without name and text. */

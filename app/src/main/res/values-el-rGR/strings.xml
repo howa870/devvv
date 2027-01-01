@@ -9,15 +9,15 @@
 <resources>
     <!-- sa -->
     <string name="ifl_a5_10">Η άδεια αρνήθηκε</string>
-    <string name="ifl_a5_11">"Η άδεια ειδοποιήσεων αρνήθηκε στο Venista. Αν τι πρόβλημα παραμένει, ενεργοποιήστε τις ειδοποιήσεις από τις πληροφορίες της εφαρμογής στις ρυθμίσεις του τηλεφώνου."</string>
+    <string name="ifl_a5_11">"Η άδεια ειδοποιήσεων αρνήθηκε στο INSTAVION. Αν τι πρόβλημα παραμένει, ενεργοποιήστε τις ειδοποιήσεις από τις πληροφορίες της εφαρμογής στις ρυθμίσεις του τηλεφώνου."</string>
     <string name="ifl_a0_08">Διάφορα</string>
-    <string name="ifl_a0_10">Ενεργοποίηση κατάμαυρης εμφάνισης για δραστηριότητες, διαλόγους και άλλα μέρη μέσα στο μενού του Venista.</string>
+    <string name="ifl_a0_10">Ενεργοποίηση κατάμαυρης εμφάνισης για δραστηριότητες, διαλόγους και άλλα μέρη μέσα στο μενού του INSTAVION.</string>
     <string name="ifl_a0_11">Αφαίρεση διαφημίσεων</string>
     <string name="ifl_a0_12">Αφαίρεση των διαφημίσεων στη ροή, στα Reels και άλλα μέρη.</string>
     <string name="ifl_a0_13">Επανακκινήστε την εφαρμογή για να εφαρμοστούν οι αλλαγές.</string>
     <string name="ifl_a0_14">Προεπιλεγμένο ενεργό, δεν μπορεί να αλλάξει.</string>
-    <string name="ifl_a0_15">Venista Updater</string>
-    <string name="ifl_a0_16">Χρησιμοποιήστε το Venista Updater για αυτόματες ενημερώσεις με Root / Shizuku.</string>
+    <string name="ifl_a0_15">INSTAVION Updater</string>
+    <string name="ifl_a0_16">Χρησιμοποιήστε το INSTAVION Updater για αυτόματες ενημερώσεις με Root / Shizuku.</string>
     <!-- me.mamiiblt.venista.ifl_a_menu -->
     <string name="ifl_a0_02">Ρυθμίσεις Ενημερώσεων</string>
     <string name="ifl_a0_03">Γλώσσα</string>
@@ -26,8 +26,8 @@
     <string name="ifl_a0_06">Αυτή η λειτουργία δεν είναι διαθέσιμη ακόμα.</string>
     <string name="ifl_a0_07">Αναφορές Σφαλμάτων</string>
     <!-- me.mamiiblt.venista.ifl_a_about_ifl -->
-    <string name="ifl_a1_01">Σχετικά με το Venista</string>
-    <string name="ifl_a1_02">Έκδοση Venista</string>
+    <string name="ifl_a1_01">Σχετικά με το INSTAVION</string>
+    <string name="ifl_a1_02">Έκδοση INSTAVION</string>
     <string name="ifl_a1_03">Μέθοδος Εγκατάστασης</string>
     <string name="ifl_a1_04">Έργο</string>
     <string name="ifl_a1_07">Κλώνος</string>
@@ -45,7 +45,7 @@
     <string name="ifl_a1_22">Προβολή πληροφοριών για τα εφαρμοσμένα patches</string>
     <string name="ifl_a1_23">Βασικό Commit</string>
     <!-- me.mamiiblt.venista.ifl_a_about_ig -->
-    <string name="ifl_a2_01">Σχετικά με το Venista</string>
+    <string name="ifl_a2_01">Σχετικά με το INSTAVION</string>
     <string name="ifl_a2_02">Έκδοση</string>
     <string name="ifl_a2_03">Κωδικός έκδοσης</string>
     <string name="ifl_a2_04">Κανάλι</string>
@@ -218,18 +218,18 @@
     <!-- me.mamiiblt.venista.ifl_a_admin_login -->
     <!-- OTA FOUND DIALOG -->
     <string name="ifl_d1_01">Νέα ενημέρωση</string>
-    <string name="ifl_d1_02">Το Venista θα ενημερωθεί στην έκδοση v%1$d (Instagram v%2$s).</string>
+    <string name="ifl_d1_02">Το INSTAVION θα ενημερωθεί στην έκδοση v%1$d (Instagram v%2$s).</string>
     <string name="ifl_d1_03">Ακύρωση</string>
     <string name="ifl_d1_04">Εγκατάσταση</string>
     <string name="ifl_d1_05">Απόκρυψη</string>
     <string name="ifl_d1_06">Σύνδεση στον διακομιστή των ενημερώσεων...</string>
     <!-- OTA UP-TO-DATE DIALOG -->
-    <string name="ifl_d2_02">Το Venista είναι στη τελευταία έκδοση.</string>
+    <string name="ifl_d2_02">Το INSTAVION είναι στη τελευταία έκδοση.</string>
     <string name="ifl_d2_01">Ενημερωμένο</string>
     <string name="ifl_d2_03">Εντάξει</string>
     <!-- AUTOUPDATE TEXTS -->
     <string name="ifl_t1_01">Σφάλμα κατά το άνοιγμα του προγράμματος εγκατάστασης του αρχείου ενημέρωσης.</string>
-    <string name="ifl_t1_03">Σφάλμα ενημέρωσης του Venista.</string>
+    <string name="ifl_t1_03">Σφάλμα ενημέρωσης του INSTAVION.</string>
     <!-- GENERAL_FN CLASS -->
     <string name="ifl_c1_01">Δε βρέθηκε φυλλομετρητής μέσα στο κινητό σας.</string>
     <!--- DIALOG SET FREQ -->
@@ -237,13 +237,13 @@
     <string name="ifl_d3_02">Εντάξει</string>
     <!-- WELCOME_DIALOG -->
     <string name="ifl_d4_01">Καλωσήρθατε</string>
-    <string name="ifl_d4_02">Καλωσήρθατε στο Venista, μια τροποποιημένη εκδοχή του Instagram με στόχο την άμεση πρόσβαση στις πειραματικές εκδόσεις της εφαρμογής.\\n\\nΠατήστε τον εικόνα του προφίλ σας στο κάτω μέρος και μετά πιέστε παρατεταμένα τις τρεις γραμμές πάνω δεξιά για να μεταφερθείτε στις ρυθμίσεις του Venista.</string>
+    <string name="ifl_d4_02">Καλωσήρθατε στο INSTAVION, μια τροποποιημένη εκδοχή του Instagram με στόχο την άμεση πρόσβαση στις πειραματικές εκδόσεις της εφαρμογής.\\n\\nΠατήστε τον εικόνα του προφίλ σας στο κάτω μέρος και μετά πιέστε παρατεταμένα τις τρεις γραμμές πάνω δεξιά για να μεταφερθείτε στις ρυθμίσεις του INSTAVION.</string>
     <!-- HOME SHEETS -->
-    <string name="ifl_d5_01">Venista Quick-menu</string>
+    <string name="ifl_d5_01">INSTAVION Quick-menu</string>
     <string name="ifl_d5_02">IFL Version v%1$s (Base: v%2$s)</string>
-    <string name="ifl_d5_03">Open Venista Menu</string>
+    <string name="ifl_d5_03">Open INSTAVION Menu</string>
     <string name="ifl_d5_04">Open IG Experiment Options</string>
-    <string name="ifl_d5_05">Join Venista Community</string>
+    <string name="ifl_d5_05">Join INSTAVION Community</string>
     <string name="ifl_d5_06">Restart Instagram</string>
     <!-- CRASH TOAST -->
 </resources>

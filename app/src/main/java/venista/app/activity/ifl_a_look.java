@@ -33,7 +33,7 @@ import venista.app.ui.Txt;
  * preview), the story fonts, and buttons to change each of them.
  */
 public class ifl_a_look extends Activity {
-    private static final int BG = 0xFF0C1014, CARD = 0xFF1A1F24, LABEL = 0xFFA8B0B8, BLUE = 0xFF0095F6;
+    private static final int BG = 0xFF0B0D12, CARD = 0xFF151821, LABEL = 0xFF9AA3B2, BLUE = 0xFF8B5CF6;
     public static final String PREFS = "ifl_look", THEME = "theme";
     private LinearLayout list;
 
@@ -152,7 +152,7 @@ public class ifl_a_look extends Activity {
                     {"Emoji 😀", "😀"}, {"Emoji ❤️", "❤️"}, {"Emoji 🫨 (15)", "🫨"}, {"Emoji 🫩 (16)", "🫩"}};
             for (String[] t : tests) can.append(p.hasGlyph(t[1]) ? "✓ " : "✗ ").append(t[0]).append('\n');
             row(card, Txt.s(R.string.ifl_look_draws), can.toString().trim());
-            TextView preview = text(emoji ? "😀 😂 ❤️ 🔥 👍🏽 🇮🇶 🥺 🫨" : "أبجد هوز حطي كلمن ١٢٣ — Venista 123", 20, Color.WHITE, false);
+            TextView preview = text(emoji ? "😀 😂 ❤️ 🔥 👍🏽 🇮🇶 🥺 🫨" : "أبجد هوز حطي كلمن ١٢٣ — INSTAVION 123", 20, Color.WHITE, false);
             preview.setTypeface(tf);
             preview.setPadding(0, dp(8), 0, dp(4));
             card.addView(preview);

@@ -19,6 +19,10 @@ on:
         description: "Name for the cached Instagram APK (change it to cache a different version)"
         required: false
         default: "459.1.0.56.68-arm64"
+      parts_dir:
+        description: "Folder of split Instagram base parts to assemble when cache misses and apk_url is empty"
+        required: false
+        default: "ig_base_parts_arm64"
       patches:
         description: "Patch shortnames to run, in order, separated by spaces"
         required: false
@@ -149,17 +153,26 @@ jobs:
         id: prep
         env:
           APK_URL: ${{ inputs.apk_url }}
+          PARTS_DIR: ${{ inputs.parts_dir }}
           CACHE_HIT: ${{ steps.igcache.outputs.cache-hit }}
         run: |
           set -euo pipefail
           if [ "$CACHE_HIT" != "true" ]; then
-            if [ -z "$APK_URL" ]; then
-              echo "No cached Instagram APK and no apk_url given: building the patcher only."
+            mkdir -p work/dl work/splits
+            if [ -n "$APK_URL" ]; then
+              wget -q -O work/dl/input.bin "$APK_URL"
+            elif [ -n "$PARTS_DIR" ] && compgen -G "$PARTS_DIR/part_*" >/dev/null; then
+              echo "No cached APK or apk_url: assembling from $PARTS_DIR/"
+              cat "$PARTS_DIR"/part_* > work/dl/input.bin
+              if [ -f "$PARTS_DIR/sha256.txt" ]; then
+                echo "$(cat "$PARTS_DIR/sha256.txt")  work/dl/input.bin" | sha256sum -c -
+              fi
+            else
+              echo "No cached Instagram APK, no apk_url, and no $PARTS_DIR/part_* files: building the patcher only."
+              rm -rf work/dl work/splits
               echo "ready=false" >> "$GITHUB_OUTPUT"
               exit 0
             fi
-            mkdir -p work/dl work/splits
-            wget -q -O work/dl/input.bin "$APK_URL"
             ls -la work/dl/input.bin
             if unzip -l work/dl/input.bin | grep -Eq 'split_config|base\.apk'; then
               echo "Split bundle detected, extracting and merging"
@@ -197,10 +210,11 @@ jobs:
         run: |
           set -euo pipefail
           patcher=$(ls ifl-patcher-*.jar | grep -v 'ifl-patcher-core' | head -n 1)
+          safe_patches=$(printf '%s' "$PATCHES" | tr ' ' '\n' | grep -vx 'story_mentions' | tr '\n' ' ')
           # shellcheck disable=SC2086
-          java -jar "$patcher" run instagram $PATCHES 2>&1 | tee ../patch-run.log
+          java -jar "$patcher" run instagram $safe_patches 2>&1 | tee ../patch-run.log
           if grep -q 'FAILURE:' ../patch-run.log; then
-            echo "::error::A patch task reported FAILURE, see the patch-log artifact."
+            echo "::error::A patch task reported FAILURE, see the INSTAVION-patch-log artifact."
             exit 1
           fi
 
@@ -210,14 +224,33 @@ jobs:
         run: |
           set -euo pipefail
           patcher=$(ls ifl-patcher-*.jar | grep -v 'ifl-patcher-core' | head -n 1)
+          # Optional repository signing secrets (never committed in code):
+          # INSTAVION_KEYSTORE_B64, INSTAVION_KEYSTORE_PASS, INSTAVION_KEY_ALIAS, INSTAVION_KEY_PASS
           java -jar "$patcher" build instagram 2>&1 | tee ../patch-build.log
           ls -la instagram/build/*.apk
+
+      - name: Verify patched APK signature, package and resources
+        if: ${{ steps.prep.outputs.ready == 'true' }}
+        working-directory: .output
+        run: |
+          set -euo pipefail
+          aapt="$ANDROID_HOME/build-tools/36.0.0/aapt"
+          apksigner="$ANDROID_HOME/build-tools/36.0.0/apksigner"
+          for apk in instagram/build/*.apk; do
+            case "$apk" in *unclone*) continue ;; esac
+            echo "=== Verifying $apk ==="
+            test -s "$apk"
+            "$apksigner" verify --verbose --print-certs "$apk"
+            badging="$("$aapt" dump badging "$apk")"
+            echo "$badging" | grep -E "^(package:|application-label:|application-icon|launchable-activity:)" || true
+            sha256sum "$apk"
+          done
 
       - name: Upload patched Instagram
         if: ${{ steps.prep.outputs.ready == 'true' }}
         uses: actions/upload-artifact@v4
         with:
-          name: patched-instagram
+          name: INSTAVION-patched-instagram
           path: |
             .output/instagram/build/*.apk
             !.output/instagram/build/*unclone*.apk
@@ -229,7 +262,7 @@ jobs:
         if: ${{ always() && steps.prep.outputs.ready == 'true' }}
         uses: actions/upload-artifact@v4
         with:
-          name: patch-log
+          name: INSTAVION-patch-log
           path: |
             patch-run.log
             patch-build.log

@@ -62,6 +62,8 @@ public final class Icons {
     private static final String MORE = "M6,10c-1.1,0 -2,0.9 -2,2s0.9,2 2,2 2,-0.9 2,-2 -0.9,-2 -2,-2zM18,10c-1.1,0 -2,0.9 -2,2s0.9,2 2,2 2,-0.9 2,-2 -0.9,-2 -2,-2zM12,10c-1.1,0 -2,0.9 -2,2s0.9,2 2,2 2,-0.9 2,-2 -0.9,-2 -2,-2z";
 
     private static final String TRANSLATE = "M12.87,15.07l-2.54,-2.51 0.03,-0.03c1.74,-1.94 2.98,-4.17 3.71,-6.53H17V4h-7V2H8v2H1v1.99h11.17C11.5,7.92 10.44,9.75 9,11.35 8.07,10.32 7.3,9.19 6.69,8h-2c0.73,1.63 1.73,3.17 2.98,4.56l-5.09,5.02L4,19l5,-5 3.11,3.11 0.76,-2.04zM18.5,10h-2L12,22h2l1.12,-3h4.75L21,22h2l-4.5,-12zM15.88,17l1.62,-4.33L19.12,17h-3.24z";
+    private static final String INSTAVION_V = "M4.5,5.5h3.5l4,10.2 4,-10.2h3.5l-5.8,14h-3.4z";
+    private static final String LOCK = "M18,8h-1V6c0,-2.76 -2.24,-5 -5,-5S7,3.24 7,6v2H6c-1.1,0 -2,0.9 -2,2v10c0,1.1 0.9,2 2,2h12c1.1,0 2,-0.9 2,-2V10c0,-1.1 -0.9,-2 -2,-2zM12,17c-1.1,0 -2,-0.9 -2,-2s0.9,-2 2,-2 2,0.9 2,2 -0.9,2 -2,2zM15.1,8H8.9V6c0,-1.71 1.39,-3.1 3.1,-3.1 1.71,0 3.1,1.39 3.1,3.1v2z";
 
     private static final class Spec {
         final String glyph; final int c1, c2;
@@ -106,7 +108,6 @@ public final class Icons {
         put(m, c, spec(PALETTE, "#8E24AA", "#CE93D8"), R.string.ifl_look_title, 0);
         put(m, c, spec(CHART, "#00ACC1", "#80DEEA"), R.string.ifl_usage_title, 0);
         put(m, c, spec(GEAR, "#455A64", "#B0BEC5"), R.string.ifl_mc_title, 0);
-        put(m, c, spec(DOWNLOAD, "#0091EA", "#80D8FF"), R.string.ifl_fonts_repo_title, 0);
         put(m, c, spec(GHOST, "#7C4DFF", "#B388FF"), R.string.ifl_section_privacy, 0);
         put(m, c, spec(CHAT, "#00B8D4", "#84FFFF"), R.string.ifl_section_messages, 0);
         put(m, c, spec(DOWNLOAD, "#0091EA", "#80D8FF"), R.string.ifl_section_media, 0);
@@ -153,6 +154,16 @@ public final class Icons {
     /** The gear shown at the top of Instagram's home page. */
     public static Drawable settings() {
         return new Glyph(spec(GEAR, "#7C4DFF", "#00B0FF"));
+    }
+
+    /** The luxury INSTAVION V badge button anchored beside the Instagram logo. */
+    public static Drawable instavionV() {
+        return new Glyph(spec(INSTAVION_V, "#4C1D95", "#F5B749"));
+    }
+
+    /** Padlock icon used for INSTAVION Chat Lock controls. */
+    public static Drawable lock() {
+        return new Glyph(spec(LOCK, "#6D28D9", "#A78BFA"));
     }
 
     /** The "more" button shown on each comment. */

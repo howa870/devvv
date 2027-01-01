@@ -3,15 +3,11 @@ package venista.app.ui;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.app.Application;
-import android.app.KeyguardManager;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Rect;
-import android.hardware.biometrics.BiometricManager;
-import android.hardware.biometrics.BiometricPrompt;
 import android.os.Build;
 import android.os.Bundle;
-import android.os.CancellationSignal;
 import android.os.SystemClock;
 import android.text.Editable;
 import android.text.InputType;
@@ -118,7 +114,11 @@ public final class HiddenChatsUi {
                 .setMessage(Txt.s(R.string.ifl_hidden_confirm, name))
                 .setPositiveButton(Txt.s(R.string.ifl_hidden_hide), (d, w) -> {
                     HiddenChats.hide(a, name);
-                    Toast.makeText(a, Txt.s(R.string.ifl_hidden_done, name, HiddenChats.code(a)), Toast.LENGTH_LONG).show();
+                    if (!venista.app.sec.PinVault.hasPin(a)) {
+                        ChatLock.promptSetupPin(a, null);
+                    } else {
+                        Toast.makeText(a, name + " — ✓", Toast.LENGTH_SHORT).show();
+                    }
                 })
                 .setNegativeButton(Txt.s(android.R.string.cancel), null)
                 .show();
@@ -459,7 +459,9 @@ public final class HiddenChatsUi {
             for (View r : new ArrayList<>(folded.keySet())) unfold(r);
         }
 
-        /** The inbox search field: the secret code opens the hidden chats. */
+        /** The inbox search field: typing the user's 4-digit PIN opens hidden chats (verified via PinVault). */
+        private final java.util.concurrent.atomic.AtomicBoolean checkingPin = new java.util.concurrent.atomic.AtomicBoolean(false);
+
         private void watchSearch() {
             int sid = id(a, "search_bar_real_field");
             View v = sid == 0 ? null : a.getWindow().getDecorView().findViewById(sid);
@@ -471,39 +473,29 @@ public final class HiddenChatsUi {
                 @Override public void beforeTextChanged(CharSequence s, int st, int c, int af) { }
                 @Override public void onTextChanged(CharSequence s, int st, int b, int c) { }
                 @Override public void afterTextChanged(Editable s) {
-                    String code = clean(HiddenChats.code(a));
+                    if (!venista.app.sec.PinVault.hasPin(a)) return;
                     String typed = clean(s.toString());
-                    if (typed.length() >= code.length() - 1) {
-                        StringBuilder diff = new StringBuilder();
-                        for (int k = 0; k < Math.min(typed.length(), code.length()); k++) {
-                            if (typed.charAt(k) != code.charAt(k)) diff.append(k).append(':').append(Integer.toHexString(typed.charAt(k)))
-                                    .append('/').append(Integer.toHexString(code.charAt(k))).append(' ');
+                    if (!venista.app.sec.PinVault.isValidFormat(typed)) return;
+                    if (!checkingPin.compareAndSet(false, true)) return;
+                    final String candidate = typed;
+                    new Thread(() -> {
+                        boolean match = false;
+                        try {
+                            match = venista.app.sec.PinVault.verifySilent(a, candidate);
+                        } finally {
+                            checkingPin.set(false);
                         }
-                        Diag.note("hidden.search", "typed " + typed.length() + " chars, code " + code.length() + ", match=" + (typed.equals(code) || typed.equals(swapEnds(code))) + " diff=" + diff);
-                    }
-                    if (code.isEmpty() || !(typed.equals(code) || typed.equals(swapEnds(code)))) return;
-                    field.post(() -> {
-                        field.setText("");
-                        // the hidden chats open on their own page, never inside the chats list
-                        unlock(a, () -> a.startActivity(new android.content.Intent(a, venista.app.activity.ifl_a_hidden_chats.class)
-                                .putExtra("vault", true)));
-                    });
+                        if (match) {
+                            field.post(() -> {
+                                field.setText("");
+                                unlock(a, () -> a.startActivity(new android.content.Intent(a, venista.app.activity.ifl_a_hidden_chats.class)
+                                        .putExtra("vault", true)));
+                            });
+                        }
+                    }, "IflPinCheck").start();
                 }
             });
         }
-    }
-
-    /**
-     * In a right-to-left field "..سيف" and "سيف.." look the same, so dots typed after the word
-     * count as well as dots typed before it.
-     */
-    static String swapEnds(String code) {
-        int i = 0;
-        while (i < code.length() && !Character.isLetterOrDigit(code.charAt(i))) i++;
-        if (i > 0) return code.substring(i) + code.substring(0, i);
-        int j = code.length();
-        while (j > 0 && !Character.isLetterOrDigit(code.charAt(j - 1))) j--;
-        return code.substring(j) + code.substring(0, j);
     }
 
     /** Without spaces, direction marks and zero-width characters; Arabic and Latin dots alike. */
@@ -559,56 +551,12 @@ public final class HiddenChatsUi {
     }
 
     public static void changeCode(Activity a) {
-        EditText e = new EditText(a);
-        e.setText(HiddenChats.code(a));
-        e.setInputType(InputType.TYPE_CLASS_TEXT);
-        int pad = Math.round(20 * a.getResources().getDisplayMetrics().density);
-        FrameLayout box = new FrameLayout(a);
-        box.setPadding(pad, pad / 2, pad, 0);
-        box.addView(e);
-        new AlertDialog.Builder(a, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-                .setTitle(Txt.s(R.string.ifl_hidden_code_title))
-                .setView(box)
-                .setPositiveButton(android.R.string.ok, (d, w) -> {
-                    String c = e.getText().toString().trim();
-                    if (c.length() >= 3) HiddenChats.setCode(a, c);
-                    else Toast.makeText(a, Txt.s(R.string.ifl_hidden_code_short), Toast.LENGTH_SHORT).show();
-                })
-                .setNegativeButton(android.R.string.cancel, null)
-                .show();
+        ChatLock.promptChangePin(a);
     }
 
-    // ---- fingerprint / screen lock -----------------------------------------------------------------
+    // ---- fingerprint / screen lock / 4-digit PIN --------------------------------------------------
 
     static void unlock(Activity a, Runnable ok) {
-        KeyguardManager km = (KeyguardManager) a.getSystemService(Context.KEYGUARD_SERVICE);
-        boolean secure = km != null && km.isDeviceSecure();
-        if (!secure) { // no lock on this phone: the secret code is the only key
-            ok.run();
-            return;
-        }
-        try {
-            BiometricPrompt.Builder b = new BiometricPrompt.Builder(a).setTitle(Txt.s(R.string.ifl_hidden_title));
-            if (Build.VERSION.SDK_INT >= 30) {
-                b.setAllowedAuthenticators(BiometricManager.Authenticators.BIOMETRIC_WEAK
-                        | BiometricManager.Authenticators.DEVICE_CREDENTIAL);
-            } else {
-                b.setDeviceCredentialAllowed(true);
-            }
-            b.build().authenticate(new CancellationSignal(), a.getMainExecutor(), new BiometricPrompt.AuthenticationCallback() {
-                @Override public void onAuthenticationSucceeded(BiometricPrompt.AuthenticationResult result) {
-                    ok.run();
-                }
-
-                @Override public void onAuthenticationError(int code, CharSequence msg) {
-                    if (code != BiometricPrompt.BIOMETRIC_ERROR_USER_CANCELED && code != BiometricPrompt.BIOMETRIC_ERROR_CANCELED) {
-                        Toast.makeText(a, String.valueOf(msg), Toast.LENGTH_SHORT).show();
-                    }
-                }
-            });
-        } catch (Throwable t) {
-            Diag.fail("hidden.lock", t);
-            Toast.makeText(a, Txt.s(R.string.ifl_hidden_lock_failed), Toast.LENGTH_LONG).show();
-        }
+        ChatLock.authenticate(a, Txt.s(R.string.ifl_hidden_title), ok, null);
     }
 }

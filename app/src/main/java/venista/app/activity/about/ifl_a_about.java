@@ -22,9 +22,9 @@ import android.widget.TextView;
 import venista.app.R;
 import venista.app.ui.Txt;
 
-/** Venista's About page — clean and minimal: the app, and where to find it. */
+/** INSTAVION About page — clean and minimal: brand identity and official links. */
 public class ifl_a_about extends Activity {
-    private static final int BG = 0xFF0C1014, CARD = 0xFF1A1F24, LABEL = 0xFFA8B0B8;
+    private static final int BG = 0xFF0B0D12, CARD = 0xFF151821, LABEL = 0xFF9AA3B2;
 
     @Override protected void onCreate(Bundle b) {
         setTheme(android.R.style.Theme_DeviceDefault_NoActionBar);
@@ -40,23 +40,60 @@ public class ifl_a_about extends Activity {
         col.addView(hero());
 
         LinearLayout links = card(col, Txt.s(R.string.ifl_about_find));
-        links.addView(linkRow(telegramIcon(), "Telegram", "@Venista", v -> openExternal(venista.app.sec.Vt.g(0))));
+        links.addView(linkRow(telegramIcon(), "Telegram", "@llllllz0", v -> openExternal(venista.app.sec.Vt.g(0))));
         links.addView(divider());
-        links.addView(linkRow(instaIcon(), "Instagram", "@ni_7u", v -> openInstagram()));
+        links.addView(linkRow(instaIcon(), "Instagram", "@_eufx", v -> openInstagram()));
+
+        LinearLayout info = card(col, "معلومات الإصدار");
+        info.addView(infoRow("التطبيق", "INSTAVION"));
+        info.addView(divider());
+        info.addView(infoRow("إصدار INSTAVION", cleanVer(venista.app.AppEnv.IFL_VERSION, "v1.0")));
+        info.addView(divider());
+        info.addView(infoRow("إصدار Instagram الأساسي", cleanVer(venista.app.AppEnv.IG_VERSION, "غير مدمج")));
+        info.addView(divider());
+        info.addView(infoRow("المعرّف", getPackageName()));
 
         TextView salawat = text("اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَآلِ مُحَمَّد", 16, 0xFFC4B5FD, true);
         salawat.setGravity(Gravity.CENTER);
-        salawat.setPadding(0, dp(24), 0, dp(6));
+        salawat.setPadding(0, dp(26), 0, dp(6));
         try {
             Typeface mapped = venista.app.font.FontManager.map(salawat.getTypeface());
             if (mapped != null) salawat.setTypeface(mapped);
         } catch (Throwable ignored) { }
         col.addView(salawat);
 
-        TextView heart = text("❤", 20, 0xFFE1306C, false);
-        heart.setGravity(Gravity.CENTER);
-        heart.setPadding(0, 0, 0, dp(10));
-        col.addView(heart);
+        TextView motto = text("هَٰذَا مِن فَضْلِ رَبِّي", 14, 0xFFF5B749, true);
+        motto.setGravity(Gravity.CENTER);
+        motto.setPadding(0, 0, 0, dp(14));
+        try {
+            Typeface mapped = venista.app.font.FontManager.map(motto.getTypeface());
+            if (mapped != null) motto.setTypeface(mapped);
+        } catch (Throwable ignored) { }
+        col.addView(motto);
+    }
+
+    private String cleanVer(String raw, String fallback) {
+        if (raw == null || raw.isEmpty() || (raw.startsWith("_") && raw.endsWith("_"))) {
+            try {
+                String vn = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
+                if (vn != null && !vn.isEmpty()) return vn;
+            } catch (Throwable ignored) { }
+            return fallback;
+        }
+        return raw;
+    }
+
+    private View infoRow(String label, String value) {
+        LinearLayout row = new LinearLayout(this);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setPadding(dp(4), dp(11), dp(4), dp(11));
+        TextView k = text(label, 14, LABEL, false);
+        row.addView(k, new LinearLayout.LayoutParams(0, -2, 1f));
+        TextView v = text(value, 14, Color.WHITE, true);
+        v.setGravity(Gravity.END);
+        row.addView(v);
+        return row;
     }
 
     /** Tidy banner: the real app icon, the name, a one-line tagline — nothing else. */
@@ -74,7 +111,8 @@ public class ifl_a_about extends Activity {
         lp.bottomMargin = dp(12);
         content.addView(logo, lp);
 
-        TextView name = text("Venista", 34, Color.WHITE, true);
+        TextView name = text("INSTAVION", 32, Color.WHITE, true);
+        name.setLetterSpacing(0.12f);
         name.setGravity(Gravity.CENTER);
         content.addView(name);
 
@@ -117,7 +155,7 @@ public class ifl_a_about extends Activity {
 
     /** Opens the Instagram profile inside this same app, not a web browser. */
     private void openInstagram() {
-        String url = venista.app.sec.Vt.g(1); // https://instagram.com/ni_7u
+        String url = venista.app.sec.Vt.g(1); // https://www.instagram.com/_eufx
         String pkg = getPackageName();
         // 1) hand the profile URL to this very app so it opens in-app
         try {

@@ -9,15 +9,15 @@
 <resources>
     <!-- sa -->
     <string name="ifl_a5_10">没有权限</string>
-    <string name="ifl_a5_11">"Venista 的通知权限被拒绝。如果此问题仍然存在，请不要忘记从应用程序设置中打开通知。"</string>
+    <string name="ifl_a5_11">"INSTAVION 的通知权限被拒绝。如果此问题仍然存在，请不要忘记从应用程序设置中打开通知。"</string>
     <string name="ifl_a0_08">各种各样的</string>
-    <string name="ifl_a0_10">为 Venista 活动、对话框和其他部分启用 amoled 主题。</string>
+    <string name="ifl_a0_10">为 INSTAVION 活动、对话框和其他部分启用 amoled 主题。</string>
     <string name="ifl_a0_11">删除广告</string>
     <string name="ifl_a0_12">删除在 feed、卷轴或其他地方显示的广告。</string>
     <string name="ifl_a0_13">Restart app for apply changes.</string>
     <string name="ifl_a0_14">默认启用，无法更改。</string>
-    <string name="ifl_a0_15">Venista 更新程序</string>
-    <string name="ifl_a0_16">使用 Venista Updater 通过 Root 和 Shizuku 自动更新</string>
+    <string name="ifl_a0_15">INSTAVION 更新程序</string>
+    <string name="ifl_a0_16">使用 INSTAVION Updater 通过 Root 和 Shizuku 自动更新</string>
     <!-- me.mamiiblt.venista.ifl_a_menu -->
     <string name="ifl_a0_02">更新设置</string>
     <string name="ifl_a0_03">语言</string>
@@ -26,8 +26,8 @@
     <string name="ifl_a0_06">该功能尚未添加</string>
     <string name="ifl_a0_07">崩溃报告</string>
     <!-- me.mamiiblt.venista.ifl_a_about_ifl -->
-    <string name="ifl_a1_01">About Venista</string>
-    <string name="ifl_a1_02">Venista Version</string>
+    <string name="ifl_a1_01">About INSTAVION</string>
+    <string name="ifl_a1_02">INSTAVION Version</string>
     <string name="ifl_a1_03">Installation Type</string>
     <string name="ifl_a1_04">Project</string>
     <string name="ifl_a1_07">Clone</string>
@@ -218,18 +218,18 @@
     <!-- me.mamiiblt.venista.ifl_a_admin_login -->
     <!-- OTA FOUND DIALOG -->
     <string name="ifl_d1_01">New Update</string>
-    <string name="ifl_d1_02">Venista will be upgraded to version v%1$d (Instagram v%2$s)</string>
+    <string name="ifl_d1_02">INSTAVION will be upgraded to version v%1$d (Instagram v%2$s)</string>
     <string name="ifl_d1_03">Cancel</string>
     <string name="ifl_d1_04">Install</string>
     <string name="ifl_d1_05">Hide</string>
     <string name="ifl_d1_06">Connecting to update server</string>
     <!-- OTA UP-TO-DATE DIALOG -->
-    <string name="ifl_d2_02">Venista is up-to-date.</string>
+    <string name="ifl_d2_02">INSTAVION is up-to-date.</string>
     <string name="ifl_d2_01">Up-to-date</string>
     <string name="ifl_d2_03">Okay</string>
     <!-- AUTOUPDATE TEXTS -->
     <string name="ifl_t1_01">An error occurred while opening the apk-installer.</string>
-    <string name="ifl_t1_03">Venista update failed.</string>
+    <string name="ifl_t1_03">INSTAVION update failed.</string>
     <!-- GENERAL_FN CLASS -->
     <string name="ifl_c1_01">A web browser was not found on your device</string>
     <!--- DIALOG SET FREQ -->
@@ -237,13 +237,13 @@
     <string name="ifl_d3_02">Okay</string>
     <!-- WELCOME_DIALOG -->
     <string name="ifl_d4_01">Welcome</string>
-    <string name="ifl_d4_02">Welcome to Venista, this mod has been developed to provide everyone with the latest features on Instagram alpha builds\\n\\nThe menu can be accessed by pressing and holding the hamburger button on the profile tab.</string>
+    <string name="ifl_d4_02">Welcome to INSTAVION, this mod has been developed to provide everyone with the latest features on Instagram alpha builds\\n\\nThe menu can be accessed by pressing and holding the hamburger button on the profile tab.</string>
     <!-- HOME SHEETS -->
-    <string name="ifl_d5_01">Venista Quick-menu</string>
+    <string name="ifl_d5_01">INSTAVION Quick-menu</string>
     <string name="ifl_d5_02">IFL Version v%1$s (Base: v%2$s)</string>
-    <string name="ifl_d5_03">Open Venista Menu</string>
+    <string name="ifl_d5_03">Open INSTAVION Menu</string>
     <string name="ifl_d5_04">Open IG Experiment Options</string>
-    <string name="ifl_d5_05">Join Venista Community</string>
+    <string name="ifl_d5_05">Join INSTAVION Community</string>
     <string name="ifl_d5_06">Restart Instagram</string>
     <!-- CRASH TOAST -->
 </resources>

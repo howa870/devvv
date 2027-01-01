@@ -68,7 +68,7 @@ public final class ChatLayer {
     private final Activity activity;
     private final FrameLayout layer;
     private final Handler handler = new Handler(Looper.getMainLooper());
-    private final ImageView file;
+    private final ImageView lockBtn;
     private final ImageView trash;
     private final venista.app.dm.ChatTrash.Icon trashIcon = new venista.app.dm.ChatTrash.Icon();
     private final LinearLayout converting;
@@ -114,7 +114,7 @@ public final class ChatLayer {
             // a name from a chat that is no longer on screen must not be used for the next one
             if (c.chat.equals(currentChat) && a.isFinishing()) currentChat = "";
             c.handler.removeCallbacks(c.tick);
-            if (a.isFinishing()) ChatLock.left();
+            if (a.isFinishing()) ChatLock.left(a);
             VoiceJob.leaving(a);
             ((ViewGroup) a.getWindow().getDecorView()).removeView(c.layer);
         }
@@ -126,7 +126,7 @@ public final class ChatLayer {
         layer.setTag("ifl_layer");
         layer.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
         ((ViewGroup) a.getWindow().getDecorView()).addView(layer, new FrameLayout.LayoutParams(-1, -1));
-        file = button(Icons.voiceFile(), R.string.ifl_voice_tile_title, v -> openPicker());
+        lockBtn = button(Icons.lock(), R.string.ifl_lock_on, v -> ChatLock.toggleWithAuth(activity, chat, null));
         trash = button(trashIcon, R.string.ifl_trash_title, v -> venista.app.dm.ChatTrash.show(activity, chat));
         converting = pill();
         mic = new View(a);
@@ -229,7 +229,7 @@ public final class ChatLayer {
     };
 
     private void hide() {
-        file.setVisibility(View.GONE);
+        lockBtn.setVisibility(View.GONE);
         trash.setVisibility(View.GONE);
         converting.setVisibility(View.GONE);
         mic.setVisibility(View.GONE);
@@ -275,8 +275,26 @@ public final class ChatLayer {
         currentChat = chat;
         VoiceJob.tick(activity, chat);
         venista.app.dm.DmHistory.poke(); // vanish-mode messages are kept before they go
-        if (ChatLock.guard(activity, layer, chat)) { file.setVisibility(View.GONE); trash.setVisibility(View.GONE); return; }
-        // the chat's trash bin, on the typing bar at the side away from Venista's file button
+        if (ChatLock.guard(activity, layer, chat)) { lockBtn.setVisibility(View.GONE); trash.setVisibility(View.GONE); return; }
+
+        // Place the compact Lock button directly beside the chat profile/avatar header button
+        View avatar = byName("floating_header_avatar");
+        View header = avatar != null ? avatar : byName("direct_thread_header");
+        if (header != null && !chat.isEmpty()) {
+            int[] hAt = new int[2];
+            header.getLocationOnScreen(hAt);
+            boolean rtl = activity.getWindow().getDecorView().getLayoutDirection() == View.LAYOUT_DIRECTION_RTL;
+            int lx = avatar != null
+                    ? (rtl ? hAt[0] - dp(38) : hAt[0] + avatar.getWidth() + dp(6))
+                    : (rtl ? dp(12) : screenWidth - dp(46));
+            int ly = hAt[1] + Math.max(0, (header.getHeight() - dp(34)) / 2);
+            lockBtn.setAlpha(ChatLock.isLocked(activity, chat) ? 1.0f : 0.78f);
+            put(lockBtn, lx, ly);
+        } else {
+            lockBtn.setVisibility(View.GONE);
+        }
+
+        // Local message log button near the typing bar
         int gone = venista.app.dm.ChatTrash.count(activity, chat);
         if (chat.isEmpty()) trash.setVisibility(View.GONE);
         else {
@@ -291,7 +309,6 @@ public final class ChatLayer {
         if (back == null) back = byName("message_list_refresh_container");
         View list = byName("message_list_refresh_container");
         if (back != null) paint(back);
-
 
         if (reread || micTarget == null) {
             micNode = null;
@@ -308,10 +325,8 @@ public final class ChatLayer {
                 mic.requestLayout();
             }
             put(mic, micRect.left, micRect.top);
-            file.setVisibility(View.GONE);
         } else {
             mic.setVisibility(View.GONE);
-            put(file, screenWidth - dp(42), at[1] - dp(42));
         }
 
         String status = "composer=yes mic=" + (micNode != null) + " list=" + (list != null)
@@ -380,10 +395,8 @@ public final class ChatLayer {
         lock.setOnClickListener(v -> {
             String n = currentChat;
             if (n == null || n.isEmpty()) { Toast.makeText(activity, Txt.s(R.string.ifl_voice_not_ready), Toast.LENGTH_LONG).show(); return; }
-            boolean on = !ChatLock.isLocked(activity, n);
-            ChatLock.set(activity, n, on);
-            lock.setText(Txt.s(on ? R.string.ifl_lock_off : R.string.ifl_lock_on));
-            Toast.makeText(activity, Txt.s(on ? R.string.ifl_lock_done_on : R.string.ifl_lock_done_off), Toast.LENGTH_SHORT).show();
+            ChatLock.toggleWithAuth(activity, n, () ->
+                    lock.setText(Txt.s(ChatLock.isLocked(activity, n) ? R.string.ifl_lock_off : R.string.ifl_lock_on)));
         });
         parent.addView(lock, parent.indexOfChild(theme) + 1,
                 new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));

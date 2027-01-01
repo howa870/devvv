@@ -14,6 +14,8 @@
         <item name="ifl_attr_subtitle_color">@color/ifl_sub_line_light</item>
         <item name="ifl_attr_title_color">@color/ifl_black</item>
         <item name="ifl_attr_iview_tint">@color/ifl_black</item>
+        <item name="android:windowBackground">@color/ifl_background_color_light</item>
+        <item name="android:statusBarColor">@color/ifl_background_color_light</item>
     </style>
 
     <style name="ifl_theme_dark" parent="ifl_theme_light" >
@@ -22,5 +24,8 @@
         <item name="ifl_attr_subtitle_color">@color/ifl_sub_line</item>
         <item name="ifl_attr_title_color">@color/ifl_white</item>
         <item name="ifl_attr_iview_tint">@color/ifl_white</item>
+        <item name="android:windowBackground">@drawable/ifl_splash_bg</item>
+        <item name="android:statusBarColor">#090B12</item>
+        <item name="android:navigationBarColor">#090B12</item>
     </style>
 </resources>

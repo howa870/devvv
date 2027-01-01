@@ -9,14 +9,14 @@
 <resources>
     <!-- sa -->
     <string name="ifl_a5_10">權限遭拒</string>
-    <string name="ifl_a5_11">"Venista 的通知權限已被拒絕。如果此問題持續發生，請別忘記從應用程式設定中開啟通知。"</string>
+    <string name="ifl_a5_11">"INSTAVION 的通知權限已被拒絕。如果此問題持續發生，請別忘記從應用程式設定中開啟通知。"</string>
     <string name="ifl_a0_08">雜項</string>
-    <string name="ifl_a0_10">為 Venista 活動、對話框與其他元件啟用 Amoled 主題。</string>
+    <string name="ifl_a0_10">為 INSTAVION 活動、對話框與其他元件啟用 Amoled 主題。</string>
     <string name="ifl_a0_11">移除廣告</string>
     <string name="ifl_a0_12">移除顯示於動態流、Reel 與其他地方的廣告。</string>
     <string name="ifl_a0_13">重啟應用程式以套用變更。</string>
     <string name="ifl_a0_14">預設啟用，無法更改。</string>
-    <string name="ifl_a0_15">Venista 更新器</string>
+    <string name="ifl_a0_15">INSTAVION 更新器</string>
     <string name="ifl_a0_16">透過 Root 權限和 Shizuku 使用 Instfel 更新器自動更新</string>
     <!-- me.mamiiblt.venista.ifl_a_menu -->
     <string name="ifl_a0_02">更新設定</string>
@@ -26,8 +26,8 @@
     <string name="ifl_a0_06">此功能尚未添加</string>
     <string name="ifl_a0_07">崩潰報告</string>
     <!-- me.mamiiblt.venista.ifl_a_about_ifl -->
-    <string name="ifl_a1_01">關於 Venista</string>
-    <string name="ifl_a1_02">Venista 版本</string>
+    <string name="ifl_a1_01">關於 INSTAVION</string>
+    <string name="ifl_a1_02">INSTAVION 版本</string>
     <string name="ifl_a1_03">安裝類型</string>
     <string name="ifl_a1_04">專案</string>
     <string name="ifl_a1_07">複製</string>
@@ -218,13 +218,13 @@
     <!-- me.mamiiblt.venista.ifl_a_admin_login -->
     <!-- OTA FOUND DIALOG -->
     <string name="ifl_d1_01">新更新</string>
-    <string name="ifl_d1_02">Venista 將會更新至 v%1$d（Instagram v%2$s）</string>
+    <string name="ifl_d1_02">INSTAVION 將會更新至 v%1$d（Instagram v%2$s）</string>
     <string name="ifl_d1_03">取消</string>
     <string name="ifl_d1_04">安裝</string>
     <string name="ifl_d1_05">隱藏</string>
     <string name="ifl_d1_06">正在連線至更新伺服器</string>
     <!-- OTA UP-TO-DATE DIALOG -->
-    <string name="ifl_d2_02">Venista 已為最新版。</string>
+    <string name="ifl_d2_02">INSTAVION 已為最新版。</string>
     <string name="ifl_d2_01">最新版</string>
     <string name="ifl_d2_03">確認</string>
     <!-- AUTOUPDATE TEXTS -->
@@ -237,13 +237,13 @@
     <string name="ifl_d3_02">確定</string>
     <!-- WELCOME_DIALOG -->
     <string name="ifl_d4_01">歡迎</string>
-    <string name="ifl_d4_02">歡迎來到 Venista，此模組開發旨在提供所有人 Instagram Alpha 建構的最新的功能\\n\\n選單可以透過長按個人檔案頁面的漢堡選單開啟。</string>
+    <string name="ifl_d4_02">歡迎來到 INSTAVION，此模組開發旨在提供所有人 Instagram Alpha 建構的最新的功能\\n\\n選單可以透過長按個人檔案頁面的漢堡選單開啟。</string>
     <!-- HOME SHEETS -->
-    <string name="ifl_d5_01">Venista Quick-menu</string>
+    <string name="ifl_d5_01">INSTAVION Quick-menu</string>
     <string name="ifl_d5_02">IFL Version v%1$s (Base: v%2$s)</string>
-    <string name="ifl_d5_03">Open Venista Menu</string>
+    <string name="ifl_d5_03">Open INSTAVION Menu</string>
     <string name="ifl_d5_04">Open IG Experiment Options</string>
-    <string name="ifl_d5_05">Join Venista Community</string>
+    <string name="ifl_d5_05">Join INSTAVION Community</string>
     <string name="ifl_d5_06">Restart Instagram</string>
     <!-- CRASH TOAST -->
 </resources>

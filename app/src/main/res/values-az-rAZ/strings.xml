@@ -11,13 +11,13 @@
     <string name="ifl_a5_10">Hələ yeni bir yeniləmə yoxdur</string>
     <string name="ifl_a5_11">"Yeniləmələr izlənir, amma hələ bir şey yoxdur"</string>
     <string name="ifl_a0_08">Müxtəlif</string>
-    <string name="ifl_a0_10">Venista fəaliyyətləri, dialoqlar və digər hissələr üçün amoled mövzusunu aktiv edin.</string>
+    <string name="ifl_a0_10">INSTAVION fəaliyyətləri, dialoqlar və digər hissələr üçün amoled mövzusunu aktiv edin.</string>
     <string name="ifl_a0_11">Reklamları Kaldır</string>
     <string name="ifl_a0_12">Feeddə, reelslərdə və ya digər yerlərdə göstərilən reklamları silər.</string>
     <string name="ifl_a0_13">Dəyişiklikləri tətbiq etmək üçün tətbiqi yenidən başladın.</string>
     <string name="ifl_a0_14">Varsayılan olaraq aktivdir, dəyişdirilə bilməz.</string>
-    <string name="ifl_a0_15">Venista Yeniləyicisi</string>
-    <string name="ifl_a0_16">Root və Shizuku ilə avtomatik yeniləmələr üçün Venista Yeniləyicisindən istifadə edin.</string>
+    <string name="ifl_a0_15">INSTAVION Yeniləyicisi</string>
+    <string name="ifl_a0_16">Root və Shizuku ilə avtomatik yeniləmələr üçün INSTAVION Yeniləyicisindən istifadə edin.</string>
     <!-- me.mamiiblt.venista.ifl_a_menu -->
     <string name="ifl_a0_02">Yeniləmə Parametrləri</string>
     <string name="ifl_a0_03">Dil</string>
@@ -26,8 +26,8 @@
     <string name="ifl_a0_06">Bu xüsusiyyət hələ əlavə edilməyib</string>
     <string name="ifl_a0_07">Çöküş Hesabatları</string>
     <!-- me.mamiiblt.venista.ifl_a_about_ifl -->
-    <string name="ifl_a1_01">Venista Haqqında</string>
-    <string name="ifl_a1_02">Venista Versiyası</string>
+    <string name="ifl_a1_01">INSTAVION Haqqında</string>
+    <string name="ifl_a1_02">INSTAVION Versiyası</string>
     <string name="ifl_a1_03">Quraşdırma Növü</string>
     <string name="ifl_a1_04">Layihə</string>
     <string name="ifl_a1_07">Klon</string>
@@ -218,18 +218,18 @@
     <!-- me.mamiiblt.venista.ifl_a_admin_login -->
     <!-- OTA FOUND DIALOG -->
     <string name="ifl_d1_01">Yeni Yeniləmə</string>
-    <string name="ifl_d1_02">Venista v%1$d (Instagram v%2$s) versiyasına yenilənəcək</string>
+    <string name="ifl_d1_02">INSTAVION v%1$d (Instagram v%2$s) versiyasına yenilənəcək</string>
     <string name="ifl_d1_03">Ləğv et</string>
     <string name="ifl_d1_04">Quraşdır</string>
     <string name="ifl_d1_05">Gizlət</string>
     <string name="ifl_d1_06">Yeniləmə serverinə qoşuluruq</string>
     <!-- OTA UP-TO-DATE DIALOG -->
-    <string name="ifl_d2_02">Venista ən son versiyadadır.</string>
+    <string name="ifl_d2_02">INSTAVION ən son versiyadadır.</string>
     <string name="ifl_d2_01">Ən son versiya</string>
     <string name="ifl_d2_03">Tamam</string>
     <!-- AUTOUPDATE TEXTS -->
     <string name="ifl_t1_01">apk-installer açılarkən səhv baş verdi.</string>
-    <string name="ifl_t1_03">Venista yeniləməsi baş tutmadı.</string>
+    <string name="ifl_t1_03">INSTAVION yeniləməsi baş tutmadı.</string>
     <!-- GENERAL_FN CLASS -->
     <string name="ifl_c1_01">Cihazınızda web brauzer tapılmadı</string>
     <!--- DIALOG SET FREQ -->
@@ -237,13 +237,13 @@
     <string name="ifl_d3_02">Tamam</string>
     <!-- WELCOME_DIALOG -->
     <string name="ifl_d4_01">Xoş gəldiniz</string>
-    <string name="ifl_d4_02">Venista-ə xoş gəlmisiniz, bu mod Instagram alpha versiyalarını ən son xüsusiyyətlərlə təqdim etmək üçün hazırlanmışdır.\\n\\nMenyu, profil hissəsində hamburger düyməsinə basaraq əldə edilə bilər.</string>
+    <string name="ifl_d4_02">INSTAVION-ə xoş gəlmisiniz, bu mod Instagram alpha versiyalarını ən son xüsusiyyətlərlə təqdim etmək üçün hazırlanmışdır.\\n\\nMenyu, profil hissəsində hamburger düyməsinə basaraq əldə edilə bilər.</string>
     <!-- HOME SHEETS -->
-    <string name="ifl_d5_01">Venista Quick-menu</string>
+    <string name="ifl_d5_01">INSTAVION Quick-menu</string>
     <string name="ifl_d5_02">IFL Version v%1$s (Base: v%2$s)</string>
-    <string name="ifl_d5_03">Open Venista Menu</string>
+    <string name="ifl_d5_03">Open INSTAVION Menu</string>
     <string name="ifl_d5_04">Open IG Experiment Options</string>
-    <string name="ifl_d5_05">Join Venista Community</string>
+    <string name="ifl_d5_05">Join INSTAVION Community</string>
     <string name="ifl_d5_06">Restart Instagram</string>
     <!-- CRASH TOAST -->
 </resources>

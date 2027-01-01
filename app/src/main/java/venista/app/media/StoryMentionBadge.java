@@ -98,37 +98,18 @@ public final class StoryMentionBadge {
                 last = now;
                 nameRect.setEmpty();
                 timeRect.setEmpty();
-                View stickers = stickersId == 0 ? null : decor.findViewById(stickersId);
-                LinkedHashSet<String> found = new LinkedHashSet<>(StoryTools.mentionNames(stickers));
-                // Instagram's own data: the story's mentions as it was loaded
                 String user = null;
-                long age = -1;
                 if (title instanceof android.widget.TextView) user = ((android.widget.TextView) title).getText().toString();
                 else for (venista.app.ui.ComposeNodes.Node n : venista.app.ui.ComposeNodes.read(title)) {
                     String t = n.text.trim();
-                    if (user == null && t.matches("[A-Za-z0-9._]{2,30}")) { user = t; nameRect.set(n.bounds); }
-                    else if (age < 0) { age = ageOf(t); if (age >= 0) timeRect.set(n.bounds); }
-                }
-                UrlCatalog.Entry playing = UrlCatalog.playingNow("", 4000);
-                StoryMentions.Story st = StoryMentions.find(user, playing == null ? null : playing.url, age);
-                if (st != null) found.addAll(st.names);
-                String seen = user + "|" + age + "|" + (st != null) + "|" + found.size();
-                if (!seen.equals(lastSeen)) {
-                    lastSeen = seen;
-                    venista.app.trace.Trace.step("mentions", "story of @" + user + ", age " + age + "s, data match " + (st != null)
-                            + ", names " + found.size() + ", stored stories " + StoryMentions.count());
+                    if (user == null && t.matches("[A-Za-z0-9._]{2,30}")) { user = t; nameRect.set(n.bounds); break; }
                 }
                 owner = user;
                 CURRENT_OWNER = user;
-                names = new java.util.ArrayList<>(found);
+                names = new java.util.ArrayList<>();
                 CURRENT = names;
-                // keep a persistent record of who was mentioned (Honista-style archive)
-                if (user != null && !found.isEmpty())
-                    venista.app.features.MediaCapture.rememberStoryMentions(user, names, age);
-                // Keep the download affordance available, but never display an empty @ marker.
-                if (!venista.app.features.Features.get(a, venista.app.features.Features.STORY_MENTIONS)) hide();
-                else if (found.isEmpty()) hideBadge();
-                else { show(decor, found.size()); position(r); }
+                // Hidden story-mention extraction is intentionally disabled; keep only the save button.
+                hideBadge();
                 saveButton(decor, r);
             } catch (Throwable t) {
                 Diag.fail("story.badge", t);
@@ -175,7 +156,7 @@ public final class StoryMentionBadge {
                 bg.setStroke(dp(1), 0x99FFFFFF);
                 badge.setBackground(bg);
                 badge.setOnClickListener(v -> {
-                    venista.app.trace.Trace.event("ACT", "Venista button: story mentions (" + names.size() + ")");
+                    venista.app.trace.Trace.event("ACT", "INSTAVION button: story mentions (" + names.size() + ")");
                     if (names.isEmpty()) MediaGrab.toast(a, venista.app.R.string.ifl_story_no_mentions);
                     else StoryTools.showNames(a, names);
                 });
@@ -226,7 +207,7 @@ public final class StoryMentionBadge {
                 save.setElevation(dp(3));
                 save.setContentDescription(venista.app.ui.Txt.s(venista.app.R.string.ifl_story_save));
                 save.setOnClickListener(v -> {
-                    venista.app.trace.Trace.event("ACT", "Venista button: story/highlight download");
+                    venista.app.trace.Trace.event("ACT", "INSTAVION button: story/highlight download");
                     View dv = a.getWindow().getDecorView();
                     int mc = a.getResources().getIdentifier("reel_viewer_media_container", "id", a.getPackageName());
                     int ml = a.getResources().getIdentifier("reel_viewer_media_layout", "id", a.getPackageName());

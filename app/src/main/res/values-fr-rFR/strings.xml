@@ -9,15 +9,15 @@
 <resources>
     <!-- sa -->
     <string name="ifl_a5_10">Permission Refusée</string>
-    <string name="ifl_a5_11">"La permission de notification d'Venista a été refusée. Si ce problème persiste, n'oubliez pas d'activer les notifications depuis les paramètres de l'application."</string>
+    <string name="ifl_a5_11">"La permission de notification d'INSTAVION a été refusée. Si ce problème persiste, n'oubliez pas d'activer les notifications depuis les paramètres de l'application."</string>
     <string name="ifl_a0_08">Divers</string>
-    <string name="ifl_a0_10">Activez le thème Amoled pour les activités, les dialogues et d\'autres parties d\'Venista.</string>
+    <string name="ifl_a0_10">Activez le thème Amoled pour les activités, les dialogues et d\'autres parties d\'INSTAVION.</string>
     <string name="ifl_a0_11">Supprimer les publicités</string>
     <string name="ifl_a0_12">Supprime les publicités affichées dans le fil d\'actualité, les reels ou d\'autres endroits.</string>
     <string name="ifl_a0_13">Redémarrez l\'application pour appliquer les changements.</string>
     <string name="ifl_a0_14">Activé par défaut, ne peut pas être modifié.</string>
-    <string name="ifl_a0_15">Venista Updater</string>
-    <string name="ifl_a0_16">Utilisez Venista Updater pour les mises à jour automatiques avec Root / Shizuku</string>
+    <string name="ifl_a0_15">INSTAVION Updater</string>
+    <string name="ifl_a0_16">Utilisez INSTAVION Updater pour les mises à jour automatiques avec Root / Shizuku</string>
     <!-- me.mamiiblt.venista.ifl_a_menu -->
     <string name="ifl_a0_02">Mettre à jour les paramètres</string>
     <string name="ifl_a0_03">Langue</string>
@@ -26,7 +26,7 @@
     <string name="ifl_a0_06">Cette fonctionnalité n\'a pas encore été ajoutée</string>
     <string name="ifl_a0_07">Rapports d\'incidents</string>
     <!-- me.mamiiblt.venista.ifl_a_about_ifl -->
-    <string name="ifl_a1_01">À propos de Venista</string>
+    <string name="ifl_a1_01">À propos de INSTAVION</string>
     <string name="ifl_a1_02">Version Instagram</string>
     <string name="ifl_a1_03">Type d\'installation</string>
     <string name="ifl_a1_04">Projet</string>
@@ -218,18 +218,18 @@
     <!-- me.mamiiblt.venista.ifl_a_admin_login -->
     <!-- OTA FOUND DIALOG -->
     <string name="ifl_d1_01">Nouvelle mise à jour</string>
-    <string name="ifl_d1_02">Venista sera mis à niveau vers la version v%1$d (Instagram v%2$s)</string>
+    <string name="ifl_d1_02">INSTAVION sera mis à niveau vers la version v%1$d (Instagram v%2$s)</string>
     <string name="ifl_d1_03">Annuler</string>
     <string name="ifl_d1_04">Installer</string>
     <string name="ifl_d1_05">Cacher</string>
     <string name="ifl_d1_06">Connexion au serveur de mise à jour</string>
     <!-- OTA UP-TO-DATE DIALOG -->
-    <string name="ifl_d2_02">Venista est à jour.</string>
+    <string name="ifl_d2_02">INSTAVION est à jour.</string>
     <string name="ifl_d2_01">À jour</string>
     <string name="ifl_d2_03">D\'accord</string>
     <!-- AUTOUPDATE TEXTS -->
     <string name="ifl_t1_01">Une erreur est survenue lors de l\'ouverture du programme d\'installation d\'APK.</string>
-    <string name="ifl_t1_03">La mise à jour d\'Venista a échoué.</string>
+    <string name="ifl_t1_03">La mise à jour d\'INSTAVION a échoué.</string>
     <!-- GENERAL_FN CLASS -->
     <string name="ifl_c1_01">Un navigateur Web est introuvable sur votre appareil</string>
     <!--- DIALOG SET FREQ -->
@@ -237,13 +237,13 @@
     <string name="ifl_d3_02">D\'accord</string>
     <!-- WELCOME_DIALOG -->
     <string name="ifl_d4_01">Accueillir</string>
-    <string name="ifl_d4_02">Bienvenue sur Venista, ce mod a été développé pour fournir à tout le monde les dernières fonctionnalités des versions alpha d\'Instagram\\n\\nLe menu est accessible en appuyant et en maintenant enfoncé le bouton hamburger sur le</string>
+    <string name="ifl_d4_02">Bienvenue sur INSTAVION, ce mod a été développé pour fournir à tout le monde les dernières fonctionnalités des versions alpha d\'Instagram\\n\\nLe menu est accessible en appuyant et en maintenant enfoncé le bouton hamburger sur le</string>
     <!-- HOME SHEETS -->
-    <string name="ifl_d5_01">Venista Quick-menu</string>
+    <string name="ifl_d5_01">INSTAVION Quick-menu</string>
     <string name="ifl_d5_02">IFL Version v%1$s (Base: v%2$s)</string>
-    <string name="ifl_d5_03">Open Venista Menu</string>
+    <string name="ifl_d5_03">Open INSTAVION Menu</string>
     <string name="ifl_d5_04">Open IG Experiment Options</string>
-    <string name="ifl_d5_05">Join Venista Community</string>
+    <string name="ifl_d5_05">Join INSTAVION Community</string>
     <string name="ifl_d5_06">Restart Instagram</string>
     <!-- CRASH TOAST -->
 </resources>
