@@ -493,7 +493,9 @@ public final class MenuView extends ScrollView {
     }
 
     public Drawable plain(int res) {
-        Drawable d = getContext().getDrawable(res).mutate();
+        Drawable raw = getContext().getDrawable(res);
+        if (raw == null) return Icons.defaultTile();
+        Drawable d = raw.mutate();
         d.setTint(p.dark ? 0xFFC4B5FD : 0xFF6D28D9);
         return d;
     }

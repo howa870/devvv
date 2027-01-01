@@ -47,15 +47,16 @@ public final class PostButtons extends Overlay {
         if (screen.first("comment_composer_edit_text", "layout_comment_thread_edittext", "comment_list_view") != null) return;
         // Reels have their own dedicated button anchored beside the Reel Share button.
         if (screen.first("clips_video_container") != null) return;
-        screen.collect(screen.decor, out, "row_feed_button_share");
+        screen.collect(screen.decor, out, "row_feed_button_save");
         if (out.isEmpty()) {
-            screen.collect(screen.decor, out, "row_feed_button_save");
+            screen.collect(screen.decor, out, "row_feed_button_share");
         }
     }
 
     @Override protected ImageView create(Screen screen, View anchor) {
         ImageView b = new ImageView(screen.activity);
-        int iconColor = IosUi.isDark(screen.activity) ? 0xFFFFFFFF : 0xFF141414;
+        boolean dark = venista.app.ui.HomeButton.isInstagramDark(screen, anchor);
+        int iconColor = dark ? 0xFFFFFFFF : 0xFF141414;
         b.setImageDrawable(new ReelDownloadButton.Icon(iconColor, false));
         int pad = screen.dp(2);
         b.setPadding(pad, pad, pad, pad);
@@ -70,14 +71,15 @@ public final class PostButtons extends Overlay {
         int[] at = new int[2];
         screen.locate(anchor, at);
         boolean rtl = anchor.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL;
-        int gap = screen.dp(10);
         int x;
-        if (anchor.getId() == screen.id("row_feed_button_save")) {
-            // If share button wasn't found, sit cleanly on the inner side of Save.
-            x = rtl ? at[0] + anchor.getWidth() + gap : at[0] - size - gap;
-        } else {
-            // Right beside the Share button below the post, flowing inward along the action bar.
+        if (anchor.getId() == screen.id("row_feed_button_share")) {
+            // Fallback only: clear past the Share counter so the icon never overlaps digits.
+            int gap = screen.dp(42);
             x = rtl ? at[0] - size - gap : at[0] + anchor.getWidth() + gap;
+        } else {
+            // Primary: directly beside the Save (bookmark) button, inside the action bar row.
+            int gap = screen.dp(12);
+            x = rtl ? at[0] + anchor.getWidth() + gap : at[0] - size - gap;
         }
         int maxW = screen.layer.getWidth();
         if (x < screen.dp(6) || x + size > maxW - screen.dp(6)) return false;

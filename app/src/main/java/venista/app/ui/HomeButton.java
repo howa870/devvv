@@ -3,14 +3,17 @@ package venista.app.ui;
 import android.app.Activity;
 import android.app.Application;
 import android.app.Dialog;
+import android.content.res.Configuration;
 import android.graphics.Color;
 import android.graphics.Rect;
 import android.graphics.Typeface;
 import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
+import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -25,11 +28,12 @@ import venista.app.utils.AppInit;
 
 /**
  * Manages the INSTAVION home header:
- * 1) Replaces the Instagram logo (`title_logo`) with a sleek static "INSTAVION" wordmark,
- *    hides the dropdown chevron (`title_logo_chevron_container`), and disables tapping on
- *    the title so the old Following/Favorites/Picker menu never opens.
- * 2) Places the dedicated INSTAVION V badge button cleanly at the opposite side of the title
- *    opening an iOS-styled quick sheet with Settings, "👻 وضع الشبح", and Dark/Light/System.
+ * 1) Hides Instagram's `title_logo` and dropdown chevron (`title_logo_chevron_container`),
+ *    disabling tapping so the old Following/Favorites/Picker menu never opens.
+ * 2) Draws a crisp static "INSTAVION" wordmark paired with the INSTAVION V settings button
+ *    centered in the top home bar — using fresh frame coordinates in place() so neither can
+ *    drift off-screen or go white-on-white in Light mode, with a safe home action-bar fallback
+ *    when a build hides or renames `title_logo`.
  */
 public final class HomeButton extends Overlay {
     private static final HomeButton INSTANCE = new HomeButton();
@@ -42,44 +46,112 @@ public final class HomeButton extends Overlay {
     }
 
     @Override protected int sizeDp() {
-        return 28;
+        return 26;
     }
 
     @Override protected void anchors(Screen screen, List<View> out) {
-        // Hide the dropdown chevron next to the old Instagram logo permanently.
+        // Permanently hide and disable the old dropdown chevron.
         View chevron = screen.first("title_logo_chevron_container");
         if (chevron != null) {
             chevron.setVisibility(View.GONE);
-            chevron.setClickable(false);
-            chevron.setLongClickable(false);
-            chevron.setOnClickListener(null);
-            chevron.setOnLongClickListener(null);
+            stripClicks(chevron);
+        }
+
+        // Only show the INSTAVION header + V button on the Home Feed screen.
+        if (!isHomeScreen(screen)) {
+            hideWordmark(screen.activity);
+            return;
         }
 
         View logo = screen.first("title_logo");
         if (logo != null) {
-            // Make the old logo invisible and completely non-interactive (no dropdown menu).
+            // Hide the original Instagram logo and prevent tapping its dropdown menu.
             logo.setAlpha(0f);
-            logo.setClickable(false);
-            logo.setLongClickable(false);
-            logo.setOnClickListener(null);
-            logo.setOnLongClickListener(null);
+            stripClicks(logo);
             if (logo.getParent() instanceof ViewGroup) {
-                ViewGroup parent = (ViewGroup) logo.getParent();
-                parent.setClickable(false);
-                parent.setLongClickable(false);
-                parent.setOnClickListener(null);
-                parent.setOnLongClickListener(null);
+                stripClicks((View) logo.getParent());
             }
-            if (logo.isShown()) {
-                syncWordmark(screen, logo);
+            if (logo.isShown() && logo.getHeight() > 0) {
                 out.add(logo);
-            } else {
-                hideWordmark(screen.activity);
+                return;
             }
-        } else {
-            hideWordmark(screen.activity);
         }
+
+        // Fallback: if Instagram 459.1.0.56.68 hides or renames title_logo on Home,
+        // anchor to the top Home action bar container (or the top-bar icon row).
+        View fallback = findHeaderFallback(screen);
+        if (fallback != null) {
+            out.add(fallback);
+            return;
+        }
+
+        hideWordmark(screen.activity);
+    }
+
+    private static void stripClicks(View v) {
+        v.setClickable(false);
+        v.setLongClickable(false);
+        v.setOnClickListener(null);
+        v.setOnLongClickListener(null);
+    }
+
+    private static boolean isHomeScreen(Screen screen) {
+        // Never draw over Stories, Reels, DMs, Profiles, Search, or Comment sheets.
+        if (shownAny(screen,
+                "reel_viewer_root",
+                "clips_video_container",
+                "clips_viewer_view_pager",
+                "message_composer_bar",
+                "direct_inbox_action_bar",
+                "profile_action_bar",
+                "action_bar_search_edit_text",
+                "comment_composer_edit_text",
+                "layout_comment_thread_edittext",
+                "comment_list_view")) {
+            return false;
+        }
+        // Positive Home signal: either title_logo is visible, or feed_tab is selected.
+        View logo = screen.first("title_logo");
+        if (logo != null && logo.isShown()) return true;
+        int feedTabId = screen.id("feed_tab");
+        if (feedTabId != 0) {
+            View feedTab = screen.decor.findViewById(feedTabId);
+            if (feedTab != null && feedTab.isShown() && feedTab.isSelected()) return true;
+        }
+        return false;
+    }
+
+    private static boolean shownAny(Screen screen, String... names) {
+        for (String name : names) {
+            int id = screen.id(name);
+            if (id == 0) continue;
+            View v = screen.decor.findViewById(id);
+            if (v != null && v.isShown()) return true;
+        }
+        return false;
+    }
+
+    private static View findHeaderFallback(Screen screen) {
+        int maxTop = screen.dp(140);
+        String[] candidates = {
+                "action_bar_container",
+                "main_feed_action_bar",
+                "action_bar",
+                "action_bar_wrapper",
+                "notification_button",
+                "creation_button"
+        };
+        Rect r = new Rect();
+        for (String name : candidates) {
+            int id = screen.id(name);
+            if (id == 0) continue;
+            View v = screen.decor.findViewById(id);
+            if (v != null && v.isShown() && v.getHeight() > 0
+                    && v.getGlobalVisibleRect(r) && r.top < maxTop && r.bottom > r.top) {
+                return v;
+            }
+        }
+        return null;
     }
 
     private static void hideWordmark(Activity a) {
@@ -87,43 +159,49 @@ public final class HomeButton extends Overlay {
         if (w != null) w.setVisibility(View.GONE);
     }
 
-    private static void syncWordmark(Screen screen, View logo) {
-        Rect visible = new Rect();
-        if (!logo.getGlobalVisibleRect(visible) || visible.height() < logo.getHeight() / 2) {
-            hideWordmark(screen.activity);
-            return;
-        }
+    private static TextView ensureWordmark(Screen screen) {
         TextView w = WORDMARKS.get(screen.activity);
         if (w == null || w.getParent() != screen.layer) {
             w = new TextView(screen.activity);
             w.setText("INSTAVION");
-            w.setTextSize(21);
+            w.setTextSize(19.5f);
             w.setTypeface(Typeface.create("sans-serif-black", Typeface.BOLD));
-            w.setLetterSpacing(0.08f);
+            w.setLetterSpacing(0.06f);
             w.setSingleLine(true);
+            w.setIncludeFontPadding(false);
             w.setGravity(Gravity.CENTER_VERTICAL);
             // Strictly static and non-interactive: never opens any dropdown menu.
             w.setClickable(false);
             w.setFocusable(false);
             w.setLongClickable(false);
-            screen.layer.addView(w, new ViewGroup.LayoutParams(
-                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            lp.gravity = Gravity.TOP | Gravity.START;
+            screen.layer.addView(w, lp);
             WORDMARKS.put(screen.activity, w);
         }
-        boolean dark = IosUi.isDark(screen.activity);
-        w.setTextColor(dark ? 0xFFFFFFFF : 0xFF1C1C1E);
-        w.measure(View.MeasureSpec.UNSPECIFIED, View.MeasureSpec.UNSPECIFIED);
+        return w;
+    }
 
-        int[] at = new int[2];
-        screen.locate(logo, at);
-        boolean rtl = screen.decor.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL;
-        int ww = w.getMeasuredWidth();
-        int wh = w.getMeasuredHeight();
-        int x = rtl ? at[0] + logo.getWidth() - ww : at[0];
-        int y = at[1] + (logo.getHeight() - wh) / 2;
-        w.setTranslationX(x);
-        w.setTranslationY(y);
-        w.setVisibility(View.VISIBLE);
+    /**
+     * Detects whether Instagram's actual header background is dark (NOT INSTAVION's own settings
+     * theme), preventing white-on-white invisible wordmark when themes differ.
+     */
+    public static boolean isInstagramDark(Screen screen, View anchor) {
+        View cur = anchor;
+        for (int i = 0; i < 8 && cur != null; i++) {
+            Drawable bg = cur.getBackground();
+            if (bg instanceof ColorDrawable) {
+                int c = ((ColorDrawable) bg).getColor();
+                if (Color.alpha(c) >= 200) {
+                    int lum = (Color.red(c) * 299 + Color.green(c) * 587 + Color.blue(c) * 114) / 1000;
+                    return lum < 128;
+                }
+            }
+            cur = cur.getParent() instanceof View ? (View) cur.getParent() : null;
+        }
+        int mask = screen.activity.getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK;
+        return mask == Configuration.UI_MODE_NIGHT_YES;
     }
 
     @Override protected ImageView create(Screen screen, View anchor) {
@@ -138,17 +216,67 @@ public final class HomeButton extends Overlay {
     }
 
     @Override protected boolean place(Screen screen, View anchor, int size, int[] out) {
-        screen.locate(anchor, out);
         Rect visible = new Rect();
-        if (!anchor.getGlobalVisibleRect(visible) || visible.height() < anchor.getHeight() * 3 / 4) return false;
-        TextView w = WORDMARKS.get(screen.activity);
-        int titleW = (w != null && w.getVisibility() == View.VISIBLE && w.getMeasuredWidth() > 0)
-                ? w.getMeasuredWidth() : anchor.getWidth();
+        if (!anchor.isShown() || anchor.getHeight() <= 0
+                || !anchor.getGlobalVisibleRect(visible) || visible.height() <= 0) {
+            hideWordmark(screen.activity);
+            return false;
+        }
+
+        int layerW = screen.layer.getWidth();
+        if (layerW <= 0) {
+            hideWordmark(screen.activity);
+            return false;
+        }
+
+        int[] at = new int[2];
+        screen.locate(anchor, at);
+        int anchorH = anchor.getHeight();
+        // Guard against misplaced/scrolled-off anchors far down the screen.
+        if (at[1] > screen.dp(180) || at[1] + anchorH <= 0) {
+            hideWordmark(screen.activity);
+            return false;
+        }
+
+        // If anchored to a tall action_bar_container wrapper, aim at its vertical center band.
+        int centerY = at[1] + Math.min(anchorH, screen.dp(60)) / 2;
+
+        // Render and measure the static INSTAVION wordmark using freshly updated coordinates.
+        TextView w = ensureWordmark(screen);
+        boolean dark = isInstagramDark(screen, anchor);
+        w.setTextColor(dark ? 0xFFFFFFFF : 0xFF1C1C1E);
+        w.measure(View.MeasureSpec.UNSPECIFIED, View.MeasureSpec.UNSPECIFIED);
+        int titleW = w.getMeasuredWidth();
+        int titleH = w.getMeasuredHeight();
+
+        int gap = screen.dp(7);
+        int pairW = titleW + gap + size;
         boolean rtl = screen.decor.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL;
-        int x = rtl ? (out[0] + anchor.getWidth() - titleW - size - screen.dp(8))
-                : (out[0] + titleW + screen.dp(8));
-        out[0] = Math.max(screen.dp(6), Math.min(x, screen.layer.getWidth() - size - screen.dp(6)));
-        out[1] += (anchor.getHeight() - size) / 2;
+
+        // Center the [INSTAVION + V] pair cleanly between the top bar's left and right icons.
+        int pairStart = (layerW - pairW) / 2;
+        int minSafe = screen.dp(54);
+        int maxSafe = layerW - pairW - screen.dp(54);
+        if (maxSafe >= minSafe) {
+            pairStart = Math.max(minSafe, Math.min(pairStart, maxSafe));
+        }
+
+        int wordX, btnX;
+        if (rtl) {
+            // In RTL: V sits immediately to the left of INSTAVION so it reads naturally right-to-left.
+            btnX = pairStart;
+            wordX = pairStart + size + gap;
+        } else {
+            wordX = pairStart;
+            btnX = pairStart + titleW + gap;
+        }
+
+        w.setTranslationX(wordX);
+        w.setTranslationY(centerY - titleH / 2f);
+        w.setVisibility(View.VISIBLE);
+
+        out[0] = btnX;
+        out[1] = centerY - size / 2;
         return true;
     }
 
@@ -199,7 +327,7 @@ public final class HomeButton extends Overlay {
                 ar ? "التحكم الكامل والميزات والتخصيص" : "Full settings & customization",
                 () -> {
                     d.dismiss();
-                    AppInit.startVenista();
+                    AppInit.startVenista(a);
                 }));
         group.addView(IosUi.hairline(a, p, 56, 0));
         group.addView(menuRow(a, p, Icons.of(a, R.string.ifl_section_privacy),
@@ -275,7 +403,7 @@ public final class HomeButton extends Overlay {
         try { d.show(); } catch (Throwable ignored) { }
     }
 
-    private static View menuRow(Activity a, IosUi.Palette p, android.graphics.drawable.Drawable icon,
+    private static View menuRow(Activity a, IosUi.Palette p, Drawable icon,
                                 String title, String subtitle, Runnable onClick) {
         LinearLayout row = new LinearLayout(a);
         row.setOrientation(LinearLayout.HORIZONTAL);

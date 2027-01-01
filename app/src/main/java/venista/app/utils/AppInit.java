@@ -89,8 +89,22 @@ public class AppInit {
     }
 
     public static void startVenista() {
-        Intent intent = new Intent(ctx, ifl_a_menu.class);
-        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-        ctx.startActivity(intent);
+        startVenista(null);
+    }
+
+    public static void startVenista(Activity activity) {
+        Context target = activity != null ? activity : ctx;
+        if (target == null) {
+            Log.e("IFL", "startVenista: context is null");
+            return;
+        }
+        try {
+            Intent intent = new Intent(target, ifl_a_menu.class);
+            if (!(target instanceof Activity)) intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            target.startActivity(intent);
+        } catch (Throwable t) {
+            venista.app.diag.Diag.fail("startVenista", t);
+            Toast.makeText(target, "Cannot open INSTAVION settings: " + t.getClass().getSimpleName(), Toast.LENGTH_LONG).show();
+        }
     }
 }
